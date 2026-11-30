@@ -93,7 +93,7 @@ for (const era of [1, 2]) {
     for (const button of await parts(page, era).all()) await button.click();
     if (era === 1) await expect(page.getByRole("tab", { name: /Perakitan/ })).toBeEnabled();
     else await expect(page.getByRole("link", { name: "Mulai Perakitan" })).toBeVisible();
-    const key = `revo:industry-${era}:progress`;
+    const key = era === 1 ? "revo:industry-1:progress" : "revo:industry-2:progress:v4";
     await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "{}").explored?.length, key)).toBe(era === 1 ? 5 : 7);
     await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
     await expect(page).toHaveURL("/revo-lab");

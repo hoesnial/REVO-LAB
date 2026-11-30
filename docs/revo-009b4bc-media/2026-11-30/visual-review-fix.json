@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-11-30T05:04:56.079Z",
+  "reason": "Actual screenshot review caught product copy containing internal English model codes and a contract-only rationale; learner feedback now uses Indonesian, the rationale stays in metadata only.",
+  "contentRevision": "electric-reflection-draft-2",
+  "changes": [
+    "Removed question.reason from learner view",
+    "Translated four feedback strings into learner terminology",
+    "Improved decorative option letter contrast and added its contrast assertion"
+  ],
+  "priorResultsPreserved": true,
+  "oldSourceFinalPassed": 0,
+  "preFixFeatureCasesPassed": 30,
+  "interruptedRuns": [
+    {
+      "label": "full-b02-r01",
+      "partialPassed": 23,
+      "partialFailed": 0
+    }
+  ],
+  "next": "Refresh QA copy, candidate-r02 checks, inventory, then full17batch/158cases on finalsource."
+}

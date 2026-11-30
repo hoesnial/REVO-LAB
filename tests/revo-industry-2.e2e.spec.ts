@@ -4,7 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { OrthographicCamera, Vector3 } from "three";
 import { PARTS } from "../src/lib/revo/industry-2/content";
 import { CONCEPTS, CONNECTIONS, partName, targetName } from "../src/lib/revo/industry-2/assembly";
-import { ELECTRIC_PROGRESS_KEY as electricKey } from "../src/lib/revo/industry-2/progress";
+import { ELECTRIC_LEGACY_KEY as electricKey, ELECTRIC_PROGRESS_KEY as activeElectricKey } from "../src/lib/revo/industry-2/progress-v4";
 
 const steamKey = "revo:industry-1:progress";
 const briefing = "/revo-lab/industry-2/briefing";
@@ -117,14 +117,19 @@ test("opens briefing from the menu; 3D pick and keyboard unlock Explore only aft
   await page.goto(`${explore}/experiment`);
   await expect(page.getByRole("heading", { name: "Eksperimen terkunci" })).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
-  for (const stage of ["reflection", "completed"]) expect((await request.get(`${explore}/${stage}`)).status()).toBe(404);
+  for (const stage of ["reflection", "completed"]) {
+    expect((await request.get(`${explore}/${stage}`)).status()).toBe(200);
+    await page.goto(`${explore}/${stage}`);
+    await expect(page.getByRole("heading", { name: stage === "reflection" ? "Refleksi terkunci" : "Hasil belum tersedia" })).toBeVisible();
+    await expect(page.locator("canvas")).toHaveCount(0);
+  }
 });
 
 test("reload, inter-era navigation, one canvas and reset preserve both independent saves", async ({ page }) => {
   await openExplore(page);
   await partButton(page, "Motor listrik").click();
   await partButton(page, "Konveyor").click();
-  const electric = await saved(page, electricKey);
+  const electric = await saved(page, activeElectricKey);
   await page.reload();
   await expect(page.locator("#electric-detail h3")).toHaveText("Konveyor");
   await expect(page.getByText("2/7 dibuka")).toBeVisible();
@@ -139,7 +144,7 @@ test("reload, inter-era navigation, one canvas and reset preserve both independe
   await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
   await expect.poll(() => saved(page, steamKey)).not.toBeNull();
   const steam = await saved(page, steamKey);
-  expect(await saved(page, electricKey)).toBe(electric);
+  expect(await saved(page, activeElectricKey)).toBe(electric);
   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
   await openEraSelection(page);
   await page.getByRole("link", { name: "Jelajahi Industri 2.0" }).click();
@@ -154,13 +159,14 @@ test("reload, inter-era navigation, one canvas and reset preserve both independe
   await installLink(page, "supply", "panel");
   await expect(page.getByText("1/5 sambungan · 0/3 cek konsep")).toBeVisible();
   await page.getByRole("link", { name: "Eksplorasi", exact: true }).click();
-  const electricWithAssembly = await saved(page, electricKey);
+  const electricWithAssembly = await saved(page, activeElectricKey);
   await page.getByRole("button", { name: "Reset progres 2.0" }).click();
   await page.getByRole("button", { name: "Batal", exact: true }).click();
-  expect(await saved(page, electricKey)).toBe(electricWithAssembly);
+  expect(await saved(page, activeElectricKey)).toBe(electricWithAssembly);
   await page.getByRole("button", { name: "Reset progres 2.0" }).click();
   await page.getByRole("button", { name: "Hapus progres 2.0" }).click();
   await expect(page).toHaveURL(briefing);
+  expect(JSON.parse((await saved(page, activeElectricKey))!).stage).toBe("briefing");
   expect(await saved(page, electricKey)).toBeNull();
   expect(await saved(page, steamKey)).toBe(steam);
   await page.getByRole("link", { name: "Mulai Eksplorasi" }).click();
@@ -177,6 +183,7 @@ for (const [label, raw] of [["JSON rusak", "{"], ["versi tidak didukung", '{"ver
     await page.goto(explore);
     await expect(page.getByText(/Simpanan 2.0 tidak dapat dipulihkan/)).toBeVisible();
     expect(await saved(page, electricKey)).toBe(raw);
+    expect(await saved(page, activeElectricKey)).toBeNull();
     await page.getByRole("link", { name: "Buka Briefing", exact: true }).click();
     await page.getByRole("link", { name: "Mulai Eksplorasi" }).click();
     await expect(page.getByText("0/7 dibuka")).toBeVisible();
@@ -190,13 +197,102 @@ test("repairs fabricated readiness, duplicate and foreign part IDs", async ({ pa
   })), electricKey);
   await page.goto(explore);
   await expect(page.getByText("1/7 dibuka")).toBeVisible();
-  await expect.poll(async () => JSON.parse((await saved(page, electricKey))!).selected).toBeNull();
-  await expect.poll(async () => JSON.parse((await saved(page, electricKey))!).explored).toEqual(["motor"]);
+  await expect.poll(async () => JSON.parse((await saved(page, activeElectricKey))!).selected).toBeNull();
+  await expect.poll(async () => JSON.parse((await saved(page, activeElectricKey))!).explored).toEqual(["motor"]);
   await expect(page.locator("#electric-detail")).toHaveCount(0);
   await expect(page.getByText("Pilih titik pada model untuk mempelajari komponen dan fungsinya.", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: /Eksplorasi selesai/ })).toHaveCount(0);
   await pickSupplyInScene(page);
   await expect(page.locator("#electric-detail h3")).toHaveText("Pasokan listrik");
+});
+
+test("persists repairs of current-schema evidence before another interaction or reload", async ({ page }) => {
+  await page.goto("/revo-lab");
+  const damaged = JSON.stringify({
+    version: 4, stage: "experiment", explored: ["motor", "motor", "boiler"], selected: "panel",
+    connections: ["E1", "E2", "M1", "M2", "M3"], conceptAnswers: { C1: "rotate", C2: "no-drive", C3: "chain" },
+    observations: {}, evidenceRevision: 0, reflection: { contentRevision: "electric-reflection-draft-1", active: null, result: null },
+    exploreComplete: true, assemblyComplete: true, experimentComplete: true,
+  });
+  await page.evaluate(({ key, raw }) => localStorage.setItem(key, raw), { key: activeElectricKey, raw: damaged });
+  await page.goto(explore);
+  await expect(page.getByRole("heading", { name: "Tinjau pemulihan progres" })).toBeVisible();
+  expect(await saved(page, activeElectricKey)).toBe(damaged);
+  await page.getByRole("button", { name: "Gunakan progres yang dipulihkan" }).click();
+  await expect(page.getByText("1/7 dibuka")).toBeVisible();
+  await expect.poll(async () => JSON.parse((await saved(page, activeElectricKey))!)).toEqual({
+    version: 4, stage: "explore", explored: ["motor"], selected: null, connections: [], conceptAnswers: {}, observations: {},
+    evidenceRevision: 0, reflection: { contentRevision: "electric-reflection-draft-2", active: null, result: null },
+  });
+  await expect(page.getByRole("button", { name: "Perakitan terkunci" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Eksperimen terkunci" })).toBeDisabled();
+  await page.reload();
+  await expect(page.getByText("1/7 dibuka")).toBeVisible();
+  await expect(page.locator("#electric-detail")).toHaveCount(0);
+});
+
+test("unwritable storage keeps actual exploration in the session and reports its reload limit", async ({ page }) => {
+  await page.addInitScript(key => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) throw new DOMException("Storage full", "QuotaExceededError");
+      return setItem.call(this, name, value);
+    };
+  }, activeElectricKey);
+  await openExplore(page);
+  await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
+  await partButton(page, "Motor listrik").click();
+  await expect(page.locator("#electric-detail h3")).toHaveText("Motor listrik");
+  await expect(page.getByText("1/7 dibuka")).toBeVisible();
+  expect(await saved(page, activeElectricKey)).toBeNull();
+  for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeInViewport({ ratio: 1 });
+    await expectFullscreen(page);
+  }
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: `${screenshots}/320-storage-unavailable.png`, animations: "disabled" });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Mulai dari briefing" })).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("a failed repair write still revokes invalid prerequisites and preserves the original save", async ({ page }) => {
+  const damaged = JSON.stringify({ version: 3, stage: "assembly", explored: ["motor", "motor"], selected: "supply", exploreComplete: true, assemblyComplete: true });
+  await page.addInitScript(({ key, activeKey, raw }) => {
+    localStorage.setItem(key, raw);
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name, value) {
+      if (name === activeKey) throw new DOMException("Storage full", "QuotaExceededError");
+      return setItem.call(this, name, value);
+    };
+  }, { key: electricKey, activeKey: activeElectricKey, raw: damaged });
+  await page.goto(explore);
+  await expect(page.getByText("1/7 dibuka")).toBeVisible();
+  await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Perakitan terkunci" })).toBeDisabled();
+  await expect(page.locator("#electric-detail")).toHaveCount(0);
+  expect(await saved(page, electricKey)).toBe(damaged);
+  expect(await saved(page, activeElectricKey)).toBeNull();
+  await partButton(page, "Pasokan listrik").press("Enter");
+  await expect(page.getByText("2/7 dibuka")).toBeVisible();
+});
+
+test("losing a live WebGL context preserves inspected evidence and permits DOM completion", async ({ page }) => {
+  await openExplore(page);
+  await pickSupplyInScene(page);
+  await page.locator(".electric-canvas canvas").evaluate(element => {
+    const extension = (element as HTMLCanvasElement).getContext("webgl2")?.getExtension("WEBGL_lose_context");
+    if (!extension) throw new Error("WebGL context loss extension unavailable");
+    extension.loseContext();
+  });
+  await expect(page.getByText(/Tampilan 3D tidak tersedia/)).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByText("1/7 dibuka")).toBeVisible();
+  await expect(page.locator("#electric-detail h3")).toHaveText("Pasokan listrik");
+  for (const part of PARTS.slice(1)) await partButton(page, part.name).press("Enter");
+  await expect(page.getByRole("region", { name: "Eksplorasi selesai · 7/7 komponen" })).toBeVisible();
+  expect(JSON.parse((await saved(page, activeElectricKey))!).explored).toEqual(PARTS.map(part => part.id));
 });
 
 test("DOM fallback with WebGL blocked still teaches and records all seven parts", async ({ page }) => {
@@ -260,7 +356,7 @@ for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720], [390, 844]
 
 async function seedElectric(page: Page, snapshot: object) {
   await page.goto("/revo-lab");
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: electricKey, value: snapshot });
+  await page.evaluate(({ key, activeKey, value }) => { localStorage.removeItem(activeKey); localStorage.setItem(key, JSON.stringify(value)); }, { key: electricKey, activeKey: activeElectricKey, value: snapshot });
 }
 
 const allPartIds = PARTS.map(part => part.id);
@@ -293,7 +389,7 @@ test("rejects wrong and duplicate pairs; retains links and accepted checks after
   await installLink(page, "supply", "conveyor");
   await expect(page.getByText("Sambungan belum tepat.")).toBeVisible();
   await expect(page.getByText("0/5 sambungan · 0/3 cek konsep")).toBeVisible();
-  expect(JSON.parse((await saved(page, electricKey))!).connections).toEqual([]);
+  expect(JSON.parse((await saved(page, activeElectricKey))!).connections).toEqual([]);
 
   await installLink(page, "supply", "panel");
   await expect(page.getByText(/Pasokan membawa energi listrik ke panel/)).toBeVisible();
@@ -314,7 +410,7 @@ test("rejects wrong and duplicate pairs; retains links and accepted checks after
   await checking(page).click();
   await expect(page.getByText("Belum tepat. Coba lagi.")).toBeVisible();
   await expect(page.getByText(CONCEPTS[0].options[0].explanation, { exact: false })).toBeVisible();
-  expect(JSON.parse((await saved(page, electricKey))!).conceptAnswers).toEqual({});
+  expect(JSON.parse((await saved(page, activeElectricKey))!).conceptAnswers).toEqual({});
   await page.getByRole("radio", { name: CONCEPTS[0].options[1].text }).check();
   await checking(page).click();
   await expect(page.getByText("Jawaban benar.")).toBeVisible();
@@ -333,12 +429,12 @@ test("rejects wrong and duplicate pairs; retains links and accepted checks after
   await expect(page.getByText("5/5 sambungan · 3/3 cek konsep")).toBeVisible();
   await expect(page.getByRole("link", { name: "Eksperimen", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Uji Penggerak" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Refleksi terkunci" })).toBeDisabled();
   await expect(page.locator(".electric-canvas canvas")).toBeVisible();
   await viewportShot(page, "desktop-selesai");
   await page.reload();
   await expect(page.getByRole("heading", { name: "Perakitan selesai" })).toBeVisible();
-  expect(JSON.parse((await saved(page, electricKey))!).conceptAnswers).toEqual({ C1: "rotate", C2: "no-drive", C3: "chain" });
+  expect(JSON.parse((await saved(page, activeElectricKey))!).conceptAnswers).toEqual({ C1: "rotate", C2: "no-drive", C3: "chain" });
 
   const otherEra = await saved(page, steamKey);
   const retry = page.getByRole("button", { name: "Ulangi Perakitan" });
@@ -351,9 +447,9 @@ test("rejects wrong and duplicate pairs; retains links and accepted checks after
   await retryDialog.getByRole("button", { name: "Hapus hasil perakitan" }).click();
   await expect(page.getByRole("heading", { name: "Susun sambungan" })).toBeFocused();
   await expect(page.getByText("0/5 sambungan · 0/3 cek konsep")).toBeVisible();
-  expect(JSON.parse((await saved(page, electricKey))!)).toMatchObject({
-    stage: "assembly", explored: expect.arrayContaining(allPartIds), exploreComplete: true,
-    connections: [], conceptAnswers: {}, assemblyComplete: false,
+  expect(JSON.parse((await saved(page, activeElectricKey))!)).toMatchObject({
+    stage: "assembly", explored: expect.arrayContaining(allPartIds),
+    connections: [], conceptAnswers: {}, observations: {}, reflection: { result: null, active: null },
   });
   expect(await saved(page, steamKey)).toBe(otherEra);
   await page.reload();
@@ -385,8 +481,8 @@ test("migrates V1 with seven explored IDs and creates no Assembly evidence", asy
   await expect(partButton(page, "Sabuk transmisi")).toHaveAttribute("aria-pressed", "true");
   await partButton(page, "Sabuk transmisi").click();
   await expect(page.locator("#electric-detail h3")).toHaveText("Sabuk transmisi");
-  expect(JSON.parse((await saved(page, electricKey))!)).toMatchObject({
-    version: 3, stage: "explore", explored: allPartIds, selected: "belt", connections: [], conceptAnswers: {}, assemblyComplete: false,
+  expect(JSON.parse((await saved(page, activeElectricKey))!)).toMatchObject({
+    version: 4, stage: "explore", explored: allPartIds, selected: "belt", connections: [], conceptAnswers: {}, observations: {}, reflection: { result: null, active: null },
   });
   await page.goto(assembly);
   await expect(page.getByText("0/5 sambungan · 0/3 cek konsep")).toBeVisible();

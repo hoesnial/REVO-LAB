@@ -1,0 +1,417 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo-ui.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--retries",
+      "0",
+      "--output",
+      "test-results/revo/b4bc-full-b17-r01-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\b4bc-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/test-results/revo/b4bc-full-b17-r01-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts",
+          "revo-electric-reflection.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\b4bc-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo-ui.e2e.spec.ts",
+      "file": "revo-ui.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "resource colors, focus, disabled states and feedback remain readable through real filling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16692,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:31:38.829Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-26db400fcf3124929a1d",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "reflection distinguishes selection from evaluation, retains contrast and preserves scoring",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:31:55.677Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-78e2cf0915d607bf6829",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:32:14.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-cc4f9c893865434fd705",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "complete interface remains reachable at 1920x1080",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 63618,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:32:18.482Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-78d53c55f529776363cb",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1440x900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 68755,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:33:22.141Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-ba41bab3fe041bce82ed",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1366x768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 54700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:34:30.971Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-3ba45ea9a9014ef8b5a9",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 59785,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:35:25.745Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-202b3b7510da5f224cdf",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:36:25.648Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-0d9c1a25647467b3ee2b",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 320x568",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T06:37:04.074Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-923d79134eb29feaacbb",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 153,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T06:31:37.984Z",
+    "duration": 371672.087,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

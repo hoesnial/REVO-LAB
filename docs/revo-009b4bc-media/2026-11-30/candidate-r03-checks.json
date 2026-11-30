@@ -1,0 +1,75 @@
+{
+  "label": "candidate-r03",
+  "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "qa": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate",
+  "checks": [
+    {
+      "name": "build",
+      "args": [
+        "node_modules/next/dist/bin/next",
+        "build"
+      ],
+      "startedAt": "2026-11-30T05:45:02.785Z",
+      "durationMs": 38458,
+      "code": 0
+    },
+    {
+      "name": "typecheck",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-11-30T05:45:42.209Z",
+      "durationMs": 11459,
+      "code": 0
+    },
+    {
+      "name": "lint",
+      "args": [
+        "node_modules/eslint/bin/eslint.js",
+        "."
+      ],
+      "startedAt": "2026-11-30T05:45:54.218Z",
+      "durationMs": 55834,
+      "code": 0
+    },
+    {
+      "name": "unit",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--reporter=json",
+        "--outputFile=D:\\.codex\\2026-11-25\\g\\outputs\\revo-009b4bc-2026-11-30\\candidate-r03-unit.json"
+      ],
+      "startedAt": "2026-11-30T05:46:51.035Z",
+      "durationMs": 12796,
+      "code": 0
+    },
+    {
+      "name": "audit-production",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "audit",
+        "--omit=dev",
+        "--json"
+      ],
+      "startedAt": "2026-11-30T05:47:04.442Z",
+      "durationMs": 19079,
+      "code": 0
+    },
+    {
+      "name": "browser-inventory",
+      "args": [
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.revo.config.ts",
+        "--list",
+        "--reporter=json"
+      ],
+      "startedAt": "2026-11-30T05:47:25.000Z",
+      "durationMs": 7658,
+      "code": 0
+    }
+  ]
+}

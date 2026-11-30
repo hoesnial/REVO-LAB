@@ -1,0 +1,2265 @@
+{
+  "checkedAt": "2026-11-29T05:14:34.6256491Z",
+  "package": "D:\\.codex\\2026-11-25\\g\\outputs\\REVO-009B1-QA19-fixes.zip",
+  "sha256": "67ed3fc8d75061a46a9db325ba211f5e5dfd9cd01886112fc90795cf02884904",
+  "baseCommit": "b73bb09ce85735275d24bd1b50ed3f3d8ab596d7",
+  "entries": 692,
+  "verifiedPayloadFiles": 691,
+  "overlayFiles": 375,
+  "overlayMismatches": [],
+  "pngEntries": 59,
+  "videoEntries": 2,
+  "overlay": [
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r01-progress.jsonl",
+      "matches": true,
+      "expected": "93b1737e7b68e07fdc9ae1a34ba90d0d1f3da2c07cc19da1c69409e71f6e51da",
+      "actual": "93b1737e7b68e07fdc9ae1a34ba90d0d1f3da2c07cc19da1c69409e71f6e51da"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r01-server.log",
+      "matches": true,
+      "expected": "4fbf50d8255b6074ae1b5fdd02878fd3771df277e799c594459c5facc2551775",
+      "actual": "4fbf50d8255b6074ae1b5fdd02878fd3771df277e799c594459c5facc2551775"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r01-source.json",
+      "matches": true,
+      "expected": "aa108c81642b85406755de42ad47ac6b685dde8edabf09355d76fe714be6c475",
+      "actual": "aa108c81642b85406755de42ad47ac6b685dde8edabf09355d76fe714be6c475"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r01.log",
+      "matches": true,
+      "expected": "5e872f2513b5a4aefd5df3bf85116065fdd21d901a1e57b2c5a9618bbfc75ee2",
+      "actual": "5e872f2513b5a4aefd5df3bf85116065fdd21d901a1e57b2c5a9618bbfc75ee2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r02-progress.jsonl",
+      "matches": true,
+      "expected": "468d91e716e853c43c03550c3fdf05de279b0d134798fb2ec318a3640f3fa4a2",
+      "actual": "468d91e716e853c43c03550c3fdf05de279b0d134798fb2ec318a3640f3fa4a2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r02-server.log",
+      "matches": true,
+      "expected": "41b4ee26940bcf456a982672e2236b19a89a2b73ea55282cfe35a9b8e8ec41e2",
+      "actual": "41b4ee26940bcf456a982672e2236b19a89a2b73ea55282cfe35a9b8e8ec41e2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r02-source.json",
+      "matches": true,
+      "expected": "66bffb4d6dbba2239d2050e4db6104d09610323f45ab189e77fc14419d18b6b1",
+      "actual": "66bffb4d6dbba2239d2050e4db6104d09610323f45ab189e77fc14419d18b6b1"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r02.json",
+      "matches": true,
+      "expected": "63f9ae6d90a5485c00b285d80044889b6e07fb9f190f7b136d3c1be9b8692f00",
+      "actual": "63f9ae6d90a5485c00b285d80044889b6e07fb9f190f7b136d3c1be9b8692f00"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r02.log",
+      "matches": true,
+      "expected": "c061beb42a2be308527b9a0ebc023d1586e6c713f15ea55b441907a66efa1dc7",
+      "actual": "c061beb42a2be308527b9a0ebc023d1586e6c713f15ea55b441907a66efa1dc7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r03-progress.jsonl",
+      "matches": true,
+      "expected": "704ee4e7d4bc6f54b6d7cb33d16139d44b90a81a996427695457ce1810d2bb34",
+      "actual": "704ee4e7d4bc6f54b6d7cb33d16139d44b90a81a996427695457ce1810d2bb34"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r03-server.log",
+      "matches": true,
+      "expected": "1dc61e7bf88be64a308b82ec82e4d6734d4378679b7d450cf91554bd1893ee70",
+      "actual": "1dc61e7bf88be64a308b82ec82e4d6734d4378679b7d450cf91554bd1893ee70"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r03-source.json",
+      "matches": true,
+      "expected": "b8705c1739b2089ed284f9ff0363334f99b806d01ad1e0da97548c3d4488de70",
+      "actual": "b8705c1739b2089ed284f9ff0363334f99b806d01ad1e0da97548c3d4488de70"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r03.log",
+      "matches": true,
+      "expected": "3754d5b7f627f592ef5c72279acb7c44a02946e06c57527c058fc65401d0dde0",
+      "actual": "3754d5b7f627f592ef5c72279acb7c44a02946e06c57527c058fc65401d0dde0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r04-progress.jsonl",
+      "matches": true,
+      "expected": "461a13784a849119e5468d6123ca73d72266f6b00d25c42c143e9f1420a4222a",
+      "actual": "461a13784a849119e5468d6123ca73d72266f6b00d25c42c143e9f1420a4222a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r04-server.log",
+      "matches": true,
+      "expected": "f959c9cdd792630c4fa4a5f6f8f491584932abbe7f6c3bcc25fcb8d730cecfef",
+      "actual": "f959c9cdd792630c4fa4a5f6f8f491584932abbe7f6c3bcc25fcb8d730cecfef"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r04-source.json",
+      "matches": true,
+      "expected": "d1cc7b289237d61ea2c742f04392b76af134a6bfeea9309a80e17a72a2076370",
+      "actual": "d1cc7b289237d61ea2c742f04392b76af134a6bfeea9309a80e17a72a2076370"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r04.json",
+      "matches": true,
+      "expected": "e3f95ac86b234f025a5932437481e1556c2c30da3bf3d634a2c3cbbe8ee6f242",
+      "actual": "e3f95ac86b234f025a5932437481e1556c2c30da3bf3d634a2c3cbbe8ee6f242"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r04.log",
+      "matches": true,
+      "expected": "308291948af19cec329df73f50a647851ed2aae10d5506ba601de228548ddae7",
+      "actual": "308291948af19cec329df73f50a647851ed2aae10d5506ba601de228548ddae7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r05-progress.jsonl",
+      "matches": true,
+      "expected": "79b1117979e5e78d01ae665cd18cd2ae0620d5648836cecfe33eecdad1550fdb",
+      "actual": "79b1117979e5e78d01ae665cd18cd2ae0620d5648836cecfe33eecdad1550fdb"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r05-server.log",
+      "matches": true,
+      "expected": "2d82ecb5ad11045b48015861f0f264d176278a5bd5d55dbaff4f8fbebb306579",
+      "actual": "2d82ecb5ad11045b48015861f0f264d176278a5bd5d55dbaff4f8fbebb306579"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r05-source.json",
+      "matches": true,
+      "expected": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4",
+      "actual": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r05.json",
+      "matches": true,
+      "expected": "add1f17ee61f1b2cb9057d73213726569d5b01d75cabd5e67a316c4d86f3d5f0",
+      "actual": "add1f17ee61f1b2cb9057d73213726569d5b01d75cabd5e67a316c4d86f3d5f0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r05.log",
+      "matches": true,
+      "expected": "a8ec72021e8949c91a9a9a977b2ccd6c1ccd3a6964a4ab168217a9d264afcbc1",
+      "actual": "a8ec72021e8949c91a9a9a977b2ccd6c1ccd3a6964a4ab168217a9d264afcbc1"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r06-progress.jsonl",
+      "matches": true,
+      "expected": "af085aaf0763168aac9cc58d5872b51f456c15062d46124c19db1a393d9d2d09",
+      "actual": "af085aaf0763168aac9cc58d5872b51f456c15062d46124c19db1a393d9d2d09"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r06-server.log",
+      "matches": true,
+      "expected": "19be66288a6fcca04da7b7f0bf25813812f4671d351d673354679ac071a0622a",
+      "actual": "19be66288a6fcca04da7b7f0bf25813812f4671d351d673354679ac071a0622a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r06-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r06.json",
+      "matches": true,
+      "expected": "9cef30313ab5b5e5a7593e281cf2defa1111ddac7a5d6785ea17479ab75c8439",
+      "actual": "9cef30313ab5b5e5a7593e281cf2defa1111ddac7a5d6785ea17479ab75c8439"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b01-r06.log",
+      "matches": true,
+      "expected": "e4cb2a4703d550ed5be592d91a26b5600f260fb0780ef73580356f184d83c9eb",
+      "actual": "e4cb2a4703d550ed5be592d91a26b5600f260fb0780ef73580356f184d83c9eb"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r01-progress.jsonl",
+      "matches": true,
+      "expected": "e5e8c212e077637e4ad541b73fdeb0ecb6b53d6ab525b3a3280a01a6155c00c7",
+      "actual": "e5e8c212e077637e4ad541b73fdeb0ecb6b53d6ab525b3a3280a01a6155c00c7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r01-server.log",
+      "matches": true,
+      "expected": "354f5098b82b3e03693e2f2686f7e1125c448e6365143033ca0bdd1ac5c16ee8",
+      "actual": "354f5098b82b3e03693e2f2686f7e1125c448e6365143033ca0bdd1ac5c16ee8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r01-source.json",
+      "matches": true,
+      "expected": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4",
+      "actual": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r01.json",
+      "matches": true,
+      "expected": "fe15cc410af83fe7bd94981dfa7504f683b3e58486db22f792e83424d23a01c5",
+      "actual": "fe15cc410af83fe7bd94981dfa7504f683b3e58486db22f792e83424d23a01c5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r01.log",
+      "matches": true,
+      "expected": "686d7d05411abc23579539f0ea5a45e6db0bdef7e6c1474cf4835b1b1ce59a6b",
+      "actual": "686d7d05411abc23579539f0ea5a45e6db0bdef7e6c1474cf4835b1b1ce59a6b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r02-progress.jsonl",
+      "matches": true,
+      "expected": "e430c4f61b5f7111b4ca4f9f1e2adf3711ba05e52e616dbe1e5ce2a0393a65f6",
+      "actual": "e430c4f61b5f7111b4ca4f9f1e2adf3711ba05e52e616dbe1e5ce2a0393a65f6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r02-server.log",
+      "matches": true,
+      "expected": "d9de3bf256fb62d7a19950c961f88ed9aad95cd27f96b3d68f750fb4722eb4c0",
+      "actual": "d9de3bf256fb62d7a19950c961f88ed9aad95cd27f96b3d68f750fb4722eb4c0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r02-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r02.json",
+      "matches": true,
+      "expected": "4b3c70daa164dfcfdbab831eb9827fa43ea7ab85676168bae5abb4f749fd13ff",
+      "actual": "4b3c70daa164dfcfdbab831eb9827fa43ea7ab85676168bae5abb4f749fd13ff"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b02-r02.log",
+      "matches": true,
+      "expected": "daff89b761e9e43405ff2012fea11dd7c1624e9f43d7186d1d95ebb631b6e08a",
+      "actual": "daff89b761e9e43405ff2012fea11dd7c1624e9f43d7186d1d95ebb631b6e08a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r01-progress.jsonl",
+      "matches": true,
+      "expected": "4b2db09430b5c63cc23f753f3a8c2cefa3ad53974bfdf79c135934362098a091",
+      "actual": "4b2db09430b5c63cc23f753f3a8c2cefa3ad53974bfdf79c135934362098a091"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r01-server.log",
+      "matches": true,
+      "expected": "0aebad34f484f0b665b76a04337ed6ff73596ed1640d45a89d388d1e89785975",
+      "actual": "0aebad34f484f0b665b76a04337ed6ff73596ed1640d45a89d388d1e89785975"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r01-source.json",
+      "matches": true,
+      "expected": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4",
+      "actual": "0aeb7bcb13866df89c7d4064d941e51866a1ead57c1babbaa290fd5fe9b0dcb4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r01.json",
+      "matches": true,
+      "expected": "d27c03022ffe5ecbd907f05c467b9131a109c9ef7f443d1d955f6a671e3c5a49",
+      "actual": "d27c03022ffe5ecbd907f05c467b9131a109c9ef7f443d1d955f6a671e3c5a49"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r01.log",
+      "matches": true,
+      "expected": "a9afc8cbd0e78125805581d6398e63d99cd59c6d117f7fabfd60090df0cda47c",
+      "actual": "a9afc8cbd0e78125805581d6398e63d99cd59c6d117f7fabfd60090df0cda47c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r02-progress.jsonl",
+      "matches": true,
+      "expected": "42dc4538863a3c0acc7a59ee2e194f32fd5e059a5cc0e0709f6d3a74fe4dccd6",
+      "actual": "42dc4538863a3c0acc7a59ee2e194f32fd5e059a5cc0e0709f6d3a74fe4dccd6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r02-server.log",
+      "matches": true,
+      "expected": "304383fa263c44429e6208abb7838158a5f8b6ed1a6f63ad51584ab28fe68249",
+      "actual": "304383fa263c44429e6208abb7838158a5f8b6ed1a6f63ad51584ab28fe68249"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r02-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r02.json",
+      "matches": true,
+      "expected": "528518d9fead39f1d058561690e73dc08132aad680d5fc8924264a488841bcf3",
+      "actual": "528518d9fead39f1d058561690e73dc08132aad680d5fc8924264a488841bcf3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r02.log",
+      "matches": true,
+      "expected": "9bc82d907c575fba7286bb0c699491c3a1f0eac702654188354a20080f5350fd",
+      "actual": "9bc82d907c575fba7286bb0c699491c3a1f0eac702654188354a20080f5350fd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r03-progress.jsonl",
+      "matches": true,
+      "expected": "63d855643d937b2bcf94374fed89f2acb351c2da8ba1222b93b9e34c4df3659c",
+      "actual": "63d855643d937b2bcf94374fed89f2acb351c2da8ba1222b93b9e34c4df3659c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r03-server.log",
+      "matches": true,
+      "expected": "e1be7b39d0e12f0c0ff0d635736b5bd7ed5f98571748055390b3af90c27e0a4d",
+      "actual": "e1be7b39d0e12f0c0ff0d635736b5bd7ed5f98571748055390b3af90c27e0a4d"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r03-source.json",
+      "matches": true,
+      "expected": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457",
+      "actual": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r03.json",
+      "matches": true,
+      "expected": "2d8774c4f43a2d04797bba46455a2a9f7f069d1714b10d060134ed5a33a76e39",
+      "actual": "2d8774c4f43a2d04797bba46455a2a9f7f069d1714b10d060134ed5a33a76e39"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r03.log",
+      "matches": true,
+      "expected": "2815b78326e4e9d26ea9d5e20400957e05be0a3f3d0c1f7a368e24429e436d73",
+      "actual": "2815b78326e4e9d26ea9d5e20400957e05be0a3f3d0c1f7a368e24429e436d73"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r04-progress.jsonl",
+      "matches": true,
+      "expected": "722d66e45306c3d48baff546ea6ec0365bb8f0ef7fda37ab68d1c48b8ebb2563",
+      "actual": "722d66e45306c3d48baff546ea6ec0365bb8f0ef7fda37ab68d1c48b8ebb2563"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r04-server.log",
+      "matches": true,
+      "expected": "1d1ebd1800db6dde132cf55880f6804f2081eed5fe8500f40153347c642da88a",
+      "actual": "1d1ebd1800db6dde132cf55880f6804f2081eed5fe8500f40153347c642da88a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r04-source.json",
+      "matches": true,
+      "expected": "4db0cac7ddf22192af9764b266e567a18a63ae941a6208319a25e67e1962989c",
+      "actual": "4db0cac7ddf22192af9764b266e567a18a63ae941a6208319a25e67e1962989c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r04.json",
+      "matches": true,
+      "expected": "c6196a08beec48f6325966f00e6d0c1eb19d00b109d26650f75359966cc92de6",
+      "actual": "c6196a08beec48f6325966f00e6d0c1eb19d00b109d26650f75359966cc92de6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r04.log",
+      "matches": true,
+      "expected": "8fd7e7c4c2820ff9db00b203ae23adec40fcf24acf9d2544c92ccc3f49a3f9b6",
+      "actual": "8fd7e7c4c2820ff9db00b203ae23adec40fcf24acf9d2544c92ccc3f49a3f9b6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r05-progress.jsonl",
+      "matches": true,
+      "expected": "5616984d99e6d6178c2b8a23561f46fa8c2217e65a8224ac85c7cfb51a1f6414",
+      "actual": "5616984d99e6d6178c2b8a23561f46fa8c2217e65a8224ac85c7cfb51a1f6414"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r05-server.log",
+      "matches": true,
+      "expected": "b99b1accaf071036148cbd8d9ff4213fa2bd93dfe341ceb12b8641cef922f735",
+      "actual": "b99b1accaf071036148cbd8d9ff4213fa2bd93dfe341ceb12b8641cef922f735"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r05-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r05.json",
+      "matches": true,
+      "expected": "d34b34b25050d562e1c70b5075cd34b2cd4cea2c6ff1c7a25d31a03f6a20ca0b",
+      "actual": "d34b34b25050d562e1c70b5075cd34b2cd4cea2c6ff1c7a25d31a03f6a20ca0b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b03-r05.log",
+      "matches": true,
+      "expected": "2403c0a0413c396e2aa0a3b02a9cf05d851129c32d78ca5afbec1f1844944a55",
+      "actual": "2403c0a0413c396e2aa0a3b02a9cf05d851129c32d78ca5afbec1f1844944a55"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r01-progress.jsonl",
+      "matches": true,
+      "expected": "352a1116562ab3c1ae0438fd5cd86c793bcbaba393c458e520aac8f31871a741",
+      "actual": "352a1116562ab3c1ae0438fd5cd86c793bcbaba393c458e520aac8f31871a741"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r01-server.log",
+      "matches": true,
+      "expected": "2703b51eb1bb29398dda276db62d617cd0045cce44f5318992a8f99e4ba83c43",
+      "actual": "2703b51eb1bb29398dda276db62d617cd0045cce44f5318992a8f99e4ba83c43"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r01-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r01.log",
+      "matches": true,
+      "expected": "d28291fe728d99bc822e7038c4135061c55236332297358e360092266e8c8120",
+      "actual": "d28291fe728d99bc822e7038c4135061c55236332297358e360092266e8c8120"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r02-progress.jsonl",
+      "matches": true,
+      "expected": "daee4d6d8df8c10825b29b25cb68b9d9a90291dcf2191a9236c481b69251eb46",
+      "actual": "daee4d6d8df8c10825b29b25cb68b9d9a90291dcf2191a9236c481b69251eb46"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r02-server.log",
+      "matches": true,
+      "expected": "9283f5ca3d2ad4cdea7d9aa9e3287ca7616c14df9e773b9352240391f036569d",
+      "actual": "9283f5ca3d2ad4cdea7d9aa9e3287ca7616c14df9e773b9352240391f036569d"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r02-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r02.json",
+      "matches": true,
+      "expected": "03e67bb4048f1369272b5188f1aed2d383c683ccb9a2265dacf46023404706be",
+      "actual": "03e67bb4048f1369272b5188f1aed2d383c683ccb9a2265dacf46023404706be"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r02.log",
+      "matches": true,
+      "expected": "b822e201582796664a6cf3af663e263dde924f6c0f258419a0ffbcf59d821002",
+      "actual": "b822e201582796664a6cf3af663e263dde924f6c0f258419a0ffbcf59d821002"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r03-progress.jsonl",
+      "matches": true,
+      "expected": "aa5cb5ff2d872e305be0bbee6edc41e9a0b015ef80742d4801f77cc5083a5d10",
+      "actual": "aa5cb5ff2d872e305be0bbee6edc41e9a0b015ef80742d4801f77cc5083a5d10"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r03-server.log",
+      "matches": true,
+      "expected": "b77971c1edcbaa66046b3e0844f7aa328727168f6baa774aaa3af6cd829ac9f9",
+      "actual": "b77971c1edcbaa66046b3e0844f7aa328727168f6baa774aaa3af6cd829ac9f9"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r03-source.json",
+      "matches": true,
+      "expected": "a6629e3ca06c2ec360beb3b8fcd071d94963c9acde15c23ba11e14ba91b8d4d7",
+      "actual": "a6629e3ca06c2ec360beb3b8fcd071d94963c9acde15c23ba11e14ba91b8d4d7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r03.json",
+      "matches": true,
+      "expected": "056e842792d823bbe18b39d128756ac066a5dfa85871f07a89bbca5e3e10285f",
+      "actual": "056e842792d823bbe18b39d128756ac066a5dfa85871f07a89bbca5e3e10285f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r03.log",
+      "matches": true,
+      "expected": "714ce5c2aaff646c26c4a4d569c22c22bcbab30d6599e1695754ed31286181b5",
+      "actual": "714ce5c2aaff646c26c4a4d569c22c22bcbab30d6599e1695754ed31286181b5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r04-progress.jsonl",
+      "matches": true,
+      "expected": "f03784c68ff24cf5005dddf96f6fd071f134eb66057c24ef48a819f88513ea58",
+      "actual": "f03784c68ff24cf5005dddf96f6fd071f134eb66057c24ef48a819f88513ea58"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r04-server.log",
+      "matches": true,
+      "expected": "25f9fe0154378f50aee57fb4be60eadbdfea8eb3f25f5645ab6f0a7e516bef50",
+      "actual": "25f9fe0154378f50aee57fb4be60eadbdfea8eb3f25f5645ab6f0a7e516bef50"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r04-source.json",
+      "matches": true,
+      "expected": "d539738ae1d6dbe8faaad785b533e0de90c70f3772c9f7a28bbf0503acc13ae7",
+      "actual": "d539738ae1d6dbe8faaad785b533e0de90c70f3772c9f7a28bbf0503acc13ae7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r04.json",
+      "matches": true,
+      "expected": "284c266e8dc0ab320c6ba6822abc6a48c211e7976ba38c6b729a650ca7ba2ed4",
+      "actual": "284c266e8dc0ab320c6ba6822abc6a48c211e7976ba38c6b729a650ca7ba2ed4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r04.log",
+      "matches": true,
+      "expected": "7524b2f3685ad519149f46eaf154c805c7755f626e9169a9ebfc4941a93ea063",
+      "actual": "7524b2f3685ad519149f46eaf154c805c7755f626e9169a9ebfc4941a93ea063"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r05-progress.jsonl",
+      "matches": true,
+      "expected": "678ceec4f34ce2ce049d7051a1f5adf5d1f2ecbf8fc5543fa721377b440ff682",
+      "actual": "678ceec4f34ce2ce049d7051a1f5adf5d1f2ecbf8fc5543fa721377b440ff682"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r05-server.log",
+      "matches": true,
+      "expected": "ff30351da811657779966ca733d0df6d30463613304d0589fe85e6f82bc02a38",
+      "actual": "ff30351da811657779966ca733d0df6d30463613304d0589fe85e6f82bc02a38"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r05-source.json",
+      "matches": true,
+      "expected": "54c0cd6dad69c0dc3e6a9ec559fdeb2f6d407d61c1a641d11f00244a27d8b525",
+      "actual": "54c0cd6dad69c0dc3e6a9ec559fdeb2f6d407d61c1a641d11f00244a27d8b525"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r05.json",
+      "matches": true,
+      "expected": "1c590ffccf94d0da9356500753c09d15fb527f45b5d107b920c63068fe09abe5",
+      "actual": "1c590ffccf94d0da9356500753c09d15fb527f45b5d107b920c63068fe09abe5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r05.log",
+      "matches": true,
+      "expected": "53302a8674819a221c214f647a5a3074cc771652f1eb20423568a4659b8233f2",
+      "actual": "53302a8674819a221c214f647a5a3074cc771652f1eb20423568a4659b8233f2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r06-progress.jsonl",
+      "matches": true,
+      "expected": "ae95bded229ceae12b0de4389ec74171b98f56392b1fc2f857d19e504d5da0f4",
+      "actual": "ae95bded229ceae12b0de4389ec74171b98f56392b1fc2f857d19e504d5da0f4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r06-server.log",
+      "matches": true,
+      "expected": "6c2604e231c179c266df6f516a001ee1557f86e3882af26bbf4b7ba0f69443e6",
+      "actual": "6c2604e231c179c266df6f516a001ee1557f86e3882af26bbf4b7ba0f69443e6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r06-source.json",
+      "matches": true,
+      "expected": "dd397756854c0ad037a6df5cf8f88a38b92fcd7000ca120b695dbe0b8a7b0681",
+      "actual": "dd397756854c0ad037a6df5cf8f88a38b92fcd7000ca120b695dbe0b8a7b0681"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r06.json",
+      "matches": true,
+      "expected": "33548c5799a68dde272f20ccf3b26e401b9c160e7d5f1945c6fd8feedce00c75",
+      "actual": "33548c5799a68dde272f20ccf3b26e401b9c160e7d5f1945c6fd8feedce00c75"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r06.log",
+      "matches": true,
+      "expected": "246ec46afd6db80754484d1dd14480d2d0454757c5bb91ef9b0949dbcb692dd3",
+      "actual": "246ec46afd6db80754484d1dd14480d2d0454757c5bb91ef9b0949dbcb692dd3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r07-progress.jsonl",
+      "matches": true,
+      "expected": "6cb03efd258dc6d82a1afc441d1dc1a8fc4b792ba912ee1f9ff545ed649c3049",
+      "actual": "6cb03efd258dc6d82a1afc441d1dc1a8fc4b792ba912ee1f9ff545ed649c3049"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r07-server.log",
+      "matches": true,
+      "expected": "a90b3caa85ad57dedf8d23ea389e0920f4f6c33c05026db5adbfb8114bc8980b",
+      "actual": "a90b3caa85ad57dedf8d23ea389e0920f4f6c33c05026db5adbfb8114bc8980b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r07-source.json",
+      "matches": true,
+      "expected": "503c3a13a413f9a01296bbfac1cc1166f1da1799aa42d4fcebbb6d9eaef6c14c",
+      "actual": "503c3a13a413f9a01296bbfac1cc1166f1da1799aa42d4fcebbb6d9eaef6c14c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r07.json",
+      "matches": true,
+      "expected": "cd7688b2a1ab096f05d77d373a0870cdd2aa0edea3774ad1c4c6b256784561be",
+      "actual": "cd7688b2a1ab096f05d77d373a0870cdd2aa0edea3774ad1c4c6b256784561be"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r07.log",
+      "matches": true,
+      "expected": "c60c2d5269ba1aad4f6509f376f9759aaee47aed9654a738e3d839021528ce5d",
+      "actual": "c60c2d5269ba1aad4f6509f376f9759aaee47aed9654a738e3d839021528ce5d"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r08-progress.jsonl",
+      "matches": true,
+      "expected": "b6ca1a93e2b94c3029446d2a2baf823f83cc771297b36bba240a7d27135bcac9",
+      "actual": "b6ca1a93e2b94c3029446d2a2baf823f83cc771297b36bba240a7d27135bcac9"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r08-server.log",
+      "matches": true,
+      "expected": "cb98702d7d90d301e295bdbaf62dc6d0dcdc6f3714c34dddee70757d36ee0581",
+      "actual": "cb98702d7d90d301e295bdbaf62dc6d0dcdc6f3714c34dddee70757d36ee0581"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r08-source.json",
+      "matches": true,
+      "expected": "60f629e8e9c5a53b1df1272b3f13de181c691ee7e728529fd7c0ec9cfdebd256",
+      "actual": "60f629e8e9c5a53b1df1272b3f13de181c691ee7e728529fd7c0ec9cfdebd256"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r08.json",
+      "matches": true,
+      "expected": "9b72e31265527214f8f1e145111e456323cd535f6d4f9c34be74f193e2344389",
+      "actual": "9b72e31265527214f8f1e145111e456323cd535f6d4f9c34be74f193e2344389"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r08.log",
+      "matches": true,
+      "expected": "1a03b9d173efe517b54cac17b8f87896867a6bbe6e0c61ecfc5c2c408ba99dc2",
+      "actual": "1a03b9d173efe517b54cac17b8f87896867a6bbe6e0c61ecfc5c2c408ba99dc2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r09-progress.jsonl",
+      "matches": true,
+      "expected": "79ee9a4a3e1f2b982bb212baf34574c129d6afabb7a8602e0f3df50d686a8fc0",
+      "actual": "79ee9a4a3e1f2b982bb212baf34574c129d6afabb7a8602e0f3df50d686a8fc0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r09-server.log",
+      "matches": true,
+      "expected": "ab8ce05b933e2d39c00dced53880d3a893e8bc6acf463e6ec05cc7fe9244425b",
+      "actual": "ab8ce05b933e2d39c00dced53880d3a893e8bc6acf463e6ec05cc7fe9244425b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r09-source.json",
+      "matches": true,
+      "expected": "51eac33ab12356340e72145b4d0a3a7a2d8a4ab5b0afd560ce07204fce1ef52c",
+      "actual": "51eac33ab12356340e72145b4d0a3a7a2d8a4ab5b0afd560ce07204fce1ef52c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r09.json",
+      "matches": true,
+      "expected": "7b48957161e3e02747866d6a228990c44232f2d1b35056d3a7023f3ed42c99dd",
+      "actual": "7b48957161e3e02747866d6a228990c44232f2d1b35056d3a7023f3ed42c99dd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b04-r09.log",
+      "matches": true,
+      "expected": "5f31a55404e9ea35690774a7f355a861f72685a5089cfbd2257ed89f2cc33087",
+      "actual": "5f31a55404e9ea35690774a7f355a861f72685a5089cfbd2257ed89f2cc33087"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b05-r01-progress.jsonl",
+      "matches": true,
+      "expected": "09a3654f33bb79f0cc4c419e50e676c0f3378faa16f08d297a46c158b7024a04",
+      "actual": "09a3654f33bb79f0cc4c419e50e676c0f3378faa16f08d297a46c158b7024a04"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b05-r01-server.log",
+      "matches": true,
+      "expected": "1cb656fe92b445d83b7ae902c2ea51609a129100df793d7bab3de5eee9fa1859",
+      "actual": "1cb656fe92b445d83b7ae902c2ea51609a129100df793d7bab3de5eee9fa1859"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b05-r01-source.json",
+      "matches": true,
+      "expected": "4db0cac7ddf22192af9764b266e567a18a63ae941a6208319a25e67e1962989c",
+      "actual": "4db0cac7ddf22192af9764b266e567a18a63ae941a6208319a25e67e1962989c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b05-r01.json",
+      "matches": true,
+      "expected": "1017dcf1b082c098b6403518870925f9bb2911c3d84504490d52c7f6b835cee6",
+      "actual": "1017dcf1b082c098b6403518870925f9bb2911c3d84504490d52c7f6b835cee6"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b05-r01.log",
+      "matches": true,
+      "expected": "282780a52be3edcf11a43d95f221652535384a1bbd23271f9a7fc7903b8f1972",
+      "actual": "282780a52be3edcf11a43d95f221652535384a1bbd23271f9a7fc7903b8f1972"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b13-r01-progress.jsonl",
+      "matches": true,
+      "expected": "272656f1e2ac736b5dd5210e3e9a6116cd4b85d74b298ab1fcb79be502c2eb04",
+      "actual": "272656f1e2ac736b5dd5210e3e9a6116cd4b85d74b298ab1fcb79be502c2eb04"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b13-r01-server.log",
+      "matches": true,
+      "expected": "56f3d743d9d6c78f97c2bc70b655f43260c32490728db341a443f66f67d3d014",
+      "actual": "56f3d743d9d6c78f97c2bc70b655f43260c32490728db341a443f66f67d3d014"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b13-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b13-r01.json",
+      "matches": true,
+      "expected": "10a5a82123ef4e610288d3dafa305b9978abc045557ae973d8b52465ed70a24a",
+      "actual": "10a5a82123ef4e610288d3dafa305b9978abc045557ae973d8b52465ed70a24a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-full-b13-r01.log",
+      "matches": true,
+      "expected": "59345bf738e58d70847ad41930d4c75d1cb4f39f4e917807013f6c625449da8a",
+      "actual": "59345bf738e58d70847ad41930d4c75d1cb4f39f4e917807013f6c625449da8a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-hud-inspector-fix-progress.jsonl",
+      "matches": true,
+      "expected": "4e1f630b844f3f3e40128c6b0edc0580128975da2ac956e533c201ad76b85048",
+      "actual": "4e1f630b844f3f3e40128c6b0edc0580128975da2ac956e533c201ad76b85048"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-hud-inspector-fix-server.log",
+      "matches": true,
+      "expected": "c85ec0355aefe929c68822acfeea2ce9db8fa0d8db1796987c3cf66e018ac58b",
+      "actual": "c85ec0355aefe929c68822acfeea2ce9db8fa0d8db1796987c3cf66e018ac58b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-hud-inspector-fix-source.json",
+      "matches": true,
+      "expected": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457",
+      "actual": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-hud-inspector-fix.json",
+      "matches": true,
+      "expected": "7112deb4f4eb146053931b33ba37563e4d19b3914a6facf9e488e1b23c2bf905",
+      "actual": "7112deb4f4eb146053931b33ba37563e4d19b3914a6facf9e488e1b23c2bf905"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-hud-inspector-fix.log",
+      "matches": true,
+      "expected": "c066cba61b3664a681691407c30d5beb091df604c6e7e9e4b5b636de0b5dc260",
+      "actual": "c066cba61b3664a681691407c30d5beb091df604c6e7e9e4b5b636de0b5dc260"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-no-trace-progress.jsonl",
+      "matches": true,
+      "expected": "a58a9651772cb21386b130bfcb678c9818871eee3956c8320bc8b3b00301dbbd",
+      "actual": "a58a9651772cb21386b130bfcb678c9818871eee3956c8320bc8b3b00301dbbd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-no-trace-server.log",
+      "matches": true,
+      "expected": "33dcecee2555686feeb864362d166399c10d12a68e1afd3d904c46ecbfda040c",
+      "actual": "33dcecee2555686feeb864362d166399c10d12a68e1afd3d904c46ecbfda040c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-no-trace-source.json",
+      "matches": true,
+      "expected": "72fa297e0441c9d8a972395dcb904da3e4100fa2912ea68ee48fc0f5c8011b7a",
+      "actual": "72fa297e0441c9d8a972395dcb904da3e4100fa2912ea68ee48fc0f5c8011b7a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-no-trace.json",
+      "matches": true,
+      "expected": "081c9f0395af6068aa301f04d380e97f0d9ee49d8e037a9659962867a5afe944",
+      "actual": "081c9f0395af6068aa301f04d380e97f0d9ee49d8e037a9659962867a5afe944"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-no-trace.log",
+      "matches": true,
+      "expected": "c6b3ec64b771a0d56232d4c1b79b5cb71def01f6b2a08a173545b4dbb0ed1468",
+      "actual": "c6b3ec64b771a0d56232d4c1b79b5cb71def01f6b2a08a173545b4dbb0ed1468"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-worker-no-trace-progress.jsonl",
+      "matches": true,
+      "expected": "d119cf410f49837f3b9c09eaff4597d343ffad15f959931bd0c059b54e037f31",
+      "actual": "d119cf410f49837f3b9c09eaff4597d343ffad15f959931bd0c059b54e037f31"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-worker-no-trace-server.log",
+      "matches": true,
+      "expected": "2d8beb75bd68381b611e0f97359e220dd297e86fe6adf600b556838a8d8ed863",
+      "actual": "2d8beb75bd68381b611e0f97359e220dd297e86fe6adf600b556838a8d8ed863"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-worker-no-trace-source.json",
+      "matches": true,
+      "expected": "c1961ceda3c5e519741c89d8f83857ad3ce4b745df51659590eb6390124e964a",
+      "actual": "c1961ceda3c5e519741c89d8f83857ad3ce4b745df51659590eb6390124e964a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-worker-no-trace.json",
+      "matches": true,
+      "expected": "5192db34f5339d19555dca2748c715b4bac97feb620fb088993bd363bb3bf6dd",
+      "actual": "5192db34f5339d19555dca2748c715b4bac97feb620fb088993bd363bb3bf6dd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-media-worker-no-trace.log",
+      "matches": true,
+      "expected": "4f66a98db2bbee6773f07d1b7d4c4bc5e02542a9d2b18dcaed5c39b347cc43d7",
+      "actual": "4f66a98db2bbee6773f07d1b7d4c4bc5e02542a9d2b18dcaed5c39b347cc43d7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-menu-visual-initial-diagnostic.json",
+      "matches": true,
+      "expected": "a5809f8c8c19c446e6ed33994af13ab0e9dd7866662b6dbbfbf0c850948039bf",
+      "actual": "a5809f8c8c19c446e6ed33994af13ab0e9dd7866662b6dbbfbf0c850948039bf"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-navigation-fix-progress.jsonl",
+      "matches": true,
+      "expected": "24dd214769fb7e433618793f9b9636d5e78990053b1562627e5752b6df556993",
+      "actual": "24dd214769fb7e433618793f9b9636d5e78990053b1562627e5752b6df556993"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-navigation-fix-server.log",
+      "matches": true,
+      "expected": "1cac9b28812733aa842cd1dc8f13636803d779f21d185d3173f5d68a545788f3",
+      "actual": "1cac9b28812733aa842cd1dc8f13636803d779f21d185d3173f5d68a545788f3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-navigation-fix-source.json",
+      "matches": true,
+      "expected": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01",
+      "actual": "681f56934c04e85b828e1153807930ea316e0a99ad2133ca49db12191ae38f01"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-navigation-fix.json",
+      "matches": true,
+      "expected": "4dc0277c6c43ee0908294c1df6774573bd46bc50556be827aec8bc708570c9af",
+      "actual": "4dc0277c6c43ee0908294c1df6774573bd46bc50556be827aec8bc708570c9af"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-navigation-fix.log",
+      "matches": true,
+      "expected": "023a64aa39939d161471c0ff8c467f660245879161ad54d885ef7be86024d3ac",
+      "actual": "023a64aa39939d161471c0ff8c467f660245879161ad54d885ef7be86024d3ac"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-transients-progress.jsonl",
+      "matches": true,
+      "expected": "b1341daad56c1e49f9ca35e02d288ef49b4d073de333b51edd8b6d3096789146",
+      "actual": "b1341daad56c1e49f9ca35e02d288ef49b4d073de333b51edd8b6d3096789146"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-transients-server.log",
+      "matches": true,
+      "expected": "36b350adca460ba8819980fd448a08ace595644a7394027ca664f0584f3a8b5f",
+      "actual": "36b350adca460ba8819980fd448a08ace595644a7394027ca664f0584f3a8b5f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-transients-source.json",
+      "matches": true,
+      "expected": "b22614966560a8a39603a4df717ab6a54b3db9847c0dbd87e0d8e2bd19a89b93",
+      "actual": "b22614966560a8a39603a4df717ab6a54b3db9847c0dbd87e0d8e2bd19a89b93"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-transients.json",
+      "matches": true,
+      "expected": "733e2844ac650a0354f2992984c101eadd7d7a78a86ad127444a6ed24219140a",
+      "actual": "733e2844ac650a0354f2992984c101eadd7d7a78a86ad127444a6ed24219140a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-transients.log",
+      "matches": true,
+      "expected": "eb531423a217bc1a1a80e44bdd25b998b0bd0bb7e3bc80f7915dc0d9e98e9294",
+      "actual": "eb531423a217bc1a1a80e44bdd25b998b0bd0bb7e3bc80f7915dc0d9e98e9294"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-ui-timing-progress.jsonl",
+      "matches": true,
+      "expected": "abd0a942414391b4f8c2177a1fa5d6983e7ec621fbc8f70b90fb543b121ba1e8",
+      "actual": "abd0a942414391b4f8c2177a1fa5d6983e7ec621fbc8f70b90fb543b121ba1e8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-ui-timing-server.log",
+      "matches": true,
+      "expected": "4269497800cf320dbdcb27634ef8009ffd6f99b9ecdf8a2a8491595183ce6628",
+      "actual": "4269497800cf320dbdcb27634ef8009ffd6f99b9ecdf8a2a8491595183ce6628"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-ui-timing-source.json",
+      "matches": true,
+      "expected": "d539738ae1d6dbe8faaad785b533e0de90c70f3772c9f7a28bbf0503acc13ae7",
+      "actual": "d539738ae1d6dbe8faaad785b533e0de90c70f3772c9f7a28bbf0503acc13ae7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-ui-timing.json",
+      "matches": true,
+      "expected": "b9d6508fc615a9fea5799be68c2e30998d205f5eee7f9df82a07374b8fc8ebf3",
+      "actual": "b9d6508fc615a9fea5799be68c2e30998d205f5eee7f9df82a07374b8fc8ebf3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-safety-ui-timing.log",
+      "matches": true,
+      "expected": "0bc54a73cbd4e262b02b553817e632204f2d1cd21b6dcde6a761bfbdeff16b58",
+      "actual": "0bc54a73cbd4e262b02b553817e632204f2d1cd21b6dcde6a761bfbdeff16b58"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-targeted-progress.jsonl",
+      "matches": true,
+      "expected": "4206386887c768219d95a0d35e5c82f4d3dff7cbbf768b1cec8b2fb61bc3b2ea",
+      "actual": "4206386887c768219d95a0d35e5c82f4d3dff7cbbf768b1cec8b2fb61bc3b2ea"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-targeted-server.log",
+      "matches": true,
+      "expected": "a2cd5bf60827260968e7fdc52d1a893a95856f0d2cdfc169e1a32ac460de5172",
+      "actual": "a2cd5bf60827260968e7fdc52d1a893a95856f0d2cdfc169e1a32ac460de5172"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-targeted-tests.log",
+      "matches": true,
+      "expected": "88d14b827485ff5fc4c5c7f1dccf07b9027a6f4d3a9d21aec5b8b5c0d07a4071",
+      "actual": "88d14b827485ff5fc4c5c7f1dccf07b9027a6f4d3a9d21aec5b8b5c0d07a4071"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/history/qa19-targeted.log",
+      "matches": true,
+      "expected": "4e86f26bf1b93f51e293464b6ff96e98c2caa19f35f8d86dbc11546ccadbf0e3",
+      "actual": "4e86f26bf1b93f51e293464b6ff96e98c2caa19f35f8d86dbc11546ccadbf0e3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/capture-qa19-menu.cjs",
+      "matches": true,
+      "expected": "b55a94d517e4c2b97c560c9399668ef1bc0a09d32ab460a009710841d89212e1",
+      "actual": "b55a94d517e4c2b97c560c9399668ef1bc0a09d32ab460a009710841d89212e1"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/check-qa19.cjs",
+      "matches": true,
+      "expected": "8a79e6ee977262341b6a9af227c023d90a3b825eb510e8bcf6e44554f1233e31",
+      "actual": "8a79e6ee977262341b6a9af227c023d90a3b825eb510e8bcf6e44554f1233e31"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/probe-browser-gpu.cjs",
+      "matches": true,
+      "expected": "f4694d6289ccbf2c9ac2466251a115101894b6302aa03ae07da9c4f45e45846a",
+      "actual": "f4694d6289ccbf2c9ac2466251a115101894b6302aa03ae07da9c4f45e45846a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/probe-steam-clock.cjs",
+      "matches": true,
+      "expected": "893d95823637a952460cafc57d463e3b23ea31fcd088548ede1ffed3bd39f04b",
+      "actual": "893d95823637a952460cafc57d463e3b23ea31fcd088548ede1ffed3bd39f04b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/qa19-before.json",
+      "matches": true,
+      "expected": "5512631d5f27988ab2155fc2b15764f597a636ff1855a127c34914f0c1b8924e",
+      "actual": "5512631d5f27988ab2155fc2b15764f597a636ff1855a127c34914f0c1b8924e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/qa19-browser.cjs",
+      "matches": true,
+      "expected": "2c5c35e216fc4ade22eb49c2667137ffa9cb65709b3b098bf12d581eb4bf0087",
+      "actual": "2c5c35e216fc4ade22eb49c2667137ffa9cb65709b3b098bf12d581eb4bf0087"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/qa19-browser.json",
+      "matches": true,
+      "expected": "ed09edb2710e73b9fde0ea6a93f854da4dba2b8573fb29c116f4775c1d56c2ba",
+      "actual": "ed09edb2710e73b9fde0ea6a93f854da4dba2b8573fb29c116f4775c1d56c2ba"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/qa19-reporter.cjs",
+      "matches": true,
+      "expected": "d1646fbdd5525a3c426334628db7a088cc09144c964a87fe263c1f0f06e97930",
+      "actual": "d1646fbdd5525a3c426334628db7a088cc09144c964a87fe263c1f0f06e97930"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/run-qa19-batches.cjs",
+      "matches": true,
+      "expected": "241126c282c48c16b6f21dc5a178b0fa3180be4698b2e025cec1ba30122f427e",
+      "actual": "241126c282c48c16b6f21dc5a178b0fa3180be4698b2e025cec1ba30122f427e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/run-qa19.cjs",
+      "matches": true,
+      "expected": "acacf6fd2177a357721443f7e24e4151632e7e91010f4b998845ab945ca73d0d",
+      "actual": "acacf6fd2177a357721443f7e24e4151632e7e91010f4b998845ab945ca73d0d"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/summarize-qa19.cjs",
+      "matches": true,
+      "expected": "1c8452d004539634331455d6917a170c690c23d338f2d1ae1437a1aa22c71c3e",
+      "actual": "1c8452d004539634331455d6917a170c690c23d338f2d1ae1437a1aa22c71c3e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/runner/verify-qa19-video.cjs",
+      "matches": true,
+      "expected": "cac99a691a5cfa8b9fa8d052366c0b3f10b421bf745b1905304e5b8cd3050059",
+      "actual": "cac99a691a5cfa8b9fa8d052366c0b3f10b421bf745b1905304e5b8cd3050059"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/coal-filling.png",
+      "matches": true,
+      "expected": "26256576b98f112b4e9ca82fe451d7c05486291df29eb9478ec113dbd1a05924",
+      "actual": "26256576b98f112b4e9ca82fe451d7c05486291df29eb9478ec113dbd1a05924"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/era-selection-1440.png",
+      "matches": true,
+      "expected": "20e9ffb55c2938b0ae2b7d1f9fbd2d389c05996df3ad595132f9fbabe025d1ee",
+      "actual": "20e9ffb55c2938b0ae2b7d1f9fbd2d389c05996df3ad595132f9fbabe025d1ee"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/era-selection-390.png",
+      "matches": true,
+      "expected": "0596db17d7e417a234501671078e3f6707e82c821a9e7f02b36f7e4623eba0a0",
+      "actual": "0596db17d7e417a234501671078e3f6707e82c821a9e7f02b36f7e4623eba0a0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/gauge-side.png",
+      "matches": true,
+      "expected": "1a0089ae1276ee5880317873fb1fd2815fabf1dd7114ec21da97c90fa7b0d939",
+      "actual": "1a0089ae1276ee5880317873fb1fd2815fabf1dd7114ec21da97c90fa7b0d939"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/inspector-history-mobile.png",
+      "matches": true,
+      "expected": "fa02549f3b0a5997e9b86377e1c09bedbbfe1314d72a5ef86577d49c7ff40c86",
+      "actual": "fa02549f3b0a5997e9b86377e1c09bedbbfe1314d72a5ef86577d49c7ff40c86"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/menu-1366x768-qa19.png",
+      "matches": true,
+      "expected": "81e14a5293e5c6a4696e45670bc09e35d4fa953825adb40796fcc6796d2f88d7",
+      "actual": "81e14a5293e5c6a4696e45670bc09e35d4fa953825adb40796fcc6796d2f88d7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/menu-844x390-qa19-scrolled.png",
+      "matches": true,
+      "expected": "d1f451add7032ee6483b4a8401581083b669340479610848ee909bd466d550c4",
+      "actual": "d1f451add7032ee6483b4a8401581083b669340479610848ee909bd466d550c4"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/menu-844x390-qa19.png",
+      "matches": true,
+      "expected": "f131d05f01632e48bdd8ea09d7a06360661a53ac3e7748be39a5d2ed69ac149c",
+      "actual": "f131d05f01632e48bdd8ea09d7a06360661a53ac3e7748be39a5d2ed69ac149c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/mobile-filling-controls.png",
+      "matches": true,
+      "expected": "61dd78840883cd24a84432d01c716c17027b443bd995dab4fcca2b036374bbaf",
+      "actual": "61dd78840883cd24a84432d01c716c17027b443bd995dab4fcca2b036374bbaf"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/piston-connecting-rod.png",
+      "matches": true,
+      "expected": "a194e26a2012bffb5b5123c09a70afff37bcfc9276ed0be94bf7e4645c23e299",
+      "actual": "a194e26a2012bffb5b5123c09a70afff37bcfc9276ed0be94bf7e4645c23e299"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/power-transmission-paused-a.png",
+      "matches": true,
+      "expected": "197a5ec67ee256f3a9609c693ada1634b2aaca5b1c66521ff4a79c7115b94733",
+      "actual": "197a5ec67ee256f3a9609c693ada1634b2aaca5b1c66521ff4a79c7115b94733"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/power-transmission-paused-b.png",
+      "matches": true,
+      "expected": "197a5ec67ee256f3a9609c693ada1634b2aaca5b1c66521ff4a79c7115b94733",
+      "actual": "197a5ec67ee256f3a9609c693ada1634b2aaca5b1c66521ff4a79c7115b94733"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/assembly-feedback-correct-snap.png",
+      "matches": true,
+      "expected": "2aad90322e5896be0679134e009c56ea212882154ce20c9494c96d065d6da6c2",
+      "actual": "2aad90322e5896be0679134e009c56ea212882154ce20c9494c96d065d6da6c2"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/assembly-feedback-wrong-target.png",
+      "matches": true,
+      "expected": "3d64401216fb1315b6ed92dbad1da91f0ef0c3a7b1bcb082fe178c3e23bddb70",
+      "actual": "3d64401216fb1315b6ed92dbad1da91f0ef0c3a7b1bcb082fe178c3e23bddb70"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/gameplay-hud-desktop.png",
+      "matches": true,
+      "expected": "3da54793bc638914df5f340c32b4cde194534b4d734ae61cd029e6c3bef64b72",
+      "actual": "3da54793bc638914df5f340c32b4cde194534b4d734ae61cd029e6c3bef64b72"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/gameplay-hud-mobile.png",
+      "matches": true,
+      "expected": "63f81cf9c322ba6141a8f8ad3486987d06a4db7087a3dbd0e675515eab892a47",
+      "actual": "63f81cf9c322ba6141a8f8ad3486987d06a4db7087a3dbd0e675515eab892a47"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/level-completed-desktop.png",
+      "matches": true,
+      "expected": "e7932a9277e03740aec55d9193b4d369485487032599c2ea44b5808a00f65e8b",
+      "actual": "e7932a9277e03740aec55d9193b4d369485487032599c2ea44b5808a00f65e8b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/level-completed-mobile.png",
+      "matches": true,
+      "expected": "ae9f9f733d621eb40c8d05f74e07c18d097ba02015923d56bd6c74d5486dc86b",
+      "actual": "ae9f9f733d621eb40c8d05f74e07c18d097ba02015923d56bd6c74d5486dc86b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/main-menu-desktop.png",
+      "matches": true,
+      "expected": "c976c3f26d8a1c6fb3cb21d98e37fafdf285a15da429651589696bb5ba0b2d5c",
+      "actual": "c976c3f26d8a1c6fb3cb21d98e37fafdf285a15da429651589696bb5ba0b2d5c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/revo-007/main-menu-mobile.png",
+      "matches": true,
+      "expected": "38dad549236b612d9ebf917fd65e77707bec153e358a5de1e35a2c4223014ac7",
+      "actual": "38dad549236b612d9ebf917fd65e77707bec153e358a5de1e35a2c4223014ac7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/screenshots/water-filling.png",
+      "matches": true,
+      "expected": "0e779cdc951cd5b9ea8d4dcbbab3e737df8d8eeb56d016347e281ad0c716b289",
+      "actual": "0e779cdc951cd5b9ea8d4dcbbab3e737df8d8eeb56d016347e281ad0c716b289"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-audit-production.json",
+      "matches": true,
+      "expected": "cb8518be331a0e32bce166fda9b5d115c5afa6a54926c99772c7dff7ff26f22f",
+      "actual": "cb8518be331a0e32bce166fda9b5d115c5afa6a54926c99772c7dff7ff26f22f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-batch-state.json",
+      "matches": true,
+      "expected": "82c32f24b9e97a7cd6702d0e8b293349bb573828d4c052ee7ed1026d80d6312e",
+      "actual": "82c32f24b9e97a7cd6702d0e8b293349bb573828d4c052ee7ed1026d80d6312e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-build.log",
+      "matches": true,
+      "expected": "8f2666a45d0bdfe8ccf16aff459c74f5ac84d4b805f5e08868eea1c19675bb6c",
+      "actual": "8f2666a45d0bdfe8ccf16aff459c74f5ac84d4b805f5e08868eea1c19675bb6c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-checks.json",
+      "matches": true,
+      "expected": "e5501201bf5e74de109441a916a374ab2f83168c6647fb621681859adba5b451",
+      "actual": "e5501201bf5e74de109441a916a374ab2f83168c6647fb621681859adba5b451"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-after-frames.json",
+      "matches": true,
+      "expected": "6f4f4cefd218fa06ae999a1ad68c75a2274c5c131ba643b1f8154ed1e88f73ca",
+      "actual": "6f4f4cefd218fa06ae999a1ad68c75a2274c5c131ba643b1f8154ed1e88f73ca"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-after-gpu-budget.json",
+      "matches": true,
+      "expected": "0394038f8a40888713c8537936deb55296de6e02b908cbc13c344d5717942b4e",
+      "actual": "0394038f8a40888713c8537936deb55296de6e02b908cbc13c344d5717942b4e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-after-input-sync.json",
+      "matches": true,
+      "expected": "ff9a16f329c1e1f08108f32bb43ba259b576a245d31874699cb83978aadd5d54",
+      "actual": "ff9a16f329c1e1f08108f32bb43ba259b576a245d31874699cb83978aadd5d54"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-after-light.json",
+      "matches": true,
+      "expected": "92918f13c4d1f3ae71dad025d4d59180ba80c9c731c6beb55bd7d0452537381e",
+      "actual": "92918f13c4d1f3ae71dad025d4d59180ba80c9c731c6beb55bd7d0452537381e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-before.json",
+      "matches": true,
+      "expected": "34570aa7810083de8e63d8b4f1f0ab3fe73b0ca6ebdd21cfdd0e8cc82d7dd90b",
+      "actual": "34570aa7810083de8e63d8b4f1f0ab3fe73b0ca6ebdd21cfdd0e8cc82d7dd90b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-clock-final.json",
+      "matches": true,
+      "expected": "3bed6d13ec19ee8935fbffb3fb606b9d1214b0875c215d4248e31610d59f204d",
+      "actual": "3bed6d13ec19ee8935fbffb3fb606b9d1214b0875c215d4248e31610d59f204d"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b01-r07-progress.jsonl",
+      "matches": true,
+      "expected": "63d90eb5e890dc17ebb558c1a37909263f43615d3e1fb301440b2c1e5e666296",
+      "actual": "63d90eb5e890dc17ebb558c1a37909263f43615d3e1fb301440b2c1e5e666296"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b01-r07-server.log",
+      "matches": true,
+      "expected": "b1a0fee7a74a8ad863b6f24881660def88b1ca863dd864ce6595ad4c6a438995",
+      "actual": "b1a0fee7a74a8ad863b6f24881660def88b1ca863dd864ce6595ad4c6a438995"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b01-r07-source.json",
+      "matches": true,
+      "expected": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457",
+      "actual": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b01-r07.json",
+      "matches": true,
+      "expected": "befff68e9c025d818e08de4970843bed00e3f41e83433025bf37ccc6b8944f92",
+      "actual": "befff68e9c025d818e08de4970843bed00e3f41e83433025bf37ccc6b8944f92"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b01-r07.log",
+      "matches": true,
+      "expected": "0b070d4525309a1ee2522c03816e58b2c4c8e9147834ebfbbd60b4ef55846587",
+      "actual": "0b070d4525309a1ee2522c03816e58b2c4c8e9147834ebfbbd60b4ef55846587"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b02-r03-progress.jsonl",
+      "matches": true,
+      "expected": "ad184cba4db6e91f1c77d80640ee1d1db991c508a2037675da15d95f990ec9c8",
+      "actual": "ad184cba4db6e91f1c77d80640ee1d1db991c508a2037675da15d95f990ec9c8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b02-r03-server.log",
+      "matches": true,
+      "expected": "30ae9e12cf7501f1b9684955db751792f07ebc5b298e906c9485b6b10f3c2158",
+      "actual": "30ae9e12cf7501f1b9684955db751792f07ebc5b298e906c9485b6b10f3c2158"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b02-r03-source.json",
+      "matches": true,
+      "expected": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457",
+      "actual": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b02-r03.json",
+      "matches": true,
+      "expected": "bed9248ce0f0058631af2cb47e05a43c8d668e6fcee9adac660af4e6d53c2ae0",
+      "actual": "bed9248ce0f0058631af2cb47e05a43c8d668e6fcee9adac660af4e6d53c2ae0"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b02-r03.log",
+      "matches": true,
+      "expected": "4dd302dc54866a1ba98167ddc67b02729fed64461eaa21ea92b607bb139a3c10",
+      "actual": "4dd302dc54866a1ba98167ddc67b02729fed64461eaa21ea92b607bb139a3c10"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b03-r06-progress.jsonl",
+      "matches": true,
+      "expected": "f69c9d2eb570b38b44ece9c4b02c1a8faaacf503f1b4df7c8c5e6183a680fc4a",
+      "actual": "f69c9d2eb570b38b44ece9c4b02c1a8faaacf503f1b4df7c8c5e6183a680fc4a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b03-r06-server.log",
+      "matches": true,
+      "expected": "99cf6f56fb482466527b7da3ac579607b0e344f90a3c208ef0bf4bbd105ccaf3",
+      "actual": "99cf6f56fb482466527b7da3ac579607b0e344f90a3c208ef0bf4bbd105ccaf3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b03-r06-source.json",
+      "matches": true,
+      "expected": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a",
+      "actual": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b03-r06.json",
+      "matches": true,
+      "expected": "6bc104b7fb1422858fc3b6e29415daa88c3c7a59705272109ca7d50c2c3089a8",
+      "actual": "6bc104b7fb1422858fc3b6e29415daa88c3c7a59705272109ca7d50c2c3089a8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b03-r06.log",
+      "matches": true,
+      "expected": "06c6f2ba1131f5a334ef83cf2a0429fd43aaf9f76ac13b876264abffafdb54c5",
+      "actual": "06c6f2ba1131f5a334ef83cf2a0429fd43aaf9f76ac13b876264abffafdb54c5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b04-r10-progress.jsonl",
+      "matches": true,
+      "expected": "cfb90569e9bdf2c6aad796f6a5ba326c5786837f3146f8a0f046f13add697906",
+      "actual": "cfb90569e9bdf2c6aad796f6a5ba326c5786837f3146f8a0f046f13add697906"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b04-r10-server.log",
+      "matches": true,
+      "expected": "39cbada70c477a0f052b3549587c31a191443e0383596b91589613c398092916",
+      "actual": "39cbada70c477a0f052b3549587c31a191443e0383596b91589613c398092916"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b04-r10-source.json",
+      "matches": true,
+      "expected": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457",
+      "actual": "1726e22ab3e7d5b6baea399a63ef58ac7415b17fa4e703d05abecd6e7426d457"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b04-r10.json",
+      "matches": true,
+      "expected": "af859ba423b6a9f17d5f39fce080593884389f7737c23a546f879d75cf84c9fa",
+      "actual": "af859ba423b6a9f17d5f39fce080593884389f7737c23a546f879d75cf84c9fa"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b04-r10.log",
+      "matches": true,
+      "expected": "af504b542af2dd5edd8b583d67752eddbbf01b5ad70fded5f6e24341b97ef7b8",
+      "actual": "af504b542af2dd5edd8b583d67752eddbbf01b5ad70fded5f6e24341b97ef7b8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b05-r02-progress.jsonl",
+      "matches": true,
+      "expected": "323ddb8670d35f1f234ce556c5eb421eefc08425ead9e2f89ef653013fcd36f3",
+      "actual": "323ddb8670d35f1f234ce556c5eb421eefc08425ead9e2f89ef653013fcd36f3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b05-r02-server.log",
+      "matches": true,
+      "expected": "2988c7b38cbe2bf431eaf4e181217abf53da32d80213de14e682431ca6c4f8c9",
+      "actual": "2988c7b38cbe2bf431eaf4e181217abf53da32d80213de14e682431ca6c4f8c9"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b05-r02-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b05-r02.json",
+      "matches": true,
+      "expected": "6645028d9a447c7fb5c22676bc76b838ad5d189a870155f75502a907db29bbc8",
+      "actual": "6645028d9a447c7fb5c22676bc76b838ad5d189a870155f75502a907db29bbc8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b05-r02.log",
+      "matches": true,
+      "expected": "5a993674d0f9858f660dd73251d69b37851a4d400f31b7dc1b6ed572b37be55a",
+      "actual": "5a993674d0f9858f660dd73251d69b37851a4d400f31b7dc1b6ed572b37be55a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b06-r01-progress.jsonl",
+      "matches": true,
+      "expected": "fc9b6cff742cba9b0901dd9e0dc99e003fa94af0b45a2307b342222a4c4510b5",
+      "actual": "fc9b6cff742cba9b0901dd9e0dc99e003fa94af0b45a2307b342222a4c4510b5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b06-r01-server.log",
+      "matches": true,
+      "expected": "37ad118b143c4c4db69b4b7b2bc18c49d92a06d6bb3a70608662fa7323be5b74",
+      "actual": "37ad118b143c4c4db69b4b7b2bc18c49d92a06d6bb3a70608662fa7323be5b74"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b06-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b06-r01.json",
+      "matches": true,
+      "expected": "dca80669abb4df686b5eed628d84eccabd51fb2a49eb4baaa0706feee8ab8f8a",
+      "actual": "dca80669abb4df686b5eed628d84eccabd51fb2a49eb4baaa0706feee8ab8f8a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b06-r01.log",
+      "matches": true,
+      "expected": "4b54e4d5240060b0023cf3c324de93793e082282be6aaf9b43e23f4708e9f739",
+      "actual": "4b54e4d5240060b0023cf3c324de93793e082282be6aaf9b43e23f4708e9f739"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b07-r01-progress.jsonl",
+      "matches": true,
+      "expected": "9ceca2dd7bfd3fadfb55e3fe478456d9b04ff5a0c30e24137dad5a0ae40cc6c5",
+      "actual": "9ceca2dd7bfd3fadfb55e3fe478456d9b04ff5a0c30e24137dad5a0ae40cc6c5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b07-r01-server.log",
+      "matches": true,
+      "expected": "94e5b46e12fc9f9f11cfc12c7a285c05e10b0276d6339ef4bba71ebe7b467024",
+      "actual": "94e5b46e12fc9f9f11cfc12c7a285c05e10b0276d6339ef4bba71ebe7b467024"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b07-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b07-r01.json",
+      "matches": true,
+      "expected": "02539e2a87300657421486df586522b955a6ce383f170589677aa0473b766e63",
+      "actual": "02539e2a87300657421486df586522b955a6ce383f170589677aa0473b766e63"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b07-r01.log",
+      "matches": true,
+      "expected": "22ed84c5ca363d6a61d20e8cb4d0bd3cddd4be8e911f401aff0e1de634c032be",
+      "actual": "22ed84c5ca363d6a61d20e8cb4d0bd3cddd4be8e911f401aff0e1de634c032be"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b08-r01-progress.jsonl",
+      "matches": true,
+      "expected": "f5a30491f4cb88d76cdcdf095ab39c6e24db766e6547795be67aa176c4546e76",
+      "actual": "f5a30491f4cb88d76cdcdf095ab39c6e24db766e6547795be67aa176c4546e76"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b08-r01-server.log",
+      "matches": true,
+      "expected": "011eaf79bbc24f3a611a9519312b126903377492583bdfa7b7c8987e18397274",
+      "actual": "011eaf79bbc24f3a611a9519312b126903377492583bdfa7b7c8987e18397274"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b08-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b08-r01.json",
+      "matches": true,
+      "expected": "de8d16b19527e233409ff1bb62084a223b2429c8d28e708b257b0dec7473e245",
+      "actual": "de8d16b19527e233409ff1bb62084a223b2429c8d28e708b257b0dec7473e245"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b08-r01.log",
+      "matches": true,
+      "expected": "36e611308a1123d9459ab8475b12eecfa0da6100ddc1cb4e7f84f46e1e39b1fd",
+      "actual": "36e611308a1123d9459ab8475b12eecfa0da6100ddc1cb4e7f84f46e1e39b1fd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b09-r01-progress.jsonl",
+      "matches": true,
+      "expected": "c3f41836a74ba9c28c5ea8e85ba6587e3cc5cce00ccc99a9e7b5dd89086a1f0e",
+      "actual": "c3f41836a74ba9c28c5ea8e85ba6587e3cc5cce00ccc99a9e7b5dd89086a1f0e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b09-r01-server.log",
+      "matches": true,
+      "expected": "0c1968e9099c31f8d147ccd33d6ce5793ad366e909bd50ffc357b784b7c0fe39",
+      "actual": "0c1968e9099c31f8d147ccd33d6ce5793ad366e909bd50ffc357b784b7c0fe39"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b09-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b09-r01.json",
+      "matches": true,
+      "expected": "22beb40a3bfa0967f8a115cd6e05336b7d47ba734761b5f310db750c66240b35",
+      "actual": "22beb40a3bfa0967f8a115cd6e05336b7d47ba734761b5f310db750c66240b35"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b09-r01.log",
+      "matches": true,
+      "expected": "0fc4e5c747c7a71641b378c64ef8790b977a51f04968748fa5d33cf6e9b0cc1b",
+      "actual": "0fc4e5c747c7a71641b378c64ef8790b977a51f04968748fa5d33cf6e9b0cc1b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b10-r01-progress.jsonl",
+      "matches": true,
+      "expected": "b3702ab759a9bf8b6ff5db09e43abb57ced1a2a6d4d027660de2fdf9a43308fa",
+      "actual": "b3702ab759a9bf8b6ff5db09e43abb57ced1a2a6d4d027660de2fdf9a43308fa"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b10-r01-server.log",
+      "matches": true,
+      "expected": "49eb51f6b3346d81910716a73c287928eef7377826e31e4b8ab3b52a82449bc7",
+      "actual": "49eb51f6b3346d81910716a73c287928eef7377826e31e4b8ab3b52a82449bc7"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b10-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b10-r01.json",
+      "matches": true,
+      "expected": "21e1541423230fef48fa6c4c3321067875881f67445f0127c84ce845498902d5",
+      "actual": "21e1541423230fef48fa6c4c3321067875881f67445f0127c84ce845498902d5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b10-r01.log",
+      "matches": true,
+      "expected": "c04367b897489ae974ed484443f002926a421f3d145484daafff8f3e79769fec",
+      "actual": "c04367b897489ae974ed484443f002926a421f3d145484daafff8f3e79769fec"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b11-r01-progress.jsonl",
+      "matches": true,
+      "expected": "e2db748cfea56c261e9e397297de1d48ba238b27bc5fa7a63e59d1e87118dd81",
+      "actual": "e2db748cfea56c261e9e397297de1d48ba238b27bc5fa7a63e59d1e87118dd81"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b11-r01-server.log",
+      "matches": true,
+      "expected": "782697e55533240fee15ad403dcc4438990681999b5fba105506c312e70fccea",
+      "actual": "782697e55533240fee15ad403dcc4438990681999b5fba105506c312e70fccea"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b11-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b11-r01.json",
+      "matches": true,
+      "expected": "a0bcef393d3157b65aefc45f8fb5a402a31718c38d5521fbb55519234f8d7541",
+      "actual": "a0bcef393d3157b65aefc45f8fb5a402a31718c38d5521fbb55519234f8d7541"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b11-r01.log",
+      "matches": true,
+      "expected": "721c75852d0fdb81a989142bcf645bd8b799ce094213e021856a6f66ceb3d8e5",
+      "actual": "721c75852d0fdb81a989142bcf645bd8b799ce094213e021856a6f66ceb3d8e5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b12-r01-progress.jsonl",
+      "matches": true,
+      "expected": "82220a5dc552b22690377b39956b81a852359fce4a7342dd2d7e07a03b793c0f",
+      "actual": "82220a5dc552b22690377b39956b81a852359fce4a7342dd2d7e07a03b793c0f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b12-r01-server.log",
+      "matches": true,
+      "expected": "4e04472269f4c3145cd0dc6afb1f0fbc3130d8957cefc40d6e400d1a2abf5432",
+      "actual": "4e04472269f4c3145cd0dc6afb1f0fbc3130d8957cefc40d6e400d1a2abf5432"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b12-r01-source.json",
+      "matches": true,
+      "expected": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f",
+      "actual": "6c5f8d1e569bb6385157629f4a0e791fd193a76e16dbc9a6f91050be7d4cc07f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b12-r01.json",
+      "matches": true,
+      "expected": "abc9fae09968b60c450e88fc8129766d4e5171b647ec30732fdf32d54e5e1064",
+      "actual": "abc9fae09968b60c450e88fc8129766d4e5171b647ec30732fdf32d54e5e1064"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b12-r01.log",
+      "matches": true,
+      "expected": "368838400f0bfe09e54e1b517448233e0a8102985232bff42777fcecc5896659",
+      "actual": "368838400f0bfe09e54e1b517448233e0a8102985232bff42777fcecc5896659"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b13-r02-progress.jsonl",
+      "matches": true,
+      "expected": "de35760eb7e26cbd8e945606d12ac1ae6c5440e91c1dd42981d742a0854004ec",
+      "actual": "de35760eb7e26cbd8e945606d12ac1ae6c5440e91c1dd42981d742a0854004ec"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b13-r02-server.log",
+      "matches": true,
+      "expected": "0ad689cba5a4ffb4ce3beaef30d80624f9cfac30469b36df890a5cc56c4d8acc",
+      "actual": "0ad689cba5a4ffb4ce3beaef30d80624f9cfac30469b36df890a5cc56c4d8acc"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b13-r02-source.json",
+      "matches": true,
+      "expected": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a",
+      "actual": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b13-r02.json",
+      "matches": true,
+      "expected": "b158482cd3dae856e149f06f923c3be8d6865f1948030557a559aede8aa4e37e",
+      "actual": "b158482cd3dae856e149f06f923c3be8d6865f1948030557a559aede8aa4e37e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b13-r02.log",
+      "matches": true,
+      "expected": "9d32dc0563864eeea3f0e36e289df41ac333bbaa1b70b2b2680df189fa760155",
+      "actual": "9d32dc0563864eeea3f0e36e289df41ac333bbaa1b70b2b2680df189fa760155"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b14-r01-progress.jsonl",
+      "matches": true,
+      "expected": "f7a5fc355d12cc1c78a0c69628feeed18d089de2a62eb024597325c3fa8dfc77",
+      "actual": "f7a5fc355d12cc1c78a0c69628feeed18d089de2a62eb024597325c3fa8dfc77"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b14-r01-server.log",
+      "matches": true,
+      "expected": "836017b0c73f28b52210cf3be5f11481a80b3b1a7c8fef6f9e1602e13002a547",
+      "actual": "836017b0c73f28b52210cf3be5f11481a80b3b1a7c8fef6f9e1602e13002a547"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b14-r01-source.json",
+      "matches": true,
+      "expected": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a",
+      "actual": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b14-r01.json",
+      "matches": true,
+      "expected": "2720ce8ae6fc92337f24836a7d3bdd45ed223d63ceb173a5643059b43aead455",
+      "actual": "2720ce8ae6fc92337f24836a7d3bdd45ed223d63ceb173a5643059b43aead455"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b14-r01.log",
+      "matches": true,
+      "expected": "fc4873538456e8df008d52c1b31221e1c5c80e20454e5740670c2c1a6811c607",
+      "actual": "fc4873538456e8df008d52c1b31221e1c5c80e20454e5740670c2c1a6811c607"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b15-r01-progress.jsonl",
+      "matches": true,
+      "expected": "72302a0f1453a09edefec50ed82da66a698816070540b8ed86973aeaab2e5a21",
+      "actual": "72302a0f1453a09edefec50ed82da66a698816070540b8ed86973aeaab2e5a21"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b15-r01-server.log",
+      "matches": true,
+      "expected": "a952916a194667c88fd3fb070d112d5f3e1ac736eeab488061f9688b74e9a65a",
+      "actual": "a952916a194667c88fd3fb070d112d5f3e1ac736eeab488061f9688b74e9a65a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b15-r01-source.json",
+      "matches": true,
+      "expected": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a",
+      "actual": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b15-r01.json",
+      "matches": true,
+      "expected": "1dbb0a2471033cec2388d39a2ae19c0d05d05ae5b7f97426d5ba5b8570d61cfd",
+      "actual": "1dbb0a2471033cec2388d39a2ae19c0d05d05ae5b7f97426d5ba5b8570d61cfd"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b15-r01.log",
+      "matches": true,
+      "expected": "7215ffe7d3d51089917ede0fef8c69c4f2fd7aaeb4112455f842b240d71ee629",
+      "actual": "7215ffe7d3d51089917ede0fef8c69c4f2fd7aaeb4112455f842b240d71ee629"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b16-r01-progress.jsonl",
+      "matches": true,
+      "expected": "8b88a6271cd6a441b48acc4cb2281efecdf5fda2f781fd5f5467f490dcb1bc8f",
+      "actual": "8b88a6271cd6a441b48acc4cb2281efecdf5fda2f781fd5f5467f490dcb1bc8f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b16-r01-server.log",
+      "matches": true,
+      "expected": "3035248578ddd5201bc97d92ad1dcd34ba83965c91d84ea0f6e391100eafb9da",
+      "actual": "3035248578ddd5201bc97d92ad1dcd34ba83965c91d84ea0f6e391100eafb9da"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b16-r01-source.json",
+      "matches": true,
+      "expected": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a",
+      "actual": "97bcd75c4d96631b504ab74e382c3624e4bd60d150e34a1b7d21affc756e6a9a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b16-r01.json",
+      "matches": true,
+      "expected": "11c5004a7a7169404364773eff92adc3b41ff55a675281c9d6fe4ec4980b5caa",
+      "actual": "11c5004a7a7169404364773eff92adc3b41ff55a675281c9d6fe4ec4980b5caa"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-full-b16-r01.log",
+      "matches": true,
+      "expected": "e8248a92a94552aba23ef01525e43ca7e53b5146417cf2b8877ce923dcda431e",
+      "actual": "e8248a92a94552aba23ef01525e43ca7e53b5146417cf2b8877ce923dcda431e"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-gpu-probe.json",
+      "matches": true,
+      "expected": "ea077219c2b67ff156878c26a80e28eda60fa554356fc3597dd83309d1a118d5",
+      "actual": "ea077219c2b67ff156878c26a80e28eda60fa554356fc3597dd83309d1a118d5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-canvas-capture.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-canvas-final.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-capture-evidence.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-filling-probe.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-final-delta.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-fixture-before-rename.log",
+      "matches": true,
+      "expected": "829cfcfb7e21428aefc502c7c355e9598ec99ae81538cf5a121ad93b5702e42b",
+      "actual": "829cfcfb7e21428aefc502c7c355e9598ec99ae81538cf5a121ad93b5702e42b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-geometry-overlay.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-hud-evidence.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-initial.log",
+      "matches": true,
+      "expected": "d8e3cf3a0863b2affc228fa82b135a324c479d4868a4fc842391a94337156a4a",
+      "actual": "d8e3cf3a0863b2affc228fa82b135a324c479d4868a4fc842391a94337156a4a"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-native-expectations.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-native-meter.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-navigation.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-polish-selector.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-safe-observation.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-safety-fixture.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-safety-transients.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-safety-ui-timing.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-test-infrastructure.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-trace-config.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint-transmission-frames.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-lint.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-menu-visual.json",
+      "matches": true,
+      "expected": "e01ed82b269aa908816f25cce58d2a562e0c2d03266dcfccfeb905bc228bce1f",
+      "actual": "e01ed82b269aa908816f25cce58d2a562e0c2d03266dcfccfeb905bc228bce1f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-paused-r05-a.png",
+      "matches": true,
+      "expected": "280f750009263b5f1edbdfbcba4b6f7eb08e61f4ac84a5dd37dcbcfcf1914b3c",
+      "actual": "280f750009263b5f1edbdfbcba4b6f7eb08e61f4ac84a5dd37dcbcfcf1914b3c"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-paused-r05-b.png",
+      "matches": true,
+      "expected": "9b49b58ebd673f43ffe485bb829b8d781df8578fd5f6825c2e9d3ce474680a31",
+      "actual": "9b49b58ebd673f43ffe485bb829b8d781df8578fd5f6825c2e9d3ce474680a31"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-paused-r05-diff.json",
+      "matches": true,
+      "expected": "7bfd96350d7834a6de03439364f54982c0a787bf1240ed454edbe1da40146fc5",
+      "actual": "7bfd96350d7834a6de03439364f54982c0a787bf1240ed454edbe1da40146fc5"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-safety-transitions.json",
+      "matches": true,
+      "expected": "ae8c196d20bc44b5bc30f9fad0ac43faaaad6b172e919ee57ae5e82edd2b4b98",
+      "actual": "ae8c196d20bc44b5bc30f9fad0ac43faaaad6b172e919ee57ae5e82edd2b4b98"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-summary.json",
+      "matches": true,
+      "expected": "03e1dee308a6b873916448b19bb651946b6504c60f5d223278da28653beb2f99",
+      "actual": "03e1dee308a6b873916448b19bb651946b6504c60f5d223278da28653beb2f99"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-typecheck-frame-adapter.log",
+      "matches": true,
+      "expected": "a9b89680fce05485222f8f7c8519eb49525b3c165760d4b043de314107a17021",
+      "actual": "a9b89680fce05485222f8f7c8519eb49525b3c165760d4b043de314107a17021"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-typecheck-gpu-budget.log",
+      "matches": true,
+      "expected": "1c0efe54930b3c7469483c7d9a83a7a60911399f5a322f442411843efe57ef99",
+      "actual": "1c0efe54930b3c7469483c7d9a83a7a60911399f5a322f442411843efe57ef99"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-typecheck-initial.log",
+      "matches": true,
+      "expected": "ba189f8ee5085c9fff494723feb45cc7891e161e50a71dd6347865f53990884b",
+      "actual": "ba189f8ee5085c9fff494723feb45cc7891e161e50a71dd6347865f53990884b"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-typecheck.log",
+      "matches": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-video.json",
+      "matches": true,
+      "expected": "3499a62dcd735e2b94d47aa5dadc086e046a9054e5b451dcc437f35821abe348",
+      "actual": "3499a62dcd735e2b94d47aa5dadc086e046a9054e5b451dcc437f35821abe348"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-vitest-final.json",
+      "matches": true,
+      "expected": "658b2eeeed0c27ac674955df17ae24bbd264b67efebcf5a36d53ac5e655e9dd3",
+      "actual": "658b2eeeed0c27ac674955df17ae24bbd264b67efebcf5a36d53ac5e655e9dd3"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa19-vitest.log",
+      "matches": true,
+      "expected": "8595421c9f94f9f5df9c8f3fc3929839f28762d8c9453b787ab6b531b7a8715f",
+      "actual": "8595421c9f94f9f5df9c8f3fc3929839f28762d8c9453b787ab6b531b7a8715f"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/qa65-summary.json",
+      "matches": true,
+      "expected": "d9cf6b7321f5a79eb4efab4b7191b2a0fc891e321409dae03e3e2d4d9b2ca9f8",
+      "actual": "d9cf6b7321f5a79eb4efab4b7191b2a0fc891e321409dae03e3e2d4d9b2ca9f8"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/validation/verification-summary.json",
+      "matches": true,
+      "expected": "a2d03c668ea126f002a906fd56f13d360b61f317ef3347b17512b1391eaf3537",
+      "actual": "a2d03c668ea126f002a906fd56f13d360b61f317ef3347b17512b1391eaf3537"
+    },
+    {
+      "path": "docs/revo-009b1-media/qa19-2026-11-29/videos/revo-007-interactive-demo.webm",
+      "matches": true,
+      "expected": "851966dcb86f386cbb56374f0ba0658bd8d4c465e04938e58daa88cbf4ecf8b7",
+      "actual": "851966dcb86f386cbb56374f0ba0658bd8d4c465e04938e58daa88cbf4ecf8b7"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1280-briefing.png",
+      "matches": true,
+      "expected": "0ce8a030b8689801b1bcef693aa629df277ff6f05c49023dcba1e9fdd68eaa10",
+      "actual": "0ce8a030b8689801b1bcef693aa629df277ff6f05c49023dcba1e9fdd68eaa10"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1280-explore.png",
+      "matches": true,
+      "expected": "c4a8c4cb53860a68f1ae282c00ede36e69dd9bb64babad99471c8bf5c8697fdf",
+      "actual": "c4a8c4cb53860a68f1ae282c00ede36e69dd9bb64babad99471c8bf5c8697fdf"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1366-briefing.png",
+      "matches": true,
+      "expected": "faa60efdee47c1bb666c9b3e07eba9f661e87f11356bb5a92e9e1878dc37b2e7",
+      "actual": "faa60efdee47c1bb666c9b3e07eba9f661e87f11356bb5a92e9e1878dc37b2e7"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1366-explore.png",
+      "matches": true,
+      "expected": "19bcb0143f6cc8e0123bc005c5d2aac50b362eaa4c01b5c337140fdab722221f",
+      "actual": "19bcb0143f6cc8e0123bc005c5d2aac50b362eaa4c01b5c337140fdab722221f"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1440-briefing.png",
+      "matches": true,
+      "expected": "6ce5a16fc413e3ac442822abb2aa488175e8871b33ef683b0304a5893b414b12",
+      "actual": "6ce5a16fc413e3ac442822abb2aa488175e8871b33ef683b0304a5893b414b12"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/1440-explore.png",
+      "matches": true,
+      "expected": "248fc79945eeb42927c28250e29999b294a86632638cce4aec2a6044a30ea0af",
+      "actual": "248fc79945eeb42927c28250e29999b294a86632638cce4aec2a6044a30ea0af"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/320-assembly-regression.png",
+      "matches": true,
+      "expected": "a371826bc92a50476cc5881b7b5c4c3c35b9fabc1a3411aeb3e56b9ee6d9a2ee",
+      "actual": "a371826bc92a50476cc5881b7b5c4c3c35b9fabc1a3411aeb3e56b9ee6d9a2ee"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/320-briefing.png",
+      "matches": true,
+      "expected": "cb5080a1d2b5eabcbb9cd9dd4aaae66dfc9814be464d3e969cc18c231b2334c2",
+      "actual": "cb5080a1d2b5eabcbb9cd9dd4aaae66dfc9814be464d3e969cc18c231b2334c2"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/320-explore-expanded.png",
+      "matches": true,
+      "expected": "d57104ff4767dc832bdd97b2937499658ac2d1c95e804645ee178a3ae114c61e",
+      "actual": "d57104ff4767dc832bdd97b2937499658ac2d1c95e804645ee178a3ae114c61e"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/320-explore.png",
+      "matches": true,
+      "expected": "c1d2cc32d51fa274868eb8a1a47f813a670af01d8742016ceab21f94ed058566",
+      "actual": "c1d2cc32d51fa274868eb8a1a47f813a670af01d8742016ceab21f94ed058566"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/320-storage-unavailable.png",
+      "matches": true,
+      "expected": "d31af3168758a514ae4561e240dc373fee033d2b03449fea602b4d47664da6be",
+      "actual": "d31af3168758a514ae4561e240dc373fee033d2b03449fea602b4d47664da6be"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/390-briefing.png",
+      "matches": true,
+      "expected": "7b74fde2a649fffd3b6d2445ff88532c343b9a98402ca2b93cf66fc6bd1c4e27",
+      "actual": "7b74fde2a649fffd3b6d2445ff88532c343b9a98402ca2b93cf66fc6bd1c4e27"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/390-explore.png",
+      "matches": true,
+      "expected": "0c18720bb96f1f895a63d01e2de1b004f2d7dbd26ca43dc5e53c7b693f67e857",
+      "actual": "0c18720bb96f1f895a63d01e2de1b004f2d7dbd26ca43dc5e53c7b693f67e857"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/README.md",
+      "matches": true,
+      "expected": "7cf41eade0c5c3f9373d80bacfb0e141e81aaebdab1a787c2fc8a191f03eb54d",
+      "actual": "7cf41eade0c5c3f9373d80bacfb0e141e81aaebdab1a787c2fc8a191f03eb54d"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/build-final.log",
+      "matches": true,
+      "expected": "a42ed23add193967ff9c52213654996c685e59f9785199b554d455090723cb55",
+      "actual": "a42ed23add193967ff9c52213654996c685e59f9785199b554d455090723cb55"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/lint-final.log",
+      "matches": true,
+      "expected": "e5a3dd785c20981943e44e2f9b830dd12a6329b0cbf43e5cd9c4eaee10ba79c0",
+      "actual": "e5a3dd785c20981943e44e2f9b830dd12a6329b0cbf43e5cd9c4eaee10ba79c0"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/npm-audit-final.json",
+      "matches": true,
+      "expected": "cb8518be331a0e32bce166fda9b5d115c5afa6a54926c99772c7dff7ff26f22f",
+      "actual": "cb8518be331a0e32bce166fda9b5d115c5afa6a54926c99772c7dff7ff26f22f"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-experiment-final.json",
+      "matches": true,
+      "expected": "881bb107037cb9d447437d3e904e2d79f3402d9b9a8a182fa54cf323daeb3ac2",
+      "actual": "881bb107037cb9d447437d3e904e2d79f3402d9b9a8a182fa54cf323daeb3ac2"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-experiment-final.log",
+      "matches": true,
+      "expected": "3f8d356213c93a7bae8262286274084e57b5dce3576c6e55341bd618d2e877f9",
+      "actual": "3f8d356213c93a7bae8262286274084e57b5dce3576c6e55341bd618d2e877f9"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-final.json",
+      "matches": true,
+      "expected": "e157d44b412e08b2bda7dd0bc8a1cbabadd49cfba66018ca7d94389db75613a0",
+      "actual": "e157d44b412e08b2bda7dd0bc8a1cbabadd49cfba66018ca7d94389db75613a0"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-final.log",
+      "matches": true,
+      "expected": "4973b87a32aaedbf376ed65458d1143078859b3f556a2894971d6cb811d39c41",
+      "actual": "4973b87a32aaedbf376ed65458d1143078859b3f556a2894971d6cb811d39c41"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-main.json",
+      "matches": true,
+      "expected": "8ccfc2ed029f61f8201622ac828c7decf87d6c3f8bac9318f16ef27c622007c0",
+      "actual": "8ccfc2ed029f61f8201622ac828c7decf87d6c3f8bac9318f16ef27c622007c0"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/playwright-main.log",
+      "matches": true,
+      "expected": "1cfe01689eb614dab6b6a5156d9112607b1d842b174e12fe5f32be31962d7a8e",
+      "actual": "1cfe01689eb614dab6b6a5156d9112607b1d842b174e12fe5f32be31962d7a8e"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/typecheck-final.log",
+      "matches": true,
+      "expected": "cf347fdf4c3db7ea1d5c5e27508990338dc175027023b5f1c9452751365dc38b",
+      "actual": "cf347fdf4c3db7ea1d5c5e27508990338dc175027023b5f1c9452751365dc38b"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/verification-summary.json",
+      "matches": true,
+      "expected": "a2d03c668ea126f002a906fd56f13d360b61f317ef3347b17512b1391eaf3537",
+      "actual": "a2d03c668ea126f002a906fd56f13d360b61f317ef3347b17512b1391eaf3537"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/vitest.json",
+      "matches": true,
+      "expected": "2b83148f6156e95111030a66b3cf6bf78f8045a219e6992b4f3c678d5de65ec8",
+      "actual": "2b83148f6156e95111030a66b3cf6bf78f8045a219e6992b4f3c678d5de65ec8"
+    },
+    {
+      "path": "docs/revo-009b1-media/verification-2026-11-25/validation/vitest.log",
+      "matches": true,
+      "expected": "19fa2e57bee6f16af0c06ad2a2e42e30aa772c82023e11afe80b617603db3ad1",
+      "actual": "19fa2e57bee6f16af0c06ad2a2e42e30aa772c82023e11afe80b617603db3ad1"
+    },
+    {
+      "path": "docs/REVO-009B1-QA19-fixes.md",
+      "matches": true,
+      "expected": "cc243e9613ae7c85a00ae441f8140714be3b15285993aa6d302f07f60c97d848",
+      "actual": "cc243e9613ae7c85a00ae441f8140714be3b15285993aa6d302f07f60c97d848"
+    },
+    {
+      "path": "docs/REVO-009B1.md",
+      "matches": true,
+      "expected": "cab7c15e489b6dcc29f6b2628d936068350fa28189460996c7d5c6301a710aaa",
+      "actual": "cab7c15e489b6dcc29f6b2628d936068350fa28189460996c7d5c6301a710aaa"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "matches": true,
+      "expected": "04714a972572d26bd33026244a2a07f155e3b0e690ace217b3e4c602fd258e55",
+      "actual": "04714a972572d26bd33026244a2a07f155e3b0e690ace217b3e4c602fd258e55"
+    },
+    {
+      "path": "package-lock.json",
+      "matches": true,
+      "expected": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd",
+      "actual": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd"
+    },
+    {
+      "path": "package.json",
+      "matches": true,
+      "expected": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477",
+      "actual": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477"
+    },
+    {
+      "path": "playwright.revo.config.ts",
+      "matches": true,
+      "expected": "7e593f2faa6120beadf9fc90e452b13fc88e36e905facaa398776cfcd2cf2122",
+      "actual": "7e593f2faa6120beadf9fc90e452b13fc88e36e905facaa398776cfcd2cf2122"
+    },
+    {
+      "path": "README.md",
+      "matches": true,
+      "expected": "5f5851e322c145675495625c6e0cd539344f1351b8df767eb6ab07e735f0b375",
+      "actual": "5f5851e322c145675495625c6e0cd539344f1351b8df767eb6ab07e735f0b375"
+    },
+    {
+      "path": "src/app/revo-lab/design-system.css",
+      "matches": true,
+      "expected": "cd05fadea6e76c8301c892ef76c928b7ee9c7454b0f87e4b55e5c1a2b2a6eea8",
+      "actual": "cd05fadea6e76c8301c892ef76c928b7ee9c7454b0f87e4b55e5c1a2b2a6eea8"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/electric.css",
+      "matches": true,
+      "expected": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631",
+      "actual": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/gameplay.css",
+      "matches": true,
+      "expected": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96",
+      "actual": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96"
+    },
+    {
+      "path": "src/components/revo/ExplorationCamera.tsx",
+      "matches": true,
+      "expected": "dcc3816b92fc20fe8192f83b1b334d4e2fd61cc2258326298ee8135e8d658039",
+      "actual": "dcc3816b92fc20fe8192f83b1b334d4e2fd61cc2258326298ee8135e8d658039"
+    },
+    {
+      "path": "src/components/revo/FactoryScene.tsx",
+      "matches": true,
+      "expected": "2d953c00e5076644e118e5a1731c0fedc9b813c92af1940f38c4ef340b55ad6f",
+      "actual": "2d953c00e5076644e118e5a1731c0fedc9b813c92af1940f38c4ef340b55ad6f"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExplore.tsx",
+      "matches": true,
+      "expected": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e",
+      "actual": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricProgressProvider.tsx",
+      "matches": true,
+      "expected": "6d4363fd13043e52c6a416cd19698874d03e0f0ec66efce3a633570312a90d82",
+      "actual": "6d4363fd13043e52c6a416cd19698874d03e0f0ec66efce3a633570312a90d82"
+    },
+    {
+      "path": "src/components/revo/PowerTransmission.tsx",
+      "matches": true,
+      "expected": "1da0719d74e162c9c5b5ed53059e66c925eea5fc2fcfcaf4fbe741405bdbbccd",
+      "actual": "1da0719d74e162c9c5b5ed53059e66c925eea5fc2fcfcaf4fbe741405bdbbccd"
+    },
+    {
+      "path": "src/components/revo/RevoLab.tsx",
+      "matches": true,
+      "expected": "8bdcc561b91bc5db259484d1df64f4b38b8d26929e7baaa3f4cc662815dfec59",
+      "actual": "8bdcc561b91bc5db259484d1df64f4b38b8d26929e7baaa3f4cc662815dfec59"
+    },
+    {
+      "path": "src/components/revo/RevoScreenHeader.tsx",
+      "matches": true,
+      "expected": "22df6a34b47d296ea731993ef706db8faa2b3f89e9bc336611668cb6f7889237",
+      "actual": "22df6a34b47d296ea731993ef706db8faa2b3f89e9bc336611668cb6f7889237"
+    },
+    {
+      "path": "src/hooks/useSteamSimulation.ts",
+      "matches": true,
+      "expected": "b717efd1904e4a73d00b8332446f3292a7096ee09d74f8db92d42cf9f0a934c2",
+      "actual": "b717efd1904e4a73d00b8332446f3292a7096ee09d74f8db92d42cf9f0a934c2"
+    },
+    {
+      "path": "src/lib/revo/industry-2/progress.ts",
+      "matches": true,
+      "expected": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704",
+      "actual": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704"
+    },
+    {
+      "path": "src/lib/revo/resourceFilling.ts",
+      "matches": true,
+      "expected": "208e93aa3829ce391d26658e7ff524adf5b00efbf73fb36e163dbec9afeac87f",
+      "actual": "208e93aa3829ce391d26658e7ff524adf5b00efbf73fb36e163dbec9afeac87f"
+    },
+    {
+      "path": "src/lib/simulation/clock.ts",
+      "matches": true,
+      "expected": "4be22da916ae4b1166f7f77bfed1ed60be5f23c017601ac4061fae5b15f0da5c",
+      "actual": "4be22da916ae4b1166f7f77bfed1ed60be5f23c017601ac4061fae5b15f0da5c"
+    },
+    {
+      "path": "tests/helpers/revo-canvas.ts",
+      "matches": true,
+      "expected": "cc361a993e3dc116d53787824947ea9684ba583420a33761309458310f1464c6",
+      "actual": "cc361a993e3dc116d53787824947ea9684ba583420a33761309458310f1464c6"
+    },
+    {
+      "path": "tests/helpers/revo-filling.ts",
+      "matches": true,
+      "expected": "bcd658f5bf3df5fbe14b68ad986c5fc52d52805b4dd5b12cffd0a52af8f6a0a2",
+      "actual": "bcd658f5bf3df5fbe14b68ad986c5fc52d52805b4dd5b12cffd0a52af8f6a0a2"
+    },
+    {
+      "path": "tests/revo-clock.test.ts",
+      "matches": true,
+      "expected": "a4da56b0aa66d17c0cbf5be43523e03bbebf3ff9e9db5fa7d12d48f17fb788ea",
+      "actual": "a4da56b0aa66d17c0cbf5be43523e03bbebf3ff9e9db5fa7d12d48f17fb788ea"
+    },
+    {
+      "path": "tests/revo-cross-era.e2e.spec.ts",
+      "matches": true,
+      "expected": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38",
+      "actual": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38"
+    },
+    {
+      "path": "tests/revo-electric-experiment.e2e.spec.ts",
+      "matches": true,
+      "expected": "665396cccbf6d21109c05c98fb443c2f7195baefbd161cab24d1a0f60f344576",
+      "actual": "665396cccbf6d21109c05c98fb443c2f7195baefbd161cab24d1a0f60f344576"
+    },
+    {
+      "path": "tests/revo-filling.e2e.spec.ts",
+      "matches": true,
+      "expected": "b7dde47c08c384f01ffb24bb80f73edfe802fdf70e34f2e268864a1cd0299825",
+      "actual": "b7dde47c08c384f01ffb24bb80f73edfe802fdf70e34f2e268864a1cd0299825"
+    },
+    {
+      "path": "tests/revo-industry-2.e2e.spec.ts",
+      "matches": true,
+      "expected": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42",
+      "actual": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42"
+    },
+    {
+      "path": "tests/revo-industry-2.test.ts",
+      "matches": true,
+      "expected": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91",
+      "actual": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91"
+    },
+    {
+      "path": "tests/revo-journey.e2e.spec.ts",
+      "matches": true,
+      "expected": "544b4b9e9f8a7bca9afce9001f6e5bd962c9fd1303edcb7296aaf56924d22096",
+      "actual": "544b4b9e9f8a7bca9afce9001f6e5bd962c9fd1303edcb7296aaf56924d22096"
+    },
+    {
+      "path": "tests/revo-learning.e2e.spec.ts",
+      "matches": true,
+      "expected": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039",
+      "actual": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039"
+    },
+    {
+      "path": "tests/revo-polish.e2e.spec.ts",
+      "matches": true,
+      "expected": "15f52506d51f974fbaf46bed7bcf6ae258ee79a294976cb0604aaaa8f49d4a7a",
+      "actual": "15f52506d51f974fbaf46bed7bcf6ae258ee79a294976cb0604aaaa8f49d4a7a"
+    },
+    {
+      "path": "tests/revo-progress.e2e.spec.ts",
+      "matches": true,
+      "expected": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b",
+      "actual": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b"
+    },
+    {
+      "path": "tests/revo-ui.e2e.spec.ts",
+      "matches": true,
+      "expected": "93adbde56c113ee2d0afb2a0a9d720968091d9182eb2de9016e949b3c9d12b4e",
+      "actual": "93adbde56c113ee2d0afb2a0a9d720968091d9182eb2de9016e949b3c9d12b4e"
+    },
+    {
+      "path": "tests/revo.e2e.spec.ts",
+      "matches": true,
+      "expected": "ea156272e0c73cd113fe205b14f6c674efd3ec5bf1b779f1d968a7a18dd8f22c",
+      "actual": "ea156272e0c73cd113fe205b14f6c674efd3ec5bf1b779f1d968a7a18dd8f22c"
+    }
+  ],
+  "reapplied": false
+}

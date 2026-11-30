@@ -1,0 +1,107 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo-polish.e2e.spec.ts",
+      "--grep",
+      "captures REVO-007",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-media-no-trace-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-media-no-trace-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Cannot use({ trace }) in a describe group, because it forces a new worker.\nMake it top-level in the test file or put in the configuration file.",
+      "location": {
+        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-polish.e2e.spec.ts",
+        "line": 139,
+        "column": 8
+      },
+      "snippet": "\u001b[90m   at \u001b[39mrevo-polish.e2e.spec.ts:139\n\n  137 |   // The full-resolution video and eight PNGs already preserve visual evidence.\n  138 |   // Avoid duplicate tracing work while retaining the original 120-second budget.\n> 139 |   test.use({ trace: \"off\" });\n      |        ^\n  140 |   test(\"captures REVO-007 screens and a short interactive demo recording\", async ({ browser }) => {\n  141 |     test.setTimeout(120_000);\n  142 |     await mkdir(screenshots, { recursive: true });"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-29T03:47:07.164Z",
+    "duration": 1369.2240000000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

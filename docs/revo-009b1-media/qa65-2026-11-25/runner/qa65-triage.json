@@ -1,0 +1,97 @@
+{
+  "revo-design.e2e.spec.ts:58": {
+    "category": "Batas waktu kasus/screenshot",
+    "finding": "Kasus monolitik mencapai batas 240 detik saat page.evaluate. Sumber tes mencoba 48 kombinasi screenshot layar/tahap/viewport dalam satu kasus. Tidak ada assertion layout yang dilaporkan gagal sebelum batas waktu ini. Rendering perangkat lunak mungkin berpengaruh, tetapi penyebab belum diisolasi dan kasus tetap FAIL.",
+    "next": "Profil durasi per langkah dan pertahankan semua pemeriksaan bila memecah kasus menjadi unit yang lebih kecil. Jangan menyatakan 48 kombinasi lolos dari screenshot parsial."
+  },
+  "revo-exploration.e2e.spec.ts:103": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Kasus Industry 1.0 berhenti pada pra-kondisi gambar awal di sumber baris 106: polling screenshot kanvas untuk standar deviasi channel di atas 15 mengalami timeout predicate 10 detik. Langkah orbit, zoom dan reset setelahnya belum dijalankan. Ini bukan kegagalan assertion gerakan kamera. Kasus kamera Industry 2.0 pada berkas yang sama lulus.",
+    "next": "Periksa kesiapan render dan pengambilan screenshot pertama pada trace Industry 1.0 sebelum menilai aksi kamera."
+  },
+  "revo-filling.e2e.spec.ts:37": {
+    "category": "Batas waktu kasus/screenshot",
+    "finding": "Kasus mekanisme, sudut pandang dan geometri jeda mencapai timeout kasus 180 detik. Hasil ini belum membuktikan bagian mekanisme atau geometri tertentu salah; urutan aksi terakhir ada pada trace.",
+    "next": "Ukur waktu screenshot dan pergantian sudut, lalu uji titik terakhir secara terisolasi."
+  },
+  "revo-filling.e2e.spec.ts:94": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Setelah input keyboard dan klik berulang saat tombol nonaktif, progressbar 'Pengisian bahan bakar' masih berjumlah 1 ketika diharapkan 0 setelah 10 detik. Kasus berhenti sebelum pemeriksaan kapasitas penuh; hasil ini tidak membuktikan batas kapasitas salah.",
+    "next": "Investigasi penyelesaian pengisian dan waktu tick pada rendering lambat; pertahankan pemeriksaan exactly-once dan kapasitas."
+  },
+  "revo-filling.e2e.spec.ts:112": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Setelah dialog Panduan belajar ditutup, progressbar 'Pengisian air' masih berjumlah 1 ketika diharapkan 0 setelah 10 detik (langkah sumber baris 129). Bagian pembatalan melalui perpindahan tahap dan kembali ke menu belum tercapai. Pengisian bahan bakar sesudah resume sudah melewati pemeriksaan sebelumnya dalam kasus ini.",
+    "next": "Isolasi kelanjutan pengisian setelah menutup dialog. Pisahkan validasi pembatalan navigasi saat investigasi agar tidak tertutup kegagalan awal."
+  },
+  "revo-journey.e2e.spec.ts:35": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Tes mengharapkan URL /revo-lab/eras tetapi aplikasi berada di /revo-lab. Sumber src/app/revo-lab/eras/page.tsx:5 memang mengalihkan rute lama ke menu. Empat tes revo-menu-routing yang memeriksa alur menu dan redirect saat ini lulus. Ini adalah ketidakcocokan kontrak tes lama yang terkonfirmasi oleh sumber, bukan bukti bahwa menu kanonis gagal dibuka.",
+    "next": "Perbarui jalur perjalanan dan back navigation berdasarkan menu kanonis sambil mempertahankan cakupan kedua era."
+  },
+  "revo-journey.e2e.spec.ts:71": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Tautan 'Jelajahi Era' berjumlah 0, sedangkan tes mengharapkan 1. Menu saat ini menempatkan kartu era langsung di /revo-lab dan /eras mengalihkan ke sana. Kasus tidak mencapai seluruh pemeriksaan era terkunci; tes menu lain yang memeriksa gating era lulus.",
+    "next": "Ganti jalur masuk usang dengan kartu era pada menu, lalu jalankan kembali pemeriksaan akses era yang belum tersedia."
+  },
+  "revo-journey.e2e.spec.ts:91": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Fokus keyboard timeout 15 detik pada tautan 'Jelajahi Era' yang tidak ada pada menu saat ini. Bagian transisi dan scrolling sesudahnya tidak dijalankan.",
+    "next": "Pertahankan pengujian keyboard dengan target menu kanonis dan urutan fokus yang berlaku saat ini."
+  },
+  "revo-journey.e2e.spec.ts:118": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Selector .revo-flow-header tidak ditemukan setelah membuka /eras yang kini redirect ke menu. Tes masih memakai struktur layar pemilih era lama, sehingga kegagalan ini tidak membuktikan overflow halaman briefing.",
+    "next": "Uji batas viewport menu dan briefing melalui rute saat ini tanpa menghapus pemeriksaan scroll dan akses keyboard."
+  },
+  "revo-menu.e2e.spec.ts:87": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Polling produksi mengharapkan nilai lebih besar dari 1, tetapi tetap 1 setelah 30 detik. Kasus berhenti sebelum meninggalkan laboratorium ke menu; karena itu hasil ini tidak membuktikan sumber daya hilang ketika navigasi.",
+    "next": "Isolasi kemajuan simulasi dan clock sebelum menilai persistensi saat meninggalkan menu."
+  },
+  "revo-polish.e2e.spec.ts:49": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Tes membuka tahap Explore lalu mengharapkan tombol 'Aktifkan suara'. Tombol itu tidak tersedia bagi locator role. Sumber exploration.css:12 menyembunyikan .revo-lab-tools di Explore; kontrol audio berada di dalamnya. Ini mengonfirmasi ketidakcocokan tahap/UI tes. Kasus engine sound pada tahap simulasi lulus; pemeriksaan transcript dan preferensi setelah langkah awal belum tercapai.",
+    "next": "Tentukan cakupan audio untuk tahap yang menampilkan kontrol, lalu pertahankan pemeriksaan opt-in, satu AudioContext, transcript dan preferensi."
+  },
+  "revo-polish.e2e.spec.ts:217": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Tes mengharapkan heading 'JELAJAHI EMPAT REVOLUSI INDUSTRI' menerima fokus, tetapi heading layar pemilih era lama itu tidak ada. Pengujian berhenti sebelum seluruh transisi reduced-motion; hasil ini bukan bukti bahwa reduced-motion rusak.",
+    "next": "Perbarui target fokus sesuai menu kanonis lalu jalankan seluruh assertion transisi dan reduced-motion."
+  },
+  "revo-ui.e2e.spec.ts:66": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Meter 'Persediaan air' tetap 65 ketika diharapkan 80 setelah pengisian. Assertion warna/kontras bukan penyebab kegagalan yang dilaporkan. Kasus pengisian melalui mesh/pompa dan versi mobile pada berkas filling lulus, sehingga jangan mengubah nilai air atau aturan sumber daya hanya berdasarkan satu kegagalan ini.",
+    "next": "Periksa kapan pengisian dimulai/selesai dan apakah clock aktif pada setup kasus ini."
+  },
+  "revo.e2e.spec.ts:413": {
+    "category": "Kontrak tes rute/UI lama",
+    "finding": "Pada iterasi desktop, tes mencari tombol 'Ulangi seluruh level' hanya di dalam .revo-workspace-actions, tetapi elemen itu tidak ditemukan pada scope tersebut. Sumber RevoLab.tsx:318 menempatkan tombol reset level pada bilah aksi game, di luar .revo-workspace-actions yang dimulai pada baris 347. Ini adalah selector container lama yang terkonfirmasi. Tiga viewport berikutnya belum dicapai; bukan bukti seluruh layout HUD gagal.",
+    "next": "Perbarui scope tombol reset level sesuai posisinya saat ini sambil mempertahankan pemeriksaan akses dan seluruh empat viewport."
+  },
+  "revo.e2e.spec.ts:329": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Pada langkah pertama pengisian bahan bakar, meter tetap 35 ketika diharapkan 50 setelah 10 detik (sumber baris 336). Kasus berhenti sebelum pemeriksaan kehabisan bahan bakar, tekanan tinggi, emergency stop dan pemulihan; hasil ini belum membuktikan sistem pengaman pada bagian tersebut salah.",
+    "next": "Isolasi penyelesaian pengisian pada setup ini dan jalankan skenario keselamatan secara mandiri agar tetap terukur ketika pengisian gagal."
+  },
+  "revo.e2e.spec.ts:207": {
+    "category": "Batas waktu kasus/screenshot",
+    "finding": "Alur desktop penuh mencapai timeout kasus 180 detik saat locator.click pada 'Informasi Transmisi Tenaga'. Tombol ditemukan di DOM, tetapi call log terakhir masih menunggu visible/enabled/stable. Batas waktu keseluruhan tidak mengisolasi apakah anggaran langkah sebelumnya habis atau hotspot memiliki masalah interaksi. Kelulusan bagian pengamatan aman dan kuis tidak dapat disimpulkan dari kasus ini.",
+    "next": "Periksa trace pada langkah hotspot setelah interaksi kamera dan profil waktu langkah sebelumnya. Pertahankan cakupan pengamatan serta skor kuis pada pengujian ulang."
+  },
+  "revo.e2e.spec.ts:174": {
+    "category": "Keadaan visual/simulasi perlu investigasi",
+    "finding": "Pada langkah awal setelah Nyalakan mesin, produksi tetap 1 ketika tes menunggu nilai lebih besar dari 1 selama 30 detik (sumber baris 179). Kasus belum mencapai klik Jeda simulasi, Panduan belajar, maupun pergantian tahap. Ini tidak membuktikan freeze/resume pada ketiga jalur tersebut rusak.",
+    "next": "Investigasi kemajuan produksi dan clock pada setup ini, kemudian jalankan pemeriksaan pause/resume secara terpisah."
+  },
+  "revo.e2e.spec.ts:76": {
+    "category": "Batas waktu kasus/screenshot",
+    "finding": "Kasus tercatat timedOut pada batas 180 detik. Pada pemeriksaan terakhir setelah Hentikan mesin, meter Kecepatan diharapkan 0 dalam 15 detik tetapi masih 1. Log menunjukkan nilainya turun dari 11 menuju 1, sehingga bukan bukti clock berhenti sama sekali atau mesin tidak pernah berhenti. Pemeriksaan gambar setelah kecepatan nol belum tercapai.",
+    "next": "Isolasi perlambatan mesin dan budget waktu skenario pada rendering perangkat lunak. Bedakan laju simulasi dengan waktu nyata sebelum mengubah assertion."
+  },
+  "complete interface remains reachable at 1920x1080": {
+    "category": "Batas waktu kasus/screenshot",
+    "finding": "Kasus mencapai timeout 180 detik saat page.screenshot, setelah font dinyatakan siap. Ini adalah batas waktu pengambilan gambar, bukan assertion layout yang gagal. Kasus antarmuka pada 1440×900, 1366×768, 1280×720 dan 390×844 lulus dalam run yang sama.",
+    "next": "Profil screenshot 1920×1080 secara terisolasi; pertahankan pemeriksaan seluruh layar yang belum tercapai."
+  }
+}

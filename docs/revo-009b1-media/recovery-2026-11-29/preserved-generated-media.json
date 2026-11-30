@@ -1,0 +1,15 @@
+{
+  "copied": [
+    "009b1",
+    "009b2",
+    "009b21-visual",
+    "009b3-visual",
+    "009b3r-after",
+    "010a-menu",
+    "revo-008r1",
+    "revo-008r1-1",
+    "screenshots",
+    "videos"
+  ],
+  "reason": "Preserve existing shared screenshot/video output before fresh tests overwrite their fixed filenames; unique historical trace/artifact directories remain untouched."
+}

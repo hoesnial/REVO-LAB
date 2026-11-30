@@ -1,0 +1,36 @@
+{
+  "label": "after-input-sync",
+  "buildId": "gaJVB1eupgtsrBvv6gWq6",
+  "samples": [
+    {
+      "wallMs": 3431,
+      "fuel": "35",
+      "fill": "57",
+      "visibility": "visible",
+      "frames": 11
+    },
+    {
+      "wallMs": 5593,
+      "fuel": "50",
+      "visibility": "visible",
+      "frames": 17
+    }
+  ],
+  "frameStats": {
+    "count": 17,
+    "meanMs": 299.6647058823529,
+    "maxMs": 1083.2000000000007,
+    "over250ms": 8
+  },
+  "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "intrinsic": [
+      806,
+      675
+    ],
+    "css": [
+      1008,
+      844
+    ]
+  }
+}

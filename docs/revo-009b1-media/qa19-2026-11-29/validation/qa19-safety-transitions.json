@@ -1,0 +1,57 @@
+{
+  "messages": [
+    "Bahan bakar ditambahkan. Batu bara memanaskan air untuk menghasilkan uap saat pembakaran aktif; awasi tekanan.",
+    "Bagus! Mesin dinyalakan. Panas membentuk uap; tekanan akan menggerakkan roda dan meningkatkan produksi.",
+    "Tekanan melewati batas aman 75. Kurangi bahan bakar dan lepaskan uap. Reset diperlukan untuk mengulang pengamatan aman.",
+    "Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.",
+    "Mesin berhenti darurat karena tekanan mencapai 90. Lepaskan uap dan tunggu ketel mendingin sebelum menyalakan kembali.",
+    "Pengaman aktif. Lepaskan uap hingga tekanan ≤60 dan tunggu panas ≤65.",
+    "Uap dilepaskan. Pengaman masih aktif; lanjutkan pendinginan hingga tekanan ≤60 dan panas ≤65.",
+    "Waktu, persediaan, dan produksi berhenti selama jeda."
+  ],
+  "peak": 91,
+  "samples": {
+    "high": {
+      "message": "Tekanan melewati batas aman 75. Kurangi bahan bakar dan lepaskan uap. Reset diperlukan untuk mengulang pengamatan aman.",
+      "pressure": 76,
+      "status": "Tekanan tinggiMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    },
+    "waterBlocked": {
+      "message": "Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.",
+      "pressure": 76,
+      "status": "Tekanan tinggiMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    },
+    "coalBlocked": {
+      "message": "Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.",
+      "pressure": 77,
+      "status": "Tekanan tinggiMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    },
+    "emergency": {
+      "message": "Mesin berhenti darurat karena tekanan mencapai 90. Lepaskan uap dan tunggu ketel mendingin sebelum menyalakan kembali.",
+      "pressure": 90,
+      "status": "Berhenti daruratMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    },
+    "startBlocked": {
+      "message": "Pengaman aktif. Lepaskan uap hingga tekanan ≤60 dan tunggu panas ≤65.",
+      "pressure": 91,
+      "status": "Berhenti daruratMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    },
+    "vented": {
+      "message": "Uap dilepaskan. Pengaman masih aktif; lanjutkan pendinginan hingga tekanan ≤60 dan panas ≤65.",
+      "pressure": 67,
+      "status": "Berhenti daruratMESIN 01",
+      "coalProgress": false,
+      "waterProgress": false
+    }
+  }
+}

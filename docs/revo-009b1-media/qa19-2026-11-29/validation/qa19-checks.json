@@ -1,0 +1,40 @@
+[
+  {
+    "name": "vitest",
+    "args": [
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--reporter=json",
+      "--outputFile=../outputs/validation/qa19-vitest-final.json"
+    ],
+    "code": 0,
+    "durationMs": 6751
+  },
+  {
+    "name": "build",
+    "args": [
+      "node_modules/next/dist/bin/next",
+      "build"
+    ],
+    "code": 0,
+    "durationMs": 21609
+  },
+  {
+    "name": "typecheck",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "code": 0,
+    "durationMs": 7079
+  },
+  {
+    "name": "lint",
+    "args": [
+      "node_modules/eslint/bin/eslint.js",
+      "."
+    ],
+    "code": 0,
+    "durationMs": 41683
+  }
+]

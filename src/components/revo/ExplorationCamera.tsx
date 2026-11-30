@@ -2,7 +2,7 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { OrbitControls as Orbit } from "three-stdlib";
 import { OrthographicCamera, Vector3 } from "three";
 
@@ -15,6 +15,7 @@ export default function ExplorationCamera({ command, compactZoom = 1 }: { comman
   const initial = useRef(false);
   const lastFit = useRef(0);
   const lastZoom = useRef(0);
+  useEffect(() => { invalidate(); }, [command.serial, size.width, size.height, invalidate]);
   useFrame(() => {
     if (!controls.current) return;
     const view = camera as OrthographicCamera;

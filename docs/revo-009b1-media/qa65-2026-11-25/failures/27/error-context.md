@@ -1,0 +1,167 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: revo-filling.e2e.spec.ts >> mechanism and raised gauge render from multiple angles; pause freezes actual geometry
+- Location: tests\revo-filling.e2e.spec.ts:37:1
+
+# Error details
+
+```
+Test timeout of 180000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - main [ref=e4]:
+    - link "Langsung ke kendali mesin" [ref=e5] [cursor=pointer]:
+      - /url: "#revo-controls"
+    - generic [ref=e6]:
+      - link "REVO — Menu utama" [ref=e7] [cursor=pointer]:
+        - /url: /revo-lab
+        - strong [ref=e24]:
+          - text: REVO
+          - superscript [ref=e25]: ®
+      - generic [ref=e26]:
+        - generic [ref=e27]: 01 / INDUSTRI 1.0
+        - heading "THE AGE OF STEAM." [level=1] [ref=e28]:
+          - text: THE AGE OF
+          - generic [ref=e29]: STEAM.
+      - navigation "Navigasi layar REVO" [ref=e30]:
+        - link "Kembali ke Menu" [ref=e31] [cursor=pointer]:
+          - /url: /revo-lab
+          - generic [ref=e35]: Menu Utama
+        - button "Tujuan Pembelajaran" [ref=e36] [cursor=pointer]
+        - button "Panduan belajar" [ref=e40] [cursor=pointer]
+        - button "Ulangi seluruh level" [ref=e45] [cursor=pointer]:
+          - generic [ref=e49]: Reset
+    - region "Laboratorium interaktif" [ref=e50]:
+      - generic [ref=e51]:
+        - tablist "Tahap belajar" [ref=e52]:
+          - tab "Eksplorasi" [ref=e53] [cursor=pointer]
+          - tab "Perakitan" [ref=e58] [cursor=pointer]
+          - tab "Eksperimen" [selected] [ref=e63] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e64]: "03"
+          - tab "Refleksi" [disabled] [ref=e66]:
+            - generic [aria-hidden] [ref=e67]: "04"
+        - generic [ref=e73]:
+          - status [ref=e74]: TERSIMPAN DI PERANGKAT
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - text: ERA 01
+              - generic [ref=e78]: /
+              - text: 1760–1840
+            - button "Aktifkan suara" [ref=e79] [cursor=pointer]
+            - button "Jeda simulasi" [active] [ref=e84] [cursor=pointer]
+            - button "Reset mesin" [ref=e88] [cursor=pointer]
+      - tabpanel "Eksperimen" [ref=e93]:
+        - generic [ref=e94]:
+          - generic:
+            - generic:
+              - generic: ENERGI MENJADI GERAK
+              - heading "Bengkel yang mengubah dunia" [level=2]
+            - generic: INGGRIS, MODEL ±1800
+          - generic "Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard." [ref=e95]:
+            - generic [ref=e96]:
+              - group "Penanda eksplorasi mesin":
+                - button "Jelajahi Ketel uap" [ref=e100] [cursor=pointer]: "01"
+                - button "Jelajahi Roda gila" [ref=e101] [cursor=pointer]: "02"
+                - button "Jelajahi Piston" [ref=e102] [cursor=pointer]: "03"
+                - button "Jelajahi Pipa uap" [ref=e103] [cursor=pointer]: "04"
+                - button "Jelajahi Mesin tekstil" [ref=e104] [cursor=pointer]: "05"
+                - button "Informasi Transmisi Tenaga" [ref=e105] [cursor=pointer]: T
+              - group "Sumber daya pabrik":
+                - button "Pilih batu bara" [ref=e106] [cursor=pointer]: B
+                - button "Pilih pompa air" [ref=e107] [cursor=pointer]: A
+          - generic:
+            - generic: Geser untuk memutarGulir untuk mendekat
+            - generic [ref=e108]:
+              - button "Perkecil tampilan" [ref=e109] [cursor=pointer]
+              - button "Perbesar tampilan" [ref=e111] [cursor=pointer]
+              - button "Reset kamera" [ref=e114] [cursor=pointer]
+              - button "Perluas diorama" [ref=e118] [cursor=pointer]
+          - generic "Pilih komponen mesin" [ref=e124]:
+            - button [ref=e125] [cursor=pointer]
+            - button [ref=e132] [cursor=pointer]
+            - button [ref=e139] [cursor=pointer]
+            - button [ref=e146] [cursor=pointer]
+            - button [ref=e153] [cursor=pointer]
+        - generic [ref=e161]:
+          - generic [ref=e162]:
+            - complementary "Kontrol mesin uap" [ref=e163]:
+              - generic [ref=e165]:
+                - generic [ref=e166]: DI TANGANMU
+                - heading "Kendali mesin" [level=2] [ref=e167]
+              - generic [ref=e171]:
+                - text: Mesin beroperasi
+                - generic [ref=e173]: MESIN 01
+              - generic [ref=e174]:
+                - generic [ref=e187]:
+                  - generic [ref=e188]: TEKANAN UAP
+                  - strong [ref=e189]: 27/100
+                  - generic [ref=e190]: Dalam batas aman
+                - generic [ref=e191]:
+                  - generic [ref=e192]: "0"
+                  - generic [ref=e193]: Batas aman ≤ 75
+                  - generic [ref=e194]: "100"
+              - generic [ref=e195]:
+                - generic [ref=e196]:
+                  - generic [ref=e197]:
+                    - generic [ref=e198]:
+                      - generic [ref=e199]: Bahan bakar
+                      - strong [ref=e202]: 34%
+                    - meter "Bahan bakar" [ref=e203]
+                  - generic [ref=e205]:
+                    - button "Tambah bahan bakar" [ref=e206] [cursor=pointer]
+                    - button "Kurangi bahan bakar" [ref=e209] [cursor=pointer]
+                - generic [ref=e211]:
+                  - generic [ref=e212]:
+                    - generic [ref=e213]:
+                      - generic [ref=e214]: Persediaan air
+                      - strong [ref=e218]: 64%
+                    - meter "Persediaan air" [ref=e219]
+                  - button "Tambah air" [ref=e222] [cursor=pointer]
+              - paragraph [ref=e226]: Bagus! Mesin dinyalakan. Panas membentuk uap; tekanan akan menggerakkan roda dan meningkatkan produksi.
+              - generic [ref=e227]:
+                - generic [ref=e228]:
+                  - generic [ref=e229]:
+                    - generic [ref=e230]: Panas
+                    - strong [ref=e233]: 44%
+                  - meter "Panas" [ref=e234]
+                - generic [ref=e236]:
+                  - generic [ref=e237]:
+                    - generic [ref=e238]: Kecepatan
+                    - strong [ref=e242]: 28%
+                  - meter "Kecepatan" [ref=e243]
+              - button "Hentikan mesin" [ref=e245] [cursor=pointer]
+              - button "Lepaskan tekanan" [ref=e248] [cursor=pointer]
+              - paragraph [ref=e253]:
+                - generic [ref=e256]: Model edukasi sederhana. Skala 0–100, bukan ukuran termodinamika nyata.
+            - group [ref=e257]:
+              - generic "Konteks sejarah" [ref=e258] [cursor=pointer]
+          - region "Progres Pembelajaran" [ref=e263]:
+            - generic [ref=e264]:
+              - heading "Progres Pembelajaran" [level=2] [ref=e265]
+              - paragraph [ref=e266]: 5/5 komponen dijelajahi · Perakitan lengkap
+              - generic [ref=e267]:
+                - generic [ref=e268]: Produksi kain — hasil pengamatan
+                - strong [ref=e269]: 3 unit
+              - group [ref=e270]:
+                - generic "Panduan Eksperimen" [ref=e271] [cursor=pointer]
+              - button "Pelajari transmisi tenaga (T)" [ref=e272] [cursor=pointer]
+              - button "Ulangi eksperimen" [ref=e273] [cursor=pointer]
+            - button "Lanjut ke Refleksi" [disabled] [ref=e275]
+      - generic [ref=e279]:
+        - generic [ref=e283]:
+          - text: CATATAN PENJELAJAH
+          - paragraph [ref=e284]: "Perhatikan roda dan piston: uap berubah menjadi gerak dan kain."
+          - status [ref=e285]: Bagus! Mesin dinyalakan. Panas membentuk uap; tekanan akan menggerakkan roda dan meningkatkan produksi.
+        - button "Buka bantuan" [ref=e286] [cursor=pointer]
+  - alert [ref=e290]
+```

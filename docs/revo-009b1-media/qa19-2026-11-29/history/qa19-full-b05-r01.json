@@ -1,0 +1,346 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo-ui.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-full-b05-r01-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-full-b05-r01-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo-ui.e2e.spec.ts",
+      "file": "revo-ui.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "resource colors, focus, disabled states and feedback remain readable through real filling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 30112,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Tambah bahan bakar', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" getByRole('button', { name: 'Tambah bahan bakar', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Tambah bahan bakar', exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <button class=\"revo-action-fuel\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Tambah bahan bakar', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" getByRole('button', { name: 'Tambah bahan bakar', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Tambah bahan bakar', exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <button class=\"revo-action-fuel\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts:80:22",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts",
+                      "column": 22,
+                      "line": 80
+                    },
+                    "snippet": "  78 |   await water.focus(); await page.keyboard.press(\"Enter\");\n  79 |   await expect(page.getByRole(\"progressbar\", { name: \"Pengisian air\", exact: true })).toBeVisible();\n> 80 |   await expect(fuel).toBeDisabled(); await readable(fuel);\n     |                      ^\n  81 |   await expect(page.getByRole(\"meter\", { name: \"Persediaan air\", exact: true })).toHaveAttribute(\"aria-valuenow\", \"80\");\n  82 |   await expect(water).toBeEnabled();\n  83 |   await expect(page.locator(\".revo-control-feedback\")).toContainText(\"Air ditambahkan\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts",
+                        "column": 22,
+                        "line": 80
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Tambah bahan bakar', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" getByRole('button', { name: 'Tambah bahan bakar', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Tambah bahan bakar', exact: true })\u001b[22m\n\u001b[2m    23 × locator resolved to <button class=\"revo-action-fuel\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n\n  78 |   await water.focus(); await page.keyboard.press(\"Enter\");\n  79 |   await expect(page.getByRole(\"progressbar\", { name: \"Pengisian air\", exact: true })).toBeVisible();\n> 80 |   await expect(fuel).toBeDisabled(); await readable(fuel);\n     |                      ^\n  81 |   await expect(page.getByRole(\"meter\", { name: \"Persediaan air\", exact: true })).toHaveAttribute(\"aria-valuenow\", \"80\");\n  82 |   await expect(water).toBeEnabled();\n  83 |   await expect(page.locator(\".revo-control-feedback\")).toContainText(\"Air ditambahkan\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts:80:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:00:36.306Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b05-r01-artifacts\\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b05-r01-artifacts\\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b05-r01-artifacts\\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts",
+                    "column": 22,
+                    "line": 80
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-26db400fcf3124929a1d",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "reflection distinguishes selection from evaluation, retains contrast and preserves scoring",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-78e2cf0915d607bf6829",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-cc4f9c893865434fd705",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "complete interface remains reachable at 1920x1080",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-78d53c55f529776363cb",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1440x900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-ba41bab3fe041bce82ed",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1366x768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-3ba45ea9a9014ef8b5a9",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-202b3b7510da5f224cdf",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-0d9c1a25647467b3ee2b",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        },
+        {
+          "title": "complete interface remains reachable at 320x568",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3fb227cc4b67d9f0be04-923d79134eb29feaacbb",
+          "file": "revo-ui.e2e.spec.ts",
+          "line": 135,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-29T04:00:32.978Z",
+    "duration": 34758.884999999995,
+    "expected": 0,
+    "skipped": 8,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

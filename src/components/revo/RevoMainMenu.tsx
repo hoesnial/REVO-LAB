@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bookmark, ChartNoAxesColumnIncreasing, CheckCircle2, CircleHelp, Cog, Hand, Info, LockKeyhole, MousePointer2, ScanSearch, Settings, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
-import { electricResumeRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
+import { electricProgressRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
 import { hasSavedProgress } from "@/lib/revo/progress";
-import { electricResumeLabel } from "@/lib/revo/industry-2/progress";
+import { electricResumeLabel } from "@/lib/revo/industry-2/progress-v4";
 import { PARTS } from "@/lib/revo/industry-2/content";
 import { components } from "@/lib/revo/content";
 import { ERAS } from "@/lib/revo/eras";
@@ -40,9 +40,12 @@ export default function RevoMainMenu() {
   const resumeElectric = electric && electric.stage !== "briefing" ? electric : null;
   const canResumeSteam = hydrated && hasSavedProgress(progress) ? progress : null;
   const steamStage = canResumeSteam ? (canResumeSteam.checkpoint === 4 ? "Selesai" : LEARNING_STAGES[canResumeSteam.checkpoint].label) : null;
-  const electricStage = resumeElectric ? LEARNING_STAGES.find(stage => stage.id === resumeElectric.stage)?.label : null;
+  const electricStage = resumeElectric ? resumeElectric.reflection.active ? "Refleksi" : resumeElectric.levelComplete ? "Selesai"
+    : LEARNING_STAGES.find(stage => stage.id === resumeElectric.stage)?.label : null;
   const saveWarning = storageStatus === "unavailable" || electricStatus === "unavailable"
     ? "Penyimpanan perangkat tidak tersedia. Progres sesi dapat hilang saat halaman dimuat ulang."
+    : electricStatus === "conflict" || electricStatus === "repair-pending" || electricStatus === "unsupported"
+      ? "Progres Industri 2.0 perlu ditinjau. Buka era tersebut untuk memulihkan simpanan dengan aman."
     : storageStatus === "malformed" || storageStatus === "unsupported" || electricStatus === "invalid"
       ? "Ada simpanan era yang tidak dapat dibuka. Mulai perjalanan baru di era tersebut."
       : "";
@@ -92,7 +95,7 @@ export default function RevoMainMenu() {
         {canResumeSteam && <Link href={REVO_ROUTES.simulator} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={canResumeSteam.levelComplete && canResumeSteam.checkpoint === 4 ? "Lihat Hasil" : "Lanjutkan"} aria-describedby="revo-resume-steam" title={steamStage ?? undefined}>
           <span id="revo-resume-steam">Industry 1.0</span><span aria-hidden="true">{steamStage}</span><ArrowRight size={15} aria-hidden="true" />
         </Link>}
-        {resumeElectric && <Link href={electricResumeRoute(resumeElectric.stage)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 2.0 ${electricResumeLabel(resumeElectric)}`}>
+        {resumeElectric && <Link href={electricProgressRoute(resumeElectric)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 2.0 ${electricResumeLabel(resumeElectric)}`}>
           <span>Industry 2.0</span><span aria-hidden="true">{electricStage}</span><ArrowRight size={15} aria-hidden="true" />
         </Link>}
       </nav>}

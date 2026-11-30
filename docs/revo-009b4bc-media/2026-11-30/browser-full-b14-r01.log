@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:3684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-1 → Back returns to canonical menu (8.5s)
+  ok 2 tests\revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-2 → Back returns to canonical menu (7.4s)
+  ok 3 tests\revo-menu-routing.e2e.spec.ts:23:1 › legacy era route redirects to Main Menu and stays out of browser history (2.8s)
+  ok 4 tests\revo-menu-routing.e2e.spec.ts:31:1 › mobile Main Menu can enter a briefing and return to Main Menu (2.9s)
+
+  4 passed (26.6s)

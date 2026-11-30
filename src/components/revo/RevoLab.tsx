@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, Check, CircleHelp, Cog, Headphones, House, Info, LockKeyhole, Maximize2, Minus, MousePointer2, Pause, Play, Plus, RotateCcw, RotateCw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { useSteamSimulation } from "@/hooks/useSteamSimulation";
 import { useRevoAudio } from "@/hooks/useRevoAudio";
@@ -41,11 +41,12 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   const restoreOnce = useRef(false);
   const [stage, setStage] = useState<LearningCheckpoint>(0);
   const [paused, setPaused] = useState(false);
+  const [navigationPending, setNavigationPending] = useState(false);
   const [mobileTaskView, setMobileTaskView] = useState(false);
   const [modal, setModal] = useState<Modal>(null);
   const [assembly, updateAssembly] = useReducer(assemblyReducer, undefined, initialAssemblyState);
   const assembled = assemblyComplete(assembly);
-  const interactionActive = active && !paused && modal === null;
+  const interactionActive = active && !navigationPending && !paused && modal === null;
   const assemblyActive = interactionActive && stage === 1;
   const [observations, setObservations] = useState(initialObservations);
   const [experimentComplete, setExperimentComplete] = useState(false);
@@ -55,6 +56,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   const audio = useRevoAudio();
   const [soundPreference, setSoundPreference] = useState(false);
   const [selected, setSelected] = useState<ComponentId | null>(null);
+  const selectResource = useCallback((kind: ResourceKind | null) => { setResourceSelected(kind); setSelected(null); }, []);
   const [exploration, setExploration] = useState(initialExploration);
   const visited = exploration.visited;
   const [reflection, setReflection] = useState<ReflectionProgress>(initialReflectionProgress);
@@ -100,6 +102,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   }, [active, restored]);
 
   useEffect(() => { if (!active || stage !== 2) cancelFilling(); }, [active, stage, cancelFilling]);
+  useEffect(() => { if (!active) setNavigationPending(false); }, [active]);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -194,6 +197,14 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
     if (!clockActive) return;
     audio.play("click");
     dispatch(value);
+  }
+  function leaveLab() {
+    // Stop before the route transition commits. Frequent simulation updates
+    // must not keep a loaded renderer busy while the learner leaves the lab.
+    setNavigationPending(true);
+    cancelFilling();
+    audio.stopEffects();
+    audio.stopNarration();
   }
   function resetLevel() {
     dispatch({ type: "reset" }); updateAssembly({ type: "reset" }); setExploration(initialExploration); setSelected(null); setStage(0); setReflection(initialReflectionProgress()); setModal(null); setPaused(false);
@@ -309,10 +320,10 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   const ExhibitHeading = stage === 0 ? "h1" : "h2";
   return <main className={`revo-app revo-hud ${stage === 0 ? "revo-exploration" : ""}`} data-mobile-task-view={mobileTaskView} data-sheet-expanded={sheetExpanded} data-inspector-open={Boolean(current)} data-exploration-complete={stage === 0 && explorationComplete || undefined} lang="id">
     <a className="revo-skip" href={stage === 0 ? "#revo-explore-parts" : "#revo-controls"}>{stage === 0 ? "Langsung ke daftar komponen" : "Langsung ke kendali mesin"}</a>
-    <RevoScreenHeader gameplay step={stage === 0 ? "INDUSTRI 1.0 / EKSPLORASI" : "01 / INDUSTRI 1.0"} back={stage === 0 ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined}
+    <RevoScreenHeader gameplay onNavigate={leaveLab} step={stage === 0 ? "INDUSTRI 1.0 / EKSPLORASI" : "01 / INDUSTRI 1.0"} back={stage === 0 ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined}
       title={stage !== 0 ? <h1 ref={gameplayHeading} tabIndex={-1}>THE AGE OF <span>STEAM<span className="revo-title-dot">.</span></span></h1> : undefined}
       actions={<>
-        <Link className="revo-game-action" href={REVO_ROUTES.menu} aria-label="Kembali ke Menu" title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
+        <Link className="revo-game-action" href={REVO_ROUTES.menu} onNavigate={leaveLab} aria-label="Kembali ke Menu" title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
         <button className="revo-game-action" onClick={() => setModal("objectives")} aria-label="Tujuan Pembelajaran" title="Tujuan Pembelajaran"><BookOpen size={17} aria-hidden="true" /><span>Tujuan Pembelajaran</span></button>
         <button className="revo-game-action" onClick={() => setModal("guide")} aria-label="Panduan belajar" title="Panduan belajar"><CircleHelp size={17} aria-hidden="true" /><span>Panduan belajar</span></button>
         <button className="revo-game-action" onClick={() => setModal("reset-level")} aria-label="Ulangi seluruh level" title="Ulangi seluruh Industry 1.0"><RotateCw size={17} aria-hidden="true" /><span>Reset</span></button>
@@ -358,7 +369,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
         <div className={`revo-lab-grid ${stage === 1 ? "revo-assembly-grid" : ""} ${expanded ? "revo-lab-expanded" : ""}`} id="revo-learning-panel" role="tabpanel" aria-labelledby={`revo-stage-${stage}`}>
           <div id="revo-model" tabIndex={-1} className={`revo-exhibit ${expanded ? "revo-exhibit-expanded" : ""}`}>
             <div className="revo-exhibit-title"><div><span className="revo-kicker">{stage === 0 ? "KENALI SETIAP BAGIANNYA" : stage === 1 ? "PERAKITAN MESIN" : "ENERGI MENJADI GERAK"}</span><ExhibitHeading ref={stage === 0 ? gameplayHeading : undefined} tabIndex={-1}>{stage === 1 ? assembled ? "Sistem siap diuji" : "Hubungkan sistem penggerak" : stage === 0 ? "Kenali Mesin Uap" : "Bengkel yang mengubah dunia"}</ExhibitHeading>{stage === 0 && <p>Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>}</div>{(stage !== 0 || !explorationComplete) && <span className="revo-location">{stage === 0 ? `${visited.length}/5 komponen dijelajahi` : "INGGRIS, MODEL ±1800"}</span>}</div>
-            <div className="revo-scene" aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">{active && <FactoryScene exploration={stage === 0} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: kind => { setResourceSelected(kind); setSelected(null); }, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}</div>
+            <div className="revo-scene" aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">{active && <FactoryScene exploration={stage === 0} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: selectResource, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}</div>
             <div className="revo-scene-bottom"><div className="revo-orbit-hint"><MousePointer2 size={13} /><span>Geser untuk memutar<i />Gulir untuk mendekat</span></div><div className="revo-camera-tools"><button aria-label="Perkecil tampilan" title="Perkecil" onClick={() => setCameraCommand(old => ({ kind: "zoom-out", serial: old.serial + 1 }))}><Minus size={16} /></button><button aria-label="Perbesar tampilan" title="Perbesar" onClick={() => setCameraCommand(old => ({ kind: "zoom-in", serial: old.serial + 1 }))}><Plus size={16} /></button><i /><button aria-label="Reset kamera" title="Reset kamera" onClick={() => { setSelected(null); setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 })); }}><RotateCcw size={15} /></button><button aria-label={expanded ? "Kecilkan diorama" : "Perluas diorama"} title="Perluas diorama" aria-pressed={expanded} onClick={() => setExpanded(value => !value)}><Maximize2 size={15} /></button></div></div>
             {stage === 1 ? <><div className="revo-assembly-flow" aria-label="Aliran energi"><strong>{assembled ? "ALIRAN ENERGI" : "BAKI KOMPONEN · SERET KE SAMBUNGAN"}</strong>{assembled && ASSEMBLY_PARTS.map((part, index) => <span key={part.id}>{index > 0 && <ArrowRight size={11} />}{part.name}</span>)}</div><p className="revo-assembly-caption">Model hubungan sederhana; engkol, poros, dan sabuk ditampilkan sebagai skema.</p>{paused && <div className="revo-assembly-paused"><strong>PERAKITAN DIJEDA</strong><button onClick={() => setPaused(false)}>Lanjutkan perakitan</button></div>}</> : <div id="revo-explore-parts" tabIndex={-1} className="revo-component-list" aria-label="Pilih komponen mesin">{components.map(component => <button key={component.id} ref={button => { componentButtons.current[component.id] = button; }} onClick={() => inspectComponent(component.id)} aria-pressed={selected === component.id} aria-controls={selected === component.id ? "revo-component-inspector" : undefined}><span>{visited.includes(component.id) ? <Check size={11} /> : component.number}</span>{{ boiler: "Ketel uap", flywheel: "Roda gila", piston: "Piston", pipe: "Pipa uap", textile: "Mesin tekstil" }[component.id]}<ArrowUpRight size={12} /></button>)}</div>}
           </div>

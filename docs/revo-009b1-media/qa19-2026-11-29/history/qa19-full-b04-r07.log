@@ -1,0 +1,47 @@
+
+Running 7 tests using 1 worker
+
+(node:3444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo.e2e.spec.ts:96:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (1.6m)
+  ok 2 tests\revo.e2e.spec.ts:162:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly (50.0s)
+  x  3 tests\revo.e2e.spec.ts:199:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes (5.3m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo.e2e.spec.ts:199:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('tab', { name: /Eksplorasi/ })
+        - locator resolved to <button role="tab" tabindex="-1" id="revo-stage-0" data-complete="true" aria-selected="false" class="revo-stage-entry" aria-describedby="revo-stage-done" aria-controls="revo-learning-panel">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      221 |   await expect.poll(async () => (await machineSnapshot(page)).production).not.toBe(guidePaused.production);
+      222 |
+    > 223 |   await page.getByRole("tab", { name: /Eksplorasi/ }).click();
+          |                                                       ^
+      224 |   const stagePaused = await machineSnapshot(page);
+      225 |   await page.waitForTimeout(1500);
+      226 |   expect(await machineSnapshot(page)).toEqual(stagePaused);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:223:55
+
+    Error Context: test-results\revo\qa19-full-b04-r07-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b04-r07-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b04-r07-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests\revo.e2e.spec.ts (7.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\revo.e2e.spec.ts:199:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes 
+  4 did not run
+  2 passed (8.3m)
+  1 error was not a part of any test, see above for details

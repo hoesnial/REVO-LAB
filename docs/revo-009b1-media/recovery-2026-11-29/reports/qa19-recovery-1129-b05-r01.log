@@ -1,0 +1,7 @@
+
+Running 9 tests using 1 worker
+
+(node:8768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling (19.6s)
+  ok 2 tests\revo-ui.e2e.spec.ts:107:1 › reflection distinguishes selection from evaluation, retains contrast and preserves scoring (24.5s)

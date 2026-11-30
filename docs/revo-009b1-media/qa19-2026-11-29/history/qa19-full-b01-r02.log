@@ -1,0 +1,36 @@
+
+Running 6 tests using 1 worker
+
+(node:2856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo-filling.e2e.spec.ts:44:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry (2.2m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-filling.e2e.spec.ts:44:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry 
+
+    Error: Timeout 10000ms exceeded while waiting on the predicate
+
+      58 |   await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
+      59 |   const canvas = page.locator(".revo-scene canvas"); const moving = await canvas.screenshot();
+    > 60 |   await expect.poll(async () => (await canvas.screenshot()).equals(moving)).toBe(false);
+         |                                                                             ^
+      61 |   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+      62 |   const frozen = await canvas.screenshot(); await page.waitForTimeout(800);
+      63 |   expect((await canvas.screenshot()).equals(frozen)).toBe(true);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-filling.e2e.spec.ts:60:77
+
+    Error Context: test-results\revo\qa19-full-b01-r02-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b01-r02-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b01-r02-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-filling.e2e.spec.ts:44:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry 
+  5 did not run
+  1 error was not a part of any test, see above for details

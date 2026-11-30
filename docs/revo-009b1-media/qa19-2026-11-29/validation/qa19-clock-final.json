@@ -1,0 +1,50 @@
+{
+  "label": "final",
+  "buildId": "BsOr8-TJKhQ4JQm0P139V",
+  "samples": [
+    {
+      "wallMs": 2462,
+      "fuel": "35",
+      "fill": "26",
+      "visibility": "visible",
+      "frames": 8
+    },
+    {
+      "wallMs": 3571,
+      "fuel": "35",
+      "fill": "63",
+      "visibility": "visible",
+      "frames": 14
+    },
+    {
+      "wallMs": 4675,
+      "fuel": "35",
+      "fill": "93",
+      "visibility": "visible",
+      "frames": 19
+    },
+    {
+      "wallMs": 5733,
+      "fuel": "50",
+      "visibility": "visible",
+      "frames": 23
+    }
+  ],
+  "frameStats": {
+    "count": 23,
+    "meanMs": 233.19999999999186,
+    "maxMs": 797.0999999998139,
+    "over250ms": 8
+  },
+  "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "intrinsic": [
+      806,
+      675
+    ],
+    "css": [
+      1008,
+      844
+    ]
+  }
+}

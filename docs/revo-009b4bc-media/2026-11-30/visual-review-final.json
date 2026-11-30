@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-11-30T05:59:16.475Z",
+  "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "buildId": "sGoVKfbVj3N_l7oq63zvI",
+  "screenshots": [
+    {
+      "name": "1280x720-completed.png",
+      "sha256": "65672ea1bb0d21d8fd6bb1904be9ee41b69e988384d32161a49fa799a3e1dfc9",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1280x720-reflection.png",
+      "sha256": "6b33578d3a89b0c642f2c01fd13fb23dd48fb485e24b7054322b403847d94166",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1366x768-completed.png",
+      "sha256": "d92b718feb476f45bfad6ccc4da6919bb073b11171ab9444bed3d261d284d593",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1366x768-reflection.png",
+      "sha256": "c80dfea5dc7c847f700b52c63775373439e84577e31c5c261dd020d1354a8d09",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1440x900-completed.png",
+      "sha256": "c2b3d2408fdfca0f217a660685d1fc64c04f716a3ad854ef9413fddd5079d075",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1440x900-reflection.png",
+      "sha256": "fdf7904251662e3305fd8ab559f42c5f0406e4f070047131c57073435777bfe9",
+      "visuallyInspectedByAssistant": true
+    },
+    {
+      "name": "1920x1080-completed.png",
+      "sha256": "58baa32b8087c7855646eccbee3bb7833b66afa9fd0e258358ed1d6564498779",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "1920x1080-reflection.png",
+      "sha256": "c9d5a8862682ec31d00f6b18a00b8ae21b118592a941eeaef961816faf1cccba",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "320x568-completed.png",
+      "sha256": "41310f08f44e68da3ebe4d7b61e14975db0ad118be8ad8dd0502a2f2134b9ba7",
+      "visuallyInspectedByAssistant": true
+    },
+    {
+      "name": "320x568-reflection.png",
+      "sha256": "0309c08d7ecf581b00fd0d4c27bbaa01e97be8e26965fd378306fceccab50784",
+      "visuallyInspectedByAssistant": true
+    },
+    {
+      "name": "390x844-completed.png",
+      "sha256": "0da18af094a0adaa9b1408d803f5ce96eb0a3ad355ed23f9b06a22df3b64378b",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "390x844-reflection.png",
+      "sha256": "85bdb9d5892626ab473d4fd75e026cd3f59123140e24e4f2525e250249245c7a",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "768x1024-completed.png",
+      "sha256": "feeef0be4b688b3f4f26b0b9ff68c20592f66063966a84595f649387327f0c0f",
+      "visuallyInspectedByAssistant": true
+    },
+    {
+      "name": "768x1024-reflection.png",
+      "sha256": "c21132c95d6f08dfe1f68c473e6b24af3bb63337ddf6f25323607dd853c4f046",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "844x390-completed.png",
+      "sha256": "63d8b810a3c9a7b84066e548d11476717bac48b743b7ef1240eac83461624f3f",
+      "visuallyInspectedByAssistant": false
+    },
+    {
+      "name": "844x390-reflection.png",
+      "sha256": "590f4613a3db2a5336605a1f978670703e9912356daca92c734564aebcd17394",
+      "visuallyInspectedByAssistant": false
+    }
+  ],
+  "reviewer": "Assistant using view_image; not a teacher approval or human participant study",
+  "finding": "The four inspected screenshots show readable Indonesian feedback, draft label, score/metrics and reachable footer controls.320px panels intentionally scroll internally; this is not a claim that all content fits simultaneously. Eight viewport reachability/overflow assertions were executed separately.",
+  "limits": "Only four screenshots inspected visually. Not a complete screen-reader/WCAG/device audit. No classroom results."
+}

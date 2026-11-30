@@ -1,0 +1,52 @@
+
+Running 9 tests using 1 worker
+
+(node:16360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling (30.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Tambah bahan bakar', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Tambah bahan bakar', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Tambah bahan bakar', exact: true })
+        23 × locator resolved to <button class="revo-action-fuel">…</button>
+           - unexpected value "enabled"
+
+
+      78 |   await water.focus(); await page.keyboard.press("Enter");
+      79 |   await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toBeVisible();
+    > 80 |   await expect(fuel).toBeDisabled(); await readable(fuel);
+         |                      ^
+      81 |   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
+      82 |   await expect(water).toBeEnabled();
+      83 |   await expect(page.locator(".revo-control-feedback")).toContainText("Air ditambahkan");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-ui.e2e.spec.ts:80:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b05-r01-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b05-r01-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b05-r01-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b05-r01-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling 
+  8 did not run
+  1 error was not a part of any test, see above for details

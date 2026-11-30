@@ -1,0 +1,67 @@
+Listing tests:
+  revo-briefing.e2e.spec.ts:26:3 › industry-1 briefing fits four viewports and keeps every original objective readable
+  revo-briefing.e2e.spec.ts:62:3 › industry-1 live preview rotates, zooms and resets without writing progress
+  revo-briefing.e2e.spec.ts:26:3 › industry-2 briefing fits four viewports and keeps every original objective readable
+  revo-briefing.e2e.spec.ts:62:3 › industry-2 live preview rotates, zooms and resets without writing progress
+  revo-briefing.e2e.spec.ts:105:1 › briefing fallback preserves the static scene and CTA when WebGL is blocked
+  revo-briefing.e2e.spec.ts:125:3 › compact touch preview › touch controls remain reachable and context loss restores the image
+  revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages
+  revo-design.e2e.spec.ts:75:1 › camera focus is keyboard accessible, reversible, and never changes learning evidence
+  revo-design.e2e.spec.ts:97:3 › compact component inspectors › touch and keyboard can read, navigate and close the inspector without covering the scene
+  revo-design.e2e.spec.ts:150:3 › compact component inspectors › electrical inspector returns focus to the part list and keeps the inspection saved
+  revo-exploration.e2e.spec.ts:34:3 › era 1: floating card, responsive sheet, progress, resize and keyboard
+  revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition
+  revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1440×900
+  revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1280×720
+  revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 390×844
+  revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 320×568
+  revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard
+  revo-exploration.e2e.spec.ts:103:3 › era 2: real orbit, zoom and reset preserve image composition
+  revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1440×900
+  revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1280×720
+  revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 390×844
+  revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 320×568
+  revo-exploration.e2e.spec.ts:180:2 › touch and WebGL fallback › both eras retain touch sheet controls and keyboard content without WebGL
+  revo-exploration.e2e.spec.ts:201:2 › real touch picking › uap: hotspot tap opens information; hovering alone does not inspect
+  revo-exploration.e2e.spec.ts:211:2 › real touch picking › listrik: geometry can be selected directly on the touch canvas
+  revo-exploration.e2e.spec.ts:233:2 › compact touch picking › listrik: narrow-screen camera framing keeps the supply directly tappable
+  revo-filling.e2e.spec.ts:37:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry
+  revo-filling.e2e.spec.ts:61:1 › coal pile mesh, shovel, firebox and water pump share exactly-once resource actions
+  revo-filling.e2e.spec.ts:94:1 › rapid input, capacity limits and keyboard controls remain consistent
+  revo-filling.e2e.spec.ts:112:1 › pause and help suspend filling; navigation cancels it without granting resources
+  revo-filling.e2e.spec.ts:142:1 › mobile taps and accessible controls fit compact viewports during filling
+  revo-filling.e2e.spec.ts:166:1 › accessible filling remains playable on mobile when WebGL is unavailable
+  revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes
+  revo-journey.e2e.spec.ts:71:1 › unfinished eras explain their disabled state and have no playable route
+  revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list
+  revo-journey.e2e.spec.ts:118:1 › era selection and briefing fit target viewports with accessible internal scrolling
+  revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-1 → Back returns to canonical menu
+  revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-2 → Back returns to canonical menu
+  revo-menu-routing.e2e.spec.ts:23:1 › legacy era route redirects to Main Menu and stays out of browser history
+  revo-menu-routing.e2e.spec.ts:31:1 › mobile Main Menu can enter a briefing and return to Main Menu
+  revo-menu.e2e.spec.ts:48:1 › main menu fills desktop, tablet, mobile and short viewports without scrolling
+  revo-menu.e2e.spec.ts:63:1 › help supports keyboard opening, focus containment, Escape and focus restoration
+  revo-menu.e2e.spec.ts:87:1 › journey navigation pauses the machine and preserves exploration, resources, production and sound preference
+  revo-menu.e2e.spec.ts:152:1 › era cards show static scene previews and only available eras can be opened
+  revo-menu.e2e.spec.ts:200:1 › menu progress, display setting and about use working accessible dialogs
+  revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference
+  revo-polish.e2e.spec.ts:105:1 › engine sound follows simulation pause and stops on menu navigation
+  revo-polish.e2e.spec.ts:131:1 › captures REVO-007 screens and a short interactive demo recording
+  revo-polish.e2e.spec.ts:217:1 › screen transitions move keyboard focus and reduced motion removes entrance animations
+  revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling
+  revo-ui.e2e.spec.ts:89:1 › reflection distinguishes selection from evaluation, retains contrast and preserves scoring
+  revo-ui.e2e.spec.ts:119:1 › assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1920x1080
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1440x900
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1366x768
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1280x720
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 390x844
+  revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 320x568
+  revo.e2e.spec.ts:76:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine
+  revo.e2e.spec.ts:137:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly
+  revo.e2e.spec.ts:174:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes
+  revo.e2e.spec.ts:207:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz
+  revo.e2e.spec.ts:329:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback
+  revo.e2e.spec.ts:385:1 › mobile: the 390px layout, component inspection, and machine controls remain usable
+  revo.e2e.spec.ts:413:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes
+Total: 65 tests in 10 files

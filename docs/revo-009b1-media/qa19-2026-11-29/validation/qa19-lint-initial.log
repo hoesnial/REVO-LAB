@@ -1,0 +1,12 @@
+
+D:\.codex\2026-11-25\g\REVO-LAB\docs\revo-009b1-media\qa65-2026-11-25\runner\remaining-65-reporter.cjs
+  1:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+D:\.codex\2026-11-25\g\REVO-LAB\docs\revo-009b1-media\qa65-2026-11-25\runner\run-remaining-65.cjs
+  1:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:19  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+✖ 5 problems (5 errors, 0 warnings)
+

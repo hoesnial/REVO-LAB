@@ -1,0 +1,3 @@
+{"event":"begin","tests":1,"time":"2026-11-29T23:28:12.797Z","inventory":[{"file":"revo.e2e.spec.ts","title":"desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz"}]}
+{"event":"test","id":"2608d6b79b5562fe62dd-9789201a29db494e16ee","file":"revo.e2e.spec.ts","line":232,"title":"desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz","status":"passed","duration":145636,"errors":[],"errorDetails":[],"attachments":[]}
+{"event":"end","status":"passed","time":"2026-11-29T23:30:55.023Z"}

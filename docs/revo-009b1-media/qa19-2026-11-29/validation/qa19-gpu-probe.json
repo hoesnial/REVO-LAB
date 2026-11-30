@@ -1,0 +1,19 @@
+{
+  "browser": {
+    "name": "Playwright Chromium Headless Shell",
+    "version": "153.0.8010.12",
+    "revision": "1243",
+    "relativeExecutable": "playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-win64/chrome-headless-shell.exe",
+    "source": "REVO-LAB/node_modules/playwright-core/browsers.json",
+    "executablePath": "D:\\.codex\\2026-11-25\\g\\work\\playwright-browsers\\chromium_headless_shell-1243\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+  },
+  "args": [
+    "--use-gl=angle",
+    "--use-angle=d3d11"
+  ],
+  "graphics": {
+    "available": true,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A78) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+}

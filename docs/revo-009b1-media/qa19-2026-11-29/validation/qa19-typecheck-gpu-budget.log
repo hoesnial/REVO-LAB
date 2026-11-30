@@ -1,0 +1,1 @@
+src/components/revo/FactoryScene.tsx(325,5): error TS2322: Type 'number' is not assignable to type 'Timeout'.

@@ -1,0 +1,7 @@
+{
+  "name": "Playwright Chromium Headless Shell",
+  "version": "153.0.8010.12",
+  "revision": "1243",
+  "relativeExecutable": "playwright-browsers/chromium_headless_shell-1243/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "source": "REVO-LAB/node_modules/playwright-core/browsers.json"
+}

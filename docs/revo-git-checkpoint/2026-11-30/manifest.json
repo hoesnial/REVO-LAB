@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "backup-verification.json",
+      "bytes": 203,
+      "sha256": "553d8a81728b3c8c0a8e3bd087f274215f5320159928b1f37dcaf1489fa67ca7"
+    },
+    {
+      "path": "checkpoint-r01-audit-production.log",
+      "bytes": 364,
+      "sha256": "53caad3ff2b97a84392a5b87486fd1c8e05c79343fc2baa40635592f2c99ac1d"
+    },
+    {
+      "path": "checkpoint-r01-unit.json",
+      "bytes": 58370,
+      "sha256": "4169cedaef65a9ca3262d4055f7a2ad205c80f2bffe05b64560b02c8daae5846"
+    },
+    {
+      "path": "quality-summary.json",
+      "bytes": 1374,
+      "sha256": "09ecc4ae8214ab4a5688a89236dde2780178f73f918e19b3f78ab802a2b3c1ba"
+    },
+    {
+      "path": "source-fingerprint.json",
+      "bytes": 22242,
+      "sha256": "2793221aa03e5d020a7be5a333e0d6cf4a85f836c18e0a1c51c849a7228ea219"
+    }
+  ]
+}

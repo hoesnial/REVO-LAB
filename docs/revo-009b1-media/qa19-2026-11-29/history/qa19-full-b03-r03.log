@@ -1,0 +1,38 @@
+
+Running 4 tests using 1 worker
+
+(node:20220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (17.7s)
+  ok 2 tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation (23.2s)
+  x  3 tests\revo-polish.e2e.spec.ts:136:1 › captures REVO-007 screens and a short interactive demo recording (2.2m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-polish.e2e.spec.ts:136:1 › captures REVO-007 screens and a short interactive demo recording 
+
+    Test timeout of 120000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b03-r03-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b03-r03-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b03-r03-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b03-r03-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b03-r03-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-polish.e2e.spec.ts:136:1 › captures REVO-007 screens and a short interactive demo recording 
+  1 did not run
+  2 passed (3.4m)
+  1 error was not a part of any test, see above for details

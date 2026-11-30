@@ -7,3 +7,11 @@ test-results/
 playwright-report/
 coverage/
 .DS_Store
+
+# Trace dan video audit disimpan lokal
+docs/revo-009b1-media/**/*.zip
+docs/revo-009b1-media/**/*.webm
+docs/revo-009b1-media/**/*.mp4
+docs/revo-009b4bc-media/**/*.zip
+docs/revo-009b4bc-media/**/*.webm
+docs/revo-009b4bc-media/**/*.mp4

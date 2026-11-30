@@ -1,0 +1,14 @@
+
+Running 7 tests using 1 worker
+
+(node:4724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-cross-era.e2e.spec.ts:55:1 › menu resumes each validated era and resets only the explicitly confirmed era (16.8s)
+  ok 2 tests\revo-cross-era.e2e.spec.ts:100:1 › both HUDs expose keyboard objectives, truthful stage status, and safe return navigation (9.3s)
+  ok 3 tests\revo-cross-era.e2e.spec.ts:142:1 › visual comparison of the shared menu at six desktop and mobile viewports (14.6s)
+  ok 4 tests\revo-cross-era.e2e.spec.ts:154:3 › visual comparison of steam briefing, exploration and objectives at six viewports (39.5s)
+  ok 5 tests\revo-cross-era.e2e.spec.ts:154:3 › visual comparison of electric briefing, exploration and objectives at six viewports (34.9s)
+  ok 6 tests\revo-cross-era.e2e.spec.ts:178:1 › visual comparison of steam assembly and concept feedback at six viewports (17.9s)
+  ok 7 tests\revo-cross-era.e2e.spec.ts:190:1 › visual comparison of electric assembly and concept feedback at six viewports (21.9s)
+
+  7 passed (2.7m)

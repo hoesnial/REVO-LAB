@@ -1,0 +1,1522 @@
+{
+  "scope": "65 previously unexecuted cases; no app or assertion changes",
+  "baseCommit": "b73bb09ce85735275d24bd1b50ed3f3d8ab596d7",
+  "currentRun": {
+    "total": 65,
+    "passed": 46,
+    "failed": 19,
+    "skipped": 0,
+    "stats": {
+      "startTime": "2026-11-25T14:30:24.703Z",
+      "duration": 4046048.0480000004,
+      "expected": 46,
+      "skipped": 0,
+      "unexpected": 19,
+      "flaky": 0
+    },
+    "retries": 0,
+    "byFile": [
+      {
+        "file": "revo-exploration.e2e.spec.ts",
+        "total": 16,
+        "passed": 15,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "file": "revo-briefing.e2e.spec.ts",
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "revo-menu-routing.e2e.spec.ts",
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "revo.e2e.spec.ts",
+        "total": 7,
+        "passed": 2,
+        "failed": 5,
+        "skipped": 0
+      },
+      {
+        "file": "revo-menu.e2e.spec.ts",
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "file": "revo-journey.e2e.spec.ts",
+        "total": 4,
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0
+      },
+      {
+        "file": "revo-filling.e2e.spec.ts",
+        "total": 6,
+        "passed": 3,
+        "failed": 3,
+        "skipped": 0
+      },
+      {
+        "file": "revo-polish.e2e.spec.ts",
+        "total": 4,
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0
+      },
+      {
+        "file": "revo-ui.e2e.spec.ts",
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "skipped": 0
+      },
+      {
+        "file": "revo-design.e2e.spec.ts",
+        "total": 4,
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    ],
+    "failureCategories": {
+      "Batas waktu kasus/screenshot": 5,
+      "Keadaan visual/simulasi perlu investigasi": 7,
+      "Kontrak tes rute/UI lama": 7
+    }
+  },
+  "aggregateAcrossRuns": {
+    "total": 128,
+    "passed": 109,
+    "failed": 19,
+    "skipped": 0,
+    "priorPassed": 63,
+    "singleRun": false
+  },
+  "verdict": "REVISE: full-suite gate is not green",
+  "integrity": {
+    "checkedAgainst": "REVO-009B1-manifest.json (previous checkpoint)",
+    "checkpoint": [
+      {
+        "path": "package-lock.json",
+        "expected": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd",
+        "actual": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd"
+      },
+      {
+        "path": "package.json",
+        "expected": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477",
+        "actual": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477"
+      },
+      {
+        "path": "playwright.revo.config.ts",
+        "expected": "18bf46c919d6b1cba74c9c477c31ff18f721c9991cf832fd0b80ee6dd2f860f7",
+        "actual": "18bf46c919d6b1cba74c9c477c31ff18f721c9991cf832fd0b80ee6dd2f860f7"
+      },
+      {
+        "path": "src/app/revo-lab/industry-2/electric.css",
+        "expected": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631",
+        "actual": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631"
+      },
+      {
+        "path": "src/app/revo-lab/industry-2/gameplay.css",
+        "expected": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96",
+        "actual": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96"
+      },
+      {
+        "path": "src/components/revo/industry-2/ElectricExplore.tsx",
+        "expected": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e",
+        "actual": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e"
+      },
+      {
+        "path": "src/components/revo/industry-2/ElectricProgressProvider.tsx",
+        "expected": "6d4363fd13043e52c6a416cd19698874d03e0f0ec66efce3a633570312a90d82",
+        "actual": "6d4363fd13043e52c6a416cd19698874d03e0f0ec66efce3a633570312a90d82"
+      },
+      {
+        "path": "src/lib/revo/industry-2/progress.ts",
+        "expected": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704",
+        "actual": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704"
+      },
+      {
+        "path": "tests/revo-cross-era.e2e.spec.ts",
+        "expected": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38",
+        "actual": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38"
+      },
+      {
+        "path": "tests/revo-industry-2.e2e.spec.ts",
+        "expected": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42",
+        "actual": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42"
+      },
+      {
+        "path": "tests/revo-industry-2.test.ts",
+        "expected": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91",
+        "actual": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91"
+      },
+      {
+        "path": "tests/revo-learning.e2e.spec.ts",
+        "expected": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039",
+        "actual": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039"
+      },
+      {
+        "path": "tests/revo-progress.e2e.spec.ts",
+        "expected": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b",
+        "actual": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b"
+      }
+    ],
+    "selectedTestsEqualHead": true,
+    "selectedTests": [
+      {
+        "path": "tests/revo-exploration.e2e.spec.ts",
+        "sha256": "0591356b6c8a1e89785c4465e04293d55060cc3ef69eb22f937eeb68bddea97c"
+      },
+      {
+        "path": "tests/revo-briefing.e2e.spec.ts",
+        "sha256": "83fa79b4d69b1791f12d4687064c56d3f47d96ef807f93e2cb6ea913c801781c"
+      },
+      {
+        "path": "tests/revo-menu-routing.e2e.spec.ts",
+        "sha256": "02832b260a0e51be84c6d9e2582cfad068901aa29e210e31cdd1d53eab4eb186"
+      },
+      {
+        "path": "tests/revo.e2e.spec.ts",
+        "sha256": "0167555fa91e3a01de2a24ae9418f85801d8dcea26aa7ff9e1e8588c781aaf89"
+      },
+      {
+        "path": "tests/revo-menu.e2e.spec.ts",
+        "sha256": "8e6bd568e57a0336b904dc7c85b83e9a56cbe9b36e7df0e27a722290e9cecc75"
+      },
+      {
+        "path": "tests/revo-journey.e2e.spec.ts",
+        "sha256": "e7f5fe29ac5624cc4e135f673e89608f93f874977b5f4d629e8d7af4fb320b62"
+      },
+      {
+        "path": "tests/revo-filling.e2e.spec.ts",
+        "sha256": "50cb86ba375ce42b785124d3c9a8f2c251e55bac38dd9c7c77f9e4afbf47c679"
+      },
+      {
+        "path": "tests/revo-polish.e2e.spec.ts",
+        "sha256": "aae9233183f28173c756ce8c924279281ec65f74462e9dff62ae26c3ecb1a4b7"
+      },
+      {
+        "path": "tests/revo-ui.e2e.spec.ts",
+        "sha256": "c9b245c00bd0245b13968ad49906d8519f83d766d3b9ad1c2ac5b9bb1f474ce1"
+      },
+      {
+        "path": "tests/revo-design.e2e.spec.ts",
+        "sha256": "a5103e0b82bd6ac3cb8a0f262fbfb9738d6c0d4eb0d38231b052542c7b883425"
+      }
+    ],
+    "buildId": "fviNfJHZcnUkYuoi4tFmQ",
+    "committed": false,
+    "pushed": false
+  },
+  "cases": [
+    {
+      "number": 1,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 26,
+      "title": "industry-1 briefing fits four viewports and keeps every original objective readable",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 18834,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 2,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 62,
+      "title": "industry-1 live preview rotates, zooms and resets without writing progress",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 45746,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 3,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 26,
+      "title": "industry-2 briefing fits four viewports and keeps every original objective readable",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 28746,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 4,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 62,
+      "title": "industry-2 live preview rotates, zooms and resets without writing progress",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 37915,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 5,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 105,
+      "title": "briefing fallback preserves the static scene and CTA when WebGL is blocked",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 14700,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 6,
+      "file": "revo-briefing.e2e.spec.ts",
+      "line": 125,
+      "title": "touch controls remain reachable and context loss restores the image",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 7115,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 7,
+      "file": "revo-design.e2e.spec.ts",
+      "line": 58,
+      "title": "canonical visual reference captures information and the three laboratory stages",
+      "status": "timedOut",
+      "outcome": "unexpected",
+      "duration": 280401,
+      "errors": [
+        "Test timeout of 240000ms exceeded.",
+        "Error: page.evaluate: Test timeout of 240000ms exceeded.\n\n  22 |   for (const [width,height] of sizes) {\n  23 |     await page.setViewportSize({width,height});\n> 24 |     await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));\n     |                ^\n  25 |     expect(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.documentElement.scrollHeight<=innerHeight,scrollY===0])).toEqual([true,true,true]);\n  26 |     if (name === \"explore-2\") {\n  27 |       const overlap = await page.locator(\".electric-paths button\").evaluateAll(buttons => {\n    at shots (D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-design.e2e.spec.ts:24:16)\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-design.e2e.spec.ts:73:171"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-design.e2e.spec.ts",
+          "column": 16,
+          "line": 24
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/07/error-context.md",
+          "name": "error-context",
+          "bytes": 15626
+        },
+        {
+          "path": "failures/07/trace.zip",
+          "name": "trace",
+          "bytes": 14405329
+        }
+      ],
+      "triage": {
+        "category": "Batas waktu kasus/screenshot",
+        "finding": "Kasus monolitik mencapai batas 240 detik saat page.evaluate. Sumber tes mencoba 48 kombinasi screenshot layar/tahap/viewport dalam satu kasus. Tidak ada assertion layout yang dilaporkan gagal sebelum batas waktu ini. Rendering perangkat lunak mungkin berpengaruh, tetapi penyebab belum diisolasi dan kasus tetap FAIL.",
+        "next": "Profil durasi per langkah dan pertahankan semua pemeriksaan bila memecah kasus menjadi unit yang lebih kecil. Jangan menyatakan 48 kombinasi lolos dari screenshot parsial."
+      }
+    },
+    {
+      "number": 8,
+      "file": "revo-design.e2e.spec.ts",
+      "line": 75,
+      "title": "camera focus is keyboard accessible, reversible, and never changes learning evidence",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 33633,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 9,
+      "file": "revo-design.e2e.spec.ts",
+      "line": 97,
+      "title": "touch and keyboard can read, navigate and close the inspector without covering the scene",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 130401,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 10,
+      "file": "revo-design.e2e.spec.ts",
+      "line": 150,
+      "title": "electrical inspector returns focus to the part list and keeps the inspection saved",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 12122,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 11,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 34,
+      "title": "era 1: floating card, responsive sheet, progress, resize and keyboard",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 95107,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 12,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 103,
+      "title": "era 1: real orbit, zoom and reset preserve image composition",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 25788,
+      "errors": [
+        "Error: Timeout 10000ms exceeded while waiting on the predicate\n\n  104 |     await enter(page, era); await expect(canvas(page)).toBeVisible();\n  105 |     const image = async () => sharp(await canvas(page).screenshot()).resize(160,100).removeAlpha().raw().toBuffer();\n> 106 |     await expect.poll(async () => { const stats = await sharp(await canvas(page).screenshot()).stats(); return Math.max(...stats.channels.map(channel => channel.stdev)); }).toBeGreaterThan(15);\n      |                                                                                                                                                                              ^\n  107 |     await page.getByRole(\"button\", { name: era === 1 ? \"Reset kamera\" : \"Atur ulang kamera\", exact: true }).click();\n  108 |     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));\n  109 |     const original = await image();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-exploration.e2e.spec.ts:106:174"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-exploration.e2e.spec.ts",
+          "column": 174,
+          "line": 106
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/12/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 299312
+        },
+        {
+          "path": "failures/12/error-context.md",
+          "name": "error-context",
+          "bytes": 17950
+        },
+        {
+          "path": "failures/12/trace.zip",
+          "name": "trace",
+          "bytes": 1244333
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Kasus Industry 1.0 berhenti pada pra-kondisi gambar awal di sumber baris 106: polling screenshot kanvas untuk standar deviasi channel di atas 15 mengalami timeout predicate 10 detik. Langkah orbit, zoom dan reset setelahnya belum dijalankan. Ini bukan kegagalan assertion gerakan kamera. Kasus kamera Industry 2.0 pada berkas yang sama lulus.",
+        "next": "Periksa kesiapan render dan pengambilan screenshot pertama pada trace Industry 1.0 sebelum menilai aksi kamera."
+      }
+    },
+    {
+      "number": 13,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 1: completion dock and Assembly navigation fit 1440×900",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 27003,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 14,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 1: completion dock and Assembly navigation fit 1280×720",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 26905,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 15,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 1: completion dock and Assembly navigation fit 390×844",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 22937,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 16,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 1: completion dock and Assembly navigation fit 320×568",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 21253,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 17,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 34,
+      "title": "era 2: floating card, responsive sheet, progress, resize and keyboard",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 28767,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 18,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 103,
+      "title": "era 2: real orbit, zoom and reset preserve image composition",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 19923,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 19,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 2: completion dock and Assembly navigation fit 1440×900",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 13842,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 20,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 2: completion dock and Assembly navigation fit 1280×720",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 11598,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 21,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 2: completion dock and Assembly navigation fit 390×844",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 8835,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 22,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 125,
+      "title": "era 2: completion dock and Assembly navigation fit 320×568",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 7142,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 23,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 180,
+      "title": "both eras retain touch sheet controls and keyboard content without WebGL",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 4532,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 24,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 201,
+      "title": "uap: hotspot tap opens information; hovering alone does not inspect",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 12432,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 25,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 211,
+      "title": "listrik: geometry can be selected directly on the touch canvas",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 4684,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 26,
+      "file": "revo-exploration.e2e.spec.ts",
+      "line": 233,
+      "title": "listrik: narrow-screen camera framing keeps the supply directly tappable",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 3644,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 27,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 37,
+      "title": "mechanism and raised gauge render from multiple angles; pause freezes actual geometry",
+      "status": "timedOut",
+      "outcome": "unexpected",
+      "duration": 198786,
+      "errors": [
+        "Test timeout of 180000ms exceeded."
+      ],
+      "errorLocations": [],
+      "evidence": [
+        {
+          "path": "failures/27/error-context.md",
+          "name": "error-context",
+          "bytes": 7947
+        },
+        {
+          "path": "failures/27/trace.zip",
+          "name": "trace",
+          "bytes": 16389265
+        }
+      ],
+      "triage": {
+        "category": "Batas waktu kasus/screenshot",
+        "finding": "Kasus mekanisme, sudut pandang dan geometri jeda mencapai timeout kasus 180 detik. Hasil ini belum membuktikan bagian mekanisme atau geometri tertentu salah; urutan aksi terakhir ada pada trace.",
+        "next": "Ukur waktu screenshot dan pergantian sudut, lalu uji titik terakhir secara terisolasi."
+      }
+    },
+    {
+      "number": 28,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 61,
+      "title": "coal pile mesh, shovel, firebox and water pump share exactly-once resource actions",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 105812,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 29,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 94,
+      "title": "rapid input, capacity limits and keyboard controls remain consistent",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 80609,
+      "errors": [
+        "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true }) with timeout 10000ms\n  - waiting for getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true })\n    19 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  100 |   const box = await add.boundingBox(); if (!box) throw new Error(\"Missing fuel control\");\n  101 |   for (let i = 0; i < 8; i++) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);\n> 102 |   await expect(progress(page, \"coal\")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute(\"aria-valuenow\", \"50\");\n      |                                        ^\n  103 |   for (let i = 0; i < 4; i++) await fill(page, \"coal\");\n  104 |   await expect(fuel(page)).toHaveAttribute(\"aria-valuenow\", \"100\");\n  105 |   await add.click(); await expect(progress(page, \"coal\")).toHaveCount(0); await expect(page.locator(\".revo-live-feedback\")).toContainText(\"penuh\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-filling.e2e.spec.ts:102:40"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-filling.e2e.spec.ts",
+          "column": 40,
+          "line": 102
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/29/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 361224
+        },
+        {
+          "path": "failures/29/error-context.md",
+          "name": "error-context",
+          "bytes": 24404
+        },
+        {
+          "path": "failures/29/trace.zip",
+          "name": "trace",
+          "bytes": 7353878
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Setelah input keyboard dan klik berulang saat tombol nonaktif, progressbar 'Pengisian bahan bakar' masih berjumlah 1 ketika diharapkan 0 setelah 10 detik. Kasus berhenti sebelum pemeriksaan kapasitas penuh; hasil ini tidak membuktikan batas kapasitas salah.",
+        "next": "Investigasi penyelesaian pengisian dan waktu tick pada rendering lambat; pertahankan pemeriksaan exactly-once dan kapasitas."
+      }
+    },
+    {
+      "number": 30,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 112,
+      "title": "pause and help suspend filling; navigation cancels it without granting resources",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 117730,
+      "errors": [
+        "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('progressbar', { name: 'Pengisian air', exact: true })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('progressbar', { name: 'Pengisian air', exact: true }) with timeout 10000ms\n  - waiting for getByRole('progressbar', { name: 'Pengisian air', exact: true })\n    17 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  127 |   await expect(progress(page, \"water\")).toHaveAttribute(\"aria-valuenow\", waterFrozen!);\n  128 |   await page.getByRole(\"dialog\", { name: \"Panduan belajar\", exact: true }).getByRole(\"button\", { name: \"Tutup dialog\", exact: true }).click();\n> 129 |   await expect(progress(page, \"water\")).toHaveCount(0); await expect(water(page)).toHaveAttribute(\"aria-valuenow\", \"80\");\n      |                                         ^\n  130 |   await page.getByRole(\"button\", { name: \"Tambah bahan bakar\", exact: true }).click();\n  131 |   await page.getByRole(\"tab\", { name: /Eksplorasi/ }).click();\n  132 |   await page.getByRole(\"tab\", { name: /Eksperimen/ }).click();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-filling.e2e.spec.ts:129:41"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-filling.e2e.spec.ts",
+          "column": 41,
+          "line": 129
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/30/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 362202
+        },
+        {
+          "path": "failures/30/error-context.md",
+          "name": "error-context",
+          "bytes": 22604
+        },
+        {
+          "path": "failures/30/trace.zip",
+          "name": "trace",
+          "bytes": 10536605
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Setelah dialog Panduan belajar ditutup, progressbar 'Pengisian air' masih berjumlah 1 ketika diharapkan 0 setelah 10 detik (langkah sumber baris 129). Bagian pembatalan melalui perpindahan tahap dan kembali ke menu belum tercapai. Pengisian bahan bakar sesudah resume sudah melewati pemeriksaan sebelumnya dalam kasus ini.",
+        "next": "Isolasi kelanjutan pengisian setelah menutup dialog. Pisahkan validasi pembatalan navigasi saat investigasi agar tidak tertutup kegagalan awal."
+      }
+    },
+    {
+      "number": 31,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 142,
+      "title": "mobile taps and accessible controls fit compact viewports during filling",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 57854,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 32,
+      "file": "revo-filling.e2e.spec.ts",
+      "line": 166,
+      "title": "accessible filling remains playable on mobile when WebGL is unavailable",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 15987,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 33,
+      "file": "revo-journey.e2e.spec.ts",
+      "line": 35,
+      "title": "main menu → era selection → briefing → existing factory, with both back routes",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 16223,
+      "errors": [
+        "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/revo-lab\\/eras$/\nReceived string:  \"http://127.0.0.1:3001/revo-lab\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms\n    23 × locator resolved to <html lang=\"id\">…</html>\n       - unexpected value \"http://127.0.0.1:3001/revo-lab\"\n\n\n  36 |   await page.goto(\"/revo-lab\");\n  37 |   await openEraSelection(page);\n> 38 |   await expect(page).toHaveURL(/\\/revo-lab\\/eras$/);\n     |                      ^\n  39 |   await expect(page.getByRole(\"heading\", { name: \"JELAJAHI EMPAT REVOLUSI INDUSTRI\" })).toBeVisible();\n  40 |   await expect(page.locator(\".revo-experience\")).toHaveAttribute(\"data-revo-screen\", \"era-select\");\n  41 |   await expect(page.getByRole(\"article\")).toHaveCount(4);\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts:38:22"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts",
+          "column": 22,
+          "line": 38
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/33/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 361141
+        },
+        {
+          "path": "failures/33/error-context.md",
+          "name": "error-context",
+          "bytes": 11812
+        },
+        {
+          "path": "failures/33/trace.zip",
+          "name": "trace",
+          "bytes": 784371
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Tes mengharapkan URL /revo-lab/eras tetapi aplikasi berada di /revo-lab. Sumber src/app/revo-lab/eras/page.tsx:5 memang mengalihkan rute lama ke menu. Empat tes revo-menu-routing yang memeriksa alur menu dan redirect saat ini lulus. Ini adalah ketidakcocokan kontrak tes lama yang terkonfirmasi oleh sumber, bukan bukti bahwa menu kanonis gagal dibuka.",
+        "next": "Perbarui jalur perjalanan dan back navigation berdasarkan menu kanonis sambil mempertahankan cakupan kedua era."
+      }
+    },
+    {
+      "number": 34,
+      "file": "revo-journey.e2e.spec.ts",
+      "line": 71,
+      "title": "unfinished eras explain their disabled state and have no playable route",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 11095,
+      "errors": [
+        "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('link', { name: 'Jelajahi Era', exact: true })\nExpected: 1\nReceived: 0\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('link', { name: 'Jelajahi Era', exact: true }) with timeout 10000ms\n  - waiting for getByRole('link', { name: 'Jelajahi Era', exact: true })\n    22 × locator resolved to 0 elements\n       - unexpected value \"0\"\n\n\n  71 | test(\"unfinished eras explain their disabled state and have no playable route\", async ({ page, request }) => {\n  72 |   await page.goto(\"/revo-lab/eras\");\n> 73 |   await expect(page.getByRole(\"link\", { name: \"Jelajahi Era\", exact: true })).toHaveCount(1);\n     |                                                                               ^\n  74 |   await expect(page.getByRole(\"article\", { name: \"THE AGE OF ELECTRICITY\", exact: true }).getByRole(\"link\", { name: \"Buka Briefing 2.0\" })).toHaveAttribute(\"href\", \"/revo-lab/industry-2/briefing\");\n  75 |   for (const [id, title] of [[\"industry-3\", \"THE AGE OF AUTOMATION\"], [\"industry-4\", \"THE AGE OF INTELLIGENCE\"]]) {\n  76 |     const card = page.getByRole(\"article\", { name: title, exact: true });\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts:73:79"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts",
+          "column": 79,
+          "line": 73
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/34/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 361141
+        },
+        {
+          "path": "failures/34/error-context.md",
+          "name": "error-context",
+          "bytes": 15197
+        },
+        {
+          "path": "failures/34/trace.zip",
+          "name": "trace",
+          "bytes": 599858
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Tautan 'Jelajahi Era' berjumlah 0, sedangkan tes mengharapkan 1. Menu saat ini menempatkan kartu era langsung di /revo-lab dan /eras mengalihkan ke sana. Kasus tidak mencapai seluruh pemeriksaan era terkunci; tes menu lain yang memeriksa gating era lulus.",
+        "next": "Ganti jalur masuk usang dengan kartu era pada menu, lalu jalankan kembali pemeriksaan akses era yang belum tersedia."
+      }
+    },
+    {
+      "number": 35,
+      "file": "revo-journey.e2e.spec.ts",
+      "line": 91,
+      "title": "keyboard navigation activates each available transition and scrolls the era list",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 23412,
+      "errors": [
+        "TimeoutError: locator.focus: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('link', { name: 'Jelajahi Era', exact: true })\n\n\n   98 |   await page.keyboard.press(\"Enter\");\n   99 |   const enterEra = page.getByRole(\"link\", { name: \"Jelajahi Era\", exact: true });\n> 100 |   await enterEra.focus();\n      |                  ^\n  101 |   await page.keyboard.press(\"Enter\");\n  102 |   await expect(page).toHaveURL(/\\/revo-lab\\/industry-1\\/briefing$/);\n  103 |   await page.getByRole(\"link\", { name: \"Kembali ke Pilih Era\", exact: true }).focus();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts:100:18"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts",
+          "column": 18,
+          "line": 100
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/35/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 198507
+        },
+        {
+          "path": "failures/35/error-context.md",
+          "name": "error-context",
+          "bytes": 15491
+        },
+        {
+          "path": "failures/35/trace.zip",
+          "name": "trace",
+          "bytes": 709440
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Fokus keyboard timeout 15 detik pada tautan 'Jelajahi Era' yang tidak ada pada menu saat ini. Bagian transisi dan scrolling sesudahnya tidak dijalankan.",
+        "next": "Pertahankan pengujian keyboard dengan target menu kanonis dan urutan fokus yang berlaku saat ini."
+      }
+    },
+    {
+      "number": 36,
+      "file": "revo-journey.e2e.spec.ts",
+      "line": 118,
+      "title": "era selection and briefing fit target viewports with accessible internal scrolling",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 11067,
+      "errors": [
+        "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.revo-flow-header')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.revo-flow-header') with timeout 10000ms\n  - waiting for locator('.revo-flow-header')\n\n\n  22 |\n  23 | async function assertFitsViewport(page: Page, locator: Locator) {\n> 24 |   await expect(locator).toBeVisible();\n     |                         ^\n  25 |   const box = await locator.boundingBox();\n  26 |   const viewport = page.viewportSize()!;\n  27 |   expect(box).not.toBeNull();\n    at assertFitsViewport (D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts:24:25)\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts:124:11"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-journey.e2e.spec.ts",
+          "column": 25,
+          "line": 24
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/36/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 486273
+        },
+        {
+          "path": "failures/36/error-context.md",
+          "name": "error-context",
+          "bytes": 10794
+        },
+        {
+          "path": "failures/36/trace.zip",
+          "name": "trace",
+          "bytes": 753419
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Selector .revo-flow-header tidak ditemukan setelah membuka /eras yang kini redirect ke menu. Tes masih memakai struktur layar pemilih era lama, sehingga kegagalan ini tidak membuktikan overflow halaman briefing.",
+        "next": "Uji batas viewport menu dan briefing melalui rute saat ini tanpa menghapus pemeriksaan scroll dan akses keyboard."
+      }
+    },
+    {
+      "number": 37,
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "line": 4,
+      "title": "Main Menu → Briefing industry-1 → Back returns to canonical menu",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 9764,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 38,
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "line": 4,
+      "title": "Main Menu → Briefing industry-2 → Back returns to canonical menu",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 10632,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 39,
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "line": 23,
+      "title": "legacy era route redirects to Main Menu and stays out of browser history",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 4534,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 40,
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "line": 31,
+      "title": "mobile Main Menu can enter a briefing and return to Main Menu",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 3252,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 41,
+      "file": "revo-menu.e2e.spec.ts",
+      "line": 48,
+      "title": "main menu fills desktop, tablet, mobile and short viewports without scrolling",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 11551,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 42,
+      "file": "revo-menu.e2e.spec.ts",
+      "line": 63,
+      "title": "help supports keyboard opening, focus containment, Escape and focus restoration",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 10014,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 43,
+      "file": "revo-menu.e2e.spec.ts",
+      "line": 87,
+      "title": "journey navigation pauses the machine and preserves exploration, resources, production and sound preference",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 154451,
+      "errors": [
+        "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 1\nReceived:   1\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n\n  102 |   await page.getByRole(\"button\", { name: \"Aktifkan suara\", exact: true }).click();\n  103 |   await page.getByRole(\"button\", { name: \"Nyalakan mesin\", exact: true }).click();\n> 104 |   await expect.poll(async () => Number(await page.getByTestId(\"production\").textContent()), { timeout: 30_000 }).toBeGreaterThan(1);\n      |                                                                                                                  ^\n  105 |   await page.getByRole(\"link\", { name: \"Kembali ke Menu\", exact: true }).click();\n  106 |   await expect(page).toHaveURL(/\\/revo-lab$/);\n  107 |   await expect(page.getByRole(\"button\", { name: \"Progres Saya\", exact: true })).toBeVisible();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-menu.e2e.spec.ts:104:114"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-menu.e2e.spec.ts",
+          "column": 114,
+          "line": 104
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/43/error-context.md",
+          "name": "error-context",
+          "bytes": 23528
+        },
+        {
+          "path": "failures/43/trace.zip",
+          "name": "trace",
+          "bytes": 10608653
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Polling produksi mengharapkan nilai lebih besar dari 1, tetapi tetap 1 setelah 30 detik. Kasus berhenti sebelum meninggalkan laboratorium ke menu; karena itu hasil ini tidak membuktikan sumber daya hilang ketika navigasi.",
+        "next": "Isolasi kemajuan simulasi dan clock sebelum menilai persistensi saat meninggalkan menu."
+      }
+    },
+    {
+      "number": 44,
+      "file": "revo-menu.e2e.spec.ts",
+      "line": 152,
+      "title": "era cards show static scene previews and only available eras can be opened",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 9925,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 45,
+      "file": "revo-menu.e2e.spec.ts",
+      "line": 200,
+      "title": "menu progress, display setting and about use working accessible dialogs",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 12735,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 46,
+      "file": "revo-polish.e2e.spec.ts",
+      "line": 49,
+      "title": "audio is opt-in, uses one context, preserves Indonesian transcript and saved preference",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 28243,
+      "errors": [
+        "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('button', { name: 'Aktifkan suara', exact: true })\nExpected: \"false\"\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('button', { name: 'Aktifkan suara', exact: true }) with timeout 10000ms\n  - waiting for getByRole('button', { name: 'Aktifkan suara', exact: true })\n\n\n  65 |   await page.goto(\"/revo-lab/industry-1\");\n  66 |   await page.getByRole(\"button\", { name: \"Jelajahi Ketel uap\", exact: true }).click();\n> 67 |   await expect(page.getByRole(\"button\", { name: \"Aktifkan suara\", exact: true })).toHaveAttribute(\"aria-pressed\", \"false\");\n     |                                                                                   ^\n  68 |   expect(await page.evaluate(() => (window as Window & { __revoAudioContexts?: number }).__revoAudioContexts)).toBe(0);\n  69 |\n  70 |   await page.getByRole(\"button\", { name: \"Aktifkan suara\", exact: true }).click();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-polish.e2e.spec.ts:67:83"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-polish.e2e.spec.ts",
+          "column": 83,
+          "line": 67
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/46/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 336814
+        },
+        {
+          "path": "failures/46/error-context.md",
+          "name": "error-context",
+          "bytes": 15401
+        },
+        {
+          "path": "failures/46/trace.zip",
+          "name": "trace",
+          "bytes": 1959331
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Tes membuka tahap Explore lalu mengharapkan tombol 'Aktifkan suara'. Tombol itu tidak tersedia bagi locator role. Sumber exploration.css:12 menyembunyikan .revo-lab-tools di Explore; kontrol audio berada di dalamnya. Ini mengonfirmasi ketidakcocokan tahap/UI tes. Kasus engine sound pada tahap simulasi lulus; pemeriksaan transcript dan preferensi setelah langkah awal belum tercapai.",
+        "next": "Tentukan cakupan audio untuk tahap yang menampilkan kontrol, lalu pertahankan pemeriksaan opt-in, satu AudioContext, transcript dan preferensi."
+      }
+    },
+    {
+      "number": 47,
+      "file": "revo-polish.e2e.spec.ts",
+      "line": 105,
+      "title": "engine sound follows simulation pause and stops on menu navigation",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 32969,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 48,
+      "file": "revo-polish.e2e.spec.ts",
+      "line": 131,
+      "title": "captures REVO-007 screens and a short interactive demo recording",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 109445,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 49,
+      "file": "revo-polish.e2e.spec.ts",
+      "line": 217,
+      "title": "screen transitions move keyboard focus and reduced motion removes entrance animations",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 20155,
+      "errors": [
+        "Error: expect(locator).toBeFocused() failed\n\nLocator: getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' })\nExpected: focused\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeFocused\" getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' }) with timeout 10000ms\n  - waiting for getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' })\n\n\n  222 |   expect(await page.locator(\".revo-menu-era-intro\").evaluate(element => getComputedStyle(element).animationName)).toBe(\"none\");\n  223 |   await openEraSelection(page);\n> 224 |   await expect(page.getByRole(\"heading\", { name: \"JELAJAHI EMPAT REVOLUSI INDUSTRI\" })).toBeFocused();\n      |                                                                                         ^\n  225 |   expect(await page.locator(\".revo-era-intro\").evaluate(element => getComputedStyle(element).animationName)).toBe(\"none\");\n  226 |   await page.getByRole(\"link\", { name: \"Jelajahi Era\", exact: true }).click();\n  227 |   await expect(page.getByRole(\"heading\", { name: \"Era Mesin Uap\", exact: true })).toBeFocused();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-polish.e2e.spec.ts:224:89"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-polish.e2e.spec.ts",
+          "column": 89,
+          "line": 224
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/49/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 361141
+        },
+        {
+          "path": "failures/49/error-context.md",
+          "name": "error-context",
+          "bytes": 10971
+        },
+        {
+          "path": "failures/49/trace.zip",
+          "name": "trace",
+          "bytes": 906377
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Tes mengharapkan heading 'JELAJAHI EMPAT REVOLUSI INDUSTRI' menerima fokus, tetapi heading layar pemilih era lama itu tidak ada. Pengujian berhenti sebelum seluruh transisi reduced-motion; hasil ini bukan bukti bahwa reduced-motion rusak.",
+        "next": "Perbarui target fokus sesuai menu kanonis lalu jalankan seluruh assertion transisi dan reduced-motion."
+      }
+    },
+    {
+      "number": 50,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 66,
+      "title": "resource colors, focus, disabled states and feedback remain readable through real filling",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 52916,
+      "errors": [
+        "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('meter', { name: 'Persediaan air', exact: true })\nExpected: \"80\"\nReceived: \"65\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('meter', { name: 'Persediaan air', exact: true }) with timeout 10000ms\n  - waiting for getByRole('meter', { name: 'Persediaan air', exact: true })\n    17 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"65\" aria-valuemax=\"100\" class=\"revo-meter-track\" aria-label=\"Persediaan air\">…</div>\n       - unexpected value \"65\"\n\n\n  79 |   await expect(page.getByRole(\"progressbar\", { name: \"Pengisian air\", exact: true })).toBeVisible();\n  80 |   await expect(fuel).toBeDisabled(); await readable(fuel);\n> 81 |   await expect(page.getByRole(\"meter\", { name: \"Persediaan air\", exact: true })).toHaveAttribute(\"aria-valuenow\", \"80\");\n     |                                                                                  ^\n  82 |   await expect(water).toBeEnabled();\n  83 |   await expect(page.locator(\".revo-control-feedback\")).toContainText(\"Air ditambahkan\");\n  84 |   await fuel.click(); await expect(page.getByRole(\"meter\", { name: \"Bahan bakar\", exact: true })).toHaveAttribute(\"aria-valuenow\", \"50\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts:81:82"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts",
+          "column": 82,
+          "line": 81
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/50/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 362166
+        },
+        {
+          "path": "failures/50/error-context.md",
+          "name": "error-context",
+          "bytes": 16160
+        },
+        {
+          "path": "failures/50/trace.zip",
+          "name": "trace",
+          "bytes": 4225364
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Meter 'Persediaan air' tetap 65 ketika diharapkan 80 setelah pengisian. Assertion warna/kontras bukan penyebab kegagalan yang dilaporkan. Kasus pengisian melalui mesh/pompa dan versi mobile pada berkas filling lulus, sehingga jangan mengubah nilai air atau aturan sumber daya hanya berdasarkan satu kegagalan ini.",
+        "next": "Periksa kapan pengisian dimulai/selesai dan apakah clock aktif pada setup kasus ini."
+      }
+    },
+    {
+      "number": 51,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 89,
+      "title": "reflection distinguishes selection from evaluation, retains contrast and preserves scoring",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 48565,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 52,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 119,
+      "title": "assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 12822,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 53,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 1920x1080",
+      "status": "timedOut",
+      "outcome": "unexpected",
+      "duration": 194399,
+      "errors": [
+        "Test timeout of 180000ms exceeded.",
+        "Error: page.screenshot: Test timeout of 180000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n\n\n  137 |     const folder = `test-results/revo/revo-008r1-1/${width}`; await mkdir(folder, { recursive: true });\n  138 |     const measurements: unknown[] = [];\n> 139 |     async function shot(name: string) { await fits(page); await page.screenshot({ path: `${folder}/${name}.png` }); }\n      |                                                                      ^\n  140 |     await page.goto('/revo-lab'); await target(page.getByRole('link',{name:'Jelajahi Industri 1.0',exact:true}));\n  141 |     const menuImage = page.locator('[data-era=\"industry-1\"] .revo-menu-era-art img');\n  142 |     await expect(menuImage).toBeVisible();\n    at shot (D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts:139:70)\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts:176:73"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-ui.e2e.spec.ts",
+          "column": 70,
+          "line": 139
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/53/error-context.md",
+          "name": "error-context",
+          "bytes": 15920
+        },
+        {
+          "path": "failures/53/trace.zip",
+          "name": "trace",
+          "bytes": 5782518
+        }
+      ],
+      "triage": {
+        "category": "Batas waktu kasus/screenshot",
+        "finding": "Kasus mencapai timeout 180 detik saat page.screenshot, setelah font dinyatakan siap. Ini adalah batas waktu pengambilan gambar, bukan assertion layout yang gagal. Kasus antarmuka pada 1440×900, 1366×768, 1280×720 dan 390×844 lulus dalam run yang sama.",
+        "next": "Profil screenshot 1920×1080 secara terisolasi; pertahankan pemeriksaan seluruh layar yang belum tercapai."
+      }
+    },
+    {
+      "number": 54,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 1440x900",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 143797,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 55,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 1366x768",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 142066,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 56,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 1280x720",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 122285,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 57,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 390x844",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 107889,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 58,
+      "file": "revo-ui.e2e.spec.ts",
+      "line": 135,
+      "title": "complete interface remains reachable at 320x568",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 142755,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 59,
+      "file": "revo.e2e.spec.ts",
+      "line": 76,
+      "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+      "status": "timedOut",
+      "outcome": "unexpected",
+      "duration": 241770,
+      "errors": [
+        "Test timeout of 180000ms exceeded.",
+        "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('meter', { name: 'Kecepatan', exact: true })\nExpected: \"0\"\nReceived: \"1\"\nTimeout:  15000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('meter', { name: 'Kecepatan', exact: true }) with timeout 15000ms\n  - waiting for getByRole('meter', { name: 'Kecepatan', exact: true })\n    3 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"11\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n      - unexpected value \"11\"\n    2 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"9\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n      - unexpected value \"9\"\n    - locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"8\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n    - unexpected value \"8\"\n    - locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"6\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n    - unexpected value \"6\"\n    2 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"5\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n      - unexpected value \"5\"\n    - locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"4\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n    - unexpected value \"4\"\n    2 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"3\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n      - unexpected value \"3\"\n    3 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"2\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n      - unexpected value \"2\"\n    - locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"1\" aria-valuemax=\"100\" aria-label=\"Kecepatan\" class=\"revo-meter-track\">…</div>\n    - unexpected value \"1\"\n\n\n  125 |   // Coasting follows the simulation clock, which caps long frames. Under a\n  126 |   // loaded software renderer, wall time alone does not prove the engine rests.\n> 127 |   await expect(page.getByRole(\"meter\", { name: \"Kecepatan\", exact: true })).toHaveAttribute(\"aria-valuenow\", \"0\", { timeout: 15_000 });\n      |                                                                             ^\n  128 |   const settled = await page.screenshot({ clip: machinery });\n  129 |   await page.screenshot({ clip: machinery, path: path.join(screenshots, \"power-transmission-coast-a.png\") });\n  130 |   await page.waitForTimeout(900);\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:127:77"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+          "column": 77,
+          "line": 127
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/59/error-context.md",
+          "name": "error-context",
+          "bytes": 16197
+        },
+        {
+          "path": "failures/59/trace.zip",
+          "name": "trace",
+          "bytes": 13793636
+        }
+      ],
+      "triage": {
+        "category": "Batas waktu kasus/screenshot",
+        "finding": "Kasus tercatat timedOut pada batas 180 detik. Pada pemeriksaan terakhir setelah Hentikan mesin, meter Kecepatan diharapkan 0 dalam 15 detik tetapi masih 1. Log menunjukkan nilainya turun dari 11 menuju 1, sehingga bukan bukti clock berhenti sama sekali atau mesin tidak pernah berhenti. Pemeriksaan gambar setelah kecepatan nol belum tercapai.",
+        "next": "Isolasi perlambatan mesin dan budget waktu skenario pada rendering perangkat lunak. Bedakan laju simulasi dengan waktu nyata sebelum mengubah assertion."
+      }
+    },
+    {
+      "number": 60,
+      "file": "revo.e2e.spec.ts",
+      "line": 137,
+      "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 77001,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 61,
+      "file": "revo.e2e.spec.ts",
+      "line": 174,
+      "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 116997,
+      "errors": [
+        "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 1\nReceived:   1\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate\n\n  177 |   await finishAssembly(page);\n  178 |   await page.getByRole(\"button\", { name: \"Nyalakan mesin\", exact: true }).click();\n> 179 |   await expect.poll(async () => Number(await page.getByTestId(\"production\").textContent()), { timeout: 30_000 }).toBeGreaterThan(1);\n      |                                                                                                                  ^\n  180 |\n  181 |   await page.getByRole(\"button\", { name: \"Jeda simulasi\", exact: true }).click();\n  182 |   await expect(page.getByRole(\"button\", { name: \"Lanjutkan simulasi\", exact: true })).toBeVisible();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:179:114"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+          "column": 114,
+          "line": 179
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/61/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 363064
+        },
+        {
+          "path": "failures/61/error-context.md",
+          "name": "error-context",
+          "bytes": 22960
+        },
+        {
+          "path": "failures/61/trace.zip",
+          "name": "trace",
+          "bytes": 9687699
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Pada langkah awal setelah Nyalakan mesin, produksi tetap 1 ketika tes menunggu nilai lebih besar dari 1 selama 30 detik (sumber baris 179). Kasus belum mencapai klik Jeda simulasi, Panduan belajar, maupun pergantian tahap. Ini tidak membuktikan freeze/resume pada ketiga jalur tersebut rusak.",
+        "next": "Investigasi kemajuan produksi dan clock pada setup ini, kemudian jalankan pemeriksaan pause/resume secara terpisah."
+      }
+    },
+    {
+      "number": 62,
+      "file": "revo.e2e.spec.ts",
+      "line": 207,
+      "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+      "status": "timedOut",
+      "outcome": "unexpected",
+      "duration": 212482,
+      "errors": [
+        "Test timeout of 180000ms exceeded.",
+        "Error: locator.click: Test timeout of 180000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Informasi Transmisi Tenaga', exact: true })\n    - locator resolved to <button type=\"button\" title=\"Transmisi Tenaga\" aria-label=\"Informasi Transmisi Tenaga\" class=\"revo-scene-hotspot revo-transmission-hotspot\">T</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n\n\n  276 |     await page.screenshot({ clip, path: path.join(screenshots, \"mechanism-frame-b.png\") });\n  277 |     await expect(page.getByRole(\"button\", { name: \"Lanjut ke Refleksi\", exact: true })).toBeDisabled();\n> 278 |     await page.getByRole(\"button\", { name: \"Informasi Transmisi Tenaga\", exact: true }).click();\n      |                                                                                         ^\n  279 |     await page.getByRole(\"button\", { name: \"Kembali ke mesin\", exact: true }).click();\n  280 |     await expect(page.getByRole(\"button\", { name: \"Lanjut ke Refleksi\", exact: true })).toBeEnabled();\n  281 |     expect(Number(await page.getByTestId(\"production\").textContent())).toBeLessThan(100);\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:278:89\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:255:3"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+          "column": 89,
+          "line": 278
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/62/error-context.md",
+          "name": "error-context",
+          "bytes": 24476
+        },
+        {
+          "path": "failures/62/trace.zip",
+          "name": "trace",
+          "bytes": 14901387
+        }
+      ],
+      "triage": {
+        "category": "Batas waktu kasus/screenshot",
+        "finding": "Alur desktop penuh mencapai timeout kasus 180 detik saat locator.click pada 'Informasi Transmisi Tenaga'. Tombol ditemukan di DOM, tetapi call log terakhir masih menunggu visible/enabled/stable. Batas waktu keseluruhan tidak mengisolasi apakah anggaran langkah sebelumnya habis atau hotspot memiliki masalah interaksi. Kelulusan bagian pengamatan aman dan kuis tidak dapat disimpulkan dari kasus ini.",
+        "next": "Periksa trace pada langkah hotspot setelah interaksi kamera dan profil waktu langkah sebelumnya. Pertahankan cakupan pengamatan serta skor kuis pada pengujian ulang."
+      }
+    },
+    {
+      "number": 63,
+      "file": "revo.e2e.spec.ts",
+      "line": 329,
+      "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 97255,
+      "errors": [
+        "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('meter', { name: 'Bahan bakar', exact: true })\nExpected: \"50\"\nReceived: \"35\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('meter', { name: 'Bahan bakar', exact: true }) with timeout 10000ms\n  - waiting for getByRole('meter', { name: 'Bahan bakar', exact: true })\n    17 × locator resolved to <div role=\"meter\" aria-valuemin=\"0\" aria-valuenow=\"35\" aria-valuemax=\"100\" class=\"revo-meter-track\" aria-label=\"Bahan bakar\">…</div>\n       - unexpected value \"35\"\n\n\n  334 |   const water = page.getByRole(\"meter\", { name: \"Persediaan air\", exact: true });\n  335 |   await page.getByRole(\"button\", { name: \"Tambah bahan bakar\", exact: true }).click();\n> 336 |   await expect(fuel).toHaveAttribute(\"aria-valuenow\", \"50\");\n      |                      ^\n  337 |   await page.getByRole(\"button\", { name: \"Kurangi bahan bakar\", exact: true }).click();\n  338 |   await expect(fuel).toHaveAttribute(\"aria-valuenow\", \"40\");\n  339 |   await page.getByRole(\"button\", { name: \"Tambah air\", exact: true }).click();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:336:22"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+          "column": 22,
+          "line": 336
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/63/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 362833
+        },
+        {
+          "path": "failures/63/error-context.md",
+          "name": "error-context",
+          "bytes": 16939
+        },
+        {
+          "path": "failures/63/trace.zip",
+          "name": "trace",
+          "bytes": 8150164
+        }
+      ],
+      "triage": {
+        "category": "Keadaan visual/simulasi perlu investigasi",
+        "finding": "Pada langkah pertama pengisian bahan bakar, meter tetap 35 ketika diharapkan 50 setelah 10 detik (sumber baris 336). Kasus berhenti sebelum pemeriksaan kehabisan bahan bakar, tekanan tinggi, emergency stop dan pemulihan; hasil ini belum membuktikan sistem pengaman pada bagian tersebut salah.",
+        "next": "Isolasi penyelesaian pengisian pada setup ini dan jalankan skenario keselamatan secara mandiri agar tetap terukur ketika pengisian gagal."
+      }
+    },
+    {
+      "number": 64,
+      "file": "revo.e2e.spec.ts",
+      "line": 385,
+      "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+      "status": "passed",
+      "outcome": "expected",
+      "duration": 88147,
+      "errors": [],
+      "errorLocations": [],
+      "evidence": []
+    },
+    {
+      "number": 65,
+      "file": "revo.e2e.spec.ts",
+      "line": 413,
+      "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+      "status": "failed",
+      "outcome": "unexpected",
+      "duration": 94985,
+      "errors": [
+        "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true }) with timeout 10000ms\n  - waiting for getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true })\n\n\n  455 |       await expect(tools.getByRole(\"button\", { name: \"Aktifkan suara\", exact: true })).toBeVisible();\n  456 |       await expect(tools.getByRole(\"button\", { name: \"Reset mesin\", exact: true })).toBeVisible();\n> 457 |       await expect(tools.getByRole(\"button\", { name: \"Ulangi seluruh level\", exact: true })).toBeVisible();\n      |                                                                                              ^\n  458 |       await expect(tools.getByRole(\"button\", { name: \"Jeda simulasi\", exact: true })).toBeVisible();\n  459 |       await page.getByRole(\"button\", { name: \"Nyalakan mesin\", exact: true }).click();\n  460 |       await expect(page.getByRole(\"button\", { name: \"Hentikan mesin\", exact: true })).toBeVisible();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:457:94\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:429:5"
+      ],
+      "errorLocations": [
+        {
+          "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+          "column": 94,
+          "line": 457
+        }
+      ],
+      "evidence": [
+        {
+          "path": "failures/65/test-failed-1.png",
+          "name": "screenshot",
+          "bytes": 318629
+        },
+        {
+          "path": "failures/65/error-context.md",
+          "name": "error-context",
+          "bytes": 15579
+        },
+        {
+          "path": "failures/65/trace.zip",
+          "name": "trace",
+          "bytes": 7796519
+        }
+      ],
+      "triage": {
+        "category": "Kontrak tes rute/UI lama",
+        "finding": "Pada iterasi desktop, tes mencari tombol 'Ulangi seluruh level' hanya di dalam .revo-workspace-actions, tetapi elemen itu tidak ditemukan pada scope tersebut. Sumber RevoLab.tsx:318 menempatkan tombol reset level pada bilah aksi game, di luar .revo-workspace-actions yang dimulai pada baris 347. Ini adalah selector container lama yang terkonfirmasi. Tiga viewport berikutnya belum dicapai; bukan bukti seluruh layout HUD gagal.",
+        "next": "Perbarui scope tombol reset level sesuai posisinya saat ini sambil mempertahankan pemeriksaan akses dan seluruh empat viewport."
+      }
+    }
+  ]
+}

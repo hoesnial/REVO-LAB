@@ -1,0 +1,54 @@
+
+Running 4 tests using 1 worker
+
+(node:15604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (22.6s)
+  x  2 tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation (37.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.revo-experience')
+    Expected: "main-menu"
+    Received: "gameplay"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.revo-experience') with timeout 10000ms
+      - waiting for locator('.revo-experience')
+        14 × locator resolved to <div class="revo-experience" data-revo-screen="gameplay">…</div>
+           - unexpected value "gameplay"
+
+
+      130 |   await expect.poll(() => page.evaluate(() => (window as Window & { __revoGainTargets?: number[] }).__revoGainTargets?.slice(-4)?.some(target => target > 0))).toBe(true);
+      131 |   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+    > 132 |   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "main-menu");
+          |                                                  ^
+      133 |   await expect.poll(() => page.evaluate(() => (window as Window & { __revoGainTargets?: number[] }).__revoGainTargets?.slice(-4))).toEqual([0, 0, 0, 0]);
+      134 | });
+      135 |
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts:132:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b03-r01-artifacts\revo-polish.e2e-engine-sou-e51c7-nd-stops-on-menu-navigation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b03-r01-artifacts\revo-polish.e2e-engine-sou-e51c7-nd-stops-on-menu-navigation\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b03-r01-artifacts\revo-polish.e2e-engine-sou-e51c7-nd-stops-on-menu-navigation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b03-r01-artifacts\revo-polish.e2e-engine-sou-e51c7-nd-stops-on-menu-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation 
+  2 did not run
+  1 passed (1.1m)
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,22 @@
+
+Running 19 tests using 1 worker
+
+(node:2524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages (2.8m)
+  ok  2 tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition (41.6s)
+  x   3 tests\revo-filling.e2e.spec.ts:37:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry (5.3m)
+(node:12444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 tests\revo-filling.e2e.spec.ts:94:1 › rapid input, capacity limits and keyboard controls remain consistent (1.3m)
+(node:19224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 tests\revo-filling.e2e.spec.ts:112:1 › pause and help suspend filling; navigation cancels it without granting resources (1.6m)
+(node:7976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 tests\revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes (39.6s)
+  ok  7 tests\revo-journey.e2e.spec.ts:69:1 › unfinished eras explain their disabled state and have no playable route (8.3s)
+  ok  8 tests\revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list (24.5s)
+  x   9 tests\revo-journey.e2e.spec.ts:119:1 › era selection and briefing fit target viewports with accessible internal scrolling (54.7s)
+(node:3944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

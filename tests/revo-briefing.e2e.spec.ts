@@ -11,7 +11,7 @@ const cases = [
 const camera = (page: Page) => page.locator(".revo-briefing-canvas canvas");
 const activate = (page: Page) => page.getByRole("button", { name: "Aktifkan pratinjau 3D" });
 const snapshot = (page: Page) => page.evaluate(() =>
-  ["revo:industry-1:progress", "revo:industry-2:progress"].map(key => localStorage.getItem(key)));
+  ["revo:industry-1:progress", "revo:industry-2:progress", "revo:industry-2:progress:v4"].map(key => localStorage.getItem(key)));
 
 async function cameraPixels(canvas: Locator) {
   return sharp(await canvas.screenshot()).resize(192, 128, { fit: "fill" }).removeAlpha().raw().toBuffer();

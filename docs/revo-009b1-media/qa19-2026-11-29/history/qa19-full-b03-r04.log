@@ -1,0 +1,61 @@
+
+Running 4 tests using 1 worker
+
+(node:6380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (36.9s)
+  ok 2 tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation (33.9s)
+  ok 3 tests\revo-polish.e2e.spec.ts:229:1 › screen transitions move keyboard focus and reduced motion removes entrance animations (13.6s)
+(node:10720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\revo-polish.e2e.spec.ts:159:1 › captures REVO-007 screens and a short interactive demo recording (3.8m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-polish.e2e.spec.ts:159:1 › captures REVO-007 screens and a short interactive demo recording 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Pasang komponen', exact: true })
+        - locator resolved to <button class="revo-primary-button">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+      183 |   await page.getByRole("button", { name: "Pilih Mesin tekstil", exact: true }).click();
+      184 |   await page.getByLabel("Sambungan tujuan", { exact: true }).selectOption("piston");
+    > 185 |   await page.getByRole("button", { name: "Pasang komponen", exact: true }).click();
+          |                                                                            ^
+      186 |   await expect(page.locator(".revo-live-feedback")).toContainText("Belum cocok");
+      187 |   await page.screenshot({ path: path.join(screenshots, "assembly-feedback-wrong-target.png") });
+      188 |   await page.getByLabel("Sambungan tujuan", { exact: true }).selectOption("textile");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts:185:76
+
+    Tearing down "demoPage" exceeded the test timeout of 180000ms.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> D:\.codex\2026-11-25\g\work\playwright-browsers\chromium_headless_shell-1243\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --use-angle=swiftshader --enable-webgl --enable-unsafe-swiftshader --user-data-dir=C:\Users\lenovo\AppData\Local\Temp\playwright_chromiumdev_profile-s1bZ9n --remote-debugging-pipe --no-startup-window
+    <launched> pid=18728
+    [pid=18728] <gracefully close start>
+
+      152 |       await use(page);
+      153 |     } finally {
+    > 154 |       await context.close();
+          |       ^
+      155 |       if (video) await video.saveAs(path.join(demoVideos, "revo-007-interactive-demo.webm"));
+      156 |     }
+      157 |   },
+        at Object.demoPage (D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts:154:7)
+
+    Error Context: test-results\revo\qa19-full-b03-r04-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\error-context.md
+
+  1 failed
+    tests\revo-polish.e2e.spec.ts:159:1 › captures REVO-007 screens and a short interactive demo recording 
+  3 passed (6.3m)
+  1 error was not a part of any test, see above for details

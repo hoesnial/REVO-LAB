@@ -6,7 +6,7 @@ import { ArrowRight, Check, Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { assessConnection, CONCEPTS, CONNECTIONS, PAIR_CHOICES, partName, targetName, type ConceptAnswerId } from "@/lib/revo/industry-2/assembly";
 import { PARTS, PATHS, type ElectricPartId } from "@/lib/revo/industry-2/content";
-import type { ElectricProgress } from "@/lib/revo/industry-2/progress";
+import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoScreenHeader from "../RevoScreenHeader";
 import RevoAnswerFace from "../RevoAnswerFace";
@@ -22,7 +22,7 @@ const ElectricScene = dynamic(() => import("./ElectricScene"), {
 
 export default function ElectricAssembly() {
   const { progress, status, dispatch } = useElectricProgress();
-  const ready = progress?.exploreComplete && (progress.stage === "assembly" || progress.stage === "experiment");
+  const ready = progress?.exploreComplete && progress.stage !== "briefing" && progress.stage !== "explore";
   useEffect(() => {
     if (progress?.stage === "explore" && progress.exploreComplete) dispatch({ type: "enter-assembly" });
   }, [dispatch, progress]);

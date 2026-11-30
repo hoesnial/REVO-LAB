@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:18260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-electric-experiment.e2e.spec.ts:68:1 › direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence (11.7s)
+  ok 2 tests\revo-electric-experiment.e2e.spec.ts:91:1 › records four exact causal observations, restores them stopped, and resets without touching other learning (27.3s)
+  ok 3 tests\revo-electric-experiment.e2e.spec.ts:159:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes (1.0m)
+  ok 4 tests\revo-electric-experiment.e2e.spec.ts:209:3 › experiment touch fallback › records all observations on the SVG and status controls without WebGL (3.7s)
+  ok 5 tests\revo-electric-experiment.e2e.spec.ts:256:1 › captures all four conditions and completion at six full-screen viewports (48.7s)
+
+  5 passed (2.6m)

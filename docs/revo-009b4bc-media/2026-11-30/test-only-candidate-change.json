@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-11-30T05:48:30.000Z",
+  "beforeDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+  "afterDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "changed": [
+    {
+      "path": "tests/revo-briefing.e2e.spec.ts",
+      "beforeSha256": "83fa79b4d69b1791f12d4687064c56d3f47d96ef807f93e2cb6ea913c801781c",
+      "afterSha256": "639bcb948e35cdb5d7c37da53190a645bc0a2c0b1f399112af8febb335b6b233"
+    },
+    {
+      "path": "tests/revo-design.e2e.spec.ts",
+      "beforeSha256": "a5103e0b82bd6ac3cb8a0f262fbfb9738d6c0d4eb0d38231b052542c7b883425",
+      "afterSha256": "b3bcbdd33fd002a0752f520ed5bf187cb6aab7c6acb18021d58e11f0fc8f8035"
+    },
+    {
+      "path": "tests/revo-exploration.e2e.spec.ts",
+      "beforeSha256": "0591356b6c8a1e89785c4465e04293d55060cc3ef69eb22f937eeb68bddea97c",
+      "afterSha256": "8918933cf7955b38fc300b96defe992ba9f3d5dc2f3eb53d86558ac2f129932f"
+    }
+  ],
+  "applicationAndConfigUnchanged": true,
+  "fullRegressionRerun": true,
+  "oldPassesExcluded": 99,
+  "scope": "This proves the r02-to-r03 change; other implementation differences versus the initial workspace are in preservation-final.json"
+}

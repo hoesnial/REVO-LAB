@@ -75,10 +75,28 @@ test("resource colors, focus, disabled states and feedback remain readable throu
     await button.focus(); expect((await colors(button)).outline).toBe("solid");
   }
   expect(new Set(skins.map(s => s.background)).size).toBe(3);
+  // Read the transient disabled style in the browser while filling is active;
+  // a driver round trip can otherwise arrive after the three-second fill.
+  await page.evaluate(() => {
+    const target = window as Window & { __revoDisabledFuel?: { visible: boolean; disabled: boolean; text: string; background: string } };
+    const observer = new MutationObserver(() => {
+      const bar = document.querySelector<HTMLElement>('[role="progressbar"][aria-label="Pengisian air"]');
+      const button = document.querySelector<HTMLButtonElement>('.revo-action-fuel');
+      if (!bar || !button?.disabled) return;
+      const rect = bar.getBoundingClientRect();
+      const skin = getComputedStyle(button);
+      target.__revoDisabledFuel = { visible: rect.width > 0 && rect.height > 0 && getComputedStyle(bar).visibility === "visible",
+        disabled: button.disabled, text: skin.color, background: skin.backgroundColor };
+      observer.disconnect();
+    });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["disabled", "aria-valuenow"] });
+  });
   await water.focus(); await page.keyboard.press("Enter");
-  await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toBeVisible();
-  await expect(fuel).toBeDisabled(); await readable(fuel);
   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
+  const duringFill = await page.evaluate(() => (window as Window & { __revoDisabledFuel?: { visible: boolean; disabled: boolean; text: string; background: string } }).__revoDisabledFuel);
+  expect(duringFill).toBeDefined();
+  expect(duringFill!.visible).toBe(true); expect(duringFill!.disabled).toBe(true);
+  expect(ratio(duringFill!.text, duringFill!.background), JSON.stringify(duringFill)).toBeGreaterThanOrEqual(4.5);
   await expect(water).toBeEnabled();
   await expect(page.locator(".revo-control-feedback")).toContainText("Air ditambahkan");
   await fuel.click(); await expect(page.getByRole("meter", { name: "Bahan bakar", exact: true })).toHaveAttribute("aria-valuenow", "50");

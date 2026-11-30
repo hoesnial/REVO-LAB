@@ -1,0 +1,54 @@
+{
+  "size": {
+    "format": "raw",
+    "width": 1008,
+    "height": 844,
+    "channels": 3,
+    "depth": "uchar",
+    "premultiplied": false,
+    "hasAlpha": false,
+    "size": 2552256
+  },
+  "pixelsChanged": 98,
+  "meanAbsoluteDifference": 0.00010618057122796459,
+  "bounds": {
+    "minx": 775,
+    "miny": 758,
+    "maxx": 1006,
+    "maxy": 842
+  },
+  "cells": [
+    [
+      "12,11",
+      84
+    ],
+    [
+      "15,11",
+      69
+    ],
+    [
+      "13,11",
+      42
+    ],
+    [
+      "14,11",
+      21
+    ],
+    [
+      "12,13",
+      20
+    ],
+    [
+      "15,12",
+      14
+    ],
+    [
+      "12,12",
+      12
+    ],
+    [
+      "15,13",
+      9
+    ]
+  ]
+}

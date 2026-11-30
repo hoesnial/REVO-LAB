@@ -1,0 +1,12 @@
+[
+  "revo-exploration.e2e.spec.ts",
+  "revo-briefing.e2e.spec.ts",
+  "revo-menu-routing.e2e.spec.ts",
+  "revo.e2e.spec.ts",
+  "revo-menu.e2e.spec.ts",
+  "revo-journey.e2e.spec.ts",
+  "revo-filling.e2e.spec.ts",
+  "revo-polish.e2e.spec.ts",
+  "revo-ui.e2e.spec.ts",
+  "revo-design.e2e.spec.ts"
+]
