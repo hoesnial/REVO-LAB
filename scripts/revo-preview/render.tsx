@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { useRef } from "react";
 import { SteamPreviewModel } from "../../src/components/revo/FactoryScene";
 import { ElectricPreviewModel } from "../../src/components/revo/industry-2/ElectricScene";
+import { AutomationPreviewModel } from "../../src/components/revo/industry-3/AutomationScene";
 
 function CaptureFrame() {
   const frames = useRef(0);
@@ -13,7 +14,8 @@ function CaptureFrame() {
   return null;
 }
 
-const electric = new URLSearchParams(location.search).get("era") === "2";
+const era = new URLSearchParams(location.search).get("era") ?? "1";
+const model = era === "2" ? <ElectricPreviewModel /> : era === "3" ? <AutomationPreviewModel /> : <SteamPreviewModel />;
 createRoot(document.getElementById("root")!).render(
   <Canvas shadows orthographic dpr={1} camera={{ position: [12, 11, 16], zoom: 68, near: .1, far: 100 }}
     gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}
@@ -27,7 +29,7 @@ createRoot(document.getElementById("root")!).render(
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-9} shadow-camera-right={9}
       shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
     <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
-    {electric ? <ElectricPreviewModel /> : <SteamPreviewModel />}
+    {model}
     <CaptureFrame />
   </Canvas>
 );

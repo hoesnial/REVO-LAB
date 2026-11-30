@@ -22,7 +22,7 @@ try {
   });
   const page = await browser.newPage({ viewport: { width: 1120, height: 850 } });
   page.on("pageerror", error => console.error(error));
-  for (const era of [1, 2]) {
+  for (const era of [1, 2, 3]) {
     await page.goto(`http://127.0.0.1:4193/scripts/revo-preview/index.html?era=${era}`);
     await page.locator('body[data-ready="true"]').waitFor();
     const encoded = await page.locator("canvas").evaluate(canvas => canvas.toDataURL().split(",")[1]);

@@ -80,6 +80,10 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   static getDerivedStateFromError() { return { failed: true }; }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
+/** Canonical diorama in its idle, non-interactive mode for Briefing and asset capture. */
+export function AutomationPreviewModel() {
+  return <Model selected={null} trial={undefined} connections={0} />;
+}
 export default function AutomationScene({ selected = null, inspect, trial, connections = 8, command }: { selected?: PartId | null; inspect?: (id: PartId) => void; trial?: Trial; connections?: number; command: Command }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
