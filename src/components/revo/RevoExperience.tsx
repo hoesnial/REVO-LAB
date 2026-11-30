@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { getRevoScreen } from "@/lib/revo/routes";
 import { RevoProgressProvider } from "./RevoProgressProvider";
 import { ElectricProgressProvider } from "./industry-2/ElectricProgressProvider";
+import { AutomationProgressProvider } from "./industry-3/AutomationProgressProvider";
 
 const RevoLab = dynamic(() => import("./RevoLab"));
 
@@ -16,7 +17,7 @@ export function useRevoInterfaceMotion() {
 }
 
 export default function RevoExperience({ children }: { children: React.ReactNode }) {
-  return <RevoProgressProvider><ElectricProgressProvider><ExperienceSession>{children}</ExperienceSession></ElectricProgressProvider></RevoProgressProvider>;
+  return <RevoProgressProvider><ElectricProgressProvider><AutomationProgressProvider><ExperienceSession>{children}</ExperienceSession></AutomationProgressProvider></ElectricProgressProvider></RevoProgressProvider>;
 }
 
 function ExperienceSession({ children }: { children: React.ReactNode }) {

@@ -5,7 +5,7 @@ import { REVO_ROUTES } from "./routes";
 export const ERAS = [
   { id: "industry-1", number: "01", label: "INDUSTRY 1.0", title: "THE AGE OF STEAM", description: "Era mekanisasi dan perkembangan tenaga uap.", theme: "Tenaga uap · Mekanisasi", briefingHref: REVO_ROUTES.briefing },
   { id: "industry-2", number: "02", label: "INDUSTRY 2.0", title: "THE AGE OF ELECTRICITY", description: "Eksplorasi tenaga listrik dan lini produksi.", theme: "Tenaga listrik · Produksi massal", briefingHref: REVO_ROUTES.electricBriefing },
-  { id: "industry-3", number: "03", label: "INDUSTRY 3.0", title: "THE AGE OF AUTOMATION", description: "Era komputer dan otomatisasi industri.", theme: "Komputer · Otomatisasi", briefingHref: null },
+  { id: "industry-3", number: "03", label: "INDUSTRY 3.0", title: "THE AGE OF AUTOMATION", description: "Jelajahi sensor, PLC dan penyortiran otomatis.", theme: "Komputer · Otomatisasi", briefingHref: REVO_ROUTES.automationBriefing },
   { id: "industry-4", number: "04", label: "INDUSTRY 4.0", title: "THE AGE OF INTELLIGENCE", description: "Era konektivitas, data, dan sistem cerdas.", theme: "Konektivitas · Sistem cerdas", briefingHref: null },
 ] as const;
 

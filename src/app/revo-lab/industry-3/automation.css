@@ -1,0 +1,113 @@
+.automation-shell { --auto-ink: #293d31; --auto-green: #315848; display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; background: var(--revo-background, #f6f6f0); color: var(--auto-ink); font-family: "DM Sans", sans-serif; }
+.automation-shell *, .automation-shell *::before, .automation-shell *::after { box-sizing: border-box; }
+.automation-shell h1, .automation-shell h2, .automation-shell h3 { font-family: Manrope, sans-serif; line-height: 1.2; }
+.automation-shell h1 { font-size: clamp(22px, 2.6vw, 36px); letter-spacing: -.045em; margin: 5px 0 10px; }
+.automation-shell h2 { font-size: 23px; margin: 10px 0 14px; }
+.automation-shell p, .automation-shell li { font-size: 16px; line-height: 1.55; }
+.automation-shell p { margin: 8px 0 14px; }
+.automation-primary, .automation-secondary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; padding: 10px 16px; font: 700 14px "DM Sans", sans-serif; cursor: pointer; text-decoration: none; text-align: center; border: 1px solid transparent; }
+.automation-primary { background: var(--revo-action-learning, #315848); color: #fffdf2; }
+.automation-primary:hover { background: #244535; }
+.automation-secondary { background: #edf0e5; color: #293d31; border-color: #a0ae99; }
+.automation-shell button:disabled { cursor: default; opacity: .55; }
+.automation-shell :focus-visible { outline: 3px solid #a36c1c; outline-offset: 3px; }
+.automation-kicker { color: #586a52; font-weight: 800; font-size: 11px !important; letter-spacing: .13em; }
+.automation-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); flex: 1; min-height: 0; overflow: hidden; }
+.automation-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 55%, #e2e8d5, #f6f6f0 75%); }
+.automation-stage-title { padding: 24px 30px 0; }
+.automation-stage-title p:last-child { max-width: 650px; color: #4b5b48; }
+.automation-canvas { flex: 1; min-height: 0; position: relative; }
+.automation-canvas > div { width: 100%; height: 100%; }
+.automation-camera { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; }
+.automation-camera button { width: 44px; padding: 8px; }
+.automation-camera > span { font-size: 11px; margin-left: 8px; color: #4b5b48; }
+.automation-panel { min-height: 0; min-width: 0; overflow: auto; padding: 24px; background: #fffdf2; border-left: 1px solid #d0d8c7; scrollbar-gutter: stable; }
+.automation-part-list { display: grid; gap: 6px; }
+.automation-part { display: grid; grid-template-columns: 30px 1fr; min-height: 44px; gap: 2px 10px; align-items: center; width: 100%; padding: 8px; border: 1px solid #b7c3ad; border-radius: 6px; background: #f1f3e9; text-align: left; font: 700 14px "DM Sans", sans-serif; color: #293d31; cursor: pointer; }
+.automation-part > span { grid-row: span 2; display: grid; place-items: center; height: 30px; border-radius: 50%; background: #dce4cf; }
+.automation-part small { font-size: 11px; font-weight: 500; }
+.automation-part[aria-pressed="true"] { background: #315848; color: #fffdf2; }
+.automation-part[aria-pressed="true"] > span { background: #4c705a; }
+.automation-component-card { border-top: 1px solid #bac7ac; margin-top: 20px; padding-top: 16px; }
+.automation-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.automation-card-heading button { padding: 7px 10px; }
+.automation-marker { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff9dc; color: #263d30; border: 2px solid #bc9952; box-shadow: 0 2px 8px #293d3130; font: 800 13px Manrope, sans-serif; cursor: pointer; }
+.automation-marker[aria-pressed="true"] { background: #315848; color: #fffdf2; }
+.automation-actions { flex-shrink: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid #cbd4bf; background: #f5f5e9; font-size: 13px; }
+.automation-field { display: grid; gap: 8px; margin: 12px 0 18px; font-weight: 700; font-size: 14px; }
+.automation-field select { width: 100%; min-width: 0; min-height: 44px; font: 500 15px "DM Sans", sans-serif; border: 1px solid #8e9f84; border-radius: 6px; background: #fffef8; color: #293d31; padding: 8px; }
+.automation-shell details { margin: 16px 0; }
+.automation-shell summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 700; font-size: 14px; }
+.automation-connection-list { padding-left: 0; list-style: none; }
+.automation-connection-list li { padding: 5px 0; font-size: 13px; }
+.automation-connection-list [data-complete="true"] { color: #28553d; font-weight: 700; }
+.automation-options { border: 0; margin: 0; padding: 0; }
+.automation-options legend { line-height: 1.5; margin-bottom: 16px; }
+.automation-options label { display: flex; gap: 12px; align-items: center; padding: 12px; min-height: 52px; margin-bottom: 8px; border: 1px solid #b4c3a8; border-radius: 6px; }
+.automation-options input { width: 20px; height: 20px; accent-color: #315848; flex-shrink: 0; }
+.automation-feedback { min-height: 24px; font-weight: 600; color: #34573d; }
+.automation-run-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.automation-run-state { color: #4d6048; font-size: 13px !important; }
+.automation-signals, .automation-summary { margin: 16px 0; }
+.automation-signals > div, .automation-summary > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #d1dac6; padding: 8px 0; }
+.automation-signals dt { font-size: 13px; }
+.automation-signals dd, .automation-summary dd { margin: 0; font-weight: 800; text-align: right; }
+.automation-signals dd { font-size: 12px; background: #e8ede1; color: #425340; padding: 3px 8px; border-radius: 4px; }
+.automation-signals dd[data-on="true"] { background: #315848; color: #fffdf2; }
+.automation-result { border-left: 4px solid #a5823e; padding: 10px 14px; background: #edf1e3; margin: 16px 0; }
+.automation-result h3 { font-size: 18px; }
+.automation-evidence { list-style: none; padding: 0; display: grid; gap: 12px; }
+.automation-evidence li { display: grid; gap: 4px; padding: 12px; border: 1px solid #bdcbb2; border-radius: 6px; }
+.automation-evidence span { font-size: 14px; }
+.automation-evidence small { font-size: 12px; line-height: 1.5; }
+.automation-gate section { max-width: 650px; margin: auto; padding: 24px; overflow: auto; }
+.automation-gate section > button { margin: 6px; }
+.automation-storage-warning { position: fixed; z-index: 70; top: 0; left: 0; right: 0; margin: 0; padding: 8px; background: #f8e6b5; color: #473d22; text-align: center; font: 600 13px "DM Sans", sans-serif; }
+.automation-briefing-body { overflow: auto; min-height: 0; flex: 1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding: 32px 6vw; }
+.automation-briefing-body h1, .automation-completed-hero h1 { font-size: clamp(30px, 4vw, 54px); }
+.automation-lead { font-size: 22px !important; font-weight: 700; }
+.automation-objectives { padding-left: 22px; }
+.automation-objectives li { margin: 10px 0; }
+.automation-draft-note { font-size: 11px !important; letter-spacing: .05em; font-weight: 800; color: #586a52; }
+.automation-briefing-body figure { margin: 0; text-align: center; }
+.automation-briefing-art { height: 380px; min-width: 0; background: #e7eddd; border-radius: 12px; overflow: hidden; }
+.automation-briefing-body figcaption { font-size: 12px; padding: 16px; }
+.automation-briefing-diagram { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 24px; }
+.automation-briefing-diagram span { padding: 25px 15px; background: #315848; color: #fffdf2; border-radius: 8px; font-size: 14px; font-weight: 800; }
+.automation-briefing-diagram p { flex-basis: 100%; font-size: 12px; letter-spacing: .05em; }
+.automation-completed-body { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 40px 6vw; }
+.automation-score { display: block; font: 800 72px Manrope, sans-serif; color: #315848; }
+.automation-score small { display: block; font: 500 15px "DM Sans", sans-serif; }
+.automation-fallback { height: 100%; display: grid; align-content: center; padding: 20px; text-align: center; }
+.automation-fallback svg { width: 100%; max-height: 70%; }
+.automation-shell progress { width: 100%; accent-color: #315848; }
+.automation-storage-frame > .automation-storage-warning { position: static; }
+.automation-completed-body { align-self: center; }
+@media (min-width: 1000px) { .automation-explore .automation-workspace { grid-template-columns: minmax(0, 1fr) 350px; } }
+@media (max-width: 760px) {
+  .automation-shell .revo-game-header { min-height: 58px; padding: 8px 12px; flex-shrink: 0; }
+  .automation-shell .revo-game-header .revo-game-action span { display: none; }
+  .automation-shell .revo-game-header .revo-flow-step { font-size: 9px; }
+  .automation-shell .revo-stage-track { flex-shrink: 0; }
+  .automation-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) minmax(200px, .85fr); overflow: auto; }
+  .automation-stage-title { padding: 12px 16px 0; }
+  .automation-stage-title h1 { font-size: 23px; margin-bottom: 6px; }
+  .automation-stage-title p:last-child { font-size: 13px; line-height: 1.4; margin-bottom: 2px; }
+  .automation-stage-title .automation-kicker { display: none; }
+  .automation-panel { border-left: 0; border-top: 1px solid #cbd5be; padding: 16px; min-height: 200px; }
+  .automation-panel p, .automation-panel li { font-size: 15px; }
+  .automation-part-list { display: flex; overflow-x: auto; padding-bottom: 8px; }
+  .automation-part { flex: 0 0 145px; }
+  .automation-component-card { margin-top: 10px; padding-top: 10px; }
+  .automation-component-card p { margin: 8px 0; }
+  .automation-camera { padding: 4px 8px; }
+  .automation-camera > span { display: none; }
+  .automation-actions { padding: 8px 12px; gap: 6px; flex-wrap: wrap; min-height: 60px; }
+  .automation-actions > span, .automation-actions > strong { font-size: 11px; }
+  .automation-actions .automation-primary, .automation-actions .automation-secondary { padding: 8px 10px; font-size: 12px; }
+  .automation-briefing-body, .automation-completed-body { display: block; padding: 24px 20px; }
+  .automation-briefing-art { height: 260px; }
+  .automation-briefing-body figure { margin: 24px 0; }
+  .automation-briefing .automation-actions > span { max-width: 120px; }
+  .automation-marker { width: 30px; height: 30px; font-size: 11px; }
+}
