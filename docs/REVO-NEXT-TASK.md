@@ -1,6 +1,6 @@
 # REVO - Task Berikutnya: Audit Kesiapan Industri 3.0
 
-30 November 2026, Asia/Jakarta. **Usulan task pertama akun kedua; belum dieksekusi.** Source 1.0/2.0 tersedia di commit kode c572273ba7e1559805b0bff863b1623ba9c5aef8 pada branch feat/revo-industry-2-complete. Saat penyusunan, push dan PR masih menunggu proses manual pengguna. [Status checkpoint](REVO-GIT-CHECKPOINT.md), [prompt lengkap](REVO-CODEX-HANDOFF-FINAL.txt).
+30 November 2026, Asia/Jakarta. **Usulan task pertama akun kedua; belum dieksekusi.** Source 1.0/2.0 tersedia di commit kode c572273ba7e1559805b0bff863b1623ba9c5aef8 pada branch feat/revo-industry-2-complete. Branch sudah dipublikasikan dan [PR #1](https://github.com/hoesnial/REVO-LAB/pull/1) terbuka untuk review; belum merge/deploy. Gunakan HEAD terbaru branch untuk mengambil pemutakhiran dokumentasi. [Status checkpoint](REVO-GIT-CHECKPOINT.md), [prompt lengkap](REVO-CODEX-HANDOFF-FINAL.txt).
 
 ## Dasar aktual dan batas mandat
 

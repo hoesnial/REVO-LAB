@@ -5,9 +5,17 @@ REPOSITORY DAN STATUS GIT
 - Branch sumber: feat/revo-industry-2-complete
 - Commit kode yang sudah dibuat secara manual: c572273ba7e1559805b0bff863b1623ba9c5aef8
 - Branch target GitHub: https://github.com/hoesnial/REVO-LAB/tree/feat/revo-industry-2-complete
-- Saat dokumen ini disusun, commit dokumentasi dan push masih menunggu tindakan manual pengguna. Pull Request belum dibuat; merge dan deployment tidak diizinkan. Jangan menganggap branch sudah tersedia remote sebelum git ls-remote berhasil.
-- Setelah push berhasil, gunakan HEAD terbaru origin/feat/revo-industry-2-complete agar commit dokumentasi turut diperoleh. Hash kode di atas adalah checkpoint implementasi; HEAD terakhir cabang dapat lebih baru karena commit dokumentasi. Jangan mencari hash commit dokumentasi di dalam file yang menjadi isi commit itu sendiri.
+- Commit kode c572273ba7e1559805b0bff863b1623ba9c5aef8 dan commit dokumentasi awal 7bb49bb02478efb369395c669bc42578d3987a9b sudah dibuat dan dipush secara manual. Hash lokal/remote telah dicocokkan. Branch sudah tersedia di GitHub.
+- Pull Request #1: https://github.com/hoesnial/REVO-LAB/pull/1; status OPEN, base main, compare feat/revo-industry-2-complete. Belum merge atau deployment. GitHub menampilkan 0 checks CI; hasil PASS yang dilaporkan berasal dari pengujian lokal.
+- Gunakan HEAD terbaru origin/feat/revo-industry-2-complete agar pemutakhiran dokumentasi setelah pembukaan PR turut diperoleh. Hash kode di atas adalah checkpoint implementasi; HEAD terakhir cabang dapat lebih baru karena commit dokumentasi. Jangan mencari hash commit dokumentasi di dalam file yang menjadi isi commit itu sendiri.
 - Jika memakai komputer yang sama, gunakan D:\.codex\2026-11-25\g\REVO-LAB dan periksa perubahan lokal terlebih dahulu. Jangan clone di atas workspace tersebut. Jika di komputer baru, clone branch yang sudah dipublikasikan ke folder baru.
+
+MENGAMBIL SOURCE PADA KOMPUTER BARU
+Jalankan hanya pada direktori tujuan baru yang tidak menimpa pekerjaan lain:
+git clone --branch feat/revo-industry-2-complete https://github.com/hoesnial/REVO-LAB.git REVO-LAB
+cd REVO-LAB
+git log -3 --oneline
+Baca dokumen handoff ini sebelum mengubah kode. Pada workspace yang sudah ada, periksa git status dahulu; jangan clone ulang di atas foldernya.
 
 YANG SUDAH TERSEDIA
 - Industri 1.0: Briefing, Explore lima komponen, Assembly lima bagian dan tiga cek, Experiment uap, Reflection tiga soal, Level Completed, save terpisah serta pengendalian waktu/audio/navigasi.

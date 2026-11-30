@@ -1,6 +1,6 @@
 # REVO - Checkpoint Git dan Serah Terima
 
-Tanggal: **30 November 2026, Asia/Jakarta**. Pengguna memilih menjalankan commit/push secara manual dengan panduan. **Commit source berhasil; commit dokumentasi, push dan PR belum dilakukan saat catatan ini ditulis.** Tidak ada merge ke main atau deployment.
+Tanggal: **30 November 2026, Asia/Jakarta**. Pengguna memilih menjalankan commit/push secara manual dengan panduan. **Commit source dan dokumentasi awal sudah dipush, dan [PR #1](https://github.com/hoesnial/REVO-LAB/pull/1) berstatus OPEN.** Tidak ada merge ke main atau deployment.
 
 | Hal | Bukti/status |
 | --- | --- |
@@ -8,10 +8,12 @@ Tanggal: **30 November 2026, Asia/Jakarta**. Pengguna memilih menjalankan commit
 | Branch kerja | feat/revo-industry-2-complete |
 | HEAD sebelum source commit | b73bb09ce85735275d24bd1b50ed3f3d8ab596d7 |
 | Commit kode aktual | c572273ba7e1559805b0bff863b1623ba9c5aef8 |
+| Commit dokumentasi awal yang sudah dipush | 7bb49bb02478efb369395c669bc42578d3987a9b |
 | Pesan | feat(revo): complete industry 2 and harden cross-era progress |
 | Perubahan source commit | 59 file, 2544 insertions, 363 deletions; termasuk source/tests/config/lockfile/.gitignore |
-| Target branch remote | https://github.com/hoesnial/REVO-LAB/tree/feat/revo-industry-2-complete - belum diklaim tersedia sebelum push |
-| PR | Belum dibuat. Setelah push, bandingkan main dengan branch tersebut dan buka PR; jangan merge. |
+| Target branch remote | https://github.com/hoesnial/REVO-LAB/tree/feat/revo-industry-2-complete - tersedia; hash lokal/remote sudah dicocokkan |
+| PR | [#1 - OPEN](https://github.com/hoesnial/REVO-LAB/pull/1); base main, compare feat/revo-industry-2-complete; belum merge. |
+| GitHub CI | Tidak ada checks terdaftar pada verifikasi PR. Hasil PASS di bawah berasal dari proses lokal. |
 | Identity | Nama Git yang terkonfigurasi ilham; tidak diubah oleh asisten. Email tidak disalin ke laporan. |
 
 ## Pengujian baru dan baseline historis
@@ -32,7 +34,7 @@ Backup penuh tetap di D:/.codex/2026-11-25/g/outputs/revo-009b4bc-2026-11-30/REV
 
 1.0 dan 2.0 lengkap sampai hasil level untuk prototipe internal. Pengguna melaporkan perjalanan localhost 2.0 sampai Completed. Materi baru tetap **DRAFT — PENDING TEACHER VALIDATION**; belum ada studi siswa/hasil efektivitas/validasi instrumen. [Peta bukti publikasi](REVO-PUBLICATION-EVIDENCE-MAP.md).
 
-3.0/4.0 hanya preview terkunci. [Task audit pertama 3.0](REVO-NEXT-TASK.md) merupakan usulan, belum dijalankan; [prompt akun kedua](REVO-CODEX-HANDOFF-FINAL.txt) memuat arsitektur, instalasi, tes, desain dan keterbatasan. Setelah commit dokumentasi/push, verifikasi hash lokal=remote dan catat URL PR nyata. Handoff lokal final boleh mencatat HEAD terbaru setelah push; jangan memalsukan hash self-reference di dalam commitnya sendiri.
+3.0/4.0 hanya preview terkunci. [Task audit pertama 3.0](REVO-NEXT-TASK.md) merupakan usulan, belum dijalankan; [prompt akun kedua](REVO-CODEX-HANDOFF-FINAL.txt) memuat arsitektur, instalasi, tes, desain dan keterbatasan. Hash dua commit awal sudah cocok dengan remote dan URL PR nyata tercatat di atas. Gunakan HEAD terbaru branch setelah pemutakhiran dokumen ini. Handoff lokal final mencatat HEAD publikasi terakhir setelah push; hash commit yang memuat dokumen ini tidak ditanam sebagai self-reference.
 
 [Bukti quality gate checkpoint baru dan manifest](revo-git-checkpoint/2026-11-30/README.md).
 
