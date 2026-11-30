@@ -6,7 +6,7 @@ Semua berkas di folder ini dihasilkan oleh eksekusi Playwright nyata terhadap ap
 
 | Berkas | Sumber tes / tahap |
 | --- | --- |
-| main-menu-desktop.png / main-menu-mobile.png | tes menu (`revo-menu.e2e.spec.ts`) di 1440/390 px |
+| main-menu-desktop.png / main-menu-mobile.png | tes menu (`revo-menu.e2e.spec.ts`) di 1440/390 px — memuat kartu 3.0 dengan pratinjau diorama asli bentuk|
 | desktop-briefing.png | walkthrough Industri 3.0, Briefing |
 | desktop-explore-after.png | walkthrough, Explore 9/9 komponen |
 | desktop-assembly-after.png | walkthrough, Assembly 8 sambungan + 3 konsep |
