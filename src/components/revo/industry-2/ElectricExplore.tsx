@@ -31,8 +31,10 @@ export default function ElectricExplore() {
   const partButtons = useRef<Partial<Record<ElectricPartId, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
-    if (progress?.stage === "explore" && progress.selected) setCardOpen(true);
-  }, [progress?.stage, progress?.selected]);
+    // Resume a partial inspection; a completed exploration opens its summary
+    // first, while the selected part remains available to reopen explicitly.
+    if (progress?.stage === "explore" && progress.selected && !progress.exploreComplete) setCardOpen(true);
+  }, [progress?.stage, progress?.selected, progress?.exploreComplete]);
 
   if (!progress || progress.stage === "briefing") return <main className="electric-shell electric-gate" lang="id" aria-busy={!progress}>
     <RevoScreenHeader step="02 / INDUSTRI 2.0" back={{ href: REVO_ROUTES.menu, label: "Pilih Era" }} />
@@ -71,7 +73,9 @@ export default function ElectricExplore() {
         <div className="electric-stage-title">
           <p className="electric-kicker">LABORATORIUM INTERAKTIF / 02</p>
           <h1>Kenali Pabrik Listrik</h1>{!progress.exploreComplete && <strong className="revo-explore-count">{progress.explored.length}/7 dibuka</strong>}
-          <p className="revo-explore-subtitle">Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>
+          <p className={`revo-explore-subtitle${status === "unavailable" ? " electric-storage-warning" : ""}`} role={status === "unavailable" ? "status" : undefined}>
+            {status === "unavailable" ? "Progres bertahan selama sesi ini. Penyimpanan tidak tersedia." : "Pilih titik pada model untuk mempelajari komponen dan fungsinya."}
+          </p>
           {path && <p className="electric-flow-caption" aria-live="polite">{PATHS[path].flow}</p>}
         </div>
         <div className="electric-canvas">
@@ -115,9 +119,9 @@ export default function ElectricExplore() {
             <button className="electric-secondary" onClick={() => setFocus(selected.id)}>Fokus ke komponen</button>
           </>
         </article>}
-        <div className="electric-inspector-footer">
-          <p role="status">{status === "unavailable" ? "Progres bertahan selama sesi ini. Penyimpanan tidak tersedia." : "Progres era 2.0 tersimpan di perangkat."}</p>
-        </div>
+        {status !== "unavailable" && <div className="electric-inspector-footer">
+          <p role="status">Progres era 2.0 tersimpan di perangkat.</p>
+        </div>}
       </section>
     </div>
     {progress.exploreComplete && <RevoExplorationComplete total={PARTS.length} action={

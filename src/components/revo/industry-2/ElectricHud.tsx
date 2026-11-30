@@ -6,14 +6,14 @@ import { BookOpen, CircleHelp, House, LockKeyhole, RotateCw } from "lucide-react
 import { useState } from "react";
 import { electricResumeRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
 import { ELECTRIC_OBJECTIVES } from "@/lib/revo/industry-2/content";
-import type { ElectricProgress } from "@/lib/revo/industry-2/progress";
+import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import RevoDialog from "../RevoDialog";
 import RevoLearningObjectives from "../RevoLearningObjectives";
 import RevoScreenHeader from "../RevoScreenHeader";
 import RevoStageBadge from "../RevoStageBadge";
 import { useElectricProgress } from "./ElectricProgressProvider";
 
-export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: "explore" | "assembly" | "experiment"; progress: ElectricProgress; onDialogOpen?: () => void }) {
+export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: "explore" | "assembly" | "experiment" | "reflection"; progress: ElectricProgress; onDialogOpen?: () => void }) {
   const [dialog, setDialog] = useState<"objectives" | "reset" | "help" | null>(null);
   const { dispatch } = useElectricProgress();
   const router = useRouter();
@@ -35,12 +35,11 @@ export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: 
     <nav className="revo-stage-track" aria-label="Tahap belajar">
       {LEARNING_STAGES.map(item => {
         const current = item.id === stage;
-        const done = item.id === "explore" ? progress.exploreComplete : item.id === "assembly" ? progress.assemblyComplete : item.id === "experiment" && progress.experimentComplete;
-        const unavailable = item.id === "reflection";
-        const locked = unavailable || (item.id === "assembly" && !progress.exploreComplete) || (item.id === "experiment" && !progress.assemblyComplete);
-        const content = <><RevoStageBadge number={item.number} done={done} /><span>{item.label}{unavailable && <small>Belum tersedia</small>}</span>{locked && <LockKeyhole size={12} aria-hidden="true" />}</>;
+        const done = item.id === "explore" ? progress.exploreComplete : item.id === "assembly" ? progress.assemblyComplete : item.id === "experiment" ? progress.experimentComplete : progress.reflectionComplete;
+        const locked = (item.id === "reflection" && !progress.experimentComplete) || (item.id === "assembly" && !progress.exploreComplete) || (item.id === "experiment" && !progress.assemblyComplete);
+        const content = <><RevoStageBadge number={item.number} done={done} /><span>{item.label}</span>{locked && <LockKeyhole size={12} aria-hidden="true" />}</>;
         if (current) return <span key={item.id} className="revo-stage-entry" aria-current="step" data-complete={done || undefined}>{content}{done && <span className="revo-sr-only">Selesai</span>}</span>;
-        if (unavailable || locked) return <button type="button" key={item.id} className="revo-stage-entry" disabled title={unavailable ? "Belum tersedia" : item.id === "experiment" ? "Selesaikan perakitan dan cek konsep" : "Buka 7 komponen untuk merakit"} aria-label={`${item.label} ${unavailable ? "belum tersedia" : "terkunci"}`}>{content}</button>;
+        if (locked) return <button type="button" key={item.id} className="revo-stage-entry" disabled title={item.id === "reflection" ? "Catat keempat kondisi eksperimen" : item.id === "experiment" ? "Selesaikan perakitan dan cek konsep" : "Buka 7 komponen untuk merakit"} aria-label={`${item.label} terkunci`}>{content}</button>;
         return <Link key={item.id} className="revo-stage-entry" data-complete={done || undefined} href={electricResumeRoute(item.id)}
           aria-label={item.id === "assembly" ? progress.stage === "explore" ? "Mulai Perakitan" : "Lanjutkan Perakitan" : item.label} aria-description={done ? "Selesai" : undefined}
           onNavigate={() => { if (item.id === "assembly") dispatch({ type: "enter-assembly" }); }}>{content}</Link>;
@@ -56,7 +55,7 @@ export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: 
     {dialog === "help" && <RevoDialog title="Panduan belajar" onClose={close}><h2>Jelajahi pabrik</h2><p>Pilih komponen pada diorama atau daftar. Putar dengan menggeser, perbesar dengan gulir atau cubit, atau gunakan tombol kamera. Tutup informasi untuk melihat seluruh pabrik. Pada ponsel, perluas panel untuk membaca selengkapnya.</p></RevoDialog>}
     {dialog === "reset" && <RevoDialog title="Reset progres Industri 2.0" onClose={close}>
       <span className="revo-kicker">RESET SELURUH LEVEL</span><h2>Mulai lagi dari briefing?</h2>
-      <p>Progres eksplorasi, perakitan, dan eksperimen Industri 2.0 di perangkat ini akan dihapus. Progres Industri 1.0 tetap tersimpan.</p>
+      <p>Progres eksplorasi, perakitan, eksperimen, jawaban refleksi dan hasil Industri 2.0 di perangkat ini akan dihapus. Progres Industri 1.0 tetap tersimpan.</p>
       <div className="revo-dialog-actions">
         <button className="revo-secondary-button" onClick={close}>Batal</button>
         <button className="revo-primary-button revo-action-danger" onClick={() => {

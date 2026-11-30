@@ -122,7 +122,7 @@ export function normalizeElectricProgress(raw: unknown): ElectricProgress | null
 
 export type ElectricStorageStatus = "available" | "invalid" | "unavailable";
 type ElectricStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
-export function readElectricProgress(storage: ElectricStorage): { progress: ElectricProgress; status: ElectricStorageStatus; migrate?: true } {
+export function readElectricProgress(storage: ElectricStorage): { progress: ElectricProgress; status: ElectricStorageStatus; migrate?: true; repair?: true } {
   let raw: string | null;
   try { raw = storage.getItem(ELECTRIC_PROGRESS_KEY); }
   catch { return { progress: initialElectricProgress(), status: "unavailable" }; }
@@ -130,8 +130,14 @@ export function readElectricProgress(storage: ElectricStorage): { progress: Elec
   try {
     const parsed: unknown = JSON.parse(raw);
     const progress = normalizeElectricProgress(parsed);
-    if (progress) return isRecord(parsed) && parsed.version !== ELECTRIC_PROGRESS_VERSION
-      ? { progress, status: "available", migrate: true } : { progress, status: "available" };
+    if (progress) {
+      if (isRecord(parsed) && parsed.version !== ELECTRIC_PROGRESS_VERSION) return { progress, status: "available", migrate: true };
+      // Persist repaired current-version saves too: discarded IDs, dependent
+      // evidence and forged flags must not reappear on the next restoration.
+      return JSON.stringify(parsed) !== JSON.stringify(progress)
+        ? { progress, status: "available", repair: true }
+        : { progress, status: "available" };
+    }
   } catch { /* Invalid JSON is treated like an unsupported save. */ }
   return { progress: initialElectricProgress(), status: "invalid" };
 }

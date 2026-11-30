@@ -119,16 +119,23 @@ function BeltLoop({ plane, centerA, radiusA, centerB, radiusB, planeOffset, stag
 }) {
   const texture = useMemo(() => makeBeltTexture(), []);
   const geometry = useMemo(() => makeBeltGeometry(centerA, radiusA, centerB, radiusB, plane, planeOffset, TRANSMISSION.beltWidth), [centerA, radiusA, centerB, radiusB, plane, planeOffset]);
+  const lastAngle = useRef<number | null>(null);
   useEffect(() => () => { texture.dispose(); geometry.dispose(); }, [texture, geometry]);
-  useFrame((_, delta) => {
+  useFrame(() => {
+    const angle = motion.current.angle;
+    const previous = lastAngle.current ?? angle;
+    lastAngle.current = angle;
     if (!active) return;
-    const rates = transmissionMotion(motion.current.angle, motion.current.velocity);
-    const linearSpeed = stage === "primary"
-      ? motion.current.velocity * TRANSMISSION.flywheelPulley.radius
-      : rates.lineVelocity * TRANSMISSION.linePulley.radius;
+    // Share the wheel's angular step instead of running a second frame clock.
+    // The large-angle wrap matches the central diorama motion accumulator.
+    const step = angle >= previous ? angle - previous : angle + Math.PI * 2000 - previous;
+    const rates = transmissionMotion(step, 0);
+    const travel = stage === "primary"
+      ? step * TRANSMISSION.flywheelPulley.radius
+      : rates.lineAngle * TRANSMISSION.linePulley.radius;
     const distance = geometry.userData.loopLength as number;
     const repeats = geometry.userData.textureRepeats as number;
-    texture.offset.x = ((texture.offset.x - linearSpeed * Math.min(delta, 0.05) / distance * repeats) % 1 + 1) % 1;
+    texture.offset.x = ((texture.offset.x - travel / distance * repeats) % 1 + 1) % 1;
   });
   return <mesh geometry={geometry} castShadow receiveShadow>
     <meshStandardMaterial map={texture} color="#96734f" roughness={0.92} metalness={0.02} side={THREE.DoubleSide} />

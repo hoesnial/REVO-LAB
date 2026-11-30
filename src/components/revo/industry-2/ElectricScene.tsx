@@ -305,6 +305,7 @@ class ElectricSceneBoundary extends Component<{ children: ReactNode; fallback: R
 
 export default function ElectricScene({ fallback, reset, ...view }: SceneProps & { reset: number }) {
   const [available, setAvailable] = useState<boolean | null>(null);
+  const [softwareRendering, setSoftwareRendering] = useState(false);
   const removeListener = useRef<(() => void) | null>(null);
   useEffect(() => {
     try {
@@ -317,9 +318,14 @@ export default function ElectricScene({ fallback, reset, ...view }: SceneProps &
   if (available === null) return <p className="electric-scene-status" role="status">Memuat diorama…</p>;
   if (!available) return fallback;
   return <ElectricSceneBoundary fallback={fallback}>
-    <Canvas shadows orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={[1, 1.45]} frameloop="demand"
+    <Canvas shadows={!softwareRendering} orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={softwareRendering ? 0.8 : [1, 1.45]} frameloop="demand"
       gl={{ antialias: true, alpha: true }} fallback={fallback} style={{ touchAction: "none" }}
       onCreated={({ gl }) => {
+        // Match the steam scene's lightweight profile on software rasterizers.
+        const context = gl.getContext();
+        const debug = context.getExtension("WEBGL_debug_renderer_info");
+        const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
+        setSoftwareRendering(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer));
         const lost = (event: Event) => {
           event.preventDefault();
           removeListener.current?.();

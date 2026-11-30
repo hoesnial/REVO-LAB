@@ -91,9 +91,9 @@ test("unsafe history survives reload and machine reset; explicit experiment retr
   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('revo:industry-1:progress')!).observations.unsafeCount)).toBe(0);
 });
 
-test("six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling",async({page})=>{
+for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,720],[390,844],[320,568]]) {
+test(`lecturer viewport ${width}×${height} preserves readable objectives and fullscreen workspace with internal scrolling`,async({page})=>{
   test.setTimeout(120_000); const folder='test-results/revo/revo-008r1/after';await mkdir(folder,{recursive:true});
-  for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,720],[390,844],[320,568]]){
     await page.setViewportSize({width,height});await page.goto('/revo-lab/industry-1/briefing'); await noScroll(page);
     const objectives=page.getByRole('heading',{name:'Tujuan Pembelajaran',exact:true});await objectives.scrollIntoViewIfNeeded();await expect(objectives).toBeInViewport();
     await page.screenshot({path:`${folder}/${width}-briefing.png`});
@@ -102,8 +102,8 @@ test("six lecturer viewports preserve readable objectives and fullscreen workspa
     await page.screenshot({path:`${folder}/${width}-lab.png`});
     await page.getByRole('button',{name:'Tujuan Pembelajaran',exact:true}).click();await noScroll(page);await page.screenshot({path:`${folder}/${width}-objectives.png`});await page.keyboard.press('Escape');
     await page.getByRole('button',{name:'Nyalakan mesin',exact:true}).click();await expect(page.getByRole('button',{name:'Hentikan mesin',exact:true})).toBeVisible();await noScroll(page);
-  }
 });
+}
 
 
 test("transmission learning remains reachable when WebGL is lost",async({page})=>{

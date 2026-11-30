@@ -6,7 +6,7 @@ import { ArrowRight, Check, Circle, CircleStop, Cog, Link2, Play, RotateCcw, Zap
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ELECTRIC_SCENARIOS, evaluateElectricRun, initialElectricRun, matchElectricScenario, type ElectricRun, type ElectricSettings } from "@/lib/revo/industry-2/experiment";
 import type { ElectricPartId } from "@/lib/revo/industry-2/content";
-import type { ElectricProgress } from "@/lib/revo/industry-2/progress";
+import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoDialog from "../RevoDialog";
 import RevoScreenHeader from "../RevoScreenHeader";
@@ -29,7 +29,7 @@ export default function ElectricExperiment() {
     if (progress?.stage === "assembly" && progress.assemblyComplete) dispatch({ type: "enter-experiment" });
   }, [dispatch, progress]);
 
-  if (progress?.stage === "experiment" && progress.assemblyComplete) return <ExperimentWorkspace progress={progress} />;
+  if (progress?.assemblyComplete && ["experiment", "reflection", "completed"].includes(progress.stage)) return <ExperimentWorkspace progress={progress} />;
   const loading = !progress || progress.assemblyComplete;
   const next = progress?.stage === "briefing" ? [REVO_ROUTES.electricBriefing, "Buka Briefing"] : progress?.exploreComplete
     ? [REVO_ROUTES.electricAssembly, "Buka Perakitan"] : [REVO_ROUTES.electricExplore, "Kembali ke Eksplorasi"];
@@ -153,7 +153,7 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
           </article>
           <div className="electric-observation-log">
             <h3>Catatan pengamatan</h3>
-            <p>{progress.experimentComplete ? "Keempat kondisi sudah dibandingkan. Produksi memerlukan listrik, transmisi yang tersambung, dan jalur konveyor yang bebas. Refleksi belum tersedia."
+            <p>{progress.experimentComplete ? "Keempat kondisi sudah dibandingkan. Produksi memerlukan listrik, transmisi yang tersambung, dan jalur konveyor yang bebas. Lanjutkan ke Refleksi untuk menjelaskan catatanmu."
               : `Coba kondisi ${nextScenario?.letter}: ${nextScenario?.title}. ${nextScenario?.change}`}</p>
             <ul>{ELECTRIC_SCENARIOS.map(item => {
               const evidence = progress.observations[item.id];
@@ -164,6 +164,7 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
             })}</ul>
           </div>
           <p className="electric-material-note">Model kualitatif: aliran benda kerja menunjukkan produksi. Tidak ada angka laju historis atau target unit.</p>
+          {progress.experimentComplete && <Link className="electric-primary" href={REVO_ROUTES.electricReflection} onNavigate={stop}>Lanjutkan ke Refleksi <ArrowRight size={16} aria-hidden="true" /></Link>}
           {status === "unavailable" && <p className="electric-material-note" role="status">Penyimpanan tidak tersedia. Catatan bertahan selama sesi REVO ini.</p>}
         </div>
         <div className="electric-experiment-actions">
@@ -182,7 +183,7 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
     </div>
     {retry && <RevoDialog title="Reset Eksperimen" onClose={() => setRetry(false)}>
       <span className="revo-kicker">RESET TAHAP</span><h2>Ulangi eksperimen?</h2>
-      <p>Catatan observasi dihapus dan pengaturan kembali ke awal. Eksplorasi, perakitan, dan cek konsep tetap tersimpan.</p>
+      <p>Catatan observasi, jawaban refleksi dan hasil dihapus; pengaturan kembali ke awal. Eksplorasi, perakitan, dan cek konsep tetap tersimpan.</p>
       <div className="revo-dialog-actions">
         <button className="revo-secondary-button" onClick={() => setRetry(false)}>Batal</button>
         <button className="revo-primary-button revo-action-danger" onClick={() => {

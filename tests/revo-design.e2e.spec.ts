@@ -77,6 +77,8 @@ test("camera focus is keyboard accessible, reversible, and never changes learnin
   await seed(page,0); await page.goto(`${root}/industry-2/experiment`);
   const canvas=page.locator(".electric-canvas canvas");await expect(canvas).toBeVisible();
   const before=await page.evaluate(()=>localStorage.getItem("revo:industry-2:progress"));
+  const activeBefore=await page.evaluate(()=>localStorage.getItem("revo:industry-2:progress:v4"));
+  expect(activeBefore).not.toBeNull();
   await page.getByRole("button",{name:"Pilih sudut pandang"}).press("Enter");
   const control=page.getByRole("combobox",{name:"Sudut pandang"});
   for(const [w,h] of [[1440,900],[390,844],[320,568]]){
@@ -88,7 +90,9 @@ test("camera focus is keyboard accessible, reversible, and never changes learnin
     await expect(page.getByRole("button",{name:"Mulai",exact:true})).toBeVisible();
     await page.getByRole("button",{name:"Atur ulang kamera"}).press("Enter");await expect(control).toHaveValue("overview");
   }
-  expect(await page.evaluate(()=>localStorage.getItem("revo:industry-2:progress"))).toBe(before);expect(errors).toEqual([]);
+  expect(await page.evaluate(()=>localStorage.getItem("revo:industry-2:progress"))).toBe(before);
+  expect(await page.evaluate(()=>localStorage.getItem("revo:industry-2:progress:v4"))).toBe(activeBefore);
+  expect(errors).toEqual([]);
 });
 
 test.describe("compact component inspectors", () => {
