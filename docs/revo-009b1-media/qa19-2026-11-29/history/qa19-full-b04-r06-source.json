@@ -1,0 +1,544 @@
+{
+  "buildId": "gaJVB1eupgtsrBvv6gWq6",
+  "sourceDigest": "8833791e878520009d522b2dc3e5afc6c87cd55eaebe05c8fa3a898baa3ec2e8",
+  "applicationDigest": "3c136e97b09224aff8b5f7c44c158d0273bddd9c1915a1d65ed62603633b2dfe",
+  "supportDigest": "b967668e9e23f0fe8e3ecbf59703ee8ec7fab2984242d21803ae750f68753ac1",
+  "files": [
+    {
+      "path": "package-lock.json",
+      "sha256": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477"
+    },
+    {
+      "path": "playwright.010d.config.ts",
+      "sha256": "85cd519ec00e8a025c68922caad8cb048280b036ee740da11b7d70d0155fe863"
+    },
+    {
+      "path": "playwright.revo.config.ts",
+      "sha256": "7e593f2faa6120beadf9fc90e452b13fc88e36e905facaa398776cfcd2cf2122"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "858dbaed3574b6c95adfc35b4f8000760d7585d80349e631f1095c36d2052b4f"
+    },
+    {
+      "path": "src/app/icon.svg",
+      "sha256": "b648d11619b0b1e2a8bcc07199bb50ad43c1b497cc4e2596a63d952fc58f3dcd"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "57276418c91d0aecd82edf5d57f6d272f15684b83c08bd6d328bcc695d7acb29"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "db9ef65f0202a9a4877240b0dd477bffb93e283e848350fbfe8d9a229c89ec5f"
+    },
+    {
+      "path": "src/app/revo-lab/[...unavailable]/page.tsx",
+      "sha256": "d4cd8587d555b2fe2c179eb44bd669905deaecab5b1b98d84408546e2709ccd3"
+    },
+    {
+      "path": "src/app/revo-lab/briefing.css",
+      "sha256": "f5f2a9120b2bd74f93d0ab6ddd24d83689d4d435d4f4f4aa2d3d81bc69aa4566"
+    },
+    {
+      "path": "src/app/revo-lab/cross-era.css",
+      "sha256": "ac0f48e4433879f63c7c3092d9a6ef5210fca83c8b0f984934f4e9b590136199"
+    },
+    {
+      "path": "src/app/revo-lab/design-system.css",
+      "sha256": "02d0df2a37c728ba60670a0cb772a66a526d0a15e15e73c1ecf2b941387e9a1c"
+    },
+    {
+      "path": "src/app/revo-lab/eras/page.tsx",
+      "sha256": "430183e3cfb12b3386c85cadd6e2277ae7ee0a880f93ea7f66e7b83c34266468"
+    },
+    {
+      "path": "src/app/revo-lab/exploration.css",
+      "sha256": "f5d45937b1c7bc83e3087f99b86736842235a22f5c45f2e10c31727bdb1b7205"
+    },
+    {
+      "path": "src/app/revo-lab/gameplay-hud.css",
+      "sha256": "40e9c7cf59f67e073949b0370ac1c0166c9e2339ed687fb104ea4f271ac3aca8"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/assembly.css",
+      "sha256": "641b903c3588566b4c22e0c2b632c5132d082eba0ad4ed426ffc9bbe07d0ebc4"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/briefing/page.tsx",
+      "sha256": "7b761c5cb0a547ca180b576c585d6d6b17ffef249f76bff7ff17de91c47986b5"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/completion.css",
+      "sha256": "9446eb345bdec46cf1cc9fef5fcc3691ea85295f79f7ab942746f995e60862fe"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/filling.css",
+      "sha256": "406d93fbade5888f74952ba4501020c4d5f1b7bb70f93ae5d2c44d703eb370c2"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/hud.css",
+      "sha256": "bf2424dd3a6e5783e174a0bbef7a6dcd928131ed3d4246b25e347dcdea24539b"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/page.tsx",
+      "sha256": "edcd31d8f4b18e2bc234be849ffb3b6cbf460b1fbebacf22a937f9046ad3d632"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/revo.css",
+      "sha256": "14e67c7b437f83405b108822d9821e4df5a84007c5d9c325639e22eab519c6df"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/assembly/page.tsx",
+      "sha256": "21f4091add2552c3b823a7c0f2731985fec634df35f36d0ad4239fef2ed61561"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/briefing/page.tsx",
+      "sha256": "96f1353789f981c241a4a747ab699e887efceeebcaf9d53664643d2ca481a9f0"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/consistency.css",
+      "sha256": "bb8333e4c2ca2c4b13f47709fab6673060ddbc3a8ab1825f28ed6c9f35ea074a"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/electric.css",
+      "sha256": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/experiment/page.tsx",
+      "sha256": "600eedcf9b6324a32e726c4649d4083c85ba088dddd81c903ec10f1c06b00bf1"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/gameplay.css",
+      "sha256": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/layout.tsx",
+      "sha256": "e5c5a792cc18d9517b2df50749a1079c81dee80511e3d145d06f3fed709a03f3"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/page.tsx",
+      "sha256": "8a33df83b8a68f7d206db6804f5c96437ed0d7865c39ad5b91c4848679b830d9"
+    },
+    {
+      "path": "src/app/revo-lab/journey.css",
+      "sha256": "b8d48758b74f90ef2261689176e9e7e48913c1cd8522d6ae893eac1ccdfa0e0f"
+    },
+    {
+      "path": "src/app/revo-lab/layout.tsx",
+      "sha256": "d15f712154200a810359530ba28905604d9ddde375dab0f189f6b9d5a420ba0e"
+    },
+    {
+      "path": "src/app/revo-lab/menu.css",
+      "sha256": "d56555c0d1661c839078451bbd1e3c74f32c1f3ab1ff2c9f559a62f106d4122d"
+    },
+    {
+      "path": "src/app/revo-lab/not-found.tsx",
+      "sha256": "3c2d9ac5f7272f0d0ceebab6e8503d81cfc015457779b5fd777c83619dfd187a"
+    },
+    {
+      "path": "src/app/revo-lab/page.tsx",
+      "sha256": "afaa7954fed3e8f719ec133204ca4c54ac4b4a7a1ab38a74746192b3dcc0d020"
+    },
+    {
+      "path": "src/app/revo-lab/readability.css",
+      "sha256": "6fee799dc7e427b65f5e9b0275d1775d11a528c00be991eaa31d87e93c1746ae"
+    },
+    {
+      "path": "src/app/revo-lab/ui-refinements.css",
+      "sha256": "6f141502d88a4c04cd45090e97f4a4c0a228ebf57ab3e87fb2e35199c197b78f"
+    },
+    {
+      "path": "src/components/revo/AssemblyPanel.tsx",
+      "sha256": "349385efd4a8e93ff71f0973a4f4d58f01651c5e2c370aaa3001b8b1f04b8679"
+    },
+    {
+      "path": "src/components/revo/AssemblyScene.tsx",
+      "sha256": "686e112188b42645759791742fa567b6d1d89762830ac71d1a12e854b7ca710e"
+    },
+    {
+      "path": "src/components/revo/Boiler.tsx",
+      "sha256": "505dffacf0c72cbfbdcc38aee2f6e2cd09da80d50f826143edd5eb0846247896"
+    },
+    {
+      "path": "src/components/revo/EraGridKeyboard.tsx",
+      "sha256": "8416c14e731cc4e33413c3edc7e9d6a7407c385564c33b878721b043bb4c26a6"
+    },
+    {
+      "path": "src/components/revo/EraIllustration.tsx",
+      "sha256": "70408986a29e76a38d954b5817c530b74fe452d857d8f76701042dc02d62c5d6"
+    },
+    {
+      "path": "src/components/revo/ExplorationCamera.tsx",
+      "sha256": "dcc3816b92fc20fe8192f83b1b334d4e2fd61cc2258326298ee8135e8d658039"
+    },
+    {
+      "path": "src/components/revo/ExplorationSheetToggle.tsx",
+      "sha256": "ff568860101dc2f1a638a548b2e38318a75516312bb0fee71b402af11cc68d0b"
+    },
+    {
+      "path": "src/components/revo/FactoryEnvironment.tsx",
+      "sha256": "ea7f833f06f2d181238d6293099bcd65e9544fa46e643e708ca7f67597a8e5cb"
+    },
+    {
+      "path": "src/components/revo/FactoryScene.tsx",
+      "sha256": "af7cccaf266b974ebc08de4cf85bcbbe5ab839c6b07eabd551f8127488c8650e"
+    },
+    {
+      "path": "src/components/revo/HistoricalInfoPanel.tsx",
+      "sha256": "5f87db56eb61491199b4eaf703e95853fb5218afd31c5e62a182437f22cbb9c2"
+    },
+    {
+      "path": "src/components/revo/LearningProgressPanel.tsx",
+      "sha256": "fca449d334696e3d37d0dd1c745cfb04f3f8b95a97acdf0f165f170ed9c72dc5"
+    },
+    {
+      "path": "src/components/revo/MachineControlPanel.tsx",
+      "sha256": "a671ec17dd14d440aa06dda131ce2374165aed412fed430b9e9b263547554434"
+    },
+    {
+      "path": "src/components/revo/PowerTransmission.tsx",
+      "sha256": "1da0719d74e162c9c5b5ed53059e66c925eea5fc2fcfcaf4fbe741405bdbbccd"
+    },
+    {
+      "path": "src/components/revo/QuizPanel.tsx",
+      "sha256": "2bef241f61ca6ea758706397d5a770a24051a7fac64ce5c087f71c5d02f98fe8"
+    },
+    {
+      "path": "src/components/revo/ResourceFilling.tsx",
+      "sha256": "25f92f667864720f0958148d57935fbd2c96955ea550c86ae8dcf8e440da04fd"
+    },
+    {
+      "path": "src/components/revo/RevoAnswerFace.tsx",
+      "sha256": "6b8851e793c0bc9a13a988fb5ff675ad79ec10e36a8cc330f54f749fe946f91d"
+    },
+    {
+      "path": "src/components/revo/RevoBriefing.tsx",
+      "sha256": "3f2c1401ad31ffc777ee7e551e4e650ac687c568bcb34d608449898c5ad1825b"
+    },
+    {
+      "path": "src/components/revo/RevoBriefingCanvas.tsx",
+      "sha256": "072fc53fd9fd87e2e83bff5f10e7f83288055fcb77589f9ec555a4dce9345a64"
+    },
+    {
+      "path": "src/components/revo/RevoBriefingPreview.tsx",
+      "sha256": "0259afa5855489678b8fed4d627a03af1369968190df7d9088b738a5d756419c"
+    },
+    {
+      "path": "src/components/revo/RevoComponentInfo.tsx",
+      "sha256": "6172d9e338cdff0f1290c28cf4a8f79a9da9d847ec16140efc39fb0091e93264"
+    },
+    {
+      "path": "src/components/revo/RevoDialog.tsx",
+      "sha256": "f5d2f9b74efb3c34db7a22e32754c64fb89157ff59ca995ee4438081e177eb9c"
+    },
+    {
+      "path": "src/components/revo/RevoEraPreview.tsx",
+      "sha256": "ca104f1c051d69d532c8938b1c0fa4dd501c1391b325dbc227000ffd8017b19a"
+    },
+    {
+      "path": "src/components/revo/RevoEraSelection.tsx",
+      "sha256": "599ff7134f7fe1122a9066e1506ca345c2ba95e2b4ccc6948e751cd7ff4bf5a8"
+    },
+    {
+      "path": "src/components/revo/RevoExperience.tsx",
+      "sha256": "d302ee4daecba310b944bb0558edda440084d97406586c1c35c8c3e30a4bfbb8"
+    },
+    {
+      "path": "src/components/revo/RevoExplorationComplete.tsx",
+      "sha256": "70cad68dffc380b75435b667ac6690a38dc088331de7fa933a5b195cb348eb17"
+    },
+    {
+      "path": "src/components/revo/RevoLab.tsx",
+      "sha256": "8bdcc561b91bc5db259484d1df64f4b38b8d26929e7baaa3f4cc662815dfec59"
+    },
+    {
+      "path": "src/components/revo/RevoLearningObjectives.tsx",
+      "sha256": "d14fa5ae009de2069bdcdfedc6026192e26b90a0279eadf24c6482f5598dd21b"
+    },
+    {
+      "path": "src/components/revo/RevoLevelBriefing.tsx",
+      "sha256": "62dd2e513c7784cf492639c2136ce3df3d43a59e650c6bac2172761108c1c906"
+    },
+    {
+      "path": "src/components/revo/RevoLevelCompleted.tsx",
+      "sha256": "a059ce0a28a1690403f92a1208c847a180823c26d35611eb8f2d44542bf9e770"
+    },
+    {
+      "path": "src/components/revo/RevoMainMenu.tsx",
+      "sha256": "2007dced30a17baf41546cb79b6649b5d58e265a9d5f9ac04804dead9a055f97"
+    },
+    {
+      "path": "src/components/revo/RevoProgressProvider.tsx",
+      "sha256": "5cbd0f716799bcc301f3532ad1c1500378fe07fb8ceea2447c6f7dd85bdff286"
+    },
+    {
+      "path": "src/components/revo/RevoScreenHeader.tsx",
+      "sha256": "22df6a34b47d296ea731993ef706db8faa2b3f89e9bc336611668cb6f7889237"
+    },
+    {
+      "path": "src/components/revo/RevoStageBadge.tsx",
+      "sha256": "2d602ae8dea202ef2110aac7e2e9cec7d6b662f49e9836b17407ae61fadc86c2"
+    },
+    {
+      "path": "src/components/revo/ScenePrimitives.tsx",
+      "sha256": "b055e9445a5904a276ca97247f8db4490df3dbed94ed41beebf5fdb1058d8bfa"
+    },
+    {
+      "path": "src/components/revo/SteamEngine.tsx",
+      "sha256": "be75ea7ecf82f8ba9ba89a4ac4f7ecd135b286eecbda23bcb373868048efbb1e"
+    },
+    {
+      "path": "src/components/revo/TextileMachine.tsx",
+      "sha256": "d153b4503251fa2c6f464fd4e6a36704e177ab71b31f777667479b7fe615a293"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricAssembly.tsx",
+      "sha256": "9949c1b5ec3dfd1a2ca533cbadda190e4ee489f54c3746f2584d04c7879e6a9c"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricBriefing.tsx",
+      "sha256": "b0a8c9a1f3a63b6f12d793e186442f0392833b913a47f7aac6e2e17aceb1f39a"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricCameraControls.tsx",
+      "sha256": "9dfa794fc0d531fdb12e35d1f8e71fdd0439736663e5cc7015babcc8a98f8fb2"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricDiagram.tsx",
+      "sha256": "e8b6ae7e631e73aae7fe456f94a19823b7d5972110fc6ea6542f4df3c7112b3f"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExperiment.tsx",
+      "sha256": "48d9b31f9ebeac1b8cd7f016b735b2ac34bf5e36ad1305818dc891fc9aeb22c1"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExplore.tsx",
+      "sha256": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricHud.tsx",
+      "sha256": "bcdac7e79894e1320e19fe39225bd359d47435b1cc1e62ff08ece2974f10b66f"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricMachineDetails.tsx",
+      "sha256": "1c86d7a2324a67b750cc1e23125b0e883421add98162559490c24098d43ac96b"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricProgressProvider.tsx",
+      "sha256": "6d4363fd13043e52c6a416cd19698874d03e0f0ec66efce3a633570312a90d82"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricScene.tsx",
+      "sha256": "3baabe96fac1dce5353e490f25c68503c89de244adf38c258b20a717ccdd26b4"
+    },
+    {
+      "path": "src/components/revo/scene-types.ts",
+      "sha256": "49983f005063080226bb8a3f060fa333404764e382633e1fc396a70ccbf8c1bc"
+    },
+    {
+      "path": "src/hooks/useRevoAudio.ts",
+      "sha256": "a53b699021c6d5d70d1267e5bad04bd6dda43fc43c609429bbfa60281eb8e5c9"
+    },
+    {
+      "path": "src/hooks/useSteamSimulation.ts",
+      "sha256": "b717efd1904e4a73d00b8332446f3292a7096ee09d74f8db92d42cf9f0a934c2"
+    },
+    {
+      "path": "src/lib/revo/assembly.ts",
+      "sha256": "4d5689a3e5c87e0d6402129f1dfee1a8a12ad5139fe91c7a36fa3e7d4b2b4bd9"
+    },
+    {
+      "path": "src/lib/revo/content.ts",
+      "sha256": "d04fe459f5d2b034ebb78595d230644321aada4f4d3b1fd7a5b663ea09b55ffb"
+    },
+    {
+      "path": "src/lib/revo/eras.ts",
+      "sha256": "4ddf45cd9ac89b5771557c36bc966269a845f3eab9f89914fc22f4889008b1d2"
+    },
+    {
+      "path": "src/lib/revo/experiment.ts",
+      "sha256": "e7f7ff30dd9473fed6eed74fe76d49c04213f6d12e5a4274f5226ebeb606ddfc"
+    },
+    {
+      "path": "src/lib/revo/industry-2/assembly.ts",
+      "sha256": "8ce919c330ecb8cf5a840bf306d0cb124b1b65deff14e1e73f18092fbb57d041"
+    },
+    {
+      "path": "src/lib/revo/industry-2/content.ts",
+      "sha256": "76768e6b004ade0685487af176ce27f96657d215251b7991e32cb428e66e3580"
+    },
+    {
+      "path": "src/lib/revo/industry-2/experiment.ts",
+      "sha256": "3f61077bbde034c2a0065bb5f0fc8ebc890a80254bc9927223e1c6b1644c252a"
+    },
+    {
+      "path": "src/lib/revo/industry-2/progress.ts",
+      "sha256": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704"
+    },
+    {
+      "path": "src/lib/revo/mechanics.ts",
+      "sha256": "c46c9404d33d04df47217c231e51e7a1a42fc35ad99c21876dfe9eeaf34e7aeb"
+    },
+    {
+      "path": "src/lib/revo/progress.ts",
+      "sha256": "c9a0420d39cfcaeee2d3df371110ad13b8336541d96e79bd8acaa753784e351f"
+    },
+    {
+      "path": "src/lib/revo/resourceFilling.ts",
+      "sha256": "208e93aa3829ce391d26658e7ff524adf5b00efbf73fb36e163dbec9afeac87f"
+    },
+    {
+      "path": "src/lib/revo/routes.ts",
+      "sha256": "126a75744be1eb2986e90ae609e8f6550caab73e92f95ae4fdc063080525171d"
+    },
+    {
+      "path": "src/lib/simulation/simulationConstants.ts",
+      "sha256": "d82d6f1e595e0ad0cc6cc87a15de5c4db5ba3fa4fa3555c83965b837785ea1d0"
+    },
+    {
+      "path": "src/lib/simulation/steamEngine.ts",
+      "sha256": "da651da3ab36972c53e862eac73ea6e04f84fed41bc2aca77c4a9ff6da0e1657"
+    },
+    {
+      "path": "tests/helpers/revo-assembly.ts",
+      "sha256": "aa49ae4c9d1c641ec02cfe305c81d8a3fa496ef2d51a2e645adec8b8e4964586"
+    },
+    {
+      "path": "tests/helpers/revo-menu.ts",
+      "sha256": "b02d9529838d7ae11759a795ea00af25fcd16e1fb9f2fb188eeb7c6c0a69583d"
+    },
+    {
+      "path": "tests/revo-010d-screenshots.spec.ts",
+      "sha256": "233d6052a31fe766a05e067d6b1f1af9525d49307ab3b875c90dac214f23d0f7"
+    },
+    {
+      "path": "tests/revo-assembly.e2e.spec.ts",
+      "sha256": "917a8db634eec5efa369fa7e84627a5f82f8afd5478fe890fb8d122f5db7ac14"
+    },
+    {
+      "path": "tests/revo-assembly.test.ts",
+      "sha256": "7c401ad72bc0a8a14af1768f88c9038c8b4e832d54e2885f9abb67256a7114a9"
+    },
+    {
+      "path": "tests/revo-briefing.e2e.spec.ts",
+      "sha256": "83fa79b4d69b1791f12d4687064c56d3f47d96ef807f93e2cb6ea913c801781c"
+    },
+    {
+      "path": "tests/revo-cross-era.e2e.spec.ts",
+      "sha256": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38"
+    },
+    {
+      "path": "tests/revo-design.e2e.spec.ts",
+      "sha256": "a5103e0b82bd6ac3cb8a0f262fbfb9738d6c0d4eb0d38231b052542c7b883425"
+    },
+    {
+      "path": "tests/revo-electric-experiment.e2e.spec.ts",
+      "sha256": "0a2b72ebc8e07ee804ff4b4369d615b678cf237f2054a55c189d7ef86a63f4f0"
+    },
+    {
+      "path": "tests/revo-electric-experiment.test.ts",
+      "sha256": "7e4d297e596513865af5e8708673beb0d515da0d54dfff9fc26b88aad13d023e"
+    },
+    {
+      "path": "tests/revo-exploration.e2e.spec.ts",
+      "sha256": "0591356b6c8a1e89785c4465e04293d55060cc3ef69eb22f937eeb68bddea97c"
+    },
+    {
+      "path": "tests/revo-filling.e2e.spec.ts",
+      "sha256": "dc676608d0d05b7f2994d508acdae632ef8f76afc33b5ee8403db2d7e15ce370"
+    },
+    {
+      "path": "tests/revo-filling.test.ts",
+      "sha256": "ac8cf579d8c8e5c55f97aab1d60022e2bdf0ddbbc518467c9c644a02ae86dc8e"
+    },
+    {
+      "path": "tests/revo-industry-2.e2e.spec.ts",
+      "sha256": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42"
+    },
+    {
+      "path": "tests/revo-industry-2.test.ts",
+      "sha256": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91"
+    },
+    {
+      "path": "tests/revo-journey.e2e.spec.ts",
+      "sha256": "544b4b9e9f8a7bca9afce9001f6e5bd962c9fd1303edcb7296aaf56924d22096"
+    },
+    {
+      "path": "tests/revo-learning.e2e.spec.ts",
+      "sha256": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039"
+    },
+    {
+      "path": "tests/revo-menu-routing.e2e.spec.ts",
+      "sha256": "02832b260a0e51be84c6d9e2582cfad068901aa29e210e31cdd1d53eab4eb186"
+    },
+    {
+      "path": "tests/revo-menu.e2e.spec.ts",
+      "sha256": "8e6bd568e57a0336b904dc7c85b83e9a56cbe9b36e7df0e27a722290e9cecc75"
+    },
+    {
+      "path": "tests/revo-observations.test.ts",
+      "sha256": "b6f9d29e0281412f050d8cec6f26c909bf1d86fdaf2622c078c5386628f9e8f0"
+    },
+    {
+      "path": "tests/revo-polish.e2e.spec.ts",
+      "sha256": "20779ec7ed09924c5cf36efa0e1bbe6d4877630ec6f14fb996b3c477ac109bb1"
+    },
+    {
+      "path": "tests/revo-progress.e2e.spec.ts",
+      "sha256": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b"
+    },
+    {
+      "path": "tests/revo-progress.test.ts",
+      "sha256": "ea9ddb23df3c98ed704236fb905a82b5324fd4ca8e627d98bcb7a2ad9a860222"
+    },
+    {
+      "path": "tests/revo-simulation.test.ts",
+      "sha256": "35e1bb2d56797620a7adcdda74d58c7eee004111f9c8608eb07168522c458020"
+    },
+    {
+      "path": "tests/revo-transmission.test.ts",
+      "sha256": "85ae0e27ed3e4ef7dfbd26e3c8be12ac13bb7f09ee14e3059a4d4ac0c2f4383d"
+    },
+    {
+      "path": "tests/revo-ui.e2e.spec.ts",
+      "sha256": "c9b245c00bd0245b13968ad49906d8519f83d766d3b9ad1c2ac5b9bb1f474ce1"
+    },
+    {
+      "path": "tests/revo.e2e.spec.ts",
+      "sha256": "9c36eb5b250f5054a33ee56a49909675c9d8d690784394d7e647235799c40a7d"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "97681cb7378b91f51638ecf17f5741021c3f99a9b9a7ca1d5bb7a884eb55cb4d"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "aec67b64342b930aa9ddad2288078f8b0f6d0105722f9cff05c7356e3a73ab08"
+    },
+    {
+      "path": "src/lib/simulation/clock.ts",
+      "sha256": "4be22da916ae4b1166f7f77bfed1ed60be5f23c017601ac4061fae5b15f0da5c"
+    },
+    {
+      "path": "tests/revo-clock.test.ts",
+      "sha256": "a4da56b0aa66d17c0cbf5be43523e03bbebf3ff9e9db5fa7d12d48f17fb788ea"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "04714a972572d26bd33026244a2a07f155e3b0e690ace217b3e4c602fd258e55"
+    },
+    {
+      "path": "tests/helpers/revo-canvas.ts",
+      "sha256": "3d3f601500a9d9724064dc944cfe730853d9da02c17e735837084ccd808acd68"
+    },
+    {
+      "path": "tests/helpers/revo-filling.ts",
+      "sha256": "bcd658f5bf3df5fbe14b68ad986c5fc52d52805b4dd5b12cffd0a52af8f6a0a2"
+    }
+  ]
+}

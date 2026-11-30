@@ -1,0 +1,42 @@
+
+> revo-lab@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 551ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.4s
+  Running TypeScript ...
+  Finished TypeScript in 12.7s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/12) ...
+  Generating static pages using 3 workers (3/12) 
+  Generating static pages using 3 workers (6/12) 
+  Generating static pages using 3 workers (9/12) 
+✓ Generating static pages using 3 workers (12/12) in 1100ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /icon.svg
+├ ○ /revo-lab
+├ ƒ /revo-lab/[...unavailable]
+├ ○ /revo-lab/eras
+├ ○ /revo-lab/industry-1
+├ ○ /revo-lab/industry-1/briefing
+├ ○ /revo-lab/industry-2
+├ ○ /revo-lab/industry-2/assembly
+├ ○ /revo-lab/industry-2/briefing
+└ ○ /revo-lab/industry-2/experiment
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

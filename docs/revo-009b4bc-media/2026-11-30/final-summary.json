@@ -1,0 +1,2622 @@
+{
+  "verifiedAt": "2026-11-30T06:37:59.005Z",
+  "complete": true,
+  "scope": "Current-source/current-build coverage across17per-file browser batches; not a monolithic process",
+  "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "buildId": "sGoVKfbVj3N_l7oq63zvI",
+  "source": [
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "04714a972572d26bd33026244a2a07f155e3b0e690ace217b3e4c602fd258e55"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "d4f0b35f1cea159d4753d1ba3489a0e5958ef2791635232d7b07056fc11ace01"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "220c4d0bd55ea5b16fd1983c9b472348f55051e75f90bb2d0cbc957dd604b0cd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e7c54086a66e84349b94c2f3c5722048e4b11c7ead6903b0d14c78b59b4a8477"
+    },
+    {
+      "path": "playwright.revo.config.ts",
+      "sha256": "64f2b62c1b5ce7acdce94e439ea5f2b7d635e89495549a9b3aa71f1098d7f883"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "858dbaed3574b6c95adfc35b4f8000760d7585d80349e631f1095c36d2052b4f"
+    },
+    {
+      "path": "src/app/icon.svg",
+      "sha256": "b648d11619b0b1e2a8bcc07199bb50ad43c1b497cc4e2596a63d952fc58f3dcd"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "57276418c91d0aecd82edf5d57f6d272f15684b83c08bd6d328bcc695d7acb29"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "db9ef65f0202a9a4877240b0dd477bffb93e283e848350fbfe8d9a229c89ec5f"
+    },
+    {
+      "path": "src/app/revo-lab/[...unavailable]/page.tsx",
+      "sha256": "d4cd8587d555b2fe2c179eb44bd669905deaecab5b1b98d84408546e2709ccd3"
+    },
+    {
+      "path": "src/app/revo-lab/briefing.css",
+      "sha256": "f5f2a9120b2bd74f93d0ab6ddd24d83689d4d435d4f4f4aa2d3d81bc69aa4566"
+    },
+    {
+      "path": "src/app/revo-lab/cross-era.css",
+      "sha256": "ac0f48e4433879f63c7c3092d9a6ef5210fca83c8b0f984934f4e9b590136199"
+    },
+    {
+      "path": "src/app/revo-lab/design-system.css",
+      "sha256": "cd05fadea6e76c8301c892ef76c928b7ee9c7454b0f87e4b55e5c1a2b2a6eea8"
+    },
+    {
+      "path": "src/app/revo-lab/eras/page.tsx",
+      "sha256": "430183e3cfb12b3386c85cadd6e2277ae7ee0a880f93ea7f66e7b83c34266468"
+    },
+    {
+      "path": "src/app/revo-lab/exploration.css",
+      "sha256": "f5d45937b1c7bc83e3087f99b86736842235a22f5c45f2e10c31727bdb1b7205"
+    },
+    {
+      "path": "src/app/revo-lab/gameplay-hud.css",
+      "sha256": "40e9c7cf59f67e073949b0370ac1c0166c9e2339ed687fb104ea4f271ac3aca8"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/assembly.css",
+      "sha256": "641b903c3588566b4c22e0c2b632c5132d082eba0ad4ed426ffc9bbe07d0ebc4"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/briefing/page.tsx",
+      "sha256": "7b761c5cb0a547ca180b576c585d6d6b17ffef249f76bff7ff17de91c47986b5"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/completion.css",
+      "sha256": "9446eb345bdec46cf1cc9fef5fcc3691ea85295f79f7ab942746f995e60862fe"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/filling.css",
+      "sha256": "406d93fbade5888f74952ba4501020c4d5f1b7bb70f93ae5d2c44d703eb370c2"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/hud.css",
+      "sha256": "bf2424dd3a6e5783e174a0bbef7a6dcd928131ed3d4246b25e347dcdea24539b"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/page.tsx",
+      "sha256": "edcd31d8f4b18e2bc234be849ffb3b6cbf460b1fbebacf22a937f9046ad3d632"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/revo.css",
+      "sha256": "14e67c7b437f83405b108822d9821e4df5a84007c5d9c325639e22eab519c6df"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/assembly/page.tsx",
+      "sha256": "21f4091add2552c3b823a7c0f2731985fec634df35f36d0ad4239fef2ed61561"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/briefing/page.tsx",
+      "sha256": "96f1353789f981c241a4a747ab699e887efceeebcaf9d53664643d2ca481a9f0"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/completed/page.tsx",
+      "sha256": "d9684d1e6abb5b66b4ba26fccd0c2bdb87b5d49a63204c6a4d3bf6b06b312d6c"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/consistency.css",
+      "sha256": "bb8333e4c2ca2c4b13f47709fab6673060ddbc3a8ab1825f28ed6c9f35ea074a"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/electric.css",
+      "sha256": "f7ad40a9307e2ac2bfe39fa4f8e7f4a4dd6168a0b53213f75172c76b6caf5631"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/experiment/page.tsx",
+      "sha256": "600eedcf9b6324a32e726c4649d4083c85ba088dddd81c903ec10f1c06b00bf1"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/gameplay.css",
+      "sha256": "a0368bef2dcee2de65b415db202faea27be72cd3f9f481dd5a1f2698c79afb96"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/layout.tsx",
+      "sha256": "39afaf2856f05bb7453208d3b1fc512a753bb094343d7ec50d95eff3da674ef8"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/page.tsx",
+      "sha256": "8a33df83b8a68f7d206db6804f5c96437ed0d7865c39ad5b91c4848679b830d9"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/reflection.css",
+      "sha256": "d768a5b5a28138df6b63735d0eafa6b9b3dc6c2adeebebce84fac859a1a5e75a"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/reflection/page.tsx",
+      "sha256": "6844315652e699b71317a1f5e1c64c88ca85a5e1718cd8d70204ccde8b81f94d"
+    },
+    {
+      "path": "src/app/revo-lab/journey.css",
+      "sha256": "b8d48758b74f90ef2261689176e9e7e48913c1cd8522d6ae893eac1ccdfa0e0f"
+    },
+    {
+      "path": "src/app/revo-lab/layout.tsx",
+      "sha256": "d15f712154200a810359530ba28905604d9ddde375dab0f189f6b9d5a420ba0e"
+    },
+    {
+      "path": "src/app/revo-lab/menu.css",
+      "sha256": "d56555c0d1661c839078451bbd1e3c74f32c1f3ab1ff2c9f559a62f106d4122d"
+    },
+    {
+      "path": "src/app/revo-lab/not-found.tsx",
+      "sha256": "3c2d9ac5f7272f0d0ceebab6e8503d81cfc015457779b5fd777c83619dfd187a"
+    },
+    {
+      "path": "src/app/revo-lab/page.tsx",
+      "sha256": "afaa7954fed3e8f719ec133204ca4c54ac4b4a7a1ab38a74746192b3dcc0d020"
+    },
+    {
+      "path": "src/app/revo-lab/readability.css",
+      "sha256": "6fee799dc7e427b65f5e9b0275d1775d11a528c00be991eaa31d87e93c1746ae"
+    },
+    {
+      "path": "src/app/revo-lab/ui-refinements.css",
+      "sha256": "6f141502d88a4c04cd45090e97f4a4c0a228ebf57ab3e87fb2e35199c197b78f"
+    },
+    {
+      "path": "src/components/revo/AssemblyPanel.tsx",
+      "sha256": "349385efd4a8e93ff71f0973a4f4d58f01651c5e2c370aaa3001b8b1f04b8679"
+    },
+    {
+      "path": "src/components/revo/AssemblyScene.tsx",
+      "sha256": "686e112188b42645759791742fa567b6d1d89762830ac71d1a12e854b7ca710e"
+    },
+    {
+      "path": "src/components/revo/Boiler.tsx",
+      "sha256": "505dffacf0c72cbfbdcc38aee2f6e2cd09da80d50f826143edd5eb0846247896"
+    },
+    {
+      "path": "src/components/revo/EraGridKeyboard.tsx",
+      "sha256": "8416c14e731cc4e33413c3edc7e9d6a7407c385564c33b878721b043bb4c26a6"
+    },
+    {
+      "path": "src/components/revo/EraIllustration.tsx",
+      "sha256": "70408986a29e76a38d954b5817c530b74fe452d857d8f76701042dc02d62c5d6"
+    },
+    {
+      "path": "src/components/revo/ExplorationCamera.tsx",
+      "sha256": "dcc3816b92fc20fe8192f83b1b334d4e2fd61cc2258326298ee8135e8d658039"
+    },
+    {
+      "path": "src/components/revo/ExplorationSheetToggle.tsx",
+      "sha256": "ff568860101dc2f1a638a548b2e38318a75516312bb0fee71b402af11cc68d0b"
+    },
+    {
+      "path": "src/components/revo/FactoryEnvironment.tsx",
+      "sha256": "ea7f833f06f2d181238d6293099bcd65e9544fa46e643e708ca7f67597a8e5cb"
+    },
+    {
+      "path": "src/components/revo/FactoryScene.tsx",
+      "sha256": "2d953c00e5076644e118e5a1731c0fedc9b813c92af1940f38c4ef340b55ad6f"
+    },
+    {
+      "path": "src/components/revo/HistoricalInfoPanel.tsx",
+      "sha256": "5f87db56eb61491199b4eaf703e95853fb5218afd31c5e62a182437f22cbb9c2"
+    },
+    {
+      "path": "src/components/revo/LearningProgressPanel.tsx",
+      "sha256": "fca449d334696e3d37d0dd1c745cfb04f3f8b95a97acdf0f165f170ed9c72dc5"
+    },
+    {
+      "path": "src/components/revo/MachineControlPanel.tsx",
+      "sha256": "a671ec17dd14d440aa06dda131ce2374165aed412fed430b9e9b263547554434"
+    },
+    {
+      "path": "src/components/revo/PowerTransmission.tsx",
+      "sha256": "1da0719d74e162c9c5b5ed53059e66c925eea5fc2fcfcaf4fbe741405bdbbccd"
+    },
+    {
+      "path": "src/components/revo/QuizPanel.tsx",
+      "sha256": "2bef241f61ca6ea758706397d5a770a24051a7fac64ce5c087f71c5d02f98fe8"
+    },
+    {
+      "path": "src/components/revo/ResourceFilling.tsx",
+      "sha256": "25f92f667864720f0958148d57935fbd2c96955ea550c86ae8dcf8e440da04fd"
+    },
+    {
+      "path": "src/components/revo/RevoAnswerFace.tsx",
+      "sha256": "6b8851e793c0bc9a13a988fb5ff675ad79ec10e36a8cc330f54f749fe946f91d"
+    },
+    {
+      "path": "src/components/revo/RevoBriefing.tsx",
+      "sha256": "3f2c1401ad31ffc777ee7e551e4e650ac687c568bcb34d608449898c5ad1825b"
+    },
+    {
+      "path": "src/components/revo/RevoBriefingCanvas.tsx",
+      "sha256": "072fc53fd9fd87e2e83bff5f10e7f83288055fcb77589f9ec555a4dce9345a64"
+    },
+    {
+      "path": "src/components/revo/RevoBriefingPreview.tsx",
+      "sha256": "0259afa5855489678b8fed4d627a03af1369968190df7d9088b738a5d756419c"
+    },
+    {
+      "path": "src/components/revo/RevoComponentInfo.tsx",
+      "sha256": "6172d9e338cdff0f1290c28cf4a8f79a9da9d847ec16140efc39fb0091e93264"
+    },
+    {
+      "path": "src/components/revo/RevoDialog.tsx",
+      "sha256": "f5d2f9b74efb3c34db7a22e32754c64fb89157ff59ca995ee4438081e177eb9c"
+    },
+    {
+      "path": "src/components/revo/RevoEraPreview.tsx",
+      "sha256": "ca104f1c051d69d532c8938b1c0fa4dd501c1391b325dbc227000ffd8017b19a"
+    },
+    {
+      "path": "src/components/revo/RevoEraSelection.tsx",
+      "sha256": "599ff7134f7fe1122a9066e1506ca345c2ba95e2b4ccc6948e751cd7ff4bf5a8"
+    },
+    {
+      "path": "src/components/revo/RevoExperience.tsx",
+      "sha256": "d302ee4daecba310b944bb0558edda440084d97406586c1c35c8c3e30a4bfbb8"
+    },
+    {
+      "path": "src/components/revo/RevoExplorationComplete.tsx",
+      "sha256": "70cad68dffc380b75435b667ac6690a38dc088331de7fa933a5b195cb348eb17"
+    },
+    {
+      "path": "src/components/revo/RevoLab.tsx",
+      "sha256": "8bdcc561b91bc5db259484d1df64f4b38b8d26929e7baaa3f4cc662815dfec59"
+    },
+    {
+      "path": "src/components/revo/RevoLearningObjectives.tsx",
+      "sha256": "d14fa5ae009de2069bdcdfedc6026192e26b90a0279eadf24c6482f5598dd21b"
+    },
+    {
+      "path": "src/components/revo/RevoLevelBriefing.tsx",
+      "sha256": "62dd2e513c7784cf492639c2136ce3df3d43a59e650c6bac2172761108c1c906"
+    },
+    {
+      "path": "src/components/revo/RevoLevelCompleted.tsx",
+      "sha256": "a059ce0a28a1690403f92a1208c847a180823c26d35611eb8f2d44542bf9e770"
+    },
+    {
+      "path": "src/components/revo/RevoMainMenu.tsx",
+      "sha256": "2ac4c0dc05ac8c8e32cd8613e499d15947b9a92c5ccf330274229a4db1ae5a01"
+    },
+    {
+      "path": "src/components/revo/RevoProgressProvider.tsx",
+      "sha256": "5cbd0f716799bcc301f3532ad1c1500378fe07fb8ceea2447c6f7dd85bdff286"
+    },
+    {
+      "path": "src/components/revo/RevoScreenHeader.tsx",
+      "sha256": "22df6a34b47d296ea731993ef706db8faa2b3f89e9bc336611668cb6f7889237"
+    },
+    {
+      "path": "src/components/revo/RevoStageBadge.tsx",
+      "sha256": "2d602ae8dea202ef2110aac7e2e9cec7d6b662f49e9836b17407ae61fadc86c2"
+    },
+    {
+      "path": "src/components/revo/ScenePrimitives.tsx",
+      "sha256": "b055e9445a5904a276ca97247f8db4490df3dbed94ed41beebf5fdb1058d8bfa"
+    },
+    {
+      "path": "src/components/revo/SteamEngine.tsx",
+      "sha256": "be75ea7ecf82f8ba9ba89a4ac4f7ecd135b286eecbda23bcb373868048efbb1e"
+    },
+    {
+      "path": "src/components/revo/TextileMachine.tsx",
+      "sha256": "d153b4503251fa2c6f464fd4e6a36704e177ab71b31f777667479b7fe615a293"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricAssembly.tsx",
+      "sha256": "3c07c9354309a00d8e7a2069392213eb8e299a99498948b9b6ff54d049bc5ace"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricAssessmentGate.tsx",
+      "sha256": "50377308ed25c1fa54c0b0bf274090b28d040c8cbcd212a70c267137d240d88c"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricBriefing.tsx",
+      "sha256": "d083e9b083644219b625cba129ea8b1f6dc602832860fe949ca5f0300e0348e2"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricCameraControls.tsx",
+      "sha256": "9dfa794fc0d531fdb12e35d1f8e71fdd0439736663e5cc7015babcc8a98f8fb2"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricDiagram.tsx",
+      "sha256": "e8b6ae7e631e73aae7fe456f94a19823b7d5972110fc6ea6542f4df3c7112b3f"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricEvidence.tsx",
+      "sha256": "c5b62dfc03baf11a8b55fffeb5556c176c4b842c88898e5cb0135bb258a02d43"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExperiment.tsx",
+      "sha256": "49fa54672885acaa64b6be8b15f9646ea2cfac818143265ee99a60186ac0daaf"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExplore.tsx",
+      "sha256": "e95c4ebb39873ece7b41a3c15f9cd47ce6b6b7226e3d88f42b14cf014f6ee28e"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricHud.tsx",
+      "sha256": "8e04f01daf4610da33f3a108a27f06097771ebfa1ba3cd187586393907249166"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricLevelCompleted.tsx",
+      "sha256": "e4e45d7d1805768254b0748e3f6ddc69977861eab6ed8b86a9f5fb0dac4d6ff5"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricMachineDetails.tsx",
+      "sha256": "1c86d7a2324a67b750cc1e23125b0e883421add98162559490c24098d43ac96b"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricProgressProvider.tsx",
+      "sha256": "a2c071f636218a252a959dc8fb1fdfedbbfc131d4eb19446620d5156b1a7ed43"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricReflection.tsx",
+      "sha256": "9cac13e20f00cf5b7fcb107858ad8724cb5a78644ad4f63764fac0fd21112edc"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricScene.tsx",
+      "sha256": "7944b4b782d876bcb9c42944379d99ecbdfbc9b2598a902ebf5bad56fe069292"
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricStorageBoundary.tsx",
+      "sha256": "ff83d3c663c88ceaf6b4a4b8be5720590d04bff1b0b7acb4def55a0986712a7f"
+    },
+    {
+      "path": "src/components/revo/scene-types.ts",
+      "sha256": "49983f005063080226bb8a3f060fa333404764e382633e1fc396a70ccbf8c1bc"
+    },
+    {
+      "path": "src/hooks/useRevoAudio.ts",
+      "sha256": "a53b699021c6d5d70d1267e5bad04bd6dda43fc43c609429bbfa60281eb8e5c9"
+    },
+    {
+      "path": "src/hooks/useSteamSimulation.ts",
+      "sha256": "b717efd1904e4a73d00b8332446f3292a7096ee09d74f8db92d42cf9f0a934c2"
+    },
+    {
+      "path": "src/lib/revo/assembly.ts",
+      "sha256": "4d5689a3e5c87e0d6402129f1dfee1a8a12ad5139fe91c7a36fa3e7d4b2b4bd9"
+    },
+    {
+      "path": "src/lib/revo/content.ts",
+      "sha256": "d04fe459f5d2b034ebb78595d230644321aada4f4d3b1fd7a5b663ea09b55ffb"
+    },
+    {
+      "path": "src/lib/revo/eras.ts",
+      "sha256": "4ddf45cd9ac89b5771557c36bc966269a845f3eab9f89914fc22f4889008b1d2"
+    },
+    {
+      "path": "src/lib/revo/experiment.ts",
+      "sha256": "e7f7ff30dd9473fed6eed74fe76d49c04213f6d12e5a4274f5226ebeb606ddfc"
+    },
+    {
+      "path": "src/lib/revo/industry-2/assembly.ts",
+      "sha256": "8ce919c330ecb8cf5a840bf306d0cb124b1b65deff14e1e73f18092fbb57d041"
+    },
+    {
+      "path": "src/lib/revo/industry-2/content.ts",
+      "sha256": "76768e6b004ade0685487af176ce27f96657d215251b7991e32cb428e66e3580"
+    },
+    {
+      "path": "src/lib/revo/industry-2/experiment.ts",
+      "sha256": "3f61077bbde034c2a0065bb5f0fc8ebc890a80254bc9927223e1c6b1644c252a"
+    },
+    {
+      "path": "src/lib/revo/industry-2/progress-v4.ts",
+      "sha256": "acd0a50ac103f230fb8910ffeb511687fcd52ea64207a3956a6f377b076429dd"
+    },
+    {
+      "path": "src/lib/revo/industry-2/progress.ts",
+      "sha256": "bc4f51a81c7a9d2a5f7c6d2100506803f49fb1149e670e96f9b0a6d640489704"
+    },
+    {
+      "path": "src/lib/revo/industry-2/reflection-questions.ts",
+      "sha256": "31d8bd03e501c65a17517cfe9901ef50051ac4b7b3bdadd417c8c08624de5a1a"
+    },
+    {
+      "path": "src/lib/revo/industry-2/reflection.ts",
+      "sha256": "02244e610c37af7facb3418ccaa03308685e3be2b7fb4a3b6b2bf9fd2f201fe1"
+    },
+    {
+      "path": "src/lib/revo/mechanics.ts",
+      "sha256": "c46c9404d33d04df47217c231e51e7a1a42fc35ad99c21876dfe9eeaf34e7aeb"
+    },
+    {
+      "path": "src/lib/revo/progress.ts",
+      "sha256": "c9a0420d39cfcaeee2d3df371110ad13b8336541d96e79bd8acaa753784e351f"
+    },
+    {
+      "path": "src/lib/revo/resourceFilling.ts",
+      "sha256": "208e93aa3829ce391d26658e7ff524adf5b00efbf73fb36e163dbec9afeac87f"
+    },
+    {
+      "path": "src/lib/revo/routes.ts",
+      "sha256": "88bf0eb935ab69c18d96af1c390b3b65d15e3ae7a6454f2c7eb0e9b11ecdae63"
+    },
+    {
+      "path": "src/lib/simulation/clock.ts",
+      "sha256": "4be22da916ae4b1166f7f77bfed1ed60be5f23c017601ac4061fae5b15f0da5c"
+    },
+    {
+      "path": "src/lib/simulation/simulationConstants.ts",
+      "sha256": "d82d6f1e595e0ad0cc6cc87a15de5c4db5ba3fa4fa3555c83965b837785ea1d0"
+    },
+    {
+      "path": "src/lib/simulation/steamEngine.ts",
+      "sha256": "da651da3ab36972c53e862eac73ea6e04f84fed41bc2aca77c4a9ff6da0e1657"
+    },
+    {
+      "path": "tests/helpers/electric-progress-v4.ts",
+      "sha256": "c41b4b3c08cb1a47929695c731cdae78617d4bebce4c1ee37e23b0f676871a52"
+    },
+    {
+      "path": "tests/helpers/revo-assembly.ts",
+      "sha256": "aa49ae4c9d1c641ec02cfe305c81d8a3fa496ef2d51a2e645adec8b8e4964586"
+    },
+    {
+      "path": "tests/helpers/revo-canvas.ts",
+      "sha256": "cc361a993e3dc116d53787824947ea9684ba583420a33761309458310f1464c6"
+    },
+    {
+      "path": "tests/helpers/revo-filling.ts",
+      "sha256": "bcd658f5bf3df5fbe14b68ad986c5fc52d52805b4dd5b12cffd0a52af8f6a0a2"
+    },
+    {
+      "path": "tests/helpers/revo-menu.ts",
+      "sha256": "b02d9529838d7ae11759a795ea00af25fcd16e1fb9f2fb188eeb7c6c0a69583d"
+    },
+    {
+      "path": "tests/revo-010d-screenshots.spec.ts",
+      "sha256": "233d6052a31fe766a05e067d6b1f1af9525d49307ab3b875c90dac214f23d0f7"
+    },
+    {
+      "path": "tests/revo-assembly.e2e.spec.ts",
+      "sha256": "917a8db634eec5efa369fa7e84627a5f82f8afd5478fe890fb8d122f5db7ac14"
+    },
+    {
+      "path": "tests/revo-assembly.test.ts",
+      "sha256": "7c401ad72bc0a8a14af1768f88c9038c8b4e832d54e2885f9abb67256a7114a9"
+    },
+    {
+      "path": "tests/revo-briefing.e2e.spec.ts",
+      "sha256": "639bcb948e35cdb5d7c37da53190a645bc0a2c0b1f399112af8febb335b6b233"
+    },
+    {
+      "path": "tests/revo-clock.test.ts",
+      "sha256": "a4da56b0aa66d17c0cbf5be43523e03bbebf3ff9e9db5fa7d12d48f17fb788ea"
+    },
+    {
+      "path": "tests/revo-cross-era.e2e.spec.ts",
+      "sha256": "b798f0cd5ea3d73567425cf5648afaba5bad36257bee4539f9e344f5279d8bc7"
+    },
+    {
+      "path": "tests/revo-design.e2e.spec.ts",
+      "sha256": "b3bcbdd33fd002a0752f520ed5bf187cb6aab7c6acb18021d58e11f0fc8f8035"
+    },
+    {
+      "path": "tests/revo-electric-experiment.e2e.spec.ts",
+      "sha256": "e139bff68d711e76a31b0f2bbf1ee4916339f7470b0ad7823fc13c6b7444845d"
+    },
+    {
+      "path": "tests/revo-electric-experiment.test.ts",
+      "sha256": "7e4d297e596513865af5e8708673beb0d515da0d54dfff9fc26b88aad13d023e"
+    },
+    {
+      "path": "tests/revo-electric-progress-v4.test.ts",
+      "sha256": "1cf568c59e9633b35ebb2687fa880ca46fa6784c8e5cdfd6054d1830fb45ec57"
+    },
+    {
+      "path": "tests/revo-electric-reflection.e2e.spec.ts",
+      "sha256": "14e6a7afca191367ef894db2dc70370d6b01e4bf2e3dced2c459e02399a40e91"
+    },
+    {
+      "path": "tests/revo-electric-reflection.test.ts",
+      "sha256": "71518fb172bd97248525f61467712d64655adeff364e52e8a82526a8b81a823e"
+    },
+    {
+      "path": "tests/revo-exploration.e2e.spec.ts",
+      "sha256": "8918933cf7955b38fc300b96defe992ba9f3d5dc2f3eb53d86558ac2f129932f"
+    },
+    {
+      "path": "tests/revo-filling.e2e.spec.ts",
+      "sha256": "b7dde47c08c384f01ffb24bb80f73edfe802fdf70e34f2e268864a1cd0299825"
+    },
+    {
+      "path": "tests/revo-filling.test.ts",
+      "sha256": "ac8cf579d8c8e5c55f97aab1d60022e2bdf0ddbbc518467c9c644a02ae86dc8e"
+    },
+    {
+      "path": "tests/revo-industry-2.e2e.spec.ts",
+      "sha256": "c2f14eb23e34e47c54a0cd0f4ba268d004a43754de9858dae5ae8701016970bf"
+    },
+    {
+      "path": "tests/revo-industry-2.test.ts",
+      "sha256": "77129a3709e00ecf8f07b1c640f152549d9a8f7c89347d855a273514ca56fb91"
+    },
+    {
+      "path": "tests/revo-journey.e2e.spec.ts",
+      "sha256": "544b4b9e9f8a7bca9afce9001f6e5bd962c9fd1303edcb7296aaf56924d22096"
+    },
+    {
+      "path": "tests/revo-learning.e2e.spec.ts",
+      "sha256": "6d9fd086031c06cb54a54f4dd3e8b722640a980b4c5d3436c5bae00866962039"
+    },
+    {
+      "path": "tests/revo-menu-routing.e2e.spec.ts",
+      "sha256": "02832b260a0e51be84c6d9e2582cfad068901aa29e210e31cdd1d53eab4eb186"
+    },
+    {
+      "path": "tests/revo-menu.e2e.spec.ts",
+      "sha256": "8e6bd568e57a0336b904dc7c85b83e9a56cbe9b36e7df0e27a722290e9cecc75"
+    },
+    {
+      "path": "tests/revo-observations.test.ts",
+      "sha256": "b6f9d29e0281412f050d8cec6f26c909bf1d86fdaf2622c078c5386628f9e8f0"
+    },
+    {
+      "path": "tests/revo-polish.e2e.spec.ts",
+      "sha256": "15f52506d51f974fbaf46bed7bcf6ae258ee79a294976cb0604aaaa8f49d4a7a"
+    },
+    {
+      "path": "tests/revo-progress.e2e.spec.ts",
+      "sha256": "b973df5004d9912756cd3c01e69f58fdf5cf655510c276d352892f988c46d45b"
+    },
+    {
+      "path": "tests/revo-progress.test.ts",
+      "sha256": "ea9ddb23df3c98ed704236fb905a82b5324fd4ca8e627d98bcb7a2ad9a860222"
+    },
+    {
+      "path": "tests/revo-simulation.test.ts",
+      "sha256": "35e1bb2d56797620a7adcdda74d58c7eee004111f9c8608eb07168522c458020"
+    },
+    {
+      "path": "tests/revo-transmission.test.ts",
+      "sha256": "85ae0e27ed3e4ef7dfbd26e3c8be12ac13bb7f09ee14e3059a4d4ac0c2f4383d"
+    },
+    {
+      "path": "tests/revo-ui.e2e.spec.ts",
+      "sha256": "93adbde56c113ee2d0afb2a0a9d720968091d9182eb2de9016e949b3c9d12b4e"
+    },
+    {
+      "path": "tests/revo.e2e.spec.ts",
+      "sha256": "ea156272e0c73cd113fe205b14f6c674efd3ec5bf1b779f1d968a7a18dd8f22c"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "97681cb7378b91f51638ecf17f5741021c3f99a9b9a7ca1d5bb7a884eb55cb4d"
+    }
+  ],
+  "total": 158,
+  "passed": 158,
+  "failed": 0,
+  "skipped": 0,
+  "retries": 0,
+  "originalCases": 128,
+  "addedCases": 30,
+  "unitPassed": 155,
+  "productionVulnerabilities": 0,
+  "qualityLabel": "candidate-r03",
+  "batches": [
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "label": "full-b08-r02",
+      "count": 8,
+      "duration": 271944.984
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "label": "full-b09-r02",
+      "count": 6,
+      "duration": 81307.644
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "label": "full-b04-r02",
+      "count": 7,
+      "duration": 96971.184
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "label": "full-b05-r02",
+      "count": 4,
+      "duration": 92443.60800000001
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "full-b03-r03",
+      "count": 5,
+      "duration": 72126.735
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "label": "full-b01-r03",
+      "count": 30,
+      "duration": 173381.42799999999
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "label": "full-b10-r02",
+      "count": 16,
+      "duration": 168002.59
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b11-r01",
+      "count": 6,
+      "duration": 159352.27399999998
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "label": "full-b02-r03",
+      "count": 27,
+      "duration": 173433.03100000002
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "full-b12-r01",
+      "count": 4,
+      "duration": 78928.28300000001
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "label": "full-b13-r01",
+      "count": 10,
+      "duration": 184225.739
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "label": "full-b14-r01",
+      "count": 4,
+      "duration": 26554.999
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "label": "full-b07-r02",
+      "count": 5,
+      "duration": 157685.02300000002
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b15-r02",
+      "count": 4,
+      "duration": 75248.349
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "label": "full-b16-r01",
+      "count": 6,
+      "duration": 46548.975999999995
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "full-b17-r01",
+      "count": 9,
+      "duration": 371672.087
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b06-r02",
+      "count": 7,
+      "duration": 460232.40099999995
+    }
+  ],
+  "cases": [
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "keyboard selection, wrong placement, duplicates and assembly-only reset",
+      "line": 43,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19282,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "3D raycast dragging rejects wrong and missed sockets, snaps, and releases controls",
+      "line": 67,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 48406,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "all knowledge checks require understanding; retries unlock a stopped existing simulator",
+      "line": 91,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 47281,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "pause, help dialog, menu and return retain assembly and prevent actions",
+      "line": 124,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 29457,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "assembly fits desktop, tablet, phone and short landscape without document scrolling",
+      "line": 150,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 46116,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "pausing during a captured drag cancels placement and allows a fresh drag",
+      "line": 186,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 20718,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "changing stage during a drag restores exploration camera and future assembly dragging",
+      "line": 202,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 24483,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "tap alternative installs parts and completes checks on a compact screen",
+      "line": 171,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 24776,
+      "label": "full-b08-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-1 briefing fits four viewports and keeps every original objective readable",
+      "line": 26,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 13600,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-1 live preview rotates, zooms and resets without writing progress",
+      "line": 62,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 22105,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-2 briefing fits four viewports and keeps every original objective readable",
+      "line": 26,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 10528,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-2 live preview rotates, zooms and resets without writing progress",
+      "line": 62,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 18528,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "briefing fallback preserves the static scene and CTA when WebGL is blocked",
+      "line": 105,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6117,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "touch controls remain reachable and context loss restores the image",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4509,
+      "label": "full-b09-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "menu resumes each validated era and resets only the explicitly confirmed era",
+      "line": 57,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8321,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "both HUDs expose keyboard objectives, truthful stage status, and safe return navigation",
+      "line": 103,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5991,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of the shared menu at six desktop and mobile viewports",
+      "line": 145,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9419,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of steam briefing, exploration and objectives at six viewports",
+      "line": 157,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 20422,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of electric briefing, exploration and objectives at six viewports",
+      "line": 157,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19680,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of steam assembly and concept feedback at six viewports",
+      "line": 181,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 11340,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of electric assembly and concept feedback at six viewports",
+      "line": 193,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 20416,
+      "label": "full-b04-r02"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "canonical visual reference captures information and the three laboratory stages",
+      "line": 58,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 66970,
+      "label": "full-b05-r02"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "camera focus is keyboard accessible, reversible, and never changes learning evidence",
+      "line": 75,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9626,
+      "label": "full-b05-r02"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "touch and keyboard can read, navigate and close the inspector without covering the scene",
+      "line": 101,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7568,
+      "label": "full-b05-r02"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "electrical inspector returns focus to the part list and keeps the inspection saved",
+      "line": 154,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4637,
+      "label": "full-b05-r02"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence",
+      "line": 69,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6955,
+      "label": "full-b03-r03"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "records four exact causal observations, restores them stopped, and resets without touching other learning",
+      "line": 97,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12826,
+      "label": "full-b03-r03"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes",
+      "line": 167,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 24892,
+      "label": "full-b03-r03"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "captures all four conditions and completion at six full-screen viewports",
+      "line": 264,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 22940,
+      "label": "full-b03-r03"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "records all observations on the SVG and status controls without WebGL",
+      "line": 217,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2994,
+      "label": "full-b03-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "answer selection, wrong feedback, focus and disabled states retain readable contrast",
+      "line": 70,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5668,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "direct routes cannot create completion from visits, missing observations or forged flags",
+      "line": 86,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4656,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "selection, checked feedback, immutable answers and backward review remain distinct",
+      "line": 101,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4584,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unchecked draft survives reload and menu resume without submitting itself",
+      "line": 124,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4717,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 0/4 restores the actual result without a mastery threshold",
+      "line": 139,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4335,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 1/4 restores the actual result without a mastery threshold",
+      "line": 139,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4159,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 4/4 restores the actual result without a mastery threshold",
+      "line": 139,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4283,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "retry keeps the old result, resumes its draft and accepts a lower latest score",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5255,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "cancel retry and reset reflection use confirmation and preserve upstream evidence",
+      "line": 168,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4477,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "experiment and assembly resets revoke reflection and retain the independent steam save",
+      "line": 186,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7730,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "whole-era reset persists a tombstone, removes legacy and never resurrects it on reload",
+      "line": 202,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6902,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V1 migration preserves bytes and does not invent later evidence",
+      "line": 217,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3675,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V2 migration preserves bytes and does not invent later evidence",
+      "line": 217,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3216,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V3 migration preserves bytes and does not invent later evidence",
+      "line": 217,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5452,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unsupported or corrupt V4 is preserved without a stale legacy fallback: broken JSON",
+      "line": 231,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3276,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unsupported or corrupt V4 is preserved without a stale legacy fallback: {\"version\":999}",
+      "line": 231,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3513,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "supported V4 repairs require consent and discard a forged result while keeping real observations",
+      "line": 242,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2130,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "failed writes preserve a visible session result without promising reload persistence",
+      "line": 252,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2414,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "real cross-tab changes freeze mutations until the stale tab reloads",
+      "line": 266,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2925,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "a failed legacy cleanup keeps the reset tombstone authoritative and warns clearly",
+      "line": 280,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5402,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "keyboard, focus and reduced-motion flow need no WebGL canvas",
+      "line": 293,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4320,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1920x1080 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9308,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1440x900 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 11024,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1366x768 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8239,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1280x720 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6291,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 768x1024 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4723,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 390x844 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6059,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 320x568 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2622,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 844x390 with separate scrolling and reachable actions",
+      "line": 311,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3047,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "an unseeded journey completes actual exploration, assembly, observations and reflection",
+      "line": 329,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19431,
+      "label": "full-b01-r03"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: floating card, responsive sheet, progress, resize and keyboard",
+      "line": 34,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 29357,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: real orbit, zoom and reset preserve image composition",
+      "line": 103,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19979,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 1440×900",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 13391,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 1280×720",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 10242,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 390×844",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9937,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 320×568",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7805,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: floating card, responsive sheet, progress, resize and keyboard",
+      "line": 34,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 17619,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: real orbit, zoom and reset preserve image composition",
+      "line": 103,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9838,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 1440×900",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8111,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 1280×720",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6864,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 390×844",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6130,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 320×568",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6994,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "both eras retain touch sheet controls and keyboard content without WebGL",
+      "line": 180,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4868,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "uap: hotspot tap opens information; hovering alone does not inspect",
+      "line": 201,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4197,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "listrik: geometry can be selected directly on the touch canvas",
+      "line": 211,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3104,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "listrik: narrow-screen camera framing keeps the supply directly tappable",
+      "line": 233,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2591,
+      "label": "full-b10-r02"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "mechanism and raised gauge render from multiple angles; pause freezes actual geometry",
+      "line": 47,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 49042,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "coal pile mesh, shovel, firebox and water pump share exactly-once resource actions",
+      "line": 73,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19254,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "rapid input, capacity limits and keyboard controls remain consistent",
+      "line": 108,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 38492,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "pause and help suspend filling; navigation cancels it without granting resources",
+      "line": 125,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 25792,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "mobile taps and accessible controls fit compact viewports during filling",
+      "line": 159,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12123,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "accessible filling remains playable on mobile when WebGL is unavailable",
+      "line": 183,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12581,
+      "label": "full-b11-r01"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "opens briefing from the menu; 3D pick and keyboard unlock Explore only after seven distinct parts",
+      "line": 75,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 14969,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "reload, inter-era navigation, one canvas and reset preserve both independent saves",
+      "line": 128,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 21094,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects JSON rusak without granting access",
+      "line": 180,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3496,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects versi tidak didukung without granting access",
+      "line": 180,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4820,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects tahap palsu without granting access",
+      "line": 180,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4889,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "repairs fabricated readiness, duplicate and foreign part IDs",
+      "line": 193,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5143,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "persists repairs of current-schema evidence before another interaction or reload",
+      "line": 209,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3525,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "unwritable storage keeps actual exploration in the session and reports its reload limit",
+      "line": 234,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7555,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "a failed repair write still revokes invalid prerequisites and preserves the original save",
+      "line": 260,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3368,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "losing a live WebGL context preserves inspected evidence and permits DOM completion",
+      "line": 281,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9149,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "DOM fallback with WebGL blocked still teaches and records all seven parts",
+      "line": 298,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7959,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1440×900",
+      "line": 333,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9574,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1366×768",
+      "line": 333,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6747,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1280×720",
+      "line": 333,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4109,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 390×844",
+      "line": 333,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2863,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 320×568",
+      "line": 333,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2313,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects wrong and duplicate pairs; retains links and accepted checks after reload",
+      "line": 386,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 14969,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "direct route denies forged V2 exploration; repairs malformed assembly evidence",
+      "line": 459,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4018,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "migrates V1 with seven explored IDs and creates no Assembly evidence",
+      "line": 475,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3452,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "keyboard completes Assembly without WebGL and shows the connection diagram with reduced motion",
+      "line": 493,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8984,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1440×900 with reachable controls and visible keyboard focus",
+      "line": 556,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4680,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1366×768 with reachable controls and visible keyboard focus",
+      "line": 556,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3798,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1280×720 with reachable controls and visible keyboard focus",
+      "line": 556,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3685,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 390×844 with reachable controls and visible keyboard focus",
+      "line": 556,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2660,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus",
+      "line": 556,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2482,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "tap the 3D model and DOM controls and toggle all three path views",
+      "line": 315,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 5370,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "touch finishes all five connections and checks using the structured list",
+      "line": 532,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4538,
+      "label": "full-b02-r03"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "main menu → era selection → briefing → existing factory, with both back routes",
+      "line": 35,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 21292,
+      "label": "full-b12-r01"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "unfinished eras explain their disabled state and have no playable route",
+      "line": 69,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 4964,
+      "label": "full-b12-r01"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "keyboard navigation activates each available transition and scrolls the era list",
+      "line": 91,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8438,
+      "label": "full-b12-r01"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "era selection and briefing fit target viewports with accessible internal scrolling",
+      "line": 119,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 42865,
+      "label": "full-b12-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "objectives use readable briefing cards and a keyboard accessible pausing dialog",
+      "line": 27,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 27685,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score",
+      "line": 53,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 51453,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "unsafe history survives reload and machine reset; explicit experiment retry keeps exploration and assembly",
+      "line": 81,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 13431,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1920×1080 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 23282,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1440×900 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 14481,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1366×768 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 13375,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1280×720 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12112,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 390×844 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9469,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 320×568 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6177,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "transmission learning remains reachable when WebGL is lost",
+      "line": 109,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8079,
+      "label": "full-b13-r01"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "Main Menu → Briefing industry-1 → Back returns to canonical menu",
+      "line": 4,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8489,
+      "label": "full-b14-r01"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "Main Menu → Briefing industry-2 → Back returns to canonical menu",
+      "line": 4,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7377,
+      "label": "full-b14-r01"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "legacy era route redirects to Main Menu and stays out of browser history",
+      "line": 23,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2780,
+      "label": "full-b14-r01"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "mobile Main Menu can enter a briefing and return to Main Menu",
+      "line": 31,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 2939,
+      "label": "full-b14-r01"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "main menu fills desktop, tablet, mobile and short viewports without scrolling",
+      "line": 48,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12017,
+      "label": "full-b07-r02"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "help supports keyboard opening, focus containment, Escape and focus restoration",
+      "line": 63,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 10057,
+      "label": "full-b07-r02"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "journey navigation pauses the machine and preserves exploration, resources, production and sound preference",
+      "line": 87,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 90726,
+      "label": "full-b07-r02"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "era cards show static scene previews and only available eras can be opened",
+      "line": 152,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 12701,
+      "label": "full-b07-r02"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "menu progress, display setting and about use working accessible dialogs",
+      "line": 200,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 20577,
+      "label": "full-b07-r02"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "audio is opt-in, uses one context, preserves Indonesian transcript and saved preference",
+      "line": 49,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 15072,
+      "label": "full-b15-r02"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "engine sound follows simulation pause and stops on menu navigation",
+      "line": 110,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 15000,
+      "label": "full-b15-r02"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "captures REVO-007 screens and a short interactive demo recording",
+      "line": 149,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 32999,
+      "label": "full-b15-r02"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "screen transitions move keyboard focus and reduced motion removes entrance animations",
+      "line": 233,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 7233,
+      "label": "full-b15-r02"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "fresh menu hides Continue and real exploration progress survives menu navigation and reload",
+      "line": 45,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 11560,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "partial assembly and completed knowledge checks reconstruct their visual and stage state after reload",
+      "line": 66,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 8061,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "incomplete experiment reload starts stopped with safe default resources and no unfinished filling",
+      "line": 84,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 9730,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "completed experiment restores safely and reopens a saved checked reflection answer",
+      "line": 103,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6811,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "completed result survives reload, permits imperfect scores, and confirms whole-level replay",
+      "line": 118,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 6404,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "level-completion screen stays fullscreen without document scrolling at compact and wide sizes",
+      "line": 146,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 1294,
+      "label": "full-b16-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "resource colors, focus, disabled states and feedback remain readable through real filling",
+      "line": 66,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 16692,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "reflection distinguishes selection from evaluation, retains contrast and preserves scoring",
+      "line": 107,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19277,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success",
+      "line": 137,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 3478,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1920x1080",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 63618,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1440x900",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 68755,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1366x768",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 54700,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1280x720",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 59785,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 390x844",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 38331,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 320x568",
+      "line": 153,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 32145,
+      "label": "full-b17-r01"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+      "line": 96,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 102361,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+      "line": 162,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 17434,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+      "line": 199,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 68565,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+      "line": 232,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 98349,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+      "line": 360,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 95655,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+      "line": 463,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 19994,
+      "label": "full-b06-r02"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+      "line": 491,
+      "outcome": "expected",
+      "status": "passed",
+      "retry": 0,
+      "duration": 49546,
+      "label": "full-b06-r02"
+    }
+  ],
+  "missing": [],
+  "extras": [],
+  "duplicates": [],
+  "history": [
+    {
+      "label": "feature-r01",
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "startedAt": "2026-11-30T04:58:45.701Z",
+      "sourceDigest": "83d63491a35ea3063037e75939bc26f5a5d75d6392a3414d3e28392602bab8c6",
+      "buildId": "zuDLNj1RQFvFWKMRnxKp_",
+      "status": "passed",
+      "runnerPid": 19832,
+      "extra": [],
+      "serverPid": 19836,
+      "testerPid": 19716,
+      "expected": 30,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:00:18.521Z"
+    },
+    {
+      "label": "full-b02-r01",
+      "file": "revo-industry-2.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:00:57.871Z",
+      "sourceDigest": "83d63491a35ea3063037e75939bc26f5a5d75d6392a3414d3e28392602bab8c6",
+      "buildId": "zuDLNj1RQFvFWKMRnxKp_",
+      "status": "interrupted-for-visual-review",
+      "runnerPid": 16464,
+      "extra": [],
+      "serverPid": 19584,
+      "testerPid": 17492,
+      "finishedAt": "2026-11-30T05:04:56.077Z",
+      "reason": "Intentional stop after reviewing320px screenshot: internal model/contract rationale appeared in learner feedback; fix language and decorative option contrast, then rebuild and rerun all tests.",
+      "partialPassed": 23,
+      "partialFailed": 0
+    },
+    {
+      "label": "full-b01-r02",
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:06:57.840Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 6292,
+      "extra": [],
+      "serverPid": 19716,
+      "testerPid": 6944,
+      "expected": 30,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:08:23.936Z"
+    },
+    {
+      "label": "full-b02-r02",
+      "file": "revo-industry-2.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:08:29.380Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 1824,
+      "extra": [],
+      "serverPid": 5920,
+      "testerPid": 7448,
+      "expected": 27,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:12:27.292Z"
+    },
+    {
+      "label": "full-b03-r01",
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:12:33.140Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "failed",
+      "runnerPid": 21368,
+      "extra": [],
+      "serverPid": 21712,
+      "testerPid": 22260,
+      "expected": 2,
+      "unexpected": 1,
+      "skipped": 2,
+      "finishedAt": "2026-11-30T05:13:51.475Z"
+    },
+    {
+      "label": "motion-diag-r01",
+      "file": "motion-diagnostic.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:17:43.120Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 13388,
+      "extra": [
+        "--config",
+        "D:/.codex/2026-11-25/g/work/b4bc-motion-diag.config.ts",
+        "--grep",
+        "real 3D motion"
+      ],
+      "serverPid": 21996,
+      "testerPid": 15536,
+      "expected": 1,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:18:05.142Z"
+    },
+    {
+      "label": "motion-diag-r02",
+      "file": "motion-diagnostic.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:20:17.366Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 21824,
+      "extra": [
+        "--config",
+        "D:/.codex/2026-11-25/g/work/b4bc-motion-diag.config.ts",
+        "--grep",
+        "real 3D motion"
+      ],
+      "serverPid": 10448,
+      "testerPid": 14144,
+      "expected": 1,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:20:40.531Z"
+    },
+    {
+      "label": "motion-diag-r03",
+      "file": "motion-diagnostic.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:20:45.786Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 15004,
+      "extra": [
+        "--config",
+        "D:/.codex/2026-11-25/g/work/b4bc-motion-diag.config.ts",
+        "--grep",
+        "real 3D motion"
+      ],
+      "serverPid": 19248,
+      "testerPid": 12760,
+      "expected": 1,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:21:08.235Z"
+    },
+    {
+      "label": "motion-diag-r04",
+      "file": "motion-diagnostic.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:21:13.474Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 17120,
+      "extra": [
+        "--config",
+        "D:/.codex/2026-11-25/g/work/b4bc-motion-diag.config.ts",
+        "--grep",
+        "real 3D motion"
+      ],
+      "serverPid": 2952,
+      "testerPid": 15452,
+      "expected": 1,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:21:40.579Z"
+    },
+    {
+      "label": "full-b03-r02",
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:21:57.976Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 15612,
+      "extra": [],
+      "serverPid": 21600,
+      "testerPid": 15676,
+      "expected": 5,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:23:40.057Z"
+    },
+    {
+      "label": "full-b04-r01",
+      "file": "revo-cross-era.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:23:45.872Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 14964,
+      "extra": [],
+      "serverPid": 20016,
+      "testerPid": 22908,
+      "expected": 7,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:25:46.674Z"
+    },
+    {
+      "label": "full-b05-r01",
+      "file": "revo-design.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:25:52.447Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 20776,
+      "extra": [],
+      "serverPid": 13964,
+      "testerPid": 21348,
+      "expected": 4,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:27:13.116Z"
+    },
+    {
+      "label": "full-b06-r01",
+      "file": "revo.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:27:18.837Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 12152,
+      "extra": [],
+      "serverPid": 15104,
+      "testerPid": 5328,
+      "expected": 7,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:34:29.234Z"
+    },
+    {
+      "label": "full-b07-r01",
+      "file": "revo-menu.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:34:34.925Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 4144,
+      "extra": [],
+      "serverPid": 20248,
+      "testerPid": 12936,
+      "expected": 5,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:35:41.525Z"
+    },
+    {
+      "label": "full-b08-r01",
+      "file": "revo-assembly.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:35:46.957Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 2532,
+      "extra": [],
+      "serverPid": 22836,
+      "testerPid": 22084,
+      "expected": 8,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:38:01.979Z"
+    },
+    {
+      "label": "full-b09-r01",
+      "file": "revo-briefing.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:38:07.448Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "passed",
+      "runnerPid": 10516,
+      "extra": [],
+      "serverPid": 18652,
+      "testerPid": 22312,
+      "expected": 6,
+      "unexpected": 0,
+      "skipped": 0,
+      "finishedAt": "2026-11-30T05:39:31.387Z"
+    },
+    {
+      "label": "full-b10-r01",
+      "file": "revo-exploration.e2e.spec.ts",
+      "startedAt": "2026-11-30T05:39:36.768Z",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "status": "failed",
+      "runnerPid": 21964,
+      "extra": [],
+      "serverPid": 20304,
+      "testerPid": 9872,
+      "expected": 6,
+      "unexpected": 1,
+      "skipped": 9,
+      "finishedAt": "2026-11-30T05:41:15.916Z"
+    },
+    {
+      "label": "full-b15-r01",
+      "file": "revo-polish.e2e.spec.ts",
+      "startedAt": "2026-11-30T06:27:29.426Z",
+      "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+      "buildId": "sGoVKfbVj3N_l7oq63zvI",
+      "status": "failed",
+      "runnerPid": 10100,
+      "extra": [],
+      "serverPid": 9860,
+      "testerPid": 21284,
+      "expected": 0,
+      "unexpected": 1,
+      "skipped": 3,
+      "finishedAt": "2026-11-30T06:28:16.117Z"
+    }
+  ],
+  "unrunOutsideScope": [
+    "Physical school devices",
+    "Firefox/Safari",
+    "Formal screen reader review",
+    "Long-running heap/GPU profiling",
+    "Teacher approval",
+    "Classroom data/effectiveness study"
+  ],
+  "committed": false,
+  "pushed": false,
+  "merged": false,
+  "deployed": false
+}

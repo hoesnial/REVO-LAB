@@ -1,4 +1,10 @@
+**Pembaruan verifikasi — 29 November 2026:** Seluruh 65 kasus tambahan telah ditindaklanjuti. Verifikasi baru mencakup semua 128 kasus browser asli dalam 16 batch pada sumber aplikasi saat ini: **128 PASS, 0 FAIL, 0 SKIP**, tanpa retry. Seluruh 19 kegagalan QA65 awal telah lulus. Typecheck, lint, build, dan 114 unit test PASS; audit produksi 0 kerentanan. Lihat [laporan QA19 terbaru](REVO-009B1-QA19-fixes.md). Isi di bawah dipertahankan sebagai riwayat hasil sebelumnya.
+
 # REVO-009B.1 — Fondasi dan Eksplorasi Revolusi Industri 2.0
+
+> **Pembaruan QA 65:** seluruh 65 skenario tersisa telah dijalankan: **46 PASS, 19 FAIL, 0 SKIP**. Agregat 128 kasus unik menjadi **109 PASS, 19 FAIL, 0 SKIP**. Verdict suite lengkap: **REVISE**. Lihat [laporan QA 65](REVO-009B1-QA65.md). Pernyataan “65 belum dijalankan” di catatan checkpoint berikut adalah riwayat hasil sebelum QA ini.
+
+> Laporan implementasi awal di bawah adalah catatan checkpoint B.1. Checkout `main` pada 25 November 2026 sudah memuat B.2, B.3, dan revisi UI 010D; batas fitur awal bukan deskripsi versi terbaru. Hasil kelanjutan tugas dan pengujian ulang dicatat pada bagian **Verifikasi kelanjutan — 25 November 2026** di akhir dokumen.
 
 **Status: DONE untuk lingkup REVO-009B.1.**
 
@@ -115,3 +121,145 @@ Tangkapan dari build produksi. Pada layar sempit, daftar komponen dapat digulir 
 
 - **Dibuat:** empat file rute/gaya, lima komponen dan dua modul 2.0 dalam tabel arsitektur; `tests/revo-industry-2.test.ts`; `tests/revo-industry-2.e2e.spec.ts`; laporan ini dan sepuluh PNG di `docs/revo-009b1-media/`.
 - **Diubah:** `src/lib/revo/eras.ts`, `src/lib/revo/routes.ts`, `src/app/revo-lab/eras/page.tsx`, `src/components/revo/RevoEraSelection.tsx`, `playwright.revo.config.ts`, `tests/revo-journey.e2e.spec.ts`, `README.md`, `docs/REVO-LAB.md`. Tes pemilih era disesuaikan untuk kartu 2.0 yang kini bisa dibuka; ekspektasi 1.0 serta kunci 3.0 dan 4.0 dipertahankan.
+
+## Verifikasi kelanjutan — 25 November 2026
+
+Checkout awal: `b73bb09ce85735275d24bd1b50ed3f3d8ab596d7` (`main`, working tree bersih). Sumber: [REVO-LAB](https://github.com/hoesnial/REVO-LAB). Repository di-clone dengan sejarah dangkal; seluruh 488 berkas HEAD dipulihkan dari objek Git yang hash SHA-1-nya diverifikasi setelah transport paket besar tersendat. Origin tetap URL GitHub asli. Tidak ada commit, push, atau deployment.
+
+### Lingkup yang ditemukan dan implementasi tambahan
+
+Instruksi B.1 diperiksa terhadap `AGENTS.md`, seluruh REVO-009A dan REVO-008R1-1, README, modul dan tes kedua era. HEAD ternyata sudah memuat B.1, B.2, B.3, dan revisi UI 010D. Fondasi, briefing, Explore, Assembly, dan Experiment yang telah diimplementasikan dipertahankan. Tidak ada placeholder tahap baru atau hasil belajar buatan.
+
+Perubahan fungsional memperbaiki pemulihan simpanan **schema V3**. Sebelumnya validator membersihkan data di memori tetapi provider hanya menulis ulang migrasi dari versi lama. Sekarang `readElectricProgress` menandai snapshot V3 yang perlu diperbaiki dan provider menulis snapshot hasil normalisasi sebelum interaksi berikutnya. ID asing/duplikat, pilihan tanpa bukti, flag completion palsu, dan bukti tahap lanjutan tanpa prasyarat tidak bertahan dalam simpanan hasil perbaikan. Penulisan yang gagal tetap menggunakan state yang sudah dinormalisasi di memori dan menampilkan batas penyimpanan.
+
+Pengujian menemukan pesan storage berada dalam footer yang disembunyikan gaya eksplorasi. Pesan kini menggantikan petunjuk biasa saat penyimpanan gagal, dengan status live dan teks 14 px. Pemulihan Explore yang lengkap menampilkan status selesai lebih dulu; pilihan terakhir tetap ditandai dan dapat dibuka ulang. Pada Perakitan 320 px, header ringkas dan footer yang tidak menyusut menjaga tombol Hubungkan tetap terjangkau.
+
+Konfigurasi Playwright mendukung browser Chromium lokal Windows/macOS/Linux dan `REVO_BROWSER_EXECUTABLE`. README mendokumentasikan `npm.cmd` untuk meneruskan opsi pada Windows PowerShell.
+
+Build awal dengan Next.js 16.4.3 dihentikan pemeriksaan advisory keamanan. Next.js dan compiler pendampingnya diperbarui ke **16.4.6**, dengan batas minimal `^16.4.6` dan lockfile yang mempertahankan metadata paket lain, termasuk GNU/musl. Tidak ada pembaruan mayor. Rujukan: [advisory pengoptimal gambar](https://github.com/advisories/GHSA-7qx7-33qx-rqx2) dan [rilis 16.4.6](https://github.com/vercel/next.js/releases/tag/v16.4.6).
+
+### Arsitektur, state dan persistence aktual
+
+| Area | Lokasi dan perilaku |
+| --- | --- |
+| Rute | `/revo-lab/industry-2/briefing`, `/revo-lab/industry-2`; Assembly dan Experiment sudah punya implementasi terpisah di HEAD. |
+| Konten | `src/lib/revo/industry-2/content.ts`: tujuh ID, tiga jenis jalur dan enam tujuan draf. |
+| State/progres | `src/lib/revo/industry-2/progress.ts`: reducer mandiri, validator, migrasi V1/V2 ke V3, adaptor penyimpanan. |
+| Provider | `src/components/revo/industry-2/ElectricProgressProvider.tsx`, dipasang oleh `RevoExperience` bersama provider 1.0 yang tetap mandiri. |
+| UI/3D | `ElectricBriefing`, `ElectricExplore`, `ElectricScene`, `ElectricDiagram`, `ElectricHud` dan kontrol kamera di namespace Industry 2.0. |
+| Mekanika tahap lanjut | Modul `assembly.ts` dan `experiment.ts` khusus 2.0 yang sudah ada; model mesin uap tidak ditambahkan state 2.0. |
+
+Tahap sah pada versi sekarang: `briefing → explore → assembly → experiment`. Explore selesai hanya dari ketujuh ID inspeksi unik; animasi, sorotan jalur dan waktu tidak memberi bukti. Assembly memerlukan lima koneksi dan tiga jawaban konsep yang benar. Experiment memerlukan empat observasi tervalidasi. Reflection dan Level Completed 2.0 belum tersedia.
+
+Key 2.0 tetap `revo:industry-2:progress`, terpisah dari `revo:industry-1:progress` (schema 1.0 tetap V2). Snapshot 2.0 menyimpan versi, tahap, ID eksplorasi, pilihan, koneksi, jawaban konsep, observasi dan flag turunan. Restore menghitung ulang flag dan mencabut bukti downstream yang tidak memenuhi prasyarat. JSON rusak dan versi asing ditolak tanpa membuka tahap; record yang tidak didukung tidak ditimpa otomatis. Reset terkonfirmasi 2.0 hanya menghapus key 2.0.
+
+### Komponen dan akurasi pendidikan
+
+| ID | Komponen dan hubungan |
+| --- | --- |
+| `supply` | Pasokan listrik menuju panel. |
+| `panel` | Distribusi/sakelar mengatur suplai ke motor. |
+| `motor` | Mengubah energi listrik menjadi putaran. |
+| `shaft` | Poros/kopling meneruskan putaran ke puli. |
+| `belt` | Sabuk transmisi memindahkan putaran ke rol. |
+| `conveyor` | Permukaan konveyor membawa benda kerja; berbeda dari sabuk transmisi. |
+| `stations` | Pemasangan lalu pemeriksaan; pembagian kerja dan komponen standar mendukung produksi massal. |
+
+Jalur listrik: pasokan → panel → motor. Jalur mekanis: motor → poros/kopling → sabuk → rol konveyor. Jalur material: benda kerja → pemasangan → pemeriksaan. Interaksi melalui geometri 3D serta tombol DOM tetap tersedia, dengan highlight dan informasi fungsi/hubungan. Diagram menunjukkan hubungan fungsi, bukan rangkaian instalasi listrik lengkap.
+
+Sumber The Henry Ford dan NPS pada REVO-009A diperiksa ulang. Materi tidak menyatakan elektrifikasi sendirian menciptakan produksi massal. Contoh Highland Park 1913 dan fungsi motor/transmisi tetap diberi konteks; diorama merupakan penyederhanaan edukatif. Enam tujuan dan isi belum mendapatkan persetujuan guru untuk uji siswa.
+
+### File yang diubah dan dibuat
+
+15 berkas terlacak diubah. Tidak ada perubahan pada reducer, penyimpanan, persamaan simulasi, atau aturan eksperimen Industry 1.0.
+
+| File diubah | Perubahan |
+| --- | --- |
+| `README.md` | Browser lokal lintas platform, override executable, dan npm.cmd di Windows. |
+| `docs/REVO-009B1.md` | Menjaga laporan checkpoint awal dan menambahkan verifikasi kelanjutan ini. |
+| `package-lock.json` | Next.js/env/SWC 16.4.6; metadata paket lain dan batas GNU/musl dipertahankan. |
+| `package.json` | Batas minimal patch Next.js ^16.4.6. |
+| `playwright.revo.config.ts` | Chrome/Edge Windows, Chrome macOS, Chrome/Chromium Linux, dan override executable. |
+| `src/app/revo-lab/industry-2/electric.css` | Pesan kegagalan penyimpanan dengan teks 14 px dan kontras jelas. |
+| `src/app/revo-lab/industry-2/gameplay.css` | Footer tetap dan header Perakitan ringkas pada mode Fokus model 320 px. |
+| `src/components/revo/industry-2/ElectricExplore.tsx` | Peringatan storage terlihat; pemulihan Explore lengkap menampilkan status selesai sebelum kartu komponen. |
+| `src/components/revo/industry-2/ElectricProgressProvider.tsx` | Persist hasil perbaikan V3 dengan fallback memori bila penulisan gagal. |
+| `src/lib/revo/industry-2/progress.ts` | Mendeteksi snapshot V3 yang perlu ditulis ulang sesudah normalisasi. |
+| `tests/revo-cross-era.e2e.spec.ts` | Memisahkan satu kasus visual menjadi lima, tanpa menghapus assertion/viewport; bukti panel baca 320 px. |
+| `tests/revo-industry-2.e2e.spec.ts` | Empat regresi baru untuk perbaikan V3, storage penuh, gagal menulis perbaikan, dan kehilangan konteks WebGL; warning diuji di lima viewport. |
+| `tests/revo-industry-2.test.ts` | Perbaikan V3 yang bertahan di storage dan isolasi simpanan era lain. |
+| `tests/revo-learning.e2e.spec.ts` | Enam viewport menjadi kasus terpisah; seluruh assertion dan batas 120 detik tetap dipertahankan. |
+| `tests/revo-progress.e2e.spec.ts` | Selector jumlah progres dibuat exact; kendali mesin yang disembunyikan tetap diperiksa disabled. |
+
+Dibuat: 13 PNG asli, indeks README, dan 13 berkas bukti tes dalam `docs/revo-009b1-media/verification-2026-11-25/`. Deliverable outputs berisi salinan laporan, patch, manifest SHA-256, dan ZIP perubahan.
+
+### Pengujian dan rekonsiliasi hasil
+
+Lingkungan: Windows, Node.js 22.15.0, Next.js 16.4.6, Vitest 5.0.3, Playwright 1.63.0, Microsoft Edge 158 dengan SwiftShader, satu worker. Server produksi lokal 127.0.0.1:3001 dihentikan setelah tes. Touch adalah emulasi; reduced motion aktif sesuai konfigurasi.
+
+| Pemeriksaan | PASS | FAIL | SKIP |
+| --- | ---: | ---: | ---: |
+| Typecheck final | 1 | 0 | 0 |
+| Lint final | 1 | 0 | 0 |
+| Production build final | 1 | 0 | 0 |
+| Vitest, seluruh 8 file | 105 | 0 | 0 |
+| Playwright putaran awal (39.7 menit) | 46 | 8 | 0 |
+| Playwright ulang pada kode final (24.7 menit) | 42 | 0 | 0 |
+| Pemeriksaan tambahan footer Eksperimen, enam viewport | 1 | 0 | 0 |
+| Kasus browser final unik, gabungan putaran | 63 | 0 | 0 |
+| Regresi Industry 1.0, bagian dari gabungan | 24 | 0 | 0 |
+
+Angka 63 bukan satu run 63/63. Putaran ulang mencakup seluruh Industry 2.0, seluruh lintas era, enam viewport I.1, dan dua tes progres I.1 yang diperjelas. Kasus lain yang lulus pada putaran awal tidak menguji kode aplikasi I.1 yang berubah, karena modul domain/simulator I.1 tidak diubah. 65 dari 128 kasus suite final berada di luar pilihan dan **belum dijalankan**, bukan SKIP runner.
+
+| File browser final | Kasus unik PASS |
+| --- | ---: |
+| `revo-assembly.e2e.spec.ts` | 8 |
+| `revo-cross-era.e2e.spec.ts` | 7 |
+| `revo-electric-experiment.e2e.spec.ts` | 5 |
+| `revo-industry-2.e2e.spec.ts` | 27 |
+| `revo-learning.e2e.spec.ts` | 10 |
+| `revo-progress.e2e.spec.ts` | 6 |
+
+Vitest mencakup 79 kasus Industry 1.0 dan 26 kasus Industry 2.0. Tidak ada kasus unit atau assertion regresi I.1 yang dihapus. Delapan kegagalan awal ditindaklanjuti: dua pesan storage tersembunyi, kartu restore yang terbuka otomatis, footer 320 px terpotong, dua selector progres ambigu, satu tes visual lintas era terlalu panjang, dan satu perjalanan enam viewport I.1 yang kehabisan waktu. Dua tes monolitik dipisah menjadi lima dan enam kasus; seluruh pemeriksaan, viewport dan screenshot tetap dijalankan tanpa menaikkan timeout atau melonggarkan assertion. Kegagalan awal tetap dicatat sebagai FAIL dalam log/JSON. Satu pemeriksaan tambahan memvalidasi seluruh kondisi dan completion observasi Eksperimen pada enam viewport karena footer memakai aturan CSS layar pendek yang sama.
+
+Tes Industry 2.0 dan lintas era memakai guard pageerror/console error dan tidak menemukan error pada kasus final yang lulus. Coverage meliputi picking geometri WebGL, keyboard/touch, tujuh ID unik, tiga jalur, reload, reset per era, migrasi, schema rusak/asing, bukti manipulatif, storage tidak dapat ditulis, kehilangan konteks WebGL aktif, fallback DOM, serta penghentian eksperimen pada dialog/menu/reload. Tidak ada klaim conformance aksesibilitas penuh.
+
+Audit dependensi produksi final: **0 kerentanan yang dilaporkan npm audit --omit=dev**. Typecheck awal pernah dijalankan sebelum ekstraksi dependensi Next.js selesai dan gagal pada deklarasi yang belum tersedia; sesudah instalasi, typecheck final lulus. Dua percobaan build awal 16.4.3 dihentikan advisory; build 16.4.6 final lulus. Assertion dan pemeriksaan keamanan tidak dinonaktifkan.
+
+Akun eksekusi desktop berubah setelah clone dibuat, sehingga Git mendeteksi kepemilikan dari akun sandbox. Pemeriksaan dan ekspor akhir memakai safe.directory hanya untuk proses ini, dengan target repository yang persis; konfigurasi Git global tidak diubah. Jika terminal desktop menampilkan dubious ownership, perintah sementara yang sama adalah `git -c safe.directory=D:/.codex/2026-11-25/g/REVO-LAB status` dari folder repository.
+
+Bukti mentah: [ringkasan mesin](revo-009b1-media/verification-2026-11-25/validation/verification-summary.json), [Vitest](revo-009b1-media/verification-2026-11-25/validation/vitest.json), [browser awal](revo-009b1-media/verification-2026-11-25/validation/playwright-main.json), [browser final](revo-009b1-media/verification-2026-11-25/validation/playwright-final.json), [audit produksi](revo-009b1-media/verification-2026-11-25/validation/npm-audit-final.json). Log lengkap disimpan pada direktori validation yang sama. Trace sementara runner tidak dibundel.
+
+Untuk mengulang seluruh ruang lingkup final setelah build dan menjalankan server produksi:
+
+```powershell
+npm.cmd run test:e2e -- tests/revo-industry-2.e2e.spec.ts tests/revo-cross-era.e2e.spec.ts tests/revo-electric-experiment.e2e.spec.ts tests/revo-assembly.e2e.spec.ts tests/revo-progress.e2e.spec.ts tests/revo-learning.e2e.spec.ts
+```
+
+### Screenshot aplikasi aktual
+
+Sepuluh tangkapan utama berasal dari perjalanan Briefing → Explore dan klik Motor listrik pada build final. Tidak ada mockup atau gambar generatif.
+
+| Viewport | Briefing | Explore |
+| --- | --- | --- |
+| 1440×900 | [PNG](revo-009b1-media/verification-2026-11-25/1440-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1440-explore.png) |
+| 1366×768 | [PNG](revo-009b1-media/verification-2026-11-25/1366-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1366-explore.png) |
+| 1280×720 | [PNG](revo-009b1-media/verification-2026-11-25/1280-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1280-explore.png) |
+| 390×844 | [PNG](revo-009b1-media/verification-2026-11-25/390-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/390-explore.png) |
+| 320×568 | [PNG](revo-009b1-media/verification-2026-11-25/320-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/320-explore.png) |
+
+Bukti tambahan: [panel informasi 320 px diperluas](revo-009b1-media/verification-2026-11-25/320-explore-expanded.png), [peringatan storage penuh 320 px](revo-009b1-media/verification-2026-11-25/320-storage-unavailable.png), dan [footer Perakitan 320 px](revo-009b1-media/verification-2026-11-25/320-assembly-regression.png). Panel diperluas dan Perakitan memakai fixture QA dengan ID sah; kegagalan storage diinjeksikan melalui QuotaExceededError. Ini bukti perilaku aplikasi, bukan hasil siswa.
+
+### Risiko, fitur tertunda dan rekomendasi
+
+- Reflection dan Level Completed 2.0 belum dibangun. Tidak ada klaim kelulusan level atau efektivitas belajar siswa.
+- Progres lokal adalah bukti interaksi aplikasi, bukan penilaian antimanipulasi. Pengguna yang menulis semua ID sah tetap dapat meniru bukti; tidak ada klaim keamanan penilaian berbasis localStorage.
+- Storage penuh/diblokir membatasi pemulihan setelah reload. Aplikasi mempertahankan progres dalam memori selama sesi dan menginformasikan keterbatasannya.
+- Verifikasi Windows memakai Edge/SwiftShader dan emulasi touch; perangkat fisik sekolah, Safari, Firefox dan pembaca layar belum diverifikasi.
+- Untuk review B.2 yang sudah ada, pertahankan lima koneksi terarah dan tiga cek konsep; perluas pengujian migrasi dan perbaikan snapshot untuk setiap perubahan schema. Jangan menggabungkan reducer/penyimpanan kedua era.
+- Backlog berikutnya: B0 validasi guru dan kasus sejarah, B5 refleksi berbasis jawaban serta ringkasan berbasis bukti, kemudian B6 pada perangkat sekolah dan candidate lengkap. Hasil game tidak otomatis membuktikan pencapaian tujuan pembelajaran.
+
+
+### Verdict implementasi
+
+**DONE untuk lingkup B.1 dan perbaikan kelanjutan ini; GO untuk review/prototipe internal B.2.** B.2 dan B.3 sudah diimplementasikan pada HEAD awal dan dipertahankan serta diuji. Tidak perlu membuat ulang scaffold atau menutup tahap yang memang sudah berfungsi. Sebelum menambah tahap/versi berikutnya, pertahankan lima koneksi dan tiga cek konsep B.2, perluas pengujian migrasi/perbaikan sesuai schema, lalu bangun B5 berbasis bukti. **Belum siap untuk uji siswa** sampai validasi guru dan gerbang sekolah REVO-009A terpenuhi. Tidak ada commit, push, atau deployment.

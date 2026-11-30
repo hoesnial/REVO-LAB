@@ -1,0 +1,104 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo.e2e.spec.ts",
+      "--grep",
+      "^desktop:",
+      "--config",
+      "../work/recovery-dom-trace.config.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-recovery-desktop-dom-trace-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\work\\recovery-dom-trace.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-recovery-desktop-dom-trace-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.",
+      "stack": "Error: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments."
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-29T23:26:05.544Z",
+    "duration": 1055.5569999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

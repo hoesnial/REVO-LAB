@@ -1,0 +1,824 @@
+{
+  "checkedAt": "2026-11-30T05:47:38.925Z",
+  "label": "candidate-r03",
+  "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "buildId": "sGoVKfbVj3N_l7oq63zvI",
+  "total": 158,
+  "originalCases": 128,
+  "addedCases": 30,
+  "missing": [],
+  "duplicates": [],
+  "files": [
+    "revo-assembly.e2e.spec.ts",
+    "revo-briefing.e2e.spec.ts",
+    "revo-cross-era.e2e.spec.ts",
+    "revo-design.e2e.spec.ts",
+    "revo-electric-experiment.e2e.spec.ts",
+    "revo-electric-reflection.e2e.spec.ts",
+    "revo-exploration.e2e.spec.ts",
+    "revo-filling.e2e.spec.ts",
+    "revo-industry-2.e2e.spec.ts",
+    "revo-journey.e2e.spec.ts",
+    "revo-learning.e2e.spec.ts",
+    "revo-menu-routing.e2e.spec.ts",
+    "revo-menu.e2e.spec.ts",
+    "revo-polish.e2e.spec.ts",
+    "revo-progress.e2e.spec.ts",
+    "revo-ui.e2e.spec.ts",
+    "revo.e2e.spec.ts"
+  ],
+  "cases": [
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "keyboard selection, wrong placement, duplicates and assembly-only reset",
+      "line": 43
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "3D raycast dragging rejects wrong and missed sockets, snaps, and releases controls",
+      "line": 67
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "all knowledge checks require understanding; retries unlock a stopped existing simulator",
+      "line": 91
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "pause, help dialog, menu and return retain assembly and prevent actions",
+      "line": 124
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "assembly fits desktop, tablet, phone and short landscape without document scrolling",
+      "line": 150
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "pausing during a captured drag cancels placement and allows a fresh drag",
+      "line": 186
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "changing stage during a drag restores exploration camera and future assembly dragging",
+      "line": 202
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "title": "tap alternative installs parts and completes checks on a compact screen",
+      "line": 171
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-1 briefing fits four viewports and keeps every original objective readable",
+      "line": 26
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-1 live preview rotates, zooms and resets without writing progress",
+      "line": 62
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-2 briefing fits four viewports and keeps every original objective readable",
+      "line": 26
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "industry-2 live preview rotates, zooms and resets without writing progress",
+      "line": 62
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "briefing fallback preserves the static scene and CTA when WebGL is blocked",
+      "line": 105
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "title": "touch controls remain reachable and context loss restores the image",
+      "line": 125
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "menu resumes each validated era and resets only the explicitly confirmed era",
+      "line": 57
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "both HUDs expose keyboard objectives, truthful stage status, and safe return navigation",
+      "line": 103
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of the shared menu at six desktop and mobile viewports",
+      "line": 145
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of steam briefing, exploration and objectives at six viewports",
+      "line": 157
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of electric briefing, exploration and objectives at six viewports",
+      "line": 157
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of steam assembly and concept feedback at six viewports",
+      "line": 181
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "title": "visual comparison of electric assembly and concept feedback at six viewports",
+      "line": 193
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "canonical visual reference captures information and the three laboratory stages",
+      "line": 58
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "camera focus is keyboard accessible, reversible, and never changes learning evidence",
+      "line": 75
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "touch and keyboard can read, navigate and close the inspector without covering the scene",
+      "line": 101
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "title": "electrical inspector returns focus to the part list and keeps the inspection saved",
+      "line": 154
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence",
+      "line": 69
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "records four exact causal observations, restores them stopped, and resets without touching other learning",
+      "line": 97
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes",
+      "line": 167
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "captures all four conditions and completion at six full-screen viewports",
+      "line": 264
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "title": "records all observations on the SVG and status controls without WebGL",
+      "line": 217
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "answer selection, wrong feedback, focus and disabled states retain readable contrast",
+      "line": 70
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "direct routes cannot create completion from visits, missing observations or forged flags",
+      "line": 86
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "selection, checked feedback, immutable answers and backward review remain distinct",
+      "line": 101
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unchecked draft survives reload and menu resume without submitting itself",
+      "line": 124
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 0/4 restores the actual result without a mastery threshold",
+      "line": 139
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 1/4 restores the actual result without a mastery threshold",
+      "line": 139
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "submitted 4/4 restores the actual result without a mastery threshold",
+      "line": 139
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "retry keeps the old result, resumes its draft and accepts a lower latest score",
+      "line": 153
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "cancel retry and reset reflection use confirmation and preserve upstream evidence",
+      "line": 168
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "experiment and assembly resets revoke reflection and retain the independent steam save",
+      "line": 186
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "whole-era reset persists a tombstone, removes legacy and never resurrects it on reload",
+      "line": 202
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V1 migration preserves bytes and does not invent later evidence",
+      "line": 217
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V2 migration preserves bytes and does not invent later evidence",
+      "line": 217
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "legacy V3 migration preserves bytes and does not invent later evidence",
+      "line": 217
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unsupported or corrupt V4 is preserved without a stale legacy fallback: broken JSON",
+      "line": 231
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "unsupported or corrupt V4 is preserved without a stale legacy fallback: {\"version\":999}",
+      "line": 231
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "supported V4 repairs require consent and discard a forged result while keeping real observations",
+      "line": 242
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "failed writes preserve a visible session result without promising reload persistence",
+      "line": 252
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "real cross-tab changes freeze mutations until the stale tab reloads",
+      "line": 266
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "a failed legacy cleanup keeps the reset tombstone authoritative and warns clearly",
+      "line": 280
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "keyboard, focus and reduced-motion flow need no WebGL canvas",
+      "line": 293
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1920x1080 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1440x900 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1366x768 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 1280x720 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 768x1024 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 390x844 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 320x568 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "reflection and completed fit 844x390 with separate scrolling and reachable actions",
+      "line": 311
+    },
+    {
+      "file": "revo-electric-reflection.e2e.spec.ts",
+      "title": "an unseeded journey completes actual exploration, assembly, observations and reflection",
+      "line": 329
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: floating card, responsive sheet, progress, resize and keyboard",
+      "line": 34
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: real orbit, zoom and reset preserve image composition",
+      "line": 103
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 1440×900",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 1280×720",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 390×844",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 1: completion dock and Assembly navigation fit 320×568",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: floating card, responsive sheet, progress, resize and keyboard",
+      "line": 34
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: real orbit, zoom and reset preserve image composition",
+      "line": 103
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 1440×900",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 1280×720",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 390×844",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "era 2: completion dock and Assembly navigation fit 320×568",
+      "line": 125
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "both eras retain touch sheet controls and keyboard content without WebGL",
+      "line": 180
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "uap: hotspot tap opens information; hovering alone does not inspect",
+      "line": 201
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "listrik: geometry can be selected directly on the touch canvas",
+      "line": 211
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "title": "listrik: narrow-screen camera framing keeps the supply directly tappable",
+      "line": 233
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "mechanism and raised gauge render from multiple angles; pause freezes actual geometry",
+      "line": 47
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "coal pile mesh, shovel, firebox and water pump share exactly-once resource actions",
+      "line": 73
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "rapid input, capacity limits and keyboard controls remain consistent",
+      "line": 108
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "pause and help suspend filling; navigation cancels it without granting resources",
+      "line": 125
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "mobile taps and accessible controls fit compact viewports during filling",
+      "line": 159
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "title": "accessible filling remains playable on mobile when WebGL is unavailable",
+      "line": 183
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "opens briefing from the menu; 3D pick and keyboard unlock Explore only after seven distinct parts",
+      "line": 75
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "reload, inter-era navigation, one canvas and reset preserve both independent saves",
+      "line": 128
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects JSON rusak without granting access",
+      "line": 180
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects versi tidak didukung without granting access",
+      "line": 180
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects tahap palsu without granting access",
+      "line": 180
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "repairs fabricated readiness, duplicate and foreign part IDs",
+      "line": 193
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "persists repairs of current-schema evidence before another interaction or reload",
+      "line": 209
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "unwritable storage keeps actual exploration in the session and reports its reload limit",
+      "line": 234
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "a failed repair write still revokes invalid prerequisites and preserves the original save",
+      "line": 260
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "losing a live WebGL context preserves inspected evidence and permits DOM completion",
+      "line": 281
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "DOM fallback with WebGL blocked still teaches and records all seven parts",
+      "line": 298
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1440×900",
+      "line": 333
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1366×768",
+      "line": 333
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 1280×720",
+      "line": 333
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 390×844",
+      "line": 333
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 briefing and exploration fit 320×568",
+      "line": 333
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "rejects wrong and duplicate pairs; retains links and accepted checks after reload",
+      "line": 386
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "direct route denies forged V2 exploration; repairs malformed assembly evidence",
+      "line": 459
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "migrates V1 with seven explored IDs and creates no Assembly evidence",
+      "line": 475
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "keyboard completes Assembly without WebGL and shows the connection diagram with reduced motion",
+      "line": 493
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1440×900 with reachable controls and visible keyboard focus",
+      "line": 556
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1366×768 with reachable controls and visible keyboard focus",
+      "line": 556
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 1280×720 with reachable controls and visible keyboard focus",
+      "line": 556
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 390×844 with reachable controls and visible keyboard focus",
+      "line": 556
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus",
+      "line": 556
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "tap the 3D model and DOM controls and toggle all three path views",
+      "line": 315
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "title": "touch finishes all five connections and checks using the structured list",
+      "line": 532
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "main menu → era selection → briefing → existing factory, with both back routes",
+      "line": 35
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "unfinished eras explain their disabled state and have no playable route",
+      "line": 69
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "keyboard navigation activates each available transition and scrolls the era list",
+      "line": 91
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "title": "era selection and briefing fit target viewports with accessible internal scrolling",
+      "line": 119
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "objectives use readable briefing cards and a keyboard accessible pausing dialog",
+      "line": 27
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score",
+      "line": 53
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "unsafe history survives reload and machine reset; explicit experiment retry keeps exploration and assembly",
+      "line": 81
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1920×1080 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1440×900 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1366×768 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 1280×720 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 390×844 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "lecturer viewport 320×568 preserves readable objectives and fullscreen workspace with internal scrolling",
+      "line": 95
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "title": "transmission learning remains reachable when WebGL is lost",
+      "line": 109
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "Main Menu → Briefing industry-1 → Back returns to canonical menu",
+      "line": 4
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "Main Menu → Briefing industry-2 → Back returns to canonical menu",
+      "line": 4
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "legacy era route redirects to Main Menu and stays out of browser history",
+      "line": 23
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "title": "mobile Main Menu can enter a briefing and return to Main Menu",
+      "line": 31
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "main menu fills desktop, tablet, mobile and short viewports without scrolling",
+      "line": 48
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "help supports keyboard opening, focus containment, Escape and focus restoration",
+      "line": 63
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "journey navigation pauses the machine and preserves exploration, resources, production and sound preference",
+      "line": 87
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "era cards show static scene previews and only available eras can be opened",
+      "line": 152
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "title": "menu progress, display setting and about use working accessible dialogs",
+      "line": 200
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "audio is opt-in, uses one context, preserves Indonesian transcript and saved preference",
+      "line": 49
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "engine sound follows simulation pause and stops on menu navigation",
+      "line": 110
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "captures REVO-007 screens and a short interactive demo recording",
+      "line": 149
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "title": "screen transitions move keyboard focus and reduced motion removes entrance animations",
+      "line": 233
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "fresh menu hides Continue and real exploration progress survives menu navigation and reload",
+      "line": 45
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "partial assembly and completed knowledge checks reconstruct their visual and stage state after reload",
+      "line": 66
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "incomplete experiment reload starts stopped with safe default resources and no unfinished filling",
+      "line": 84
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "completed experiment restores safely and reopens a saved checked reflection answer",
+      "line": 103
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "completed result survives reload, permits imperfect scores, and confirms whole-level replay",
+      "line": 118
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "title": "level-completion screen stays fullscreen without document scrolling at compact and wide sizes",
+      "line": 146
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "resource colors, focus, disabled states and feedback remain readable through real filling",
+      "line": 66
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "reflection distinguishes selection from evaluation, retains contrast and preserves scoring",
+      "line": 107
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success",
+      "line": 137
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1920x1080",
+      "line": 153
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1440x900",
+      "line": 153
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1366x768",
+      "line": 153
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 1280x720",
+      "line": 153
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 390x844",
+      "line": 153
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "title": "complete interface remains reachable at 320x568",
+      "line": 153
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+      "line": 96
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+      "line": 162
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+      "line": 199
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+      "line": 232
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+      "line": 360
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+      "line": 463
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+      "line": 491
+    }
+  ],
+  "unitPassed": 155,
+  "productionVulnerabilities": 0
+}

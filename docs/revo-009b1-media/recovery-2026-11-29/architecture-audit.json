@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-11-29T05:18:49.119Z",
+  "node": "v22.15.0",
+  "versions": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.180.0",
+    "@react-three/fiber": "9.8.1",
+    "@react-three/drei": "10.7.9",
+    "@playwright/test": "1.63.0",
+    "vitest": "5.0.3",
+    "typescript": "5.9.3"
+  },
+  "sourceFiles": 96,
+  "routes": [
+    {
+      "path": "src/app/revo-lab/eras/page.tsx",
+      "source": "import { redirect } from \"next/navigation\";\r\nimport { REVO_ROUTES } from \"@/lib/revo/routes\";\r\n\r\nexport default function LegacyEraSelectionPage(): never {\r\n  redirect(REVO_ROUTES.menu);\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/briefing/page.tsx",
+      "source": "import type { Metadata } from \"next\";\r\nimport RevoLevelBriefing from \"@/components/revo/RevoLevelBriefing\";\r\n\r\nexport const metadata: Metadata = { title: \"The Age of Steam — Persiapan | REVO\", description: \"Kenali tujuan pembelajaran dan misi di era mekanisasi sebelum memasuki laboratorium mesin uap.\" };\r\n\r\nexport default function SteamBriefingPage() {\r\n  return <RevoLevelBriefing />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-1/page.tsx",
+      "source": "import type { Metadata } from \"next\";\r\n\r\nexport const metadata: Metadata = {\r\n  title: \"REVO LAB — The Age of Steam\",\r\n  description: \"Jelajahi mesin uap, jalankan pabrik, dan temukan perubahan besar Revolusi Industri 1.0. Laboratorium interaktif untuk kelas XII.\",\r\n};\r\n\r\nexport default function IndustryOnePage() {\r\n  // The shared REVO layout owns the lab so menu navigation retains progress.\r\n  return null;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/assembly/page.tsx",
+      "source": "import ElectricAssembly from \"@/components/revo/industry-2/ElectricAssembly\";\r\n\r\nexport default function IndustryTwoAssemblyPage() {\r\n  return <ElectricAssembly />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/briefing/page.tsx",
+      "source": "import ElectricBriefing from \"@/components/revo/industry-2/ElectricBriefing\";\r\n\r\nexport default function IndustryTwoBriefingPage() {\r\n  return <ElectricBriefing />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/experiment/page.tsx",
+      "source": "import ElectricExperiment from \"@/components/revo/industry-2/ElectricExperiment\";\r\n\r\nexport default function IndustryTwoExperimentPage() {\r\n  return <ElectricExperiment />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/industry-2/page.tsx",
+      "source": "import ElectricExplore from \"@/components/revo/industry-2/ElectricExplore\";\r\n\r\nexport default function IndustryTwoPage() {\r\n  return <ElectricExplore />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/page.tsx",
+      "source": "import type { Metadata } from \"next\";\r\nimport RevoMainMenu from \"@/components/revo/RevoMainMenu\";\r\n\r\nexport const metadata: Metadata = {\r\n  title: \"REVO — Jelajah Revolusi Industri\",\r\n  description: \"Jelajahi sejarah. Hidupkan teknologi. Rasakan perubahannya. Pengalaman belajar interaktif Revolusi Industri.\",\r\n};\r\n\r\nexport default function RevoMenuPage() {\r\n  return <RevoMainMenu />;\r\n}\r\n"
+    },
+    {
+      "path": "src/app/revo-lab/[...unavailable]/page.tsx",
+      "source": "import { notFound } from \"next/navigation\";\r\n\r\n// Keep unfinished and unknown URLs inside the REVO fallback route.\r\nexport default function UnavailableRevoPage() {\r\n  notFound();\r\n}\r\n"
+    }
+  ],
+  "largestTypeScriptFiles": [
+    {
+      "path": "src/components/revo/FactoryScene.tsx",
+      "lines": 410
+    },
+    {
+      "path": "src/components/revo/RevoLab.tsx",
+      "lines": 402
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricScene.tsx",
+      "lines": 337
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricAssembly.tsx",
+      "lines": 261
+    },
+    {
+      "path": "src/components/revo/AssemblyScene.tsx",
+      "lines": 260
+    },
+    {
+      "path": "src/hooks/useRevoAudio.ts",
+      "lines": 255
+    },
+    {
+      "path": "src/components/revo/PowerTransmission.tsx",
+      "lines": 238
+    },
+    {
+      "path": "src/lib/revo/progress.ts",
+      "lines": 212
+    },
+    {
+      "path": "src/lib/simulation/steamEngine.ts",
+      "lines": 207
+    },
+    {
+      "path": "src/components/revo/industry-2/ElectricExperiment.tsx",
+      "lines": 196
+    },
+    {
+      "path": "src/lib/revo/industry-2/progress.ts",
+      "lines": 149
+    },
+    {
+      "path": "src/components/revo/QuizPanel.tsx",
+      "lines": 138
+    }
+  ],
+  "secretPatternReview": {
+    "scope": "Private-key headers, GitHub access-token patterns and AWS access-key IDs in application TS/TSX + next.config.ts; content never printed. This is a limited pattern check, not a full secret-scanning or security certification.",
+    "files": 79,
+    "findings": []
+  },
+  "boundaries": {
+    "steam": {
+      "schema": 2,
+      "key": "revo:industry-1:progress",
+      "persistence": "localStorage"
+    },
+    "electric": {
+      "schema": 3,
+      "key": "revo:industry-2:progress",
+      "stages": [
+        "briefing",
+        "explore",
+        "assembly",
+        "experiment"
+      ],
+      "persistence": "localStorage"
+    }
+  }
+}

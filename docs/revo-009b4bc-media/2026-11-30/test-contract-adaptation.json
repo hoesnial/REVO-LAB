@@ -1,0 +1,36 @@
+{
+  "reason": "V4 uses a separate key and derives completion; Reflection routes now exist. Preserve all original case titles and Industry1 assertions, replace obsolete I2 expectations with V4 evidence, consent, gates and tombstone checks.",
+  "changes": [
+    {
+      "file": "tests/revo-industry-2.e2e.spec.ts",
+      "before": "ca8ef9c3d2e3b9981e94822a299d9caa75a60a8fbc2bc766154e77e05f285a42",
+      "after": "6709aaee299a43cbb47b68a757db96288afedb01c5ccc3d476d4f034610fc31a"
+    },
+    {
+      "file": "tests/revo-electric-experiment.e2e.spec.ts",
+      "before": "665396cccbf6d21109c05c98fb443c2f7195baefbd161cab24d1a0f60f344576",
+      "after": "e139bff68d711e76a31b0f2bbf1ee4916339f7470b0ad7823fc13c6b7444845d"
+    },
+    {
+      "file": "tests/revo-cross-era.e2e.spec.ts",
+      "before": "d3af7491aeea644d742d038fb34cc008ecdbcf6e97db9cd00993c4416c4e9a38",
+      "after": "b798f0cd5ea3d73567425cf5648afaba5bad36257bee4539f9e344f5279d8bc7"
+    },
+    {
+      "file": "tests/revo-exploration.e2e.spec.ts",
+      "before": "0591356b6c8a1e89785c4465e04293d55060cc3ef69eb22f937eeb68bddea97c",
+      "after": "8918933cf7955b38fc300b96defe992ba9f3d5dc2f3eb53d86558ac2f129932f"
+    },
+    {
+      "file": "tests/revo-briefing.e2e.spec.ts",
+      "before": "83fa79b4d69b1791f12d4687064c56d3f47d96ef807f93e2cb6ea913c801781c",
+      "after": "639bcb948e35cdb5d7c37da53190a645bc0a2c0b1f399112af8febb335b6b233"
+    },
+    {
+      "file": "tests/revo-design.e2e.spec.ts",
+      "before": "a5103e0b82bd6ac3cb8a0f262fbfb9738d6c0d4eb0d38231b052542c7b883425",
+      "after": "b3bcbdd33fd002a0752f520ed5bf187cb6aab7c6acb18021d58e11f0fc8f8035"
+    }
+  ],
+  "followup": "Regressions found an obsolete legacy-key read in the mixed-era exploration test. Update only I2 key selection, retain the I1 branch/5-or7 assertion, extend briefing snapshot to cover V4 while preserving both legacy keys, and add an active-save invariant to the camera test without removing its legacy assertion. No application source changed. Rebuild and rerun all158 on the new frozen test snapshot."
+}

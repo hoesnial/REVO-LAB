@@ -1,0 +1,17 @@
+
+Running 10 tests using 1 worker
+
+(node:21868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-learning.e2e.spec.ts:27:1 › objectives use readable briefing cards and a keyboard accessible pausing dialog (27.7s)
+  ok  2 tests\revo-learning.e2e.spec.ts:53:1 › real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score (51.5s)
+  ok  3 tests\revo-learning.e2e.spec.ts:81:1 › unsafe history survives reload and machine reset; explicit experiment retry keeps exploration and assembly (13.4s)
+  ok  4 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 1920×1080 preserves readable objectives and fullscreen workspace with internal scrolling (23.3s)
+  ok  5 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 1440×900 preserves readable objectives and fullscreen workspace with internal scrolling (14.5s)
+  ok  6 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 1366×768 preserves readable objectives and fullscreen workspace with internal scrolling (13.4s)
+  ok  7 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 1280×720 preserves readable objectives and fullscreen workspace with internal scrolling (12.1s)
+  ok  8 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 390×844 preserves readable objectives and fullscreen workspace with internal scrolling (9.5s)
+  ok  9 tests\revo-learning.e2e.spec.ts:95:1 › lecturer viewport 320×568 preserves readable objectives and fullscreen workspace with internal scrolling (6.2s)
+  ok 10 tests\revo-learning.e2e.spec.ts:109:1 › transmission learning remains reachable when WebGL is lost (8.1s)
+
+  10 passed (3.1m)

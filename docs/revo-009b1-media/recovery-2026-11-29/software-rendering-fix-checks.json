@@ -1,0 +1,56 @@
+[
+  {
+    "name": "typecheck",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "code": 0,
+    "startedAt": "2026-11-29T22:51:16.017Z",
+    "durationMs": 21602
+  },
+  {
+    "name": "lint",
+    "args": [
+      "node_modules/eslint/bin/eslint.js",
+      "."
+    ],
+    "code": 0,
+    "startedAt": "2026-11-29T22:51:37.622Z",
+    "durationMs": 63790
+  },
+  {
+    "name": "vitest",
+    "args": [
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--reporter=json",
+      "--outputFile=D:\\.codex\\2026-11-25\\g\\outputs\\recovery-2026-11-29-01\\software-rendering-fix-vitest.json"
+    ],
+    "code": 0,
+    "startedAt": "2026-11-29T22:52:41.413Z",
+    "durationMs": 9451
+  },
+  {
+    "name": "build",
+    "args": [
+      "node_modules/next/dist/bin/next",
+      "build"
+    ],
+    "code": 0,
+    "startedAt": "2026-11-29T22:52:50.865Z",
+    "durationMs": 39116
+  },
+  {
+    "name": "audit-production",
+    "args": [
+      "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+      "audit",
+      "--omit=dev",
+      "--json"
+    ],
+    "code": 0,
+    "startedAt": "2026-11-29T22:53:29.983Z",
+    "durationMs": 11348
+  }
+]

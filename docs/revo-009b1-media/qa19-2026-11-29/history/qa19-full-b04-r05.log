@@ -1,0 +1,43 @@
+
+Running 7 tests using 1 worker
+
+(node:14616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo.e2e.spec.ts:95:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (2.7m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo.e2e.spec.ts:95:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      135 |   const paused = await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-a.png") });
+      136 |   await page.waitForTimeout(900);
+    > 137 |   expect((await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-b.png") })).equals(paused)).toBe(true);
+          |                                                                                                                                   ^
+      138 |   await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+      139 |
+      140 |   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:137:131
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b04-r05-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b04-r05-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b04-r05-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b04-r05-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo.e2e.spec.ts:95:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine 
+  6 did not run
+  1 error was not a part of any test, see above for details

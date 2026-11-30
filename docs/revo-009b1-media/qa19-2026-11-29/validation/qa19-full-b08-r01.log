@@ -1,0 +1,23 @@
+
+Running 16 tests using 1 worker
+
+(node:11440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-exploration.e2e.spec.ts:34:3 › era 1: floating card, responsive sheet, progress, resize and keyboard (52.8s)
+  ok  2 tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition (18.9s)
+  ok  3 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1440×900 (19.9s)
+  ok  4 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1280×720 (20.0s)
+  ok  5 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 390×844 (12.2s)
+  ok  6 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 320×568 (10.1s)
+  ok  7 tests\revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard (41.6s)
+  ok  8 tests\revo-exploration.e2e.spec.ts:103:3 › era 2: real orbit, zoom and reset preserve image composition (17.0s)
+  ok  9 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1440×900 (13.1s)
+  ok 10 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1280×720 (11.3s)
+  ok 11 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 390×844 (8.7s)
+  ok 12 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 320×568 (12.9s)
+  ok 13 tests\revo-exploration.e2e.spec.ts:180:2 › touch and WebGL fallback › both eras retain touch sheet controls and keyboard content without WebGL (6.8s)
+  ok 14 tests\revo-exploration.e2e.spec.ts:201:2 › real touch picking › uap: hotspot tap opens information; hovering alone does not inspect (7.5s)
+  ok 15 tests\revo-exploration.e2e.spec.ts:211:2 › real touch picking › listrik: geometry can be selected directly on the touch canvas (4.6s)
+  ok 16 tests\revo-exploration.e2e.spec.ts:233:2 › compact touch picking › listrik: narrow-screen camera framing keeps the supply directly tappable (3.6s)
+
+  16 passed (4.7m)

@@ -1,0 +1,9 @@
+
+Running 7 tests using 1 worker
+
+(node:9996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo.e2e.spec.ts:77:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (1.7m)
+  ok 2 tests\revo.e2e.spec.ts:138:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly (22.1s)
+  ok 3 tests\revo.e2e.spec.ts:175:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes (1.0m)
+  ok 4 tests\revo.e2e.spec.ts:208:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz (1.9m)

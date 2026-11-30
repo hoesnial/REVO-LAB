@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:18376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-briefing.e2e.spec.ts:26:3 › industry-1 briefing fits four viewports and keeps every original objective readable (16.0s)
+  ok 2 tests\revo-briefing.e2e.spec.ts:62:3 › industry-1 live preview rotates, zooms and resets without writing progress (17.1s)
+  ok 3 tests\revo-briefing.e2e.spec.ts:26:3 › industry-2 briefing fits four viewports and keeps every original objective readable (15.6s)
+  ok 4 tests\revo-briefing.e2e.spec.ts:62:3 › industry-2 live preview rotates, zooms and resets without writing progress (14.8s)
+  ok 5 tests\revo-briefing.e2e.spec.ts:105:1 › briefing fallback preserves the static scene and CTA when WebGL is blocked (7.4s)
+  ok 6 tests\revo-briefing.e2e.spec.ts:125:3 › compact touch preview › touch controls remain reachable and context loss restores the image (5.6s)
+
+  6 passed (1.4m)

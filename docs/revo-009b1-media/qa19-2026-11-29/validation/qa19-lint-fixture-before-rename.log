@@ -1,0 +1,8 @@
+
+D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts
+  144:11  error  React Hook "use" is called in function "launchOptions" that is neither a React function component nor a custom React Hook function. React component names must start with an uppercase letter. React Hook names must start with the word "use"  react-hooks/rules-of-hooks
+  160:13  error  React Hook "use" cannot be called in a try/catch block                                                                                                                                                                                          react-hooks/rules-of-hooks
+  160:13  error  React Hook "use" is called in function "demoPage" that is neither a React function component nor a custom React Hook function. React component names must start with an uppercase letter. React Hook names must start with the word "use"       react-hooks/rules-of-hooks
+
+✖ 3 problems (3 errors, 0 warnings)
+

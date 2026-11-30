@@ -1,0 +1,23 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn, execFileSync } = require('node:child_process');
+const cfg = require('./recovery-current.json');
+const output = path.join(cfg.out, 'final-audit-production.json');
+if (fs.existsSync(output)) throw new Error('Retain existing final audit; choose a new label for another run');
+(async () => {
+  const startedAt = new Date().toISOString();
+  const args = [path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'), 'audit', '--omit=dev', '--json'];
+  const child = spawn(process.execPath, args, { cwd: cfg.repo, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  let stdout = '', stderr = '';
+  child.stdout.on('data', data => stdout += data); child.stderr.on('data', data => stderr += data);
+  const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });
+  fs.writeFileSync(output, stdout);
+  fs.writeFileSync(path.join(cfg.out, 'final-audit-production-stderr.log'), stderr);
+  fs.writeFileSync(path.join(cfg.out, 'final-audit-meta.json'), JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), args, code }, null, 2));
+  const gitArgs = ['-c', 'safe.directory=' + cfg.repo.replace(/\\/g, '/')];
+  const remote = execFileSync('git', [...gitArgs, 'ls-remote', '--symref', 'origin', 'HEAD', 'refs/heads/main'], { cwd: cfg.repo, encoding: 'utf8' }).trim();
+  fs.writeFileSync(path.join(cfg.out, 'final-remote.json'), JSON.stringify({ checkedAt: new Date().toISOString(), output: remote }, null, 2));
+  const audit = JSON.parse(stdout);
+  console.log(JSON.stringify({ code, vulnerabilities: audit.metadata?.vulnerabilities, remote }));
+  if (code !== 0 || audit.metadata?.vulnerabilities?.total !== 0) process.exitCode = 1;
+})().catch(error => { console.error(error); process.exitCode = 1; });

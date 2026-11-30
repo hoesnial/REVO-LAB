@@ -1,0 +1,239 @@
+{
+  "recordedAt": "2026-11-30T05:22:46.737Z",
+  "failure": "full-b03-r01",
+  "failingAssertion": "Exact PNG Buffer equality after reduced motion at original test line195",
+  "actualInitialOutcome": {
+    "passed": 2,
+    "failed": 1,
+    "notRunAfterFailFast": 2
+  },
+  "diagnostics": [
+    {
+      "label": "motion-diag-r01",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "pngBytesEqual": true,
+      "changedPixels": 0,
+      "dimensions": {
+        "format": "raw",
+        "width": 979,
+        "height": 803,
+        "channels": 4,
+        "depth": "uchar",
+        "premultiplied": false,
+        "hasAlpha": true,
+        "size": 3144548
+      },
+      "metadata": {
+        "motion": "still",
+        "canvas": {
+          "x": 0,
+          "y": 216.734375,
+          "width": 979.203125,
+          "height": 803.171875
+        },
+        "camera": {
+          "x": 867.203125,
+          "y": 966,
+          "width": 96,
+          "height": 44
+        },
+        "cameraShadow": "none",
+        "buttons": [
+          {
+            "box": {
+              "x": 867.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          },
+          {
+            "box": {
+              "x": 919.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          }
+        ]
+      },
+      "finalAggregateEligible": false
+    },
+    {
+      "label": "motion-diag-r02",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "pngBytesEqual": true,
+      "changedPixels": 0,
+      "dimensions": {
+        "format": "raw",
+        "width": 979,
+        "height": 803,
+        "channels": 4,
+        "depth": "uchar",
+        "premultiplied": false,
+        "hasAlpha": true,
+        "size": 3144548
+      },
+      "metadata": {
+        "motion": "still",
+        "canvas": {
+          "x": 0,
+          "y": 216.734375,
+          "width": 979.203125,
+          "height": 803.171875
+        },
+        "camera": {
+          "x": 867.203125,
+          "y": 966,
+          "width": 96,
+          "height": 44
+        },
+        "cameraShadow": "none",
+        "buttons": [
+          {
+            "box": {
+              "x": 867.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          },
+          {
+            "box": {
+              "x": 919.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          }
+        ]
+      },
+      "finalAggregateEligible": false
+    },
+    {
+      "label": "motion-diag-r03",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "pngBytesEqual": true,
+      "changedPixels": 0,
+      "dimensions": {
+        "format": "raw",
+        "width": 979,
+        "height": 803,
+        "channels": 4,
+        "depth": "uchar",
+        "premultiplied": false,
+        "hasAlpha": true,
+        "size": 3144548
+      },
+      "metadata": {
+        "motion": "still",
+        "canvas": {
+          "x": 0,
+          "y": 216.734375,
+          "width": 979.203125,
+          "height": 803.171875
+        },
+        "camera": {
+          "x": 867.203125,
+          "y": 966,
+          "width": 96,
+          "height": 44
+        },
+        "cameraShadow": "none",
+        "buttons": [
+          {
+            "box": {
+              "x": 867.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          },
+          {
+            "box": {
+              "x": 919.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          }
+        ]
+      },
+      "finalAggregateEligible": false
+    },
+    {
+      "label": "motion-diag-r04",
+      "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b",
+      "buildId": "kJiznxkOW6b0lJ8e9v0Xh",
+      "pngBytesEqual": true,
+      "changedPixels": 0,
+      "dimensions": {
+        "format": "raw",
+        "width": 979,
+        "height": 803,
+        "channels": 4,
+        "depth": "uchar",
+        "premultiplied": false,
+        "hasAlpha": true,
+        "size": 3144548
+      },
+      "metadata": {
+        "motion": "still",
+        "canvas": {
+          "x": 0,
+          "y": 216.734375,
+          "width": 979.203125,
+          "height": 803.171875
+        },
+        "camera": {
+          "x": 867.203125,
+          "y": 966,
+          "width": 96,
+          "height": 44
+        },
+        "cameraShadow": "none",
+        "buttons": [
+          {
+            "box": {
+              "x": 867.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          },
+          {
+            "box": {
+              "x": 919.203125,
+              "y": 966,
+              "width": 44,
+              "height": 44
+            },
+            "shadow": "none",
+            "outline": "rgb(41, 55, 44) none 3px"
+          }
+        ]
+      },
+      "finalAggregateEligible": false
+    }
+  ],
+  "conclusion": "Intermittent failure was not reproduced in four private instrumented runs. No causal fix is claimed. Original failure trace/screenshot/log remain preserved. Camera HTML overlap is an unproven hypothesis; no helper, assertion, timer, source, tolerance or retry setting was changed.",
+  "limitation": "The original failing run did not save both PNG buffers, so its pixel difference cannot be localized from available evidence. A later passing run does not establish absence of a race.",
+  "nextAction": "Run the complete original five-case file once more, then remaining coverage; disclose this manual rerun separately from Playwright retry0. If failure repeats, stop and investigate rather than loop until PASS."
+}

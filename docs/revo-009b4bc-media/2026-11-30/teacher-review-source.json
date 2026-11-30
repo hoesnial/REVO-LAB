@@ -1,0 +1,13 @@
+{
+  "source": "src/lib/revo/industry-2/reflection-questions.ts",
+  "sha256": "31d8bd03e501c65a17517cfe9901ef50051ac4b7b3bdadd417c8c08624de5a1a",
+  "contentRevision": "electric-reflection-draft-2",
+  "questions": [
+    "R2-Q01",
+    "R2-Q02",
+    "R2-Q03",
+    "R2-Q04"
+  ],
+  "teacherApprovals": 0,
+  "sourceDigest": "265448888aed6920017178eaccacf565c94a722d0943d2d5fa20a84ee553c21b"
+}

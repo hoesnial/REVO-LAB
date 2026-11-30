@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:8056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-progress.e2e.spec.ts:45:1 › fresh menu hides Continue and real exploration progress survives menu navigation and reload (17.6s)
+  ok 2 tests\revo-progress.e2e.spec.ts:66:1 › partial assembly and completed knowledge checks reconstruct their visual and stage state after reload (19.4s)
+  ok 3 tests\revo-progress.e2e.spec.ts:84:1 › incomplete experiment reload starts stopped with safe default resources and no unfinished filling (15.8s)
+  ok 4 tests\revo-progress.e2e.spec.ts:103:1 › completed experiment restores safely and reopens a saved checked reflection answer (8.0s)
+  ok 5 tests\revo-progress.e2e.spec.ts:118:1 › completed result survives reload, permits imperfect scores, and confirms whole-level replay (7.5s)
+  ok 6 tests\revo-progress.e2e.spec.ts:146:1 › level-completion screen stays fullscreen without document scrolling at compact and wide sizes (3.7s)
+
+  6 passed (1.3m)

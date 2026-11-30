@@ -1,0 +1,15 @@
+
+Running 8 tests using 1 worker
+
+(node:17948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-assembly.e2e.spec.ts:43:1 › keyboard selection, wrong placement, duplicates and assembly-only reset (15.3s)
+  ok 2 tests\revo-assembly.e2e.spec.ts:67:1 › 3D raycast dragging rejects wrong and missed sockets, snaps, and releases controls (30.8s)
+  ok 3 tests\revo-assembly.e2e.spec.ts:91:1 › all knowledge checks require understanding; retries unlock a stopped existing simulator (27.0s)
+  ok 4 tests\revo-assembly.e2e.spec.ts:124:1 › pause, help dialog, menu and return retain assembly and prevent actions (17.8s)
+  ok 5 tests\revo-assembly.e2e.spec.ts:150:1 › assembly fits desktop, tablet, phone and short landscape without document scrolling (17.4s)
+  ok 6 tests\revo-assembly.e2e.spec.ts:171:3 › touch interaction › tap alternative installs parts and completes checks on a compact screen (9.3s)
+  ok 7 tests\revo-assembly.e2e.spec.ts:186:1 › pausing during a captured drag cancels placement and allows a fresh drag (10.0s)
+  ok 8 tests\revo-assembly.e2e.spec.ts:202:1 › changing stage during a drag restores exploration camera and future assembly dragging (10.9s)
+
+  8 passed (2.4m)

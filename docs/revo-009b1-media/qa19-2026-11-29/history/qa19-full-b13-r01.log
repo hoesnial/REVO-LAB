@@ -1,0 +1,39 @@
+
+Running 5 tests using 1 worker
+
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-electric-experiment.e2e.spec.ts:67:1 › direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence (10.2s)
+  ok 2 tests\revo-electric-experiment.e2e.spec.ts:90:1 › records four exact causal observations, restores them stopped, and resets without touching other learning (23.5s)
+  x  3 tests\revo-electric-experiment.e2e.spec.ts:158:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes (39.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-electric-experiment.e2e.spec.ts:158:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes 
+
+    Error: Timeout 10000ms exceeded while waiting on the predicate
+
+      165 |   const pixel = () => canvas(page).screenshot();
+      166 |   const moving = await pixel();
+    > 167 |   await expect.poll(async () => (await pixel()).equals(moving)).toBe(false);
+          |                                                                 ^
+      168 |   await control(page, "Listrik").press("Space");
+      169 |   await status(page, noPower);
+      170 |   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "still");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-electric-experiment.e2e.spec.ts:167:65
+
+    Error Context: test-results\revo\qa19-full-b13-r01-artifacts\revo-electric-experiment.e-d8960-dden-page-and-route-changes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b13-r01-artifacts\revo-electric-experiment.e-d8960-dden-page-and-route-changes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b13-r01-artifacts\revo-electric-experiment.e-d8960-dden-page-and-route-changes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-electric-experiment.e2e.spec.ts:158:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes 
+  2 did not run
+  2 passed (1.4m)
+  1 error was not a part of any test, see above for details

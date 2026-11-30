@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+(node:3000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo-polish.e2e.spec.ts:139:1 › captures REVO-007 screens and a short interactive demo recording (2.0m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-polish.e2e.spec.ts:139:1 › captures REVO-007 screens and a short interactive demo recording 
+
+    Test timeout of 120000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-media-worker-no-trace-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-media-worker-no-trace-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-media-worker-no-trace-artifacts\revo-polish.e2e-captures-R-e0959--interactive-demo-recording\error-context.md
+
+  1 failed
+    tests\revo-polish.e2e.spec.ts:139:1 › captures REVO-007 screens and a short interactive demo recording 
+  1 error was not a part of any test, see above for details

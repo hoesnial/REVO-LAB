@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-29T22:34:35.390Z",
+  "finishedAt": "2026-11-29T22:34:49.599Z",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "audit",
+    "--omit=dev",
+    "--json"
+  ],
+  "code": 0
+}

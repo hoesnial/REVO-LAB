@@ -1,0 +1,288 @@
+{
+  "runs": [
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r01",
+      "startedAt": "2026-11-25T23:30:20.448Z",
+      "status": "interrupted-after-first-failure",
+      "reason": "Repeated screenshot budget/teardown timeout; stopped owned process tree to reduce trace framebuffer capture overhead",
+      "finishedAt": "2026-11-25T23:40:27.491Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r02",
+      "startedAt": "2026-11-25T23:45:17.646Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-25T23:47:46.793Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r03",
+      "startedAt": "2026-11-25T23:57:28.359Z",
+      "status": "interrupted-capture-debug",
+      "reason": "PNG capture completed in5.3s, nested poll budget could expire around visibility/bounds/capture; restructured capture after real browser frames",
+      "finishedAt": "2026-11-26T00:06:17.736Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r04",
+      "startedAt": "2026-11-26T00:09:47.633Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-26T00:13:36.023Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r05",
+      "startedAt": "2026-11-26T00:25:39.036Z",
+      "status": "passed",
+      "finishedAt": "2026-11-26T00:30:32.296Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "full-b02-r01",
+      "startedAt": "2026-11-26T00:30:32.297Z",
+      "status": "passed",
+      "finishedAt": "2026-11-26T00:32:16.392Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r01",
+      "startedAt": "2026-11-26T00:32:16.393Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-26T00:33:23.877Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r06",
+      "startedAt": "2026-11-26T00:38:25.922Z",
+      "status": "passed",
+      "finishedAt": "2026-11-26T00:42:04.305Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "full-b02-r02",
+      "startedAt": "2026-11-26T00:42:04.308Z",
+      "status": "passed",
+      "finishedAt": "2026-11-26T00:44:09.431Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r02",
+      "startedAt": "2026-11-26T00:44:09.441Z",
+      "status": "passed",
+      "finishedAt": "2026-11-26T00:46:24.512Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r01",
+      "startedAt": "2026-11-26T00:46:24.513Z",
+      "status": "interrupted-environment",
+      "reason": "No owned browser/server process remains after environment resumed; partial progress preserved and batch will restart."
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r02",
+      "startedAt": "2026-11-28T10:08:52.287Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T10:11:15.133Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r03",
+      "startedAt": "2026-11-28T10:13:50.925Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T10:23:26.050Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r04",
+      "startedAt": "2026-11-28T10:40:16.565Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T10:46:24.173Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r05",
+      "startedAt": "2026-11-28T10:59:38.574Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T11:02:53.148Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r06",
+      "startedAt": "2026-11-28T11:08:17.539Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T11:10:25.970Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r07",
+      "startedAt": "2026-11-28T11:15:45.646Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T11:24:13.152Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r08",
+      "startedAt": "2026-11-28T11:31:32.427Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T11:36:25.356Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r09",
+      "startedAt": "2026-11-28T11:50:40.444Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T12:00:55.484Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "full-b04-r10",
+      "startedAt": "2026-11-28T12:11:10.897Z",
+      "status": "passed",
+      "finishedAt": "2026-11-28T12:18:44.192Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "full-b01-r07",
+      "startedAt": "2026-11-28T12:18:44.219Z",
+      "status": "passed",
+      "finishedAt": "2026-11-28T12:21:59.498Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "full-b02-r03",
+      "startedAt": "2026-11-28T12:21:59.502Z",
+      "status": "passed",
+      "finishedAt": "2026-11-28T12:23:54.336Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r03",
+      "startedAt": "2026-11-28T12:23:54.346Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-28T12:27:21.620Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r04",
+      "startedAt": "2026-11-29T03:53:08.289Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-29T03:59:36.678Z"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "full-b05-r01",
+      "startedAt": "2026-11-29T04:00:24.517Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-29T04:01:07.839Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r05",
+      "startedAt": "2026-11-29T04:04:52.256Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:07:10.868Z"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "full-b05-r02",
+      "startedAt": "2026-11-29T04:07:10.883Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:16:32.657Z"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "label": "full-b06-r01",
+      "startedAt": "2026-11-29T04:16:32.658Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:20:27.286Z"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "label": "full-b07-r01",
+      "startedAt": "2026-11-29T04:20:27.287Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:24:02.123Z"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "label": "full-b08-r01",
+      "startedAt": "2026-11-29T04:24:02.126Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:29:02.622Z"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "label": "full-b09-r01",
+      "startedAt": "2026-11-29T04:29:02.624Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:30:47.611Z"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "label": "full-b10-r01",
+      "startedAt": "2026-11-29T04:30:47.612Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:31:23.787Z"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "label": "full-b11-r01",
+      "startedAt": "2026-11-29T04:31:23.793Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:33:53.813Z"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "label": "full-b12-r01",
+      "startedAt": "2026-11-29T04:33:53.814Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:35:44.697Z"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "full-b13-r01",
+      "startedAt": "2026-11-29T04:35:44.698Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-29T04:37:10.932Z"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "full-b13-r02",
+      "startedAt": "2026-11-29T04:39:28.399Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:42:07.117Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "full-b03-r06",
+      "startedAt": "2026-11-29T04:42:07.154Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:43:29.620Z"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "label": "full-b14-r01",
+      "startedAt": "2026-11-29T04:43:29.660Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:47:10.008Z"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "label": "full-b15-r01",
+      "startedAt": "2026-11-29T04:47:10.008Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:49:29.306Z"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "label": "full-b16-r01",
+      "startedAt": "2026-11-29T04:49:29.307Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T04:50:51.480Z"
+    }
+  ],
+  "complete": true,
+  "completedAt": "2026-11-29T04:50:51.481Z"
+}

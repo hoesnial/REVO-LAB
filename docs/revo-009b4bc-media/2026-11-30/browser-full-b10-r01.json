@@ -1,0 +1,599 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo-exploration.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--retries",
+      "0",
+      "--output",
+      "test-results/revo/b4bc-full-b10-r01-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\b4bc-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/test-results/revo/b4bc-full-b10-r01-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/work/revo-009b4bc-candidate/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts",
+          "revo-electric-reflection.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\b4bc-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo-exploration.e2e.spec.ts",
+      "file": "revo-exploration.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "era 1: floating card, responsive sheet, progress, resize and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:39:45.150Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-589957bc614bebf5acee",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 34,
+          "column": 3
+        },
+        {
+          "title": "era 1: real orbit, zoom and reset preserve image composition",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12947,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:08.113Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-f0c85af4ad2032d76b12",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 103,
+          "column": 3
+        },
+        {
+          "title": "era 1: completion dock and Assembly navigation fit 1440×900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:21.111Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-57a504dfaddec735a38f",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 1: completion dock and Assembly navigation fit 1280×720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:28.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-0c9588d7b26e70b04350",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 1: completion dock and Assembly navigation fit 390×844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3963,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:36.807Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-5767b5d41faed6ed93ba",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 1: completion dock and Assembly navigation fit 320×568",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:40.797Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-1a699bf555f5456b7c55",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 2: floating card, responsive sheet, progress, resize and keyboard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26210,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n    at D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\tests\\revo-exploration.e2e.spec.ts:97:120",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\tests\\revo-exploration.e2e.spec.ts",
+                      "column": 120,
+                      "line": 97
+                    },
+                    "snippet": "   95 |     else await expect(page.getByRole(\"link\", { name: \"Mulai Perakitan\" })).toBeVisible();\n   96 |     const key = `revo:industry-${era}:progress`;\n>  97 |     await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? \"{}\").explored?.length, key)).toBe(era === 1 ? 5 : 7);\n      |                                                                                                                        ^\n   98 |     await page.getByRole(\"link\", { name: \"Kembali ke Menu\", exact: true }).click();\n   99 |     await expect(page).toHaveURL(\"/revo-lab\");\n  100 |     expect(errors).toEqual([]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\tests\\revo-exploration.e2e.spec.ts",
+                        "column": 120,
+                        "line": 97
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n   95 |     else await expect(page.getByRole(\"link\", { name: \"Mulai Perakitan\" })).toBeVisible();\n   96 |     const key = `revo:industry-${era}:progress`;\n>  97 |     await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? \"{}\").explored?.length, key)).toBe(era === 1 ? 5 : 7);\n      |                                                                                                                        ^\n   98 |     await page.getByRole(\"link\", { name: \"Kembali ke Menu\", exact: true }).click();\n   99 |     await expect(page).toHaveURL(\"/revo-lab\");\n  100 |     expect(errors).toEqual([]);\n    at D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\tests\\revo-exploration.e2e.spec.ts:97:120"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T05:40:49.269Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\test-results\\revo\\b4bc-full-b10-r01-artifacts\\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\test-results\\revo\\b4bc-full-b10-r01-artifacts\\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\test-results\\revo\\b4bc-full-b10-r01-artifacts\\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\work\\revo-009b4bc-candidate\\tests\\revo-exploration.e2e.spec.ts",
+                    "column": 120,
+                    "line": 97
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-446d05ae357c70be33ff",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 34,
+          "column": 3
+        },
+        {
+          "title": "era 2: real orbit, zoom and reset preserve image composition",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-bd48c516ace213d6a495",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 103,
+          "column": 3
+        },
+        {
+          "title": "era 2: completion dock and Assembly navigation fit 1440×900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-cca28e0c7b42fd0e70fb",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 2: completion dock and Assembly navigation fit 1280×720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-bc933ad29b72870ca390",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 2: completion dock and Assembly navigation fit 390×844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-0bffbb8876397e0faf2f",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        },
+        {
+          "title": "era 2: completion dock and Assembly navigation fit 320×568",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9cd05434c50edbd89005-eef97d55e316ec2cba53",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 125,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "touch and WebGL fallback",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 178,
+          "column": 6,
+          "specs": [
+            {
+              "title": "both eras retain touch sheet controls and keyboard content without WebGL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9cd05434c50edbd89005-239d9cdd4aa0771710ac",
+              "file": "revo-exploration.e2e.spec.ts",
+              "line": 180,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "title": "real touch picking",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 199,
+          "column": 6,
+          "specs": [
+            {
+              "title": "uap: hotspot tap opens information; hovering alone does not inspect",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9cd05434c50edbd89005-168da2dd64f98291b6d2",
+              "file": "revo-exploration.e2e.spec.ts",
+              "line": 201,
+              "column": 2
+            },
+            {
+              "title": "listrik: geometry can be selected directly on the touch canvas",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9cd05434c50edbd89005-3a57bad42409bea8d77f",
+              "file": "revo-exploration.e2e.spec.ts",
+              "line": 211,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "title": "compact touch picking",
+          "file": "revo-exploration.e2e.spec.ts",
+          "line": 231,
+          "column": 6,
+          "specs": [
+            {
+              "title": "listrik: narrow-screen camera framing keeps the supply directly tappable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9cd05434c50edbd89005-3be15cb4a32558deda13",
+              "file": "revo-exploration.e2e.spec.ts",
+              "line": 233,
+              "column": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-30T05:39:41.742Z",
+    "duration": 93943.56300000001,
+    "expected": 6,
+    "skipped": 9,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

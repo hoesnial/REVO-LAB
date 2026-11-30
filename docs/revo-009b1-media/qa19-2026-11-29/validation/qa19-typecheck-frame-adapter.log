@@ -1,0 +1,6 @@
+tests/revo-clock.test.ts(31,50): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+tests/revo-clock.test.ts(45,50): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+tests/revo-clock.test.ts(50,18): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.

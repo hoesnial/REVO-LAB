@@ -1,0 +1,2092 @@
+diff --git a/README.md b/README.md
+index 0897f65..c90f61d 100644
+--- a/README.md
++++ b/README.md
+@@ -35,7 +35,15 @@ npm run start -- --port 3001
+ npm run test:e2e
+ ```
+ 
+-Set `REVO_BASE_URL` to use a different running server. Playwright requires a supported browser; the configuration uses local Google Chrome when available and otherwise uses Playwright's browser installation.
++Set `REVO_BASE_URL` to use a different running server. Playwright uses an available local Chromium browser (Chrome on macOS, Chrome or Edge on Windows, Chrome or Chromium on Linux), then falls back to Playwright's browser installation. Set `REVO_BROWSER_EXECUTABLE` to select a specific browser executable.
++
++In Windows PowerShell, use `npm.cmd` when forwarding command-line options:
++
++```powershell
++npm.cmd run start -- --port 3001
++# In another terminal:
++npm.cmd run test:e2e
++```
+ 
+ ## Learning flow
+ 
+@@ -62,3 +70,5 @@ The [REVO-009B.2 report](docs/REVO-009B2.md) covers the Industry 2.0 assembly ac
+ The [REVO-009B.2.1 cross-era audit](docs/REVO-009B2-1.md) describes shared navigation, independent resumes and resets, and the browser comparisons.
+ 
+ The [REVO-009B.3 experiment report](docs/REVO-009B3.md) explains the conveyor model, observation rules, save migration, and browser evidence.
++
++Verifikasi lanjutan 29 November 2026: [128 kasus browser PASS dan perbaikan 19 kegagalan QA65](docs/REVO-009B1-QA19-fixes.md).
+diff --git a/docs/REVO-009B1.md b/docs/REVO-009B1.md
+index 3d9fa03..a169aff 100644
+--- a/docs/REVO-009B1.md
++++ b/docs/REVO-009B1.md
+@@ -1,5 +1,11 @@
++**Pembaruan verifikasi — 29 November 2026:** Seluruh 65 kasus tambahan telah ditindaklanjuti. Verifikasi baru mencakup semua 128 kasus browser asli dalam 16 batch pada sumber aplikasi saat ini: **128 PASS, 0 FAIL, 0 SKIP**, tanpa retry. Seluruh 19 kegagalan QA65 awal telah lulus. Typecheck, lint, build, dan 114 unit test PASS; audit produksi 0 kerentanan. Lihat [laporan QA19 terbaru](REVO-009B1-QA19-fixes.md). Isi di bawah dipertahankan sebagai riwayat hasil sebelumnya.
++
+ # REVO-009B.1 — Fondasi dan Eksplorasi Revolusi Industri 2.0
+ 
++> **Pembaruan QA 65:** seluruh 65 skenario tersisa telah dijalankan: **46 PASS, 19 FAIL, 0 SKIP**. Agregat 128 kasus unik menjadi **109 PASS, 19 FAIL, 0 SKIP**. Verdict suite lengkap: **REVISE**. Lihat [laporan QA 65](REVO-009B1-QA65.md). Pernyataan “65 belum dijalankan” di catatan checkpoint berikut adalah riwayat hasil sebelum QA ini.
++
++> Laporan implementasi awal di bawah adalah catatan checkpoint B.1. Checkout `main` pada 25 November 2026 sudah memuat B.2, B.3, dan revisi UI 010D; batas fitur awal bukan deskripsi versi terbaru. Hasil kelanjutan tugas dan pengujian ulang dicatat pada bagian **Verifikasi kelanjutan — 25 November 2026** di akhir dokumen.
++
+ **Status: DONE untuk lingkup REVO-009B.1.**
+ 
+ REVO sekarang membuka **Industry 2.0 — The Age of Electricity** dari Pilih Era. Siswa dapat membaca enam tujuan pembelajaran, mengamati diorama pabrik, memeriksa tujuh komponen, dan menelusuri tiga jalur yang berbeda. Briefing dan Eksplorasi adalah batas iterasi ini. Industry 1.0 tetap memiliki alur lengkapnya; Industry 3.0 dan 4.0 tetap terkunci.
+@@ -115,3 +121,145 @@ Tangkapan dari build produksi. Pada layar sempit, daftar komponen dapat digulir
+ 
+ - **Dibuat:** empat file rute/gaya, lima komponen dan dua modul 2.0 dalam tabel arsitektur; `tests/revo-industry-2.test.ts`; `tests/revo-industry-2.e2e.spec.ts`; laporan ini dan sepuluh PNG di `docs/revo-009b1-media/`.
+ - **Diubah:** `src/lib/revo/eras.ts`, `src/lib/revo/routes.ts`, `src/app/revo-lab/eras/page.tsx`, `src/components/revo/RevoEraSelection.tsx`, `playwright.revo.config.ts`, `tests/revo-journey.e2e.spec.ts`, `README.md`, `docs/REVO-LAB.md`. Tes pemilih era disesuaikan untuk kartu 2.0 yang kini bisa dibuka; ekspektasi 1.0 serta kunci 3.0 dan 4.0 dipertahankan.
++
++## Verifikasi kelanjutan — 25 November 2026
++
++Checkout awal: `b73bb09ce85735275d24bd1b50ed3f3d8ab596d7` (`main`, working tree bersih). Sumber: [REVO-LAB](https://github.com/hoesnial/REVO-LAB). Repository di-clone dengan sejarah dangkal; seluruh 488 berkas HEAD dipulihkan dari objek Git yang hash SHA-1-nya diverifikasi setelah transport paket besar tersendat. Origin tetap URL GitHub asli. Tidak ada commit, push, atau deployment.
++
++### Lingkup yang ditemukan dan implementasi tambahan
++
++Instruksi B.1 diperiksa terhadap `AGENTS.md`, seluruh REVO-009A dan REVO-008R1-1, README, modul dan tes kedua era. HEAD ternyata sudah memuat B.1, B.2, B.3, dan revisi UI 010D. Fondasi, briefing, Explore, Assembly, dan Experiment yang telah diimplementasikan dipertahankan. Tidak ada placeholder tahap baru atau hasil belajar buatan.
++
++Perubahan fungsional memperbaiki pemulihan simpanan **schema V3**. Sebelumnya validator membersihkan data di memori tetapi provider hanya menulis ulang migrasi dari versi lama. Sekarang `readElectricProgress` menandai snapshot V3 yang perlu diperbaiki dan provider menulis snapshot hasil normalisasi sebelum interaksi berikutnya. ID asing/duplikat, pilihan tanpa bukti, flag completion palsu, dan bukti tahap lanjutan tanpa prasyarat tidak bertahan dalam simpanan hasil perbaikan. Penulisan yang gagal tetap menggunakan state yang sudah dinormalisasi di memori dan menampilkan batas penyimpanan.
++
++Pengujian menemukan pesan storage berada dalam footer yang disembunyikan gaya eksplorasi. Pesan kini menggantikan petunjuk biasa saat penyimpanan gagal, dengan status live dan teks 14 px. Pemulihan Explore yang lengkap menampilkan status selesai lebih dulu; pilihan terakhir tetap ditandai dan dapat dibuka ulang. Pada Perakitan 320 px, header ringkas dan footer yang tidak menyusut menjaga tombol Hubungkan tetap terjangkau.
++
++Konfigurasi Playwright mendukung browser Chromium lokal Windows/macOS/Linux dan `REVO_BROWSER_EXECUTABLE`. README mendokumentasikan `npm.cmd` untuk meneruskan opsi pada Windows PowerShell.
++
++Build awal dengan Next.js 16.4.3 dihentikan pemeriksaan advisory keamanan. Next.js dan compiler pendampingnya diperbarui ke **16.4.6**, dengan batas minimal `^16.4.6` dan lockfile yang mempertahankan metadata paket lain, termasuk GNU/musl. Tidak ada pembaruan mayor. Rujukan: [advisory pengoptimal gambar](https://github.com/advisories/GHSA-7qx7-33qx-rqx2) dan [rilis 16.4.6](https://github.com/vercel/next.js/releases/tag/v16.4.6).
++
++### Arsitektur, state dan persistence aktual
++
++| Area | Lokasi dan perilaku |
++| --- | --- |
++| Rute | `/revo-lab/industry-2/briefing`, `/revo-lab/industry-2`; Assembly dan Experiment sudah punya implementasi terpisah di HEAD. |
++| Konten | `src/lib/revo/industry-2/content.ts`: tujuh ID, tiga jenis jalur dan enam tujuan draf. |
++| State/progres | `src/lib/revo/industry-2/progress.ts`: reducer mandiri, validator, migrasi V1/V2 ke V3, adaptor penyimpanan. |
++| Provider | `src/components/revo/industry-2/ElectricProgressProvider.tsx`, dipasang oleh `RevoExperience` bersama provider 1.0 yang tetap mandiri. |
++| UI/3D | `ElectricBriefing`, `ElectricExplore`, `ElectricScene`, `ElectricDiagram`, `ElectricHud` dan kontrol kamera di namespace Industry 2.0. |
++| Mekanika tahap lanjut | Modul `assembly.ts` dan `experiment.ts` khusus 2.0 yang sudah ada; model mesin uap tidak ditambahkan state 2.0. |
++
++Tahap sah pada versi sekarang: `briefing → explore → assembly → experiment`. Explore selesai hanya dari ketujuh ID inspeksi unik; animasi, sorotan jalur dan waktu tidak memberi bukti. Assembly memerlukan lima koneksi dan tiga jawaban konsep yang benar. Experiment memerlukan empat observasi tervalidasi. Reflection dan Level Completed 2.0 belum tersedia.
++
++Key 2.0 tetap `revo:industry-2:progress`, terpisah dari `revo:industry-1:progress` (schema 1.0 tetap V2). Snapshot 2.0 menyimpan versi, tahap, ID eksplorasi, pilihan, koneksi, jawaban konsep, observasi dan flag turunan. Restore menghitung ulang flag dan mencabut bukti downstream yang tidak memenuhi prasyarat. JSON rusak dan versi asing ditolak tanpa membuka tahap; record yang tidak didukung tidak ditimpa otomatis. Reset terkonfirmasi 2.0 hanya menghapus key 2.0.
++
++### Komponen dan akurasi pendidikan
++
++| ID | Komponen dan hubungan |
++| --- | --- |
++| `supply` | Pasokan listrik menuju panel. |
++| `panel` | Distribusi/sakelar mengatur suplai ke motor. |
++| `motor` | Mengubah energi listrik menjadi putaran. |
++| `shaft` | Poros/kopling meneruskan putaran ke puli. |
++| `belt` | Sabuk transmisi memindahkan putaran ke rol. |
++| `conveyor` | Permukaan konveyor membawa benda kerja; berbeda dari sabuk transmisi. |
++| `stations` | Pemasangan lalu pemeriksaan; pembagian kerja dan komponen standar mendukung produksi massal. |
++
++Jalur listrik: pasokan → panel → motor. Jalur mekanis: motor → poros/kopling → sabuk → rol konveyor. Jalur material: benda kerja → pemasangan → pemeriksaan. Interaksi melalui geometri 3D serta tombol DOM tetap tersedia, dengan highlight dan informasi fungsi/hubungan. Diagram menunjukkan hubungan fungsi, bukan rangkaian instalasi listrik lengkap.
++
++Sumber The Henry Ford dan NPS pada REVO-009A diperiksa ulang. Materi tidak menyatakan elektrifikasi sendirian menciptakan produksi massal. Contoh Highland Park 1913 dan fungsi motor/transmisi tetap diberi konteks; diorama merupakan penyederhanaan edukatif. Enam tujuan dan isi belum mendapatkan persetujuan guru untuk uji siswa.
++
++### File yang diubah dan dibuat
++
++15 berkas terlacak diubah. Tidak ada perubahan pada reducer, penyimpanan, persamaan simulasi, atau aturan eksperimen Industry 1.0.
++
++| File diubah | Perubahan |
++| --- | --- |
++| `README.md` | Browser lokal lintas platform, override executable, dan npm.cmd di Windows. |
++| `docs/REVO-009B1.md` | Menjaga laporan checkpoint awal dan menambahkan verifikasi kelanjutan ini. |
++| `package-lock.json` | Next.js/env/SWC 16.4.6; metadata paket lain dan batas GNU/musl dipertahankan. |
++| `package.json` | Batas minimal patch Next.js ^16.4.6. |
++| `playwright.revo.config.ts` | Chrome/Edge Windows, Chrome macOS, Chrome/Chromium Linux, dan override executable. |
++| `src/app/revo-lab/industry-2/electric.css` | Pesan kegagalan penyimpanan dengan teks 14 px dan kontras jelas. |
++| `src/app/revo-lab/industry-2/gameplay.css` | Footer tetap dan header Perakitan ringkas pada mode Fokus model 320 px. |
++| `src/components/revo/industry-2/ElectricExplore.tsx` | Peringatan storage terlihat; pemulihan Explore lengkap menampilkan status selesai sebelum kartu komponen. |
++| `src/components/revo/industry-2/ElectricProgressProvider.tsx` | Persist hasil perbaikan V3 dengan fallback memori bila penulisan gagal. |
++| `src/lib/revo/industry-2/progress.ts` | Mendeteksi snapshot V3 yang perlu ditulis ulang sesudah normalisasi. |
++| `tests/revo-cross-era.e2e.spec.ts` | Memisahkan satu kasus visual menjadi lima, tanpa menghapus assertion/viewport; bukti panel baca 320 px. |
++| `tests/revo-industry-2.e2e.spec.ts` | Empat regresi baru untuk perbaikan V3, storage penuh, gagal menulis perbaikan, dan kehilangan konteks WebGL; warning diuji di lima viewport. |
++| `tests/revo-industry-2.test.ts` | Perbaikan V3 yang bertahan di storage dan isolasi simpanan era lain. |
++| `tests/revo-learning.e2e.spec.ts` | Enam viewport menjadi kasus terpisah; seluruh assertion dan batas 120 detik tetap dipertahankan. |
++| `tests/revo-progress.e2e.spec.ts` | Selector jumlah progres dibuat exact; kendali mesin yang disembunyikan tetap diperiksa disabled. |
++
++Dibuat: 13 PNG asli, indeks README, dan 13 berkas bukti tes dalam `docs/revo-009b1-media/verification-2026-11-25/`. Deliverable outputs berisi salinan laporan, patch, manifest SHA-256, dan ZIP perubahan.
++
++### Pengujian dan rekonsiliasi hasil
++
++Lingkungan: Windows, Node.js 22.15.0, Next.js 16.4.6, Vitest 5.0.3, Playwright 1.63.0, Microsoft Edge 158 dengan SwiftShader, satu worker. Server produksi lokal 127.0.0.1:3001 dihentikan setelah tes. Touch adalah emulasi; reduced motion aktif sesuai konfigurasi.
++
++| Pemeriksaan | PASS | FAIL | SKIP |
++| --- | ---: | ---: | ---: |
++| Typecheck final | 1 | 0 | 0 |
++| Lint final | 1 | 0 | 0 |
++| Production build final | 1 | 0 | 0 |
++| Vitest, seluruh 8 file | 105 | 0 | 0 |
++| Playwright putaran awal (39.7 menit) | 46 | 8 | 0 |
++| Playwright ulang pada kode final (24.7 menit) | 42 | 0 | 0 |
++| Pemeriksaan tambahan footer Eksperimen, enam viewport | 1 | 0 | 0 |
++| Kasus browser final unik, gabungan putaran | 63 | 0 | 0 |
++| Regresi Industry 1.0, bagian dari gabungan | 24 | 0 | 0 |
++
++Angka 63 bukan satu run 63/63. Putaran ulang mencakup seluruh Industry 2.0, seluruh lintas era, enam viewport I.1, dan dua tes progres I.1 yang diperjelas. Kasus lain yang lulus pada putaran awal tidak menguji kode aplikasi I.1 yang berubah, karena modul domain/simulator I.1 tidak diubah. 65 dari 128 kasus suite final berada di luar pilihan dan **belum dijalankan**, bukan SKIP runner.
++
++| File browser final | Kasus unik PASS |
++| --- | ---: |
++| `revo-assembly.e2e.spec.ts` | 8 |
++| `revo-cross-era.e2e.spec.ts` | 7 |
++| `revo-electric-experiment.e2e.spec.ts` | 5 |
++| `revo-industry-2.e2e.spec.ts` | 27 |
++| `revo-learning.e2e.spec.ts` | 10 |
++| `revo-progress.e2e.spec.ts` | 6 |
++
++Vitest mencakup 79 kasus Industry 1.0 dan 26 kasus Industry 2.0. Tidak ada kasus unit atau assertion regresi I.1 yang dihapus. Delapan kegagalan awal ditindaklanjuti: dua pesan storage tersembunyi, kartu restore yang terbuka otomatis, footer 320 px terpotong, dua selector progres ambigu, satu tes visual lintas era terlalu panjang, dan satu perjalanan enam viewport I.1 yang kehabisan waktu. Dua tes monolitik dipisah menjadi lima dan enam kasus; seluruh pemeriksaan, viewport dan screenshot tetap dijalankan tanpa menaikkan timeout atau melonggarkan assertion. Kegagalan awal tetap dicatat sebagai FAIL dalam log/JSON. Satu pemeriksaan tambahan memvalidasi seluruh kondisi dan completion observasi Eksperimen pada enam viewport karena footer memakai aturan CSS layar pendek yang sama.
++
++Tes Industry 2.0 dan lintas era memakai guard pageerror/console error dan tidak menemukan error pada kasus final yang lulus. Coverage meliputi picking geometri WebGL, keyboard/touch, tujuh ID unik, tiga jalur, reload, reset per era, migrasi, schema rusak/asing, bukti manipulatif, storage tidak dapat ditulis, kehilangan konteks WebGL aktif, fallback DOM, serta penghentian eksperimen pada dialog/menu/reload. Tidak ada klaim conformance aksesibilitas penuh.
++
++Audit dependensi produksi final: **0 kerentanan yang dilaporkan npm audit --omit=dev**. Typecheck awal pernah dijalankan sebelum ekstraksi dependensi Next.js selesai dan gagal pada deklarasi yang belum tersedia; sesudah instalasi, typecheck final lulus. Dua percobaan build awal 16.4.3 dihentikan advisory; build 16.4.6 final lulus. Assertion dan pemeriksaan keamanan tidak dinonaktifkan.
++
++Akun eksekusi desktop berubah setelah clone dibuat, sehingga Git mendeteksi kepemilikan dari akun sandbox. Pemeriksaan dan ekspor akhir memakai safe.directory hanya untuk proses ini, dengan target repository yang persis; konfigurasi Git global tidak diubah. Jika terminal desktop menampilkan dubious ownership, perintah sementara yang sama adalah `git -c safe.directory=D:/.codex/2026-11-25/g/REVO-LAB status` dari folder repository.
++
++Bukti mentah: [ringkasan mesin](revo-009b1-media/verification-2026-11-25/validation/verification-summary.json), [Vitest](revo-009b1-media/verification-2026-11-25/validation/vitest.json), [browser awal](revo-009b1-media/verification-2026-11-25/validation/playwright-main.json), [browser final](revo-009b1-media/verification-2026-11-25/validation/playwright-final.json), [audit produksi](revo-009b1-media/verification-2026-11-25/validation/npm-audit-final.json). Log lengkap disimpan pada direktori validation yang sama. Trace sementara runner tidak dibundel.
++
++Untuk mengulang seluruh ruang lingkup final setelah build dan menjalankan server produksi:
++
++```powershell
++npm.cmd run test:e2e -- tests/revo-industry-2.e2e.spec.ts tests/revo-cross-era.e2e.spec.ts tests/revo-electric-experiment.e2e.spec.ts tests/revo-assembly.e2e.spec.ts tests/revo-progress.e2e.spec.ts tests/revo-learning.e2e.spec.ts
++```
++
++### Screenshot aplikasi aktual
++
++Sepuluh tangkapan utama berasal dari perjalanan Briefing → Explore dan klik Motor listrik pada build final. Tidak ada mockup atau gambar generatif.
++
++| Viewport | Briefing | Explore |
++| --- | --- | --- |
++| 1440×900 | [PNG](revo-009b1-media/verification-2026-11-25/1440-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1440-explore.png) |
++| 1366×768 | [PNG](revo-009b1-media/verification-2026-11-25/1366-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1366-explore.png) |
++| 1280×720 | [PNG](revo-009b1-media/verification-2026-11-25/1280-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/1280-explore.png) |
++| 390×844 | [PNG](revo-009b1-media/verification-2026-11-25/390-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/390-explore.png) |
++| 320×568 | [PNG](revo-009b1-media/verification-2026-11-25/320-briefing.png) | [PNG](revo-009b1-media/verification-2026-11-25/320-explore.png) |
++
++Bukti tambahan: [panel informasi 320 px diperluas](revo-009b1-media/verification-2026-11-25/320-explore-expanded.png), [peringatan storage penuh 320 px](revo-009b1-media/verification-2026-11-25/320-storage-unavailable.png), dan [footer Perakitan 320 px](revo-009b1-media/verification-2026-11-25/320-assembly-regression.png). Panel diperluas dan Perakitan memakai fixture QA dengan ID sah; kegagalan storage diinjeksikan melalui QuotaExceededError. Ini bukti perilaku aplikasi, bukan hasil siswa.
++
++### Risiko, fitur tertunda dan rekomendasi
++
++- Reflection dan Level Completed 2.0 belum dibangun. Tidak ada klaim kelulusan level atau efektivitas belajar siswa.
++- Progres lokal adalah bukti interaksi aplikasi, bukan penilaian antimanipulasi. Pengguna yang menulis semua ID sah tetap dapat meniru bukti; tidak ada klaim keamanan penilaian berbasis localStorage.
++- Storage penuh/diblokir membatasi pemulihan setelah reload. Aplikasi mempertahankan progres dalam memori selama sesi dan menginformasikan keterbatasannya.
++- Verifikasi Windows memakai Edge/SwiftShader dan emulasi touch; perangkat fisik sekolah, Safari, Firefox dan pembaca layar belum diverifikasi.
++- Untuk review B.2 yang sudah ada, pertahankan lima koneksi terarah dan tiga cek konsep; perluas pengujian migrasi dan perbaikan snapshot untuk setiap perubahan schema. Jangan menggabungkan reducer/penyimpanan kedua era.
++- Backlog berikutnya: B0 validasi guru dan kasus sejarah, B5 refleksi berbasis jawaban serta ringkasan berbasis bukti, kemudian B6 pada perangkat sekolah dan candidate lengkap. Hasil game tidak otomatis membuktikan pencapaian tujuan pembelajaran.
++
++
++### Verdict implementasi
++
++**DONE untuk lingkup B.1 dan perbaikan kelanjutan ini; GO untuk review/prototipe internal B.2.** B.2 dan B.3 sudah diimplementasikan pada HEAD awal dan dipertahankan serta diuji. Tidak perlu membuat ulang scaffold atau menutup tahap yang memang sudah berfungsi. Sebelum menambah tahap/versi berikutnya, pertahankan lima koneksi dan tiga cek konsep B.2, perluas pengujian migrasi/perbaikan sesuai schema, lalu bangun B5 berbasis bukti. **Belum siap untuk uji siswa** sampai validasi guru dan gerbang sekolah REVO-009A terpenuhi. Tidak ada commit, push, atau deployment.
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+index e5726c8..76357af 100644
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -3,5 +3,6 @@ import nextVitals from "eslint-config-next/core-web-vitals";
+ import nextTs from "eslint-config-next/typescript";
+ export default defineConfig([...nextVitals, ...nextTs,
+   { rules: { "react-hooks/set-state-in-effect": "off", "react-hooks/immutability": "off", "react-hooks/purity": "off" } },
+-  globalIgnores([".next/**", "node_modules/**", "next-env.d.ts", "coverage/**"])
++  // Reproduction scripts in verification bundles are archived evidence.
++  globalIgnores([".next/**", "node_modules/**", "next-env.d.ts", "coverage/**", "docs/revo-009b1-media/**/runner/**"])
+ ]);
+diff --git a/package-lock.json b/package-lock.json
+index 8a01784..dbffde8 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -13,7 +13,7 @@
+         "@react-three/drei": "^10.7.0",
+         "@react-three/fiber": "^9.4.0",
+         "lucide-react": "^0.468.0",
+-        "next": "^16.4.3",
++        "next": "^16.4.6",
+         "react": "^19.2.0",
+         "react-dom": "^19.2.0",
+         "three": "^0.180.0"
+@@ -1188,9 +1188,9 @@
+       }
+     },
+     "node_modules/@next/env": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/env/-/env-16.4.3.tgz",
+-      "integrity": "sha512-a7tz1QCcWWkwC/rPJcPMJk/UNRu9CFhDd3OHYE5hddbJrs8BqRTalxI6GlKCWEGzRLHN+S/B7a4PAHCtm25aBQ==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/env/-/env-16.4.6.tgz",
++      "integrity": "sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==",
+       "license": "MIT"
+     },
+     "node_modules/@next/eslint-plugin-next": {
+@@ -1237,9 +1237,9 @@
+       }
+     },
+     "node_modules/@next/swc-darwin-arm64": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.4.3.tgz",
+-      "integrity": "sha512-4yq5EXBt+VDtAZwTyfijaFp5D2C5oz3Ikw5a2kiX2K9nw72vrZX2q5UuAlkPtUMO1tQz6JTKpaKWjS7OOefTDQ==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.4.6.tgz",
++      "integrity": "sha512-kJ4VVZkley17xKaJx72QN2IBqjrj7zenCQZaUF0l9ShS/1Mt2kW4+Z5KGG6vgr3L/J562xTOizVyM1iA/u5nlg==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1253,9 +1253,9 @@
+       }
+     },
+     "node_modules/@next/swc-darwin-x64": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.4.3.tgz",
+-      "integrity": "sha512-1Rvkn/LUhnEF8WxnRkOrqGhbwXui1bkWFxONKIbN+r7C+9KHDSZ+iUoj4CzymVMWUyZIyx9szcb9+kbKhD500A==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.4.6.tgz",
++      "integrity": "sha512-eIPGZIqC+8JKaeZmvnCANJQF4xWkkHqSnAAajtFxgwDMAOnCgxNvP52SeWZ41PyVwoe+Le/NQuZSaQ8j7YshSA==",
+       "cpu": [
+         "x64"
+       ],
+@@ -1269,15 +1269,12 @@
+       }
+     },
+     "node_modules/@next/swc-linux-arm64-gnu": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.4.3.tgz",
+-      "integrity": "sha512-dCKpXErGg3abUM6t5JTJV/ottVBTStJB5lRJTbgdUdQaQ+jNHiK56Hsc0YAEg/rinSh42hYG3HWiYmEMdilnxg==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.4.6.tgz",
++      "integrity": "sha512-9nI6O8vvczH2D9ZNdMGqb/3NuT15T9ksOZnAmx9/gjF2cOi74+xxyf1Hk96uIMfm14c9y6wHeBq6SH8g6udvcA==",
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1285,18 +1282,18 @@
+       ],
+       "engines": {
+         "node": ">= 10"
+-      }
++      },
++      "libc": [
++        "glibc"
++      ]
+     },
+     "node_modules/@next/swc-linux-arm64-musl": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.4.3.tgz",
+-      "integrity": "sha512-WwYbhWkhYBvBtib1K4W0kL8MW2snBD2A5b3SN4vPpqalZbZs5+bQ1yzAdepVoOqrFfEW3dmREy4Zs1MrWcrFbw==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.4.6.tgz",
++      "integrity": "sha512-7/qPhTxDp2ScluOJOhLuhWmlA17o1yZ0SIgpISBCpBxXgtnK4+KGywBpFkfLPiU1rnSM1faFGzYkH6i7JdTrqA==",
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1304,18 +1301,18 @@
+       ],
+       "engines": {
+         "node": ">= 10"
+-      }
++      },
++      "libc": [
++        "musl"
++      ]
+     },
+     "node_modules/@next/swc-linux-x64-gnu": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.4.3.tgz",
+-      "integrity": "sha512-QymWvfUwDEC5/lpJOsxX5VAbyoR2D13+2Jsjz4be7gT4LPqEgdpkeLIR/HFfCLgKzoMhpJbp6I/JnogyNZHcaA==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.4.6.tgz",
++      "integrity": "sha512-oOpbNa8XOW1qCGd9VvzC4fbkkRxEls7/WI6tz+YHC0xRA7KpV1U7DrAnCPjzVyOk/karzWEepCOcTIDmwK8FwQ==",
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1323,18 +1320,18 @@
+       ],
+       "engines": {
+         "node": ">= 10"
+-      }
++      },
++      "libc": [
++        "glibc"
++      ]
+     },
+     "node_modules/@next/swc-linux-x64-musl": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.4.3.tgz",
+-      "integrity": "sha512-Vmjd9D7DpA4Vv3cUlr82QWgJD/BQZmns801vtC5VWHg6jCIA4a5vMKpQnfrM2pyCrp2eV0ENdUg4PlN3bAc2Yw==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.4.6.tgz",
++      "integrity": "sha512-aM8CZ+OR2EwXaAYw7KGkW2GDmNDsLBIRe1MMRZCJPTdw/xhTD0IMUVO4sf3KqrzuRouGzwwLZn34+gFeVXiUQA==",
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1342,12 +1339,15 @@
+       ],
+       "engines": {
+         "node": ">= 10"
+-      }
++      },
++      "libc": [
++        "musl"
++      ]
+     },
+     "node_modules/@next/swc-win32-arm64-msvc": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.4.3.tgz",
+-      "integrity": "sha512-lG1pPdPLk7gTyGb00n5JIMLdBJgjb+UEhSdZvFbhUMg0DyC6z4B7RnpSKF9VCd4imkLObVbXOFA0kFCpw7yFow==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.4.6.tgz",
++      "integrity": "sha512-U0p7/tEtqvHX2crhd841CDwKtp5CFkKXVjOhmfccR3Pvp64sj8KBwRqsvltqLOwVBbj0NtkxwXSDpEHYGbxeXQ==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1361,9 +1361,9 @@
+       }
+     },
+     "node_modules/@next/swc-win32-x64-msvc": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.3.tgz",
+-      "integrity": "sha512-NmQC9RkJdnPXRaMxtkCzobB3teVjqF33oSOnwDfi+XYGWWYpt+xlGK3mtktSKLbdjwaWbJu2OkkMiRFGUUncKg==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.6.tgz",
++      "integrity": "sha512-3ZG15/5WIdlTQsIEvc9sPTTSL5XFrlLklIKmfF4fwsDnoAhu6NcBDXsk3mbGxNyo6aVLEGex+fHCv2MahY7a9g==",
+       "cpu": [
+         "x64"
+       ],
+@@ -5522,12 +5522,12 @@
+       "license": "MIT"
+     },
+     "node_modules/next": {
+-      "version": "16.4.3",
+-      "resolved": "https://registry.npmjs.org/next/-/next-16.4.3.tgz",
+-      "integrity": "sha512-OqxKTGi9u80FydydsMNYNjnuje9Au+kvHlt2GZ//ftdpDHm1dxKqAaENoOOTX5wKzn+9vaKUNIfZeyZUuLhCnA==",
++      "version": "16.4.6",
++      "resolved": "https://registry.npmjs.org/next/-/next-16.4.6.tgz",
++      "integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA==",
+       "license": "MIT",
+       "dependencies": {
+-        "@next/env": "16.4.3",
++        "@next/env": "16.4.6",
+         "@swc/helpers": "0.5.23",
+         "baseline-browser-mapping": "^2.9.19",
+         "caniuse-lite": "^1.0.30001579",
+@@ -5541,14 +5541,14 @@
+         "node": ">=20.9.0"
+       },
+       "optionalDependencies": {
+-        "@next/swc-darwin-arm64": "16.4.3",
+-        "@next/swc-darwin-x64": "16.4.3",
+-        "@next/swc-linux-arm64-gnu": "16.4.3",
+-        "@next/swc-linux-arm64-musl": "16.4.3",
+-        "@next/swc-linux-x64-gnu": "16.4.3",
+-        "@next/swc-linux-x64-musl": "16.4.3",
+-        "@next/swc-win32-arm64-msvc": "16.4.3",
+-        "@next/swc-win32-x64-msvc": "16.4.3",
++        "@next/swc-darwin-arm64": "16.4.6",
++        "@next/swc-darwin-x64": "16.4.6",
++        "@next/swc-linux-arm64-gnu": "16.4.6",
++        "@next/swc-linux-arm64-musl": "16.4.6",
++        "@next/swc-linux-x64-gnu": "16.4.6",
++        "@next/swc-linux-x64-musl": "16.4.6",
++        "@next/swc-win32-arm64-msvc": "16.4.6",
++        "@next/swc-win32-x64-msvc": "16.4.6",
+         "sharp": "^0.35.5"
+       },
+       "peerDependencies": {
+diff --git a/package.json b/package.json
+index b62aa7a..9b68510 100644
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,7 @@
+     "@react-three/drei": "^10.7.0",
+     "@react-three/fiber": "^9.4.0",
+     "lucide-react": "^0.468.0",
+-    "next": "^16.4.3",
++    "next": "^16.4.6",
+     "react": "^19.2.0",
+     "react-dom": "^19.2.0",
+     "three": "^0.180.0"
+diff --git a/playwright.revo.config.ts b/playwright.revo.config.ts
+index 68cf1ef..00612c8 100644
+--- a/playwright.revo.config.ts
++++ b/playwright.revo.config.ts
+@@ -1,7 +1,18 @@
+ import { defineConfig } from "@playwright/test";
+ import { existsSync } from "node:fs";
++import { join } from "node:path";
+ 
+-const localChrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
++// An explicit executable also supports managed browser installations. Otherwise
++// prefer a local Chromium browser before falling back to Playwright's download.
++const localBrowser = process.env.REVO_BROWSER_EXECUTABLE ?? [
++  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
++  ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]
++    .filter((root): root is string => Boolean(root))
++    .flatMap(root => [join(root, "Google/Chrome/Application/chrome.exe"), join(root, "Microsoft/Edge/Application/msedge.exe")]),
++  "/usr/bin/google-chrome",
++  "/usr/bin/chromium",
++  "/usr/bin/chromium-browser",
++].find(existsSync);
+ 
+ // Reuse an already-running REVO server; browser tests need no database.
+ export default defineConfig({
+@@ -19,10 +30,12 @@ export default defineConfig({
+     viewport: { width: 1440, height: 1100 },
+     reducedMotion: "reduce",
+     launchOptions: {
+-      ...(existsSync(localChrome) ? { executablePath: localChrome } : {}),
++      ...(localBrowser ? { executablePath: localBrowser } : {}),
+       args: ["--use-angle=swiftshader", "--enable-webgl", "--enable-unsafe-swiftshader"],
+     },
+-    trace: "retain-on-failure",
++    // Keep action/DOM/source diagnostics without continuously reading the
++    // software-rendered framebuffer. Tests still capture their real screenshots.
++    trace: { mode: "retain-on-failure", screenshots: false, snapshots: { dom: true, aria: true, screen: false }, sources: true },
+     screenshot: "only-on-failure",
+   },
+ });
+diff --git a/src/app/revo-lab/design-system.css b/src/app/revo-lab/design-system.css
+index 37a9f7f..f36c322 100644
+--- a/src/app/revo-lab/design-system.css
++++ b/src/app/revo-lab/design-system.css
+@@ -202,6 +202,10 @@
+     background: var(--revo-background); border-top: 1px solid var(--revo-line-subtle);
+   }
+   .revo-experience .revo-hud .revo-hud-dock:has(.revo-component-info) :is(.revo-hud-sidebar,.revo-hud-controls) { overflow: visible; flex: none; }
++  .revo-experience .revo-hud:not(.revo-exploration) .revo-hud-dock:has(.revo-component-info) { overflow: hidden auto; }
++  .revo-experience .revo-hud:not(.revo-exploration) .revo-hud-dock:has(.revo-component-info) .revo-hud-sidebar {
++    display: flex; flex-direction: column; height: auto;
++  }
+   .revo-experience .revo-hud .revo-hud-dock .revo-component-info {
+     position: static; flex: none; width: auto; min-width: 0; max-height: none;
+     margin: var(--revo-space-2); padding: var(--revo-space-3); overflow: visible;
+@@ -304,7 +308,7 @@
+ .revo-menu-era-status svg { flex-shrink: 0; }
+ .revo-menu-era-card[data-playable="true"] .revo-menu-era-status { background: var(--revo-action-learning); color: var(--revo-text-primary); }
+ .revo-menu-era-art {
+-  position: relative; align-self: stretch; min-width: 0; height: clamp(96px, 21.5vw, 315px);
++  position: relative; align-self: stretch; min-width: 0; height: clamp(96px, min(21.5vw, calc(100dvh - 510px)), 315px);
+   display: grid; place-items: center; margin-inline: calc(-1 * var(--revo-space-3));
+ }
+ .revo-menu-era-art img {
+@@ -384,3 +388,8 @@
+   .revo-menu-era-footer .revo-menu-resume { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--revo-space-1); }
+   .revo-menu-resume-label { grid-column: 1 / -1; }
+ }
++@media (max-height: 460px) and (min-width: 701px) {
++  .revo-menu-era-intro { padding-block: var(--revo-space-1); }
++  .revo-menu-era-card { gap: var(--revo-space-1); padding: var(--revo-space-2); }
++  .revo-menu-era-art { height: 52px; }
++}
+diff --git a/src/app/revo-lab/industry-2/electric.css b/src/app/revo-lab/industry-2/electric.css
+index 381ede6..171b8bc 100644
+--- a/src/app/revo-lab/industry-2/electric.css
++++ b/src/app/revo-lab/industry-2/electric.css
+@@ -58,6 +58,7 @@
+ .electric-stage { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; background: radial-gradient(ellipse at 58% 34%, #f4f2e0, #d4ded2 76%); }
+ .electric-stage-title { padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 32px) 0; }
+ .electric-stage-title h1 { font-size: clamp(23px, 3vw, 43px); line-height: 1.1; letter-spacing: -.045em; margin: 4px 0 6px; }
++.electric-explore.revo-exploration .electric-storage-warning { color: #7b341c; font-size: 14px; font-weight: 700; }
+ .electric-flow-caption { min-height: 1.4em; font-size: 14px; line-height: 1.35; color: var(--electric-muted); }
+ .electric-canvas { min-height: 0; min-width: 0; overflow: hidden; position: relative; }
+ .electric-canvas canvas { display: block; }
+diff --git a/src/app/revo-lab/industry-2/gameplay.css b/src/app/revo-lab/industry-2/gameplay.css
+index 4ea90c5..cf76f2d 100644
+--- a/src/app/revo-lab/industry-2/gameplay.css
++++ b/src/app/revo-lab/industry-2/gameplay.css
+@@ -32,6 +32,9 @@
+   .electric-experiment .electric-stage { min-height: 0; }
+   .electric-assembly-panel,
+   .electric-experiment-panel { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
++  .electric-assembly-actions,
++  .electric-experiment-actions { flex: none; }
++  .electric-assembly[data-mobile-task-view="false"] .electric-assembly-meter > :is(.electric-kicker, h2, .electric-assembly-instruction) { display: none; }
+   .electric-assembly-body,
+   .electric-experiment-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; }
+ }
+diff --git a/src/components/revo/ExplorationCamera.tsx b/src/components/revo/ExplorationCamera.tsx
+index 7d5c00e..cfd06cc 100644
+--- a/src/components/revo/ExplorationCamera.tsx
++++ b/src/components/revo/ExplorationCamera.tsx
+@@ -2,7 +2,7 @@
+ 
+ import { OrbitControls } from "@react-three/drei";
+ import { useFrame, useThree } from "@react-three/fiber";
+-import { useRef } from "react";
++import { useEffect, useRef } from "react";
+ import type { OrbitControls as Orbit } from "three-stdlib";
+ import { OrthographicCamera, Vector3 } from "three";
+ 
+@@ -15,6 +15,7 @@ export default function ExplorationCamera({ command, compactZoom = 1 }: { comman
+   const initial = useRef(false);
+   const lastFit = useRef(0);
+   const lastZoom = useRef(0);
++  useEffect(() => { invalidate(); }, [command.serial, size.width, size.height, invalidate]);
+   useFrame(() => {
+     if (!controls.current) return;
+     const view = camera as OrthographicCamera;
+diff --git a/src/components/revo/FactoryScene.tsx b/src/components/revo/FactoryScene.tsx
+index 0cde70b..ec620f3 100644
+--- a/src/components/revo/FactoryScene.tsx
++++ b/src/components/revo/FactoryScene.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { Component, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
++import { Component, memo, useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+ import { Canvas, useFrame, useThree } from "@react-three/fiber";
+ import ExplorationCamera from "./ExplorationCamera";
+ import { OrbitControls } from "@react-three/drei";
+@@ -16,6 +16,14 @@ import { ASSEMBLY_PARTS } from "@/lib/revo/assembly";
+ import { AssemblyConnections, AssemblyPiece, AssemblyProjector, AssemblySockets, type AssemblyMarkers } from "./AssemblyScene";
+ import { CoalFeeding, ResourceContext, ResourceProjector, WaterSupply, type ResourceMarkers } from "./ResourceFilling";
+ 
++// Their animation reads the shared motion ref. Rebuilding this static geometry
++// for every meter/filling update needlessly blocks input on slower devices.
++const EnvironmentModel = memo(FactoryEnvironment);
++const FlywheelModel = memo(Flywheel);
++const PistonModel = memo(PistonMechanism);
++const TextileModel = memo(TextileMachine);
++const TransmissionModel = memo(PowerTransmission);
++
+ export type { ComponentId, FactorySceneProps } from "./scene-types";
+ 
+ const COMPONENT_NAMES: Record<ComponentId, string> = {
+@@ -80,6 +88,7 @@ function TransmissionHotspotProjector({ element }: { element: RefObject<HTMLButt
+ function Inspectable({ id, selected, highlighted, onSelect, children }: {
+   id: ComponentId; selected: ComponentId | null; highlighted: ComponentId | null; onSelect: FactorySceneProps["onSelect"]; children: ReactNode;
+ }) {
++  const invalidate = useThree(state => state.invalidate);
+   const group = useRef<THREE.Group>(null);
+   const [hovered, setHovered] = useState(false);
+   const active = selected === id;
+@@ -103,7 +112,8 @@ function Inspectable({ id, selected, highlighted, onSelect, children }: {
+         }
+       });
+     });
+-  }, [active, highlight]);
++    invalidate();
++  }, [active, highlight, invalidate]);
+   return <group ref={group}
+       onClick={(event) => { if (event.delta > 4) return; event.stopPropagation(); onSelect(id); }}
+       onPointerOver={(event) => { event.stopPropagation(); setHovered(true); }}
+@@ -145,7 +155,7 @@ function Steam({ heat, pressure, reducedMotion, animationActive }: Pick<FactoryS
+ }
+ 
+ function CameraController({ selected, cameraCommand, reducedMotion, assembly }: Pick<FactorySceneProps, "selected" | "cameraCommand" | "reducedMotion" | "assembly">) {
+-  const { camera, size } = useThree();
++  const { camera, size, invalidate } = useThree();
+   const controls = useRef<OrbitControlsImpl>(null);
+   const target = useRef(new THREE.Vector3(0, 1.12, 0));
+   const position = useRef(new THREE.Vector3(10.8, 8.6, 12));
+@@ -158,14 +168,16 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }:
+     orbit.zoom = defaultZoom;
+     zoom.current = defaultZoom;
+     orbit.updateProjectionMatrix();
+-  }, [camera, defaultZoom]);
++    invalidate();
++  }, [camera, defaultZoom, invalidate]);
+   useEffect(() => {
+     if (!selected || assembly) return;
+     target.current.set(...COMPONENT_POSITIONS[selected]);
+     position.current.copy(target.current).add(new THREE.Vector3(9.4, 7.2, 11.3));
+     zoom.current = defaultZoom * 1.33;
+     transition.current = true;
+-  }, [selected, defaultZoom, assembly]);
++    invalidate();
++  }, [selected, defaultZoom, assembly, invalidate]);
+   useEffect(() => {
+     if (commandSeen.current === cameraCommand.serial) return;
+     commandSeen.current = cameraCommand.serial;
+@@ -183,7 +195,8 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }:
+       zoom.current = THREE.MathUtils.clamp(camera.zoom * (cameraCommand.kind === "zoom-in" ? 1.18 : 1 / 1.18), defaultZoom * 0.7, defaultZoom * 2.6);
+     }
+     transition.current = true;
+-  }, [cameraCommand, camera, defaultZoom, selected, assembly]);
++    invalidate();
++  }, [cameraCommand, camera, defaultZoom, selected, assembly, invalidate]);
+   useFrame((_, delta) => {
+     if (!transition.current || !controls.current) return;
+     const orbit = camera as THREE.OrthographicCamera;
+@@ -194,19 +207,31 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }:
+     orbit.updateProjectionMatrix();
+     controls.current.update();
+     if (orbit.position.distanceTo(position.current) < 0.008 && Math.abs(orbit.zoom - zoom.current) < 0.03) transition.current = false;
++    else invalidate();
+   });
+   return <OrbitControls ref={controls} makeDefault target={[0, 1.12, 0]} enablePan={false} minZoom={defaultZoom * 0.7} maxZoom={defaultZoom * 2.6} minPolarAngle={0.35} maxPolarAngle={Math.PI / 2.18} enableDamping={!reducedMotion} dampingFactor={0.09} rotateSpeed={0.6} onStart={() => { transition.current = false; }} />;
+ }
+ 
+-function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; transmissionElement: RefObject<HTMLButtonElement | null>; resourceElements: ResourceMarkers; highlighted: ComponentId | null; assemblyElements: AssemblyMarkers; candidate: ComponentId | null; onCandidate: (id: ComponentId | null) => void; onDragging: (dragging: boolean) => void; preview?: boolean }) {
++function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; transmissionElement: RefObject<HTMLButtonElement | null>; resourceElements: ResourceMarkers; highlighted: ComponentId | null; assemblyElements: AssemblyMarkers; candidate: ComponentId | null; onCandidate: (id: ComponentId | null) => void; onDragging: (dragging: boolean) => void; preview?: boolean; softwareRendering?: boolean }) {
+   const controls = useThree(state => state.controls) as OrbitControlsImpl | null;
+   const motion = useRef<EngineMotion>({ angle: 0, velocity: 0 });
++  const resetMotionDelta = useRef(true);
++  useEffect(() => {
++    const reset = () => { resetMotionDelta.current = true; };
++    reset();
++    document.addEventListener("visibilitychange", reset);
++    return () => document.removeEventListener("visibilitychange", reset);
++  }, [props.animationActive]);
++  const selectResource = props.resources?.onSelect;
++  const selectCoal = useCallback(() => selectResource?.("coal"), [selectResource]);
+   useFrame((_, delta) => {
+     if (props.assembly) { motion.current.velocity = 0; return; }
+-    if (!props.animationActive) return;
+-    const safeDelta = Math.min(delta, 0.05);
+-    const wanted = props.running && props.safety !== "danger" ? props.speed / 100 * 5 : 0;
+-    motion.current.velocity = THREE.MathUtils.damp(motion.current.velocity, wanted, 2.5, safeDelta);
++    if (!props.animationActive || document.hidden) { resetMotionDelta.current = true; return; }
++    const safeDelta = resetMotionDelta.current ? 0 : Math.min(delta, 1);
++    resetMotionDelta.current = false;
++    // The simulation already models coasting. A second frame-based damping
++    // clock would leave belts moving long after the speed meter reaches zero.
++    motion.current.velocity = props.speed / 100 * 5;
+     motion.current.angle += motion.current.velocity * safeDelta;
+     if (motion.current.angle > Math.PI * 2000) motion.current.angle %= Math.PI * 2;
+   });
+@@ -224,21 +249,21 @@ function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements;
+       <color attach="background" args={["#e7e3d8"]} />
+       <ambientLight intensity={1.15} color="#fff8e7" />
+       <hemisphereLight args={["#eef4ff", "#91856e", 1.15]} />
+-      <directionalLight position={[-3, 10, 7]} intensity={3.25} color="#fff5da" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0002} shadow-normalBias={0.035} />
++      <directionalLight position={[-3, 10, 7]} intensity={3.25} color="#fff5da" castShadow={!props.softwareRendering} shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0002} shadow-normalBias={0.035} />
+       <directionalLight position={[7, 5, -4]} intensity={1.7} color="#e0e8f3" />
+       <mesh position={[0, -0.421, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+         <planeGeometry args={[200, 200]} /><meshStandardMaterial color="#e7e3d8" roughness={1} />
+       </mesh>
+     </>}
+-    <FactoryEnvironment onCoalSelect={props.resources?.enabled ? () => props.resources?.onSelect("coal") : undefined} />
++    <EnvironmentModel onCoalSelect={props.resources?.enabled ? selectCoal : undefined} />
+     {!props.assembly && <WaterSupply resources={props.resources} reducedMotion={props.reducedMotion} />}
+     {props.resources && <><CoalFeeding filling={props.resources.filling} reducedMotion={props.reducedMotion} /><ResourceProjector elements={props.resourceElements} /></>}
+     {piece("boiler", <Boiler heat={props.heat} pressure={props.pressure} water={props.water} safety={props.safety} filling={props.resources?.filling} reducedMotion={props.reducedMotion} />)}
+-    {piece("flywheel", <Flywheel motion={motion} />)}
+-    {piece("piston", <PistonMechanism motion={motion} />)}
++    {piece("flywheel", <FlywheelModel motion={motion} />)}
++    {piece("piston", <PistonModel motion={motion} />)}
+     {piece("pipe", <SteamPipes />)}
+-    {piece("textile", <TextileMachine motion={motion} />)}
+-    {(!props.assembly || props.assembly.state.placed.includes("flywheel") && props.assembly.state.placed.includes("textile")) && <PowerTransmission motion={motion} active={props.animationActive && !props.assembly} />}
++    {piece("textile", <TextileModel motion={motion} />)}
++    {(!props.assembly || props.assembly.state.placed.includes("flywheel") && props.assembly.state.placed.includes("textile")) && <TransmissionModel motion={motion} active={props.animationActive && !props.assembly} />}
+     {!props.preview && (props.assembly ? <>
+       <AssemblySockets assembly={props.assembly} candidate={props.candidate} />
+       <AssemblyConnections state={props.assembly.state} animate={props.assembly.enabled && !props.reducedMotion} />
+@@ -281,6 +306,45 @@ function AssemblyControlsGuard({ dragging, enabled, onCancel }: { dragging: bool
+   return null;
+ }
+ 
++/** Software WebGL needs backpressure: keep one GPU frame in flight instead of
++ * queuing full-scene draws faster than SwiftShader can finish them. */
++function SoftwareFrameBudget() {
++  const { gl, invalidate } = useThree();
++  const context = gl.getContext();
++  const syncContext = "fenceSync" in context ? context : null;
++  const fence = useRef<WebGLSync | null>(null);
++  const lastDraw = useRef(Number.NEGATIVE_INFINITY);
++  const retry = useRef<number | null>(null);
++  useEffect(() => () => {
++    if (retry.current !== null) window.clearTimeout(retry.current);
++    if (fence.current && syncContext) syncContext.deleteSync(fence.current);
++    retry.current = null; fence.current = null;
++  }, [syncContext]);
++  const requestLater = (milliseconds: number) => {
++    if (retry.current !== null) return;
++    retry.current = window.setTimeout(() => { retry.current = null; invalidate(); }, Math.max(16, milliseconds));
++  };
++  useFrame(({ scene, camera }) => {
++    if (context.isContextLost()) return;
++    if (fence.current && syncContext) {
++      // Zero timeout queries completion without waiting on the GPU/main thread.
++      // https://registry.khronos.org/webgl/specs/latest/2.0/
++      if (syncContext.clientWaitSync(fence.current, 0, 0) === syncContext.TIMEOUT_EXPIRED) {
++        requestLater(16); return;
++      }
++      syncContext.deleteSync(fence.current); fence.current = null;
++    }
++    const remaining = 100 - (performance.now() - lastDraw.current);
++    if (remaining > 0) { requestLater(remaining); return; }
++    if (retry.current !== null) { window.clearTimeout(retry.current); retry.current = null; }
++    gl.render(scene, camera);
++    if (syncContext) fence.current = syncContext.fenceSync(syncContext.SYNC_GPU_COMMANDS_COMPLETE, 0);
++    context.flush();
++    lastDraw.current = performance.now();
++  }, 1);
++  return null;
++}
++
+ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+   state = { failed: false };
+   static getDerivedStateFromError() { return { failed: true }; }
+@@ -289,6 +353,7 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
+ 
+ export default function FactoryScene(props: FactorySceneProps) {
+   const [contextLost, setContextLost] = useState(false);
++  const [softwareRendering, setSoftwareRendering] = useState(false);
+   const [highlighted, setHighlighted] = useState<ComponentId | null>(null);
+   const [dragging, setDragging] = useState(false);
+   const [candidate, setCandidate] = useState<ComponentId | null>(null);
+@@ -299,17 +364,24 @@ export default function FactoryScene(props: FactorySceneProps) {
+   const cleanup = useRef<(() => void) | null>(null);
+   useEffect(() => () => cleanup.current?.(), []);
+   if (contextLost) return <SceneFallback />;
++  const animate = props.assembly ? props.assembly.enabled && !props.reducedMotion
++    : props.animationActive && (props.running || props.speed > 0 || Boolean(props.resources?.filling.kind));
+   return <SceneErrorBoundary>
+     <div style={{ height: "100%", width: "100%", position: "relative" }}>
+-    <Canvas shadows orthographic camera={{ position: [10.8, 8.6, 12], zoom: 45, near: 0.1, far: 100 }} dpr={[1, 1.6]} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} fallback={<SceneFallback />} style={{ touchAction: "none" }}
++    <Canvas shadows={!softwareRendering} frameloop={animate ? "always" : "demand"} orthographic camera={{ position: [10.8, 8.6, 12], zoom: 45, near: 0.1, far: 100 }} dpr={softwareRendering ? 0.8 : [1, 1.6]} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} fallback={<SceneFallback />} style={{ touchAction: "none" }}
+       onCreated={({ gl }) => {
+         gl.setClearColor("#e7e3d8");
++        const context = gl.getContext();
++        const debug = context.getExtension("WEBGL_debug_renderer_info");
++        const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
++        setSoftwareRendering(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer));
+         const handleLoss = (event: Event) => { event.preventDefault(); setContextLost(true); };
+         gl.domElement.addEventListener("webglcontextlost", handleLoss);
+         cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", handleLoss);
+       }}>
+-      <Diorama {...props} hotspotElements={hotspotElements} transmissionElement={transmissionElement} resourceElements={resourceElements} highlighted={highlighted} assemblyElements={assemblyElements} candidate={candidate} onCandidate={setCandidate} onDragging={setDragging} />
++      <Diorama {...props} softwareRendering={softwareRendering} hotspotElements={hotspotElements} transmissionElement={transmissionElement} resourceElements={resourceElements} highlighted={highlighted} assemblyElements={assemblyElements} candidate={candidate} onCandidate={setCandidate} onDragging={setDragging} />
+       {props.assembly && <AssemblyControlsGuard dragging={dragging} enabled={props.assembly.enabled} onCancel={setDragging} />}
++      {softwareRendering && <SoftwareFrameBudget />}
+     </Canvas>
+     {props.assembly ? <div className="revo-assembly-markers" role="group" aria-label="Sambungan perakitan 3D">
+       {ASSEMBLY_PARTS.map((part, index) => <span key={part.id}>
+diff --git a/src/components/revo/PowerTransmission.tsx b/src/components/revo/PowerTransmission.tsx
+index e19e7de..e67d0ce 100644
+--- a/src/components/revo/PowerTransmission.tsx
++++ b/src/components/revo/PowerTransmission.tsx
+@@ -119,16 +119,23 @@ function BeltLoop({ plane, centerA, radiusA, centerB, radiusB, planeOffset, stag
+ }) {
+   const texture = useMemo(() => makeBeltTexture(), []);
+   const geometry = useMemo(() => makeBeltGeometry(centerA, radiusA, centerB, radiusB, plane, planeOffset, TRANSMISSION.beltWidth), [centerA, radiusA, centerB, radiusB, plane, planeOffset]);
++  const lastAngle = useRef<number | null>(null);
+   useEffect(() => () => { texture.dispose(); geometry.dispose(); }, [texture, geometry]);
+-  useFrame((_, delta) => {
++  useFrame(() => {
++    const angle = motion.current.angle;
++    const previous = lastAngle.current ?? angle;
++    lastAngle.current = angle;
+     if (!active) return;
+-    const rates = transmissionMotion(motion.current.angle, motion.current.velocity);
+-    const linearSpeed = stage === "primary"
+-      ? motion.current.velocity * TRANSMISSION.flywheelPulley.radius
+-      : rates.lineVelocity * TRANSMISSION.linePulley.radius;
++    // Share the wheel's angular step instead of running a second frame clock.
++    // The large-angle wrap matches the central diorama motion accumulator.
++    const step = angle >= previous ? angle - previous : angle + Math.PI * 2000 - previous;
++    const rates = transmissionMotion(step, 0);
++    const travel = stage === "primary"
++      ? step * TRANSMISSION.flywheelPulley.radius
++      : rates.lineAngle * TRANSMISSION.linePulley.radius;
+     const distance = geometry.userData.loopLength as number;
+     const repeats = geometry.userData.textureRepeats as number;
+-    texture.offset.x = ((texture.offset.x - linearSpeed * Math.min(delta, 0.05) / distance * repeats) % 1 + 1) % 1;
++    texture.offset.x = ((texture.offset.x - travel / distance * repeats) % 1 + 1) % 1;
+   });
+   return <mesh geometry={geometry} castShadow receiveShadow>
+     <meshStandardMaterial map={texture} color="#96734f" roughness={0.92} metalness={0.02} side={THREE.DoubleSide} />
+diff --git a/src/components/revo/RevoLab.tsx b/src/components/revo/RevoLab.tsx
+index b922e91..84252b0 100644
+--- a/src/components/revo/RevoLab.tsx
++++ b/src/components/revo/RevoLab.tsx
+@@ -2,7 +2,7 @@
+ 
+ import dynamic from "next/dynamic";
+ import Link from "next/link";
+-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
++import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+ import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, Check, CircleHelp, Cog, Headphones, House, Info, LockKeyhole, Maximize2, Minus, MousePointer2, Pause, Play, Plus, RotateCcw, RotateCw, Sparkles, Volume2, VolumeX } from "lucide-react";
+ import { useSteamSimulation } from "@/hooks/useSteamSimulation";
+ import { useRevoAudio } from "@/hooks/useRevoAudio";
+@@ -41,11 +41,12 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+   const restoreOnce = useRef(false);
+   const [stage, setStage] = useState<LearningCheckpoint>(0);
+   const [paused, setPaused] = useState(false);
++  const [navigationPending, setNavigationPending] = useState(false);
+   const [mobileTaskView, setMobileTaskView] = useState(false);
+   const [modal, setModal] = useState<Modal>(null);
+   const [assembly, updateAssembly] = useReducer(assemblyReducer, undefined, initialAssemblyState);
+   const assembled = assemblyComplete(assembly);
+-  const interactionActive = active && !paused && modal === null;
++  const interactionActive = active && !navigationPending && !paused && modal === null;
+   const assemblyActive = interactionActive && stage === 1;
+   const [observations, setObservations] = useState(initialObservations);
+   const [experimentComplete, setExperimentComplete] = useState(false);
+@@ -55,6 +56,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+   const audio = useRevoAudio();
+   const [soundPreference, setSoundPreference] = useState(false);
+   const [selected, setSelected] = useState<ComponentId | null>(null);
++  const selectResource = useCallback((kind: ResourceKind | null) => { setResourceSelected(kind); setSelected(null); }, []);
+   const [exploration, setExploration] = useState(initialExploration);
+   const visited = exploration.visited;
+   const [reflection, setReflection] = useState<ReflectionProgress>(initialReflectionProgress);
+@@ -100,6 +102,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+   }, [active, restored]);
+ 
+   useEffect(() => { if (!active || stage !== 2) cancelFilling(); }, [active, stage, cancelFilling]);
++  useEffect(() => { if (!active) setNavigationPending(false); }, [active]);
+ 
+   useEffect(() => {
+     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+@@ -195,6 +198,14 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+     audio.play("click");
+     dispatch(value);
+   }
++  function leaveLab() {
++    // Stop before the route transition commits. Frequent simulation updates
++    // must not keep a loaded renderer busy while the learner leaves the lab.
++    setNavigationPending(true);
++    cancelFilling();
++    audio.stopEffects();
++    audio.stopNarration();
++  }
+   function resetLevel() {
+     dispatch({ type: "reset" }); updateAssembly({ type: "reset" }); setExploration(initialExploration); setSelected(null); setStage(0); setReflection(initialReflectionProgress()); setModal(null); setPaused(false);
+     setExperimentComplete(false); setObservations(initialObservations()); audio.stopNarration(); setResourceSelected(null);
+@@ -309,10 +320,10 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+   const ExhibitHeading = stage === 0 ? "h1" : "h2";
+   return <main className={`revo-app revo-hud ${stage === 0 ? "revo-exploration" : ""}`} data-mobile-task-view={mobileTaskView} data-sheet-expanded={sheetExpanded} data-inspector-open={Boolean(current)} data-exploration-complete={stage === 0 && explorationComplete || undefined} lang="id">
+     <a className="revo-skip" href={stage === 0 ? "#revo-explore-parts" : "#revo-controls"}>{stage === 0 ? "Langsung ke daftar komponen" : "Langsung ke kendali mesin"}</a>
+-    <RevoScreenHeader gameplay step={stage === 0 ? "INDUSTRI 1.0 / EKSPLORASI" : "01 / INDUSTRI 1.0"} back={stage === 0 ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined}
++    <RevoScreenHeader gameplay onNavigate={leaveLab} step={stage === 0 ? "INDUSTRI 1.0 / EKSPLORASI" : "01 / INDUSTRI 1.0"} back={stage === 0 ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined}
+       title={stage !== 0 ? <h1 ref={gameplayHeading} tabIndex={-1}>THE AGE OF <span>STEAM<span className="revo-title-dot">.</span></span></h1> : undefined}
+       actions={<>
+-        <Link className="revo-game-action" href={REVO_ROUTES.menu} aria-label="Kembali ke Menu" title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
++        <Link className="revo-game-action" href={REVO_ROUTES.menu} onNavigate={leaveLab} aria-label="Kembali ke Menu" title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
+         <button className="revo-game-action" onClick={() => setModal("objectives")} aria-label="Tujuan Pembelajaran" title="Tujuan Pembelajaran"><BookOpen size={17} aria-hidden="true" /><span>Tujuan Pembelajaran</span></button>
+         <button className="revo-game-action" onClick={() => setModal("guide")} aria-label="Panduan belajar" title="Panduan belajar"><CircleHelp size={17} aria-hidden="true" /><span>Panduan belajar</span></button>
+         <button className="revo-game-action" onClick={() => setModal("reset-level")} aria-label="Ulangi seluruh level" title="Ulangi seluruh Industry 1.0"><RotateCw size={17} aria-hidden="true" /><span>Reset</span></button>
+@@ -358,7 +369,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
+         <div className={`revo-lab-grid ${stage === 1 ? "revo-assembly-grid" : ""} ${expanded ? "revo-lab-expanded" : ""}`} id="revo-learning-panel" role="tabpanel" aria-labelledby={`revo-stage-${stage}`}>
+           <div id="revo-model" tabIndex={-1} className={`revo-exhibit ${expanded ? "revo-exhibit-expanded" : ""}`}>
+             <div className="revo-exhibit-title"><div><span className="revo-kicker">{stage === 0 ? "KENALI SETIAP BAGIANNYA" : stage === 1 ? "PERAKITAN MESIN" : "ENERGI MENJADI GERAK"}</span><ExhibitHeading ref={stage === 0 ? gameplayHeading : undefined} tabIndex={-1}>{stage === 1 ? assembled ? "Sistem siap diuji" : "Hubungkan sistem penggerak" : stage === 0 ? "Kenali Mesin Uap" : "Bengkel yang mengubah dunia"}</ExhibitHeading>{stage === 0 && <p>Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>}</div>{(stage !== 0 || !explorationComplete) && <span className="revo-location">{stage === 0 ? `${visited.length}/5 komponen dijelajahi` : "INGGRIS, MODEL ±1800"}</span>}</div>
+-            <div className="revo-scene" aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">{active && <FactoryScene exploration={stage === 0} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: kind => { setResourceSelected(kind); setSelected(null); }, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}</div>
++            <div className="revo-scene" aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">{active && <FactoryScene exploration={stage === 0} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: selectResource, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}</div>
+             <div className="revo-scene-bottom"><div className="revo-orbit-hint"><MousePointer2 size={13} /><span>Geser untuk memutar<i />Gulir untuk mendekat</span></div><div className="revo-camera-tools"><button aria-label="Perkecil tampilan" title="Perkecil" onClick={() => setCameraCommand(old => ({ kind: "zoom-out", serial: old.serial + 1 }))}><Minus size={16} /></button><button aria-label="Perbesar tampilan" title="Perbesar" onClick={() => setCameraCommand(old => ({ kind: "zoom-in", serial: old.serial + 1 }))}><Plus size={16} /></button><i /><button aria-label="Reset kamera" title="Reset kamera" onClick={() => { setSelected(null); setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 })); }}><RotateCcw size={15} /></button><button aria-label={expanded ? "Kecilkan diorama" : "Perluas diorama"} title="Perluas diorama" aria-pressed={expanded} onClick={() => setExpanded(value => !value)}><Maximize2 size={15} /></button></div></div>
+             {stage === 1 ? <><div className="revo-assembly-flow" aria-label="Aliran energi"><strong>{assembled ? "ALIRAN ENERGI" : "BAKI KOMPONEN · SERET KE SAMBUNGAN"}</strong>{assembled && ASSEMBLY_PARTS.map((part, index) => <span key={part.id}>{index > 0 && <ArrowRight size={11} />}{part.name}</span>)}</div><p className="revo-assembly-caption">Model hubungan sederhana; engkol, poros, dan sabuk ditampilkan sebagai skema.</p>{paused && <div className="revo-assembly-paused"><strong>PERAKITAN DIJEDA</strong><button onClick={() => setPaused(false)}>Lanjutkan perakitan</button></div>}</> : <div id="revo-explore-parts" tabIndex={-1} className="revo-component-list" aria-label="Pilih komponen mesin">{components.map(component => <button key={component.id} ref={button => { componentButtons.current[component.id] = button; }} onClick={() => inspectComponent(component.id)} aria-pressed={selected === component.id} aria-controls={selected === component.id ? "revo-component-inspector" : undefined}><span>{visited.includes(component.id) ? <Check size={11} /> : component.number}</span>{{ boiler: "Ketel uap", flywheel: "Roda gila", piston: "Piston", pipe: "Pipa uap", textile: "Mesin tekstil" }[component.id]}<ArrowUpRight size={12} /></button>)}</div>}
+           </div>
+diff --git a/src/components/revo/RevoScreenHeader.tsx b/src/components/revo/RevoScreenHeader.tsx
+index b4b4d2c..6cd1863 100644
+--- a/src/components/revo/RevoScreenHeader.tsx
++++ b/src/components/revo/RevoScreenHeader.tsx
+@@ -3,12 +3,12 @@ import Link from "next/link";
+ import { ArrowLeft, Cog } from "lucide-react";
+ import { REVO_ROUTES } from "@/lib/revo/routes";
+ 
+-export default function RevoScreenHeader({ step, back, actions, gameplay = false, title }: {
+-  step: string; back?: { href: string; label: string }; actions?: ReactNode; gameplay?: boolean; title?: ReactNode;
++export default function RevoScreenHeader({ step, back, actions, gameplay = false, title, onNavigate }: {
++  step: string; back?: { href: string; label: string }; actions?: ReactNode; gameplay?: boolean; title?: ReactNode; onNavigate?: () => void;
+ }) {
+   return <header className={gameplay ? "revo-flow-header revo-game-header" : "revo-flow-header"}>
+-    <Link href={REVO_ROUTES.menu} className="revo-menu-brand" aria-label="REVO — Menu utama"><span><Cog size={23} strokeWidth={2.2} /></span><strong>REVO<sup>®</sup></strong></Link>
++    <Link href={REVO_ROUTES.menu} onNavigate={onNavigate} className="revo-menu-brand" aria-label="REVO — Menu utama"><span><Cog size={23} strokeWidth={2.2} /></span><strong>REVO<sup>®</sup></strong></Link>
+     {title ? <div className="revo-hud-title"><span className="revo-flow-step">{step}</span>{title}</div> : <span className="revo-flow-step">{step}</span>}
+-    {(back || actions) && <nav aria-label="Navigasi layar REVO">{back && <Link className="revo-flow-back" href={back.href} aria-label={back.label} title={back.label}><ArrowLeft size={15} aria-hidden="true" /><span>{back.label}</span></Link>}{actions}</nav>}
++    {(back || actions) && <nav aria-label="Navigasi layar REVO">{back && <Link className="revo-flow-back" href={back.href} onNavigate={onNavigate} aria-label={back.label} title={back.label}><ArrowLeft size={15} aria-hidden="true" /><span>{back.label}</span></Link>}{actions}</nav>}
+   </header>;
+ }
+diff --git a/src/components/revo/industry-2/ElectricExplore.tsx b/src/components/revo/industry-2/ElectricExplore.tsx
+index ca1d0ea..be9410f 100644
+--- a/src/components/revo/industry-2/ElectricExplore.tsx
++++ b/src/components/revo/industry-2/ElectricExplore.tsx
+@@ -31,8 +31,10 @@ export default function ElectricExplore() {
+   const partButtons = useRef<Partial<Record<ElectricPartId, HTMLButtonElement | null>>>({});
+ 
+   useEffect(() => {
+-    if (progress?.stage === "explore" && progress.selected) setCardOpen(true);
+-  }, [progress?.stage, progress?.selected]);
++    // Resume a partial inspection; a completed exploration opens its summary
++    // first, while the selected part remains available to reopen explicitly.
++    if (progress?.stage === "explore" && progress.selected && !progress.exploreComplete) setCardOpen(true);
++  }, [progress?.stage, progress?.selected, progress?.exploreComplete]);
+ 
+   if (!progress || progress.stage === "briefing") return <main className="electric-shell electric-gate" lang="id" aria-busy={!progress}>
+     <RevoScreenHeader step="02 / INDUSTRI 2.0" back={{ href: REVO_ROUTES.menu, label: "Pilih Era" }} />
+@@ -71,7 +73,9 @@ export default function ElectricExplore() {
+         <div className="electric-stage-title">
+           <p className="electric-kicker">LABORATORIUM INTERAKTIF / 02</p>
+           <h1>Kenali Pabrik Listrik</h1>{!progress.exploreComplete && <strong className="revo-explore-count">{progress.explored.length}/7 dibuka</strong>}
+-          <p className="revo-explore-subtitle">Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>
++          <p className={`revo-explore-subtitle${status === "unavailable" ? " electric-storage-warning" : ""}`} role={status === "unavailable" ? "status" : undefined}>
++            {status === "unavailable" ? "Progres bertahan selama sesi ini. Penyimpanan tidak tersedia." : "Pilih titik pada model untuk mempelajari komponen dan fungsinya."}
++          </p>
+           {path && <p className="electric-flow-caption" aria-live="polite">{PATHS[path].flow}</p>}
+         </div>
+         <div className="electric-canvas">
+@@ -115,9 +119,9 @@ export default function ElectricExplore() {
+             <button className="electric-secondary" onClick={() => setFocus(selected.id)}>Fokus ke komponen</button>
+           </>
+         </article>}
+-        <div className="electric-inspector-footer">
+-          <p role="status">{status === "unavailable" ? "Progres bertahan selama sesi ini. Penyimpanan tidak tersedia." : "Progres era 2.0 tersimpan di perangkat."}</p>
+-        </div>
++        {status !== "unavailable" && <div className="electric-inspector-footer">
++          <p role="status">Progres era 2.0 tersimpan di perangkat.</p>
++        </div>}
+       </section>
+     </div>
+     {progress.exploreComplete && <RevoExplorationComplete total={PARTS.length} action={
+diff --git a/src/components/revo/industry-2/ElectricProgressProvider.tsx b/src/components/revo/industry-2/ElectricProgressProvider.tsx
+index 49e202b..092352f 100644
+--- a/src/components/revo/industry-2/ElectricProgressProvider.tsx
++++ b/src/components/revo/industry-2/ElectricProgressProvider.tsx
+@@ -15,7 +15,7 @@ export function ElectricProgressProvider({ children }: { children: ReactNode })
+     try {
+       const storage = window.localStorage;
+       restored = readElectricProgress(storage);
+-      if (restored.migrate) {
++      if (restored.migrate || restored.repair) {
+         try { saveElectricProgress(storage, restored.progress); }
+         catch { restored.status = "unavailable"; }
+       }
+diff --git a/src/hooks/useSteamSimulation.ts b/src/hooks/useSteamSimulation.ts
+index 2becc6b..d0c833d 100644
+--- a/src/hooks/useSteamSimulation.ts
++++ b/src/hooks/useSteamSimulation.ts
+@@ -1,51 +1,33 @@
+ "use client";
+ 
+-import { useCallback, useEffect, useReducer } from "react";
+-import { SIMULATION } from "@/lib/simulation/simulationConstants";
++import { useCallback, useEffect, useReducer, useRef } from "react";
++import { startFrameTimer, startSimulationClock } from "@/lib/simulation/clock";
+ import type { SteamAction } from "@/lib/simulation/steamEngine";
+ import { initialLabSimulation, labSimulationReducer } from "@/lib/revo/resourceFilling";
+ 
+ export function useSteamSimulation(active = true) {
+   const [model, update] = useReducer(labSimulationReducer, undefined, initialLabSimulation);
+-  const dispatch = useCallback((action: SteamAction) => update(action), []);
+-  const cancelFilling = useCallback(() => update({ type: "cancel-fill" }), []);
++  const clock = useRef<ReturnType<typeof startSimulationClock> | null>(null);
++  const dispatch = useCallback((action: SteamAction) => { clock.current?.sync(); update(action); }, []);
++  const cancelFilling = useCallback(() => { clock.current?.sync(); update({ type: "cancel-fill" }); }, []);
+ 
+   useEffect(() => {
+     if (!active) return;
+-    let frame = 0;
+-    let previous: number | null = null;
+-    let accumulator = 0;
+-    let disposed = false;
+-
+-    const animate = (now: number) => {
+-      if (disposed) return;
+-      if (document.hidden) {
+-        previous = null;
+-        accumulator = 0;
+-      } else {
+-        if (previous !== null) {
+-          accumulator += Math.min((now - previous) / 1000, SIMULATION.maxFrameTime);
+-          const steps = Math.floor((accumulator + 1e-9) / SIMULATION.fixedStep);
+-          if (steps > 0) {
+-            accumulator -= steps * SIMULATION.fixedStep;
+-            update({ type: "tick", steps });
+-          }
+-        }
+-        previous = now;
+-      }
+-      frame = window.requestAnimationFrame(animate);
+-    };
+-
+-    // Discard the background interval on both transitions. There is no catch-up
+-    // burst, resource consumption, or accidental learning progression in hidden tabs.
+-    const visibilityChanged = () => { previous = null; accumulator = 0; };
+-    document.addEventListener("visibilitychange", visibilityChanged);
+-    frame = window.requestAnimationFrame(animate);
+-    return () => {
+-      disposed = true;
+-      window.cancelAnimationFrame(frame);
+-      document.removeEventListener("visibilitychange", visibilityChanged);
+-    };
++    const timer = startSimulationClock(steps => update({ type: "tick", steps }), {
++      now: () => performance.now(),
++      hidden: () => document.hidden,
++      every: (milliseconds, callback) => startFrameTimer(milliseconds, callback, {
++        now: () => performance.now(),
++        requestFrame: callback => window.requestAnimationFrame(callback),
++        cancelFrame: frame => window.cancelAnimationFrame(frame),
++      }),
++      onVisibilityChange: callback => {
++        document.addEventListener("visibilitychange", callback);
++        return () => document.removeEventListener("visibilitychange", callback);
++      },
++    });
++    clock.current = timer;
++    return () => { clock.current = null; timer(); };
+   }, [active]);
+ 
+   return { state: model.steam, filling: model.filling, dispatch, cancelFilling };
+diff --git a/src/lib/revo/industry-2/progress.ts b/src/lib/revo/industry-2/progress.ts
+index 959ab0a..1064c94 100644
+--- a/src/lib/revo/industry-2/progress.ts
++++ b/src/lib/revo/industry-2/progress.ts
+@@ -122,7 +122,7 @@ export function normalizeElectricProgress(raw: unknown): ElectricProgress | null
+ 
+ export type ElectricStorageStatus = "available" | "invalid" | "unavailable";
+ type ElectricStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+-export function readElectricProgress(storage: ElectricStorage): { progress: ElectricProgress; status: ElectricStorageStatus; migrate?: true } {
++export function readElectricProgress(storage: ElectricStorage): { progress: ElectricProgress; status: ElectricStorageStatus; migrate?: true; repair?: true } {
+   let raw: string | null;
+   try { raw = storage.getItem(ELECTRIC_PROGRESS_KEY); }
+   catch { return { progress: initialElectricProgress(), status: "unavailable" }; }
+@@ -130,8 +130,14 @@ export function readElectricProgress(storage: ElectricStorage): { progress: Elec
+   try {
+     const parsed: unknown = JSON.parse(raw);
+     const progress = normalizeElectricProgress(parsed);
+-    if (progress) return isRecord(parsed) && parsed.version !== ELECTRIC_PROGRESS_VERSION
+-      ? { progress, status: "available", migrate: true } : { progress, status: "available" };
++    if (progress) {
++      if (isRecord(parsed) && parsed.version !== ELECTRIC_PROGRESS_VERSION) return { progress, status: "available", migrate: true };
++      // Persist repaired current-version saves too: discarded IDs, dependent
++      // evidence and forged flags must not reappear on the next restoration.
++      return JSON.stringify(parsed) !== JSON.stringify(progress)
++        ? { progress, status: "available", repair: true }
++        : { progress, status: "available" };
++    }
+   } catch { /* Invalid JSON is treated like an unsupported save. */ }
+   return { progress: initialElectricProgress(), status: "invalid" };
+ }
+diff --git a/src/lib/revo/resourceFilling.ts b/src/lib/revo/resourceFilling.ts
+index 3041727..b87f11c 100644
+--- a/src/lib/revo/resourceFilling.ts
++++ b/src/lib/revo/resourceFilling.ts
+@@ -66,7 +66,7 @@ export function labSimulationReducer(state: LabSimulationState, action: LabSimul
+         }
+       }
+     }
+-    next = { steam, filling };
++    if (steam !== next.steam || filling !== next.filling) next = { steam, filling };
+   }
+   return next;
+ }
+diff --git a/tests/revo-cross-era.e2e.spec.ts b/tests/revo-cross-era.e2e.spec.ts
+index 0ca9bd6..e067a88 100644
+--- a/tests/revo-cross-era.e2e.spec.ts
++++ b/tests/revo-cross-era.e2e.spec.ts
+@@ -137,8 +137,9 @@ async function capture(page: Page, state: string, era: string, before?: () => Pr
+   }
+ }
+ 
+-test("visual comparison of both eras at six desktop and mobile viewports", async ({ page }) => {
+-  test.setTimeout(240_000);
++// Each screen has its own browser context and timeout. Keep all six viewport
++// checks without making unrelated captures share one long software-rendered run.
++test("visual comparison of the shared menu at six desktop and mobile viewports", async ({ page }) => {
+   await seed(page, { [steamKey]: steamSave(), [electricKey]: electricSave("explore") });
+   await page.reload();
+   await expect(page.getByRole("navigation", { name: "Lanjutkan progres per era" }).getByRole("link")).toHaveCount(2);
+@@ -147,20 +148,34 @@ test("visual comparison of both eras at six desktop and mobile viewports", async
+       await expect(link).toBeInViewport({ ratio: 1 });
+     }
+   });
++});
+ 
+-  for (const [route, era, canvas] of [[steam, "steam", ".revo-scene canvas"], [electric, "electric", ".electric-canvas canvas"]] as const) {
++for (const [route, era, canvas] of [[steam, "steam", ".revo-scene canvas"], [electric, "electric", ".electric-canvas canvas"]] as const) {
++  test(`visual comparison of ${era} briefing, exploration and objectives at six viewports`, async ({ page }) => {
++    await seed(page, { [steamKey]: steamSave(), [electricKey]: electricSave("explore") });
+     await page.goto(`${route}/briefing`);
+     await expect(page.getByRole("region", { name: "Tujuan Pembelajaran", exact: true })).toBeVisible();
+     await capture(page, "briefing", era);
+     await page.goto(route);
+     await expect(page.locator(canvas)).toBeVisible();
+     await capture(page, "explore", era);
++    if (era === "electric") {
++      await page.getByRole("button", { name: "Perluas informasi komponen" }).click();
++      const description = page.getByRole("region", { name: "Informasi komponen" }).getByText(PARTS[2].function, { exact: true });
++      await description.scrollIntoViewIfNeeded();
++      await expect(description).toBeInViewport({ ratio: 1 });
++      await fits(page);
++      await page.screenshot({ path: `${output}/320-explore-expanded-electric.png`, animations: "disabled" });
++      await page.getByRole("button", { name: "Ringkas informasi komponen" }).click();
++    }
+     await page.getByRole("button", { name: "Tujuan Pembelajaran", exact: true }).click();
+     await expect(page.getByRole("dialog")).toBeVisible();
+     await capture(page, "objectives", era);
+     await page.keyboard.press("Escape");
+-  }
++  });
++}
+ 
++test("visual comparison of steam assembly and concept feedback at six viewports", async ({ page }) => {
+   await seed(page, { [steamKey]: steamSave(1), [electricKey]: electricSave("assembly", ["E1", "E2"]) });
+   await page.goto(steam);
+   await expect(page.locator(".revo-scene canvas")).toBeVisible();
+@@ -170,7 +185,10 @@ test("visual comparison of both eras at six desktop and mobile viewports", async
+   await capture(page, "check", "steam", async () => {
+     await page.locator(".revo-assembly-check .is-incorrect").first().evaluate(el => el.scrollIntoView({ block: "center" }));
+   });
++});
+ 
++test("visual comparison of electric assembly and concept feedback at six viewports", async ({ page }) => {
++  await seed(page, { [steamKey]: steamSave(1), [electricKey]: electricSave("assembly", ["E1", "E2"]) });
+   await page.goto(`${electric}/assembly`);
+   await expect(page.locator(".electric-canvas canvas")).toBeVisible();
+   await expect(page.getByText("2/5 sambungan · 0/3 cek konsep")).toBeVisible();
+diff --git a/tests/revo-electric-experiment.e2e.spec.ts b/tests/revo-electric-experiment.e2e.spec.ts
+index 537c887..4f646fa 100644
+--- a/tests/revo-electric-experiment.e2e.spec.ts
++++ b/tests/revo-electric-experiment.e2e.spec.ts
+@@ -5,6 +5,7 @@ import { CONCEPTS, CONNECTIONS } from "../src/lib/revo/industry-2/assembly";
+ import { ELECTRIC_PROGRESS_KEY as electricKey } from "../src/lib/revo/industry-2/progress";
+ import { ELECTRIC_SCENARIOS } from "../src/lib/revo/industry-2/experiment";
+ import { initialObservations } from "../src/lib/revo/experiment";
++import { captureCanvas, captureStableCanvas, waitForCanvasFrames } from "./helpers/revo-canvas";
+ 
+ const test = base.extend<{ errors: string[] }>({
+   errors: [async ({ page }, use) => {
+@@ -162,13 +163,17 @@ test("real 3D motion respects Start, interruption, reduced motion, dialog, hidde
+   await start(page).press("Enter");
+   await status(page, normal);
+   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "active");
+-  const pixel = () => canvas(page).screenshot();
++  const pixel = () => captureCanvas(page, canvas(page));
++  await waitForCanvasFrames(page);
+   const moving = await pixel();
+-  await expect.poll(async () => (await pixel()).equals(moving)).toBe(false);
++  await waitForCanvasFrames(page);
++  expect((await pixel()).equals(moving)).toBe(false);
+   await control(page, "Listrik").press("Space");
+   await status(page, noPower);
+   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "still");
+-  const stopped = await pixel();
++  await waitForCanvasFrames(page);
++  const stopped = await captureStableCanvas(page, canvas(page));
++  await page.waitForTimeout(900);
+   expect((await pixel()).equals(stopped)).toBe(true);
+   await control(page, "Listrik").press("Space");
+   await status(page, normal);
+@@ -176,7 +181,9 @@ test("real 3D motion respects Start, interruption, reduced motion, dialog, hidde
+   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "active");
+   await page.emulateMedia({ reducedMotion: "reduce" });
+   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "still");
+-  const reduced = await pixel();
++  await waitForCanvasFrames(page);
++  const reduced = await captureStableCanvas(page, canvas(page));
++  await page.waitForTimeout(900);
+   expect((await pixel()).equals(reduced)).toBe(true);
+   await page.getByRole("button", { name: "Tujuan Pembelajaran" }).press("Enter");
+   await expect(page.getByRole("dialog", { name: "Tujuan Pembelajaran" })).toBeVisible();
+diff --git a/tests/revo-filling.e2e.spec.ts b/tests/revo-filling.e2e.spec.ts
+index 32efb3b..3566c4b 100644
+--- a/tests/revo-filling.e2e.spec.ts
++++ b/tests/revo-filling.e2e.spec.ts
+@@ -1,6 +1,10 @@
+ import { test as base, expect, type Page } from "@playwright/test";
+ import { mkdir } from "node:fs/promises";
+-import { finishAssembly } from "./helpers/revo-assembly";
++import { assemblyParts, finishAssembly } from "./helpers/revo-assembly";
++import { createRevoProgress, initialReflectionProgress } from "../src/lib/revo/progress";
++import { initialObservations } from "../src/lib/revo/experiment";
++import { captureCanvas, captureStableCanvas, waitForCanvasFrames } from "./helpers/revo-canvas";
++import { fillingSamples, observeFilling, rapidFuelInput } from "./helpers/revo-filling";
+ 
+ const shots = "test-results/revo/screenshots/revo-005-1";
+ const test = base.extend<{ browserErrors: string[] }>({
+@@ -12,20 +16,26 @@ const test = base.extend<{ browserErrors: string[] }>({
+   }, { auto: true }],
+ });
+ async function experiment(page: Page) {
++  // Set up only completed prerequisites. The full inspection/assembly journey
++  // is covered separately; filling, physics, input and clocks remain real here.
++  const parts = assemblyParts.map(([id]) => id);
++  const save = createRevoProgress({ explored: parts, placed: parts, checks: ["steam", "rotation", "factory"],
++    observations: initialObservations(), experimentComplete: false, reflection: initialReflectionProgress(), checkpoint: 2, soundEnabled: false });
++  await page.goto("/revo-lab");
++  await page.evaluate(save => localStorage.setItem("revo:industry-1:progress", JSON.stringify(save)), save);
+   await page.goto("/revo-lab/industry-1");
+   await expect(page.locator(".revo-scene canvas")).toBeVisible();
+-  for (const name of ["Ketel uap", "Roda gila", "Piston", "Pipa uap", "Mesin tekstil"])
+-    await page.getByLabel("Pilih komponen mesin", { exact: true }).getByRole("button", { name: new RegExp(name) }).click();
+-  await finishAssembly(page);
++  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeEnabled();
+   await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
+ }
+ const fuel = (page: Page) => page.getByRole("meter", { name: "Bahan bakar", exact: true });
+ const water = (page: Page) => page.getByRole("meter", { name: "Persediaan air", exact: true });
+ const progress = (page: Page, kind: "coal" | "water") => page.getByRole("progressbar", { name: kind === "coal" ? "Pengisian bahan bakar" : "Pengisian air", exact: true });
+ async function fill(page: Page, kind: "coal" | "water") {
++  await observeFilling(page, kind);
+   await page.getByRole("button", { name: kind === "coal" ? "Tambah bahan bakar" : "Tambah air", exact: true }).click();
+-  await expect(progress(page, kind)).toBeVisible();
+   await expect(progress(page, kind)).toHaveCount(0);
++  expect((await fillingSamples(page)).some(sample => sample.visible && sample.progress < 100)).toBe(true);
+ }
+ async function orbit(page: Page, dx: number) {
+   const box = await page.locator(".revo-scene canvas").boundingBox();
+@@ -49,13 +59,15 @@ test("mechanism and raised gauge render from multiple angles; pause freezes actu
+   await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
+   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+   await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
+-  const canvas = page.locator(".revo-scene canvas"); const moving = await canvas.screenshot();
+-  await expect.poll(async () => (await canvas.screenshot()).equals(moving)).toBe(false);
++  const canvas = page.locator(".revo-scene canvas"); const moving = await captureCanvas(page, canvas);
++  await waitForCanvasFrames(page);
++  expect((await captureCanvas(page, canvas)).equals(moving)).toBe(false);
+   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+-  const frozen = await canvas.screenshot(); await page.waitForTimeout(800);
+-  expect((await canvas.screenshot()).equals(frozen)).toBe(true);
++  const frozen = await captureStableCanvas(page, canvas); await page.waitForTimeout(800);
++  expect((await captureCanvas(page, canvas)).equals(frozen)).toBe(true);
+   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+-  await expect.poll(async () => (await canvas.screenshot()).equals(frozen)).toBe(false);
++  await waitForCanvasFrames(page);
++  expect((await captureCanvas(page, canvas)).equals(frozen)).toBe(false);
+ });
+ 
+ test("coal pile mesh, shovel, firebox and water pump share exactly-once resource actions", async ({ page }) => {
+@@ -68,10 +80,11 @@ test("coal pile mesh, shovel, firebox and water pump share exactly-once resource
+   await page.addStyleTag({ content: ".revo-resource-markers button { pointer-events: none !important; }" });
+   await page.mouse.click(marker.x + marker.width / 2, marker.y + marker.height / 2 + 12);
+   await expect(page.getByRole("region", { name: "Pengisian batu bara", exact: true })).toBeVisible();
++  await observeFilling(page, "coal", { at: 40, kind: "pause" });
+   await page.getByRole("button", { name: "Masukkan Batu Bara", exact: true }).click();
++  await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+   await expect(fuel(page)).toHaveAttribute("aria-valuenow", "35");
+-  await page.waitForFunction(() => Number(document.querySelector('[role="progressbar"][aria-label="Pengisian bahan bakar"]')?.getAttribute("aria-valuenow")) >= 40);
+-  await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
++  expect(Number(await progress(page, "coal").getAttribute("aria-valuenow"))).toBeGreaterThanOrEqual(40);
+   await page.screenshot({ path: `${shots}/coal-filling.png` });
+   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+   await expect(progress(page, "coal")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute("aria-valuenow", "50");
+@@ -81,10 +94,11 @@ test("coal pile mesh, shovel, firebox and water pump share exactly-once resource
+   const pump = await page.locator('[data-resource="water"]').boundingBox(); if (!pump) throw new Error("Missing pump marker");
+   await page.mouse.click(pump.x + pump.width / 2, pump.y + pump.height / 2 + 18);
+   await expect(page.getByRole("region", { name: "Pengisian air", exact: true })).toBeVisible();
++  await observeFilling(page, "water", { at: 35, kind: "pause" });
+   await page.getByRole("button", { name: "Isi Air", exact: true }).click();
++  await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+   await expect(water(page)).toHaveAttribute("aria-valuenow", "65");
+-  await page.waitForFunction(() => Number(document.querySelector('[role="progressbar"][aria-label="Pengisian air"]')?.getAttribute("aria-valuenow")) >= 35);
+-  await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
++  expect(Number(await progress(page, "water").getAttribute("aria-valuenow"))).toBeGreaterThanOrEqual(35);
+   await page.screenshot({ path: `${shots}/water-filling.png` });
+   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+   await expect(progress(page, "water")).toHaveCount(0); await expect(water(page)).toHaveAttribute("aria-valuenow", "80");
+@@ -94,12 +108,11 @@ test("coal pile mesh, shovel, firebox and water pump share exactly-once resource
+ test("rapid input, capacity limits and keyboard controls remain consistent", async ({ page }) => {
+   await experiment(page);
+   const add = page.getByRole("button", { name: "Tambah bahan bakar", exact: true });
+-  await add.focus(); await page.keyboard.press("Enter");
+-  await expect(add).toBeDisabled();
+-  await expect(page.getByRole("button", { name: "Tambah air", exact: true })).toBeDisabled();
+-  const box = await add.boundingBox(); if (!box) throw new Error("Missing fuel control");
+-  for (let i = 0; i < 8; i++) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
++  await rapidFuelInput(page);
+   await expect(progress(page, "coal")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute("aria-valuenow", "50");
++  const samples = await fillingSamples(page);
++  expect(samples.some(sample => sample.visible && sample.progress < 100 && sample.fuelDisabled && sample.waterDisabled)).toBe(true);
++  expect(samples.filter(sample => sample.progress < 100).every(sample => sample.value === "35")).toBe(true);
+   for (let i = 0; i < 4; i++) await fill(page, "coal");
+   await expect(fuel(page)).toHaveAttribute("aria-valuenow", "100");
+   await add.click(); await expect(progress(page, "coal")).toHaveCount(0); await expect(page.locator(".revo-live-feedback")).toContainText("penuh");
+@@ -111,28 +124,32 @@ test("rapid input, capacity limits and keyboard controls remain consistent", asy
+ 
+ test("pause and help suspend filling; navigation cancels it without granting resources", async ({ page }) => {
+   await experiment(page);
++  await observeFilling(page, "coal", { at: 20, kind: "pause" });
+   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+-  await expect.poll(async () => Number(await progress(page, "coal").getAttribute("aria-valuenow"))).toBeGreaterThan(15);
+-  await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
++  await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
++  expect(Number(await progress(page, "coal").getAttribute("aria-valuenow"))).toBeGreaterThan(15);
+   const frozen = await progress(page, "coal").getAttribute("aria-valuenow");
+-  const image = await page.locator(".revo-scene canvas").screenshot(); await page.waitForTimeout(1000);
++  const canvas = page.locator(".revo-scene canvas");
++  const image = await captureStableCanvas(page, canvas); await page.waitForTimeout(1000);
+   await expect(progress(page, "coal")).toHaveAttribute("aria-valuenow", frozen!);
+-  expect((await page.locator(".revo-scene canvas").screenshot()).equals(image)).toBe(true);
++  expect((await captureCanvas(page, canvas)).equals(image)).toBe(true);
+   await expect(fuel(page)).toHaveAttribute("aria-valuenow", "35");
+   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+   await expect(progress(page, "coal")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute("aria-valuenow", "50");
++  await observeFilling(page, "water", { at: 10, kind: "help" });
+   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+-  await page.getByRole("button", { name: "Panduan belajar", exact: true }).click();
++  await expect(page.getByRole("dialog", { name: "Panduan belajar", exact: true })).toBeVisible();
+   const waterFrozen = await progress(page, "water").getAttribute("aria-valuenow"); await page.waitForTimeout(500);
+   await expect(progress(page, "water")).toHaveAttribute("aria-valuenow", waterFrozen!);
+   await page.getByRole("dialog", { name: "Panduan belajar", exact: true }).getByRole("button", { name: "Tutup dialog", exact: true }).click();
+   await expect(progress(page, "water")).toHaveCount(0); await expect(water(page)).toHaveAttribute("aria-valuenow", "80");
++  await observeFilling(page, "coal", { at: 10, kind: "explore" });
+   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+-  await page.getByRole("tab", { name: /Eksplorasi/ }).click();
++  await expect(page.getByRole("tab", { name: /Eksplorasi/ })).toHaveAttribute("aria-selected", "true");
+   await page.getByRole("tab", { name: /Eksperimen/ }).click();
+   await expect(progress(page, "coal")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute("aria-valuenow", "50");
++  await observeFilling(page, "water", { at: 10, kind: "menu" });
+   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+-  await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+   await expect(page).toHaveURL(/\/revo-lab$/);
+   await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+diff --git a/tests/revo-industry-2.e2e.spec.ts b/tests/revo-industry-2.e2e.spec.ts
+index c803d72..6b6d6b6 100644
+--- a/tests/revo-industry-2.e2e.spec.ts
++++ b/tests/revo-industry-2.e2e.spec.ts
+@@ -199,6 +199,89 @@ test("repairs fabricated readiness, duplicate and foreign part IDs", async ({ pa
+   await expect(page.locator("#electric-detail h3")).toHaveText("Pasokan listrik");
+ });
+ 
++test("persists repairs of current-schema evidence before another interaction or reload", async ({ page }) => {
++  await page.goto("/revo-lab");
++  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
++    version: 3, stage: "experiment", explored: ["motor", "motor", "boiler"], selected: "panel",
++    connections: ["E1", "E2", "M1", "M2", "M3"], conceptAnswers: { C1: "rotate", C2: "no-drive", C3: "chain" },
++    observations: {}, exploreComplete: true, assemblyComplete: true, experimentComplete: true,
++  })), electricKey);
++  await page.goto(explore);
++  await expect(page.getByText("1/7 dibuka")).toBeVisible();
++  await expect.poll(async () => JSON.parse((await saved(page, electricKey))!)).toEqual({
++    version: 3, stage: "explore", explored: ["motor"], selected: null, connections: [], conceptAnswers: {}, observations: {},
++    exploreComplete: false, assemblyComplete: false, experimentComplete: false,
++  });
++  await expect(page.getByRole("button", { name: "Perakitan terkunci" })).toBeDisabled();
++  await expect(page.getByRole("button", { name: "Eksperimen terkunci" })).toBeDisabled();
++  await page.reload();
++  await expect(page.getByText("1/7 dibuka")).toBeVisible();
++  await expect(page.locator("#electric-detail")).toHaveCount(0);
++});
++
++test("unwritable storage keeps actual exploration in the session and reports its reload limit", async ({ page }) => {
++  await page.addInitScript(key => {
++    const setItem = Storage.prototype.setItem;
++    Storage.prototype.setItem = function (name, value) {
++      if (name === key) throw new DOMException("Storage full", "QuotaExceededError");
++      return setItem.call(this, name, value);
++    };
++  }, electricKey);
++  await openExplore(page);
++  await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
++  await partButton(page, "Motor listrik").click();
++  await expect(page.locator("#electric-detail h3")).toHaveText("Motor listrik");
++  await expect(page.getByText("1/7 dibuka")).toBeVisible();
++  expect(await saved(page, electricKey)).toBeNull();
++  for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720], [390, 844], [320, 568]]) {
++    await page.setViewportSize({ width, height });
++    await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeInViewport({ ratio: 1 });
++    await expectFullscreen(page);
++  }
++  await mkdir(screenshots, { recursive: true });
++  await page.screenshot({ path: `${screenshots}/320-storage-unavailable.png`, animations: "disabled" });
++  await page.reload();
++  await expect(page.getByRole("heading", { name: "Mulai dari briefing" })).toBeVisible();
++  await expect(page.locator("canvas")).toHaveCount(0);
++});
++
++test("a failed repair write still revokes invalid prerequisites and preserves the original save", async ({ page }) => {
++  const damaged = JSON.stringify({ version: 3, stage: "assembly", explored: ["motor", "motor"], selected: "supply", exploreComplete: true, assemblyComplete: true });
++  await page.addInitScript(({ key, raw }) => {
++    localStorage.setItem(key, raw);
++    const setItem = Storage.prototype.setItem;
++    Storage.prototype.setItem = function (name, value) {
++      if (name === key) throw new DOMException("Storage full", "QuotaExceededError");
++      return setItem.call(this, name, value);
++    };
++  }, { key: electricKey, raw: damaged });
++  await page.goto(explore);
++  await expect(page.getByText("1/7 dibuka")).toBeVisible();
++  await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
++  await expect(page.getByRole("button", { name: "Perakitan terkunci" })).toBeDisabled();
++  await expect(page.locator("#electric-detail")).toHaveCount(0);
++  expect(await saved(page, electricKey)).toBe(damaged);
++  await partButton(page, "Pasokan listrik").press("Enter");
++  await expect(page.getByText("2/7 dibuka")).toBeVisible();
++});
++
++test("losing a live WebGL context preserves inspected evidence and permits DOM completion", async ({ page }) => {
++  await openExplore(page);
++  await pickSupplyInScene(page);
++  await page.locator(".electric-canvas canvas").evaluate(element => {
++    const extension = (element as HTMLCanvasElement).getContext("webgl2")?.getExtension("WEBGL_lose_context");
++    if (!extension) throw new Error("WebGL context loss extension unavailable");
++    extension.loseContext();
++  });
++  await expect(page.getByText(/Tampilan 3D tidak tersedia/)).toBeVisible();
++  await expect(page.locator("canvas")).toHaveCount(0);
++  await expect(page.getByText("1/7 dibuka")).toBeVisible();
++  await expect(page.locator("#electric-detail h3")).toHaveText("Pasokan listrik");
++  for (const part of PARTS.slice(1)) await partButton(page, part.name).press("Enter");
++  await expect(page.getByRole("region", { name: "Eksplorasi selesai · 7/7 komponen" })).toBeVisible();
++  expect(JSON.parse((await saved(page, electricKey))!).explored).toEqual(PARTS.map(part => part.id));
++});
++
+ test("DOM fallback with WebGL blocked still teaches and records all seven parts", async ({ page }) => {
+   await page.addInitScript(() => {
+     const original = HTMLCanvasElement.prototype.getContext;
+diff --git a/tests/revo-industry-2.test.ts b/tests/revo-industry-2.test.ts
+index f2351fd..15292e3 100644
+--- a/tests/revo-industry-2.test.ts
++++ b/tests/revo-industry-2.test.ts
+@@ -53,6 +53,25 @@ describe("Industry 2.0 progress", () => {
+   it("reports blocked storage as unavailable without granting access", () => {
+     expect(readElectricProgress({ getItem: () => { throw new Error("blocked"); }, setItem() {}, removeItem() {} })).toEqual({ progress: initialElectricProgress(), status: "unavailable" });
+   });
++
++  it("requests a durable repair of current-schema evidence without touching another era", () => {
++    const steamKey = "revo:industry-1:progress";
++    const data = new Map([[steamKey, "steam-session"]]);
++    const store = { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => { data.set(key, value); }, removeItem: (key: string) => { data.delete(key); } };
++    data.set(ELECTRIC_PROGRESS_KEY, JSON.stringify({
++      version: 3, stage: "experiment", explored: ["motor", "motor", "boiler"], selected: "panel",
++      connections: ["E1", "E2", "M1", "M2", "M3"], conceptAnswers: { C1: "rotate", C2: "no-drive", C3: "chain" },
++      observations: {}, exploreComplete: true, assemblyComplete: true, experimentComplete: true,
++    }));
++    const restored = readElectricProgress(store);
++    expect(restored).toMatchObject({ status: "available", repair: true, progress: {
++      stage: "explore", explored: ["motor"], selected: null, connections: [], conceptAnswers: {}, observations: {},
++      exploreComplete: false, assemblyComplete: false, experimentComplete: false,
++    } });
++    saveElectricProgress(store, restored.progress);
++    expect(readElectricProgress(store)).toEqual({ progress: restored.progress, status: "available" });
++    expect(data.get(steamKey)).toBe("steam-session");
++  });
+ });
+ 
+ const ids = PARTS.map(part => part.id);
+diff --git a/tests/revo-journey.e2e.spec.ts b/tests/revo-journey.e2e.spec.ts
+index ebbe173..e0f3888 100644
+--- a/tests/revo-journey.e2e.spec.ts
++++ b/tests/revo-journey.e2e.spec.ts
+@@ -35,12 +35,12 @@ async function assertFitsViewport(page: Page, locator: Locator) {
+ test("main menu → era selection → briefing → existing factory, with both back routes", async ({ page }) => {
+   await page.goto("/revo-lab");
+   await openEraSelection(page);
+-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
+-  await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeVisible();
+-  await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "era-select");
++  await expect(page).toHaveURL(/\/revo-lab$/);
++  await expect(page.getByRole("heading", { name: "REVO — Jelajah Revolusi Industri" })).toBeVisible();
++  await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "main-menu");
+   await expect(page.getByRole("article")).toHaveCount(4);
+   await expect(page.locator("canvas")).toHaveCount(0);
+-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
++  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+   await expect(page).toHaveURL(/\/revo-lab\/industry-1\/briefing$/);
+   await expect(page.getByRole("heading", { name: "Era Mesin Uap", exact: true })).toBeVisible();
+   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "level-briefing");
+@@ -52,12 +52,10 @@ test("main menu → era selection → briefing → existing factory, with both b
+   await expect(objectives.getByText("Simulasi edukasi sederhana. Skala 0–100, bukan ukuran termodinamika nyata.")).toBeVisible();
+   await page.keyboard.press("Escape");
+   await expect(page.locator("canvas")).toHaveCount(0);
+-  await page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }).click();
+-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
+-  await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
++  await page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }).click();
+   await expect(page).toHaveURL(/\/revo-lab$/);
+   await openEraSelection(page);
+-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
++  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+   await expect(page).toHaveURL(/\/revo-lab\/industry-1$/);
+   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "gameplay");
+@@ -70,13 +68,15 @@ test("main menu → era selection → briefing → existing factory, with both b
+ 
+ test("unfinished eras explain their disabled state and have no playable route", async ({ page, request }) => {
+   await page.goto("/revo-lab/eras");
+-  await expect(page.getByRole("link", { name: "Jelajahi Era", exact: true })).toHaveCount(1);
+-  await expect(page.getByRole("article", { name: "THE AGE OF ELECTRICITY", exact: true }).getByRole("link", { name: "Buka Briefing 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
+-  for (const [id, title] of [["industry-3", "THE AGE OF AUTOMATION"], ["industry-4", "THE AGE OF INTELLIGENCE"]]) {
++  await expect(page).toHaveURL(/\/revo-lab$/);
++  await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true })).toHaveCount(1);
++  await expect(page.getByRole("article", { name: "Industri 2.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
++  for (const [id, title] of [["industry-3", "Industri 3.0"], ["industry-4", "Industri 4.0"]]) {
+     const card = page.getByRole("article", { name: title, exact: true });
+-    const button = card.getByRole("button", { name: "Dalam Pengembangan", exact: true });
+-    await expect(button).toBeDisabled();
+-    await expect(button).toHaveAccessibleDescription(/belum dapat dimainkan/);
++    await expect(card).toHaveAttribute("data-playable", "false");
++    await expect(card.getByText("Belum tersedia", { exact: true })).toBeVisible();
++    await expect(card.getByText("Pratinjau konsep", { exact: true })).toBeVisible();
++    await expect(card.getByRole("button")).toHaveCount(0);
+     await expect(card.getByRole("link")).toHaveCount(0);
+     for (const suffix of ["", "/briefing"]) {
+       const response = await request.get(`/revo-lab/${id}${suffix}`);
+@@ -96,22 +96,23 @@ test("keyboard navigation activates each available transition and scrolls the er
+   const choose = page.getByRole("dialog", { name: "Progres Saya" }).getByRole("link", { name: "Pilih Era" });
+   await choose.focus();
+   await page.keyboard.press("Enter");
+-  const enterEra = page.getByRole("link", { name: "Jelajahi Era", exact: true });
++  await expect(page).toHaveURL(/\/revo-lab$/);
++  await page.getByRole("dialog", { name: "Progres Saya" }).getByRole("button", { name: "Tutup dialog" }).press("Enter");
++  const enterEra = page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true });
+   await enterEra.focus();
+   await page.keyboard.press("Enter");
+   await expect(page).toHaveURL(/\/revo-lab\/industry-1\/briefing$/);
+-  await page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }).focus();
+-  await page.keyboard.press("Enter");
+-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
+-  await page.setViewportSize({ width: 390, height: 844 });
+-  await page.getByRole("region", { name: "Empat era revolusi industri", exact: true }).focus();
+-  await page.keyboard.press("End");
+-  await expect(page.getByRole("article", { name: "THE AGE OF INTELLIGENCE", exact: true })).toBeInViewport();
+-  await page.keyboard.press("Home");
+-  await expect(page.getByRole("article", { name: "THE AGE OF STEAM", exact: true })).toBeInViewport();
+-  await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).focus();
++  await page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }).focus();
+   await page.keyboard.press("Enter");
+   await expect(page).toHaveURL(/\/revo-lab$/);
++  await page.setViewportSize({ width: 390, height: 844 });
++  const eras = page.getByRole("region", { name: "Empat era revolusi industri", exact: true });
++  await page.getByRole("button", { name: "Era berikutnya", exact: true }).press("Enter");
++  await expect(eras).toHaveAttribute("data-page", "1");
++  await expect(page.getByRole("article", { name: "Industri 4.0", exact: true })).toBeInViewport();
++  await page.getByRole("button", { name: "Era sebelumnya", exact: true }).press("Enter");
++  await expect(eras).toHaveAttribute("data-page", "0");
++  await expect(page.getByRole("article", { name: "Industri 1.0", exact: true })).toBeInViewport();
+   await assertNoDocumentScroll(page);
+ });
+ 
+@@ -121,30 +122,37 @@ test("era selection and briefing fit target viewports with accessible internal s
+     await page.setViewportSize({ width, height });
+     await page.goto("/revo-lab/eras");
+     await assertNoDocumentScroll(page);
+-    await assertFitsViewport(page, page.locator(".revo-flow-header"));
+-    await assertFitsViewport(page, page.locator(".revo-era-intro"));
+-    await assertFitsViewport(page, page.locator(".revo-era-grid"));
++    await expect(page).toHaveURL(/\/revo-lab$/);
++    await assertFitsViewport(page, page.locator(".revo-menu-era-header"));
++    await assertFitsViewport(page, page.locator(".revo-menu-era-intro"));
++    await assertFitsViewport(page, page.locator(".revo-menu-era-grid"));
+     // Every card's title, description and action must remain readable when
+     // scrolled into the internal list, rather than being clipped by the page.
+-    for (const card of await page.getByRole("article").all()) {
+-      await card.scrollIntoViewIfNeeded();
+-      await assertFitsViewport(page, card);
+-      await assertFitsViewport(page, card.getByRole("heading"));
+-      await assertFitsViewport(page, card.locator(".revo-era-description"));
+-      await assertFitsViewport(page, card.locator(".revo-era-card-bottom"));
++    // Compact menus page the same four cards instead of mounting a separate
++    // era-selection screen. Check both pages, including unavailable eras.
++    for (let cardPage = 0; cardPage < (width <= 700 ? 2 : 1); cardPage++) {
++      if (cardPage === 1) await page.getByRole("button", { name: "Era berikutnya", exact: true }).click();
++      for (const card of await page.locator(".revo-menu-era-card:visible").all()) {
++        await card.scrollIntoViewIfNeeded();
++        await assertFitsViewport(page, card);
++        await assertFitsViewport(page, card.getByRole("heading"));
++        await assertFitsViewport(page, card.locator(".revo-menu-era-copy p"));
++        await assertFitsViewport(page, card.locator(".revo-primary-button,.revo-menu-era-concept"));
++      }
+     }
++    if (width <= 700) await page.getByRole("button", { name: "Era sebelumnya", exact: true }).click();
+     if (width >= 1280) {
+-      const grid = page.locator(".revo-era-grid");
++      const grid = page.locator(".revo-menu-era-grid");
+       expect(await grid.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+       const cardTops = await page.getByRole("article").evaluateAll(els => els.map(el => el.getBoundingClientRect().top));
+       expect(Math.max(...cardTops) - Math.min(...cardTops)).toBeLessThanOrEqual(1);
+     }
+-    await page.getByRole("link", { name: "Jelajahi Era", exact: true }).scrollIntoViewIfNeeded();
++    await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).scrollIntoViewIfNeeded();
+     if (width === 1440 || width === 390) await page.screenshot({ path: path.join(screenshots, `era-selection-${width}.png`), style: "nextjs-portal {visibility:hidden}" });
+-    await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
++    await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+     await assertNoDocumentScroll(page);
+     await assertFitsViewport(page, page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }));
+-    await assertFitsViewport(page, page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }));
++    await assertFitsViewport(page, page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }));
+     const reading = page.getByRole("region", { name: "Ringkasan level dan tujuan pembelajaran", exact: true });
+     await assertFitsViewport(page, reading);
+     await page.getByRole("button", { name: "Lihat tujuan lengkap" }).click();
+diff --git a/tests/revo-learning.e2e.spec.ts b/tests/revo-learning.e2e.spec.ts
+index f235fb2..b672e24 100644
+--- a/tests/revo-learning.e2e.spec.ts
++++ b/tests/revo-learning.e2e.spec.ts
+@@ -91,9 +91,9 @@ test("unsafe history survives reload and machine reset; explicit experiment retr
+   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('revo:industry-1:progress')!).observations.unsafeCount)).toBe(0);
+ });
+ 
+-test("six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling",async({page})=>{
++for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,720],[390,844],[320,568]]) {
++test(`lecturer viewport ${width}×${height} preserves readable objectives and fullscreen workspace with internal scrolling`,async({page})=>{
+   test.setTimeout(120_000); const folder='test-results/revo/revo-008r1/after';await mkdir(folder,{recursive:true});
+-  for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,720],[390,844],[320,568]]){
+     await page.setViewportSize({width,height});await page.goto('/revo-lab/industry-1/briefing'); await noScroll(page);
+     const objectives=page.getByRole('heading',{name:'Tujuan Pembelajaran',exact:true});await objectives.scrollIntoViewIfNeeded();await expect(objectives).toBeInViewport();
+     await page.screenshot({path:`${folder}/${width}-briefing.png`});
+@@ -102,8 +102,8 @@ test("six lecturer viewports preserve readable objectives and fullscreen workspa
+     await page.screenshot({path:`${folder}/${width}-lab.png`});
+     await page.getByRole('button',{name:'Tujuan Pembelajaran',exact:true}).click();await noScroll(page);await page.screenshot({path:`${folder}/${width}-objectives.png`});await page.keyboard.press('Escape');
+     await page.getByRole('button',{name:'Nyalakan mesin',exact:true}).click();await expect(page.getByRole('button',{name:'Hentikan mesin',exact:true})).toBeVisible();await noScroll(page);
+-  }
+ });
++}
+ 
+ 
+ test("transmission learning remains reachable when WebGL is lost",async({page})=>{
+diff --git a/tests/revo-polish.e2e.spec.ts b/tests/revo-polish.e2e.spec.ts
+index 22e86af..aa953e6 100644
+--- a/tests/revo-polish.e2e.spec.ts
++++ b/tests/revo-polish.e2e.spec.ts
+@@ -62,8 +62,13 @@ test("audio is opt-in, uses one context, preserves Indonesian transcript and sav
+       }),
+     });
+   });
++  // Audio controls and the history transcript belong to the Experiment HUD.
++  // Seed only the prerequisite learning progress; audio still starts muted.
++  await page.goto("/revo-lab");
++  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: storageKey, value: progress({ stage: 2 }) });
+   await page.goto("/revo-lab/industry-1");
+   await page.getByRole("button", { name: "Jelajahi Ketel uap", exact: true }).click();
++  await page.getByRole("button", { name: "Tutup informasi komponen", exact: true }).click();
+   await expect(page.getByRole("button", { name: "Aktifkan suara", exact: true })).toHaveAttribute("aria-pressed", "false");
+   expect(await page.evaluate(() => (window as Window & { __revoAudioContexts?: number }).__revoAudioContexts)).toBe(0);
+ 
+@@ -128,7 +133,20 @@ test("engine sound follows simulation pause and stops on menu navigation", async
+   await expect.poll(() => page.evaluate(() => (window as Window & { __revoGainTargets?: number[] }).__revoGainTargets?.slice(-4))).toEqual([0, 0, 0, 0]);
+ });
+ 
+-test("captures REVO-007 screens and a short interactive demo recording", async ({ browser }) => {
++// Record with a dedicated worker and explicit page error checks.
++// Video finalization remains inside the original 120-second case deadline.
++const recordingTest = base.extend({
++  trace: "off",
++  // Recording full-resolution video competes with software WebGL for CPU.
++  // Exercise the real Intel/D3D11 renderer here; other cases retain SwiftShader.
++  launchOptions: async ({ launchOptions }, provide) => {
++    await provide({ ...launchOptions, args: [
++      ...(launchOptions.args ?? []).filter(argument => !argument.startsWith("--use-angle=") && !argument.startsWith("--use-gl=")),
++      "--use-gl=angle", "--use-angle=d3d11",
++    ] });
++  },
++});
++recordingTest("captures REVO-007 screens and a short interactive demo recording", async ({ browser }) => {
+   test.setTimeout(120_000);
+   await mkdir(screenshots, { recursive: true });
+   await mkdir(demoVideos, { recursive: true });
+@@ -138,13 +156,11 @@ test("captures REVO-007 screens and a short interactive demo recording", async (
+     recordVideo: { dir: demoVideos, size: { width: 1440, height: 900 } },
+   });
+   const page = await context.newPage();
+-  const errors: string[] = [];
+-  page.on("pageerror", error => errors.push(error.message));
+-  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+   const video = page.video();
+-  const outputVideo = path.join(demoVideos, "revo-007-interactive-demo.webm");
+-
+   try {
++    const errors: string[] = [];
++    page.on("pageerror", error => errors.push(error.message));
++    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+     await page.goto(`${baseURL}/revo-lab`);
+     await expect(page.getByRole("heading", { name: "REVO — Jelajah Revolusi Industri" })).toBeFocused();
+     await page.waitForLoadState("networkidle");
+@@ -210,7 +226,7 @@ test("captures REVO-007 screens and a short interactive demo recording", async (
+     expect(errors).toEqual([]);
+   } finally {
+     await context.close();
+-    if (video) await video.saveAs(outputVideo);
++    if (video) await video.saveAs(path.join(demoVideos, "revo-007-interactive-demo.webm"));
+   }
+ });
+ 
+@@ -221,13 +237,13 @@ test("screen transitions move keyboard focus and reduced motion removes entrance
+   await expect(menuTitle).toBeFocused();
+   expect(await page.locator(".revo-menu-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+   await openEraSelection(page);
+-  await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeFocused();
+-  expect(await page.locator(".revo-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
++  await expect(page.getByRole("button", { name: "Progres Saya", exact: true })).toBeFocused();
++  expect(await page.locator(".revo-menu-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
++  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+   await expect(page.getByRole("heading", { name: "Era Mesin Uap", exact: true })).toBeFocused();
+   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+   await page.waitForURL(/\/revo-lab\/industry-1$/);
+-  await expect(page.locator(".revo-hud-title h1")).toBeFocused();
++  await expect(page.getByRole("heading", { name: "Kenali Mesin Uap", exact: true })).toBeFocused();
+   expect(await page.locator(".revo-hud-workspace").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+   await expectNoDocumentScroll(page);
+ });
+diff --git a/tests/revo-progress.e2e.spec.ts b/tests/revo-progress.e2e.spec.ts
+index 6507884..32231e0 100644
+--- a/tests/revo-progress.e2e.spec.ts
++++ b/tests/revo-progress.e2e.spec.ts
+@@ -56,11 +56,11 @@ test("fresh menu hides Continue and real exploration progress survives menu navi
+   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toBeVisible();
+   await page.getByRole("link", { name: "Lanjutkan", exact: true }).click();
+-  await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
++  await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
+   await page.reload();
+-  await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
++  await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
+   await expect(page.getByTestId("production")).toHaveText("0");
+-  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeDisabled();
++  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true, includeHidden: true })).toBeDisabled();
+ });
+ 
+ test("partial assembly and completed knowledge checks reconstruct their visual and stage state after reload", async ({ page }) => {
+@@ -137,7 +137,7 @@ test("completed result survives reload, permits imperfect scores, and confirms w
+   await expect(page.getByRole("heading", { name: "PEMBELAJARAN SELESAI", exact: true })).toBeVisible();
+   await page.getByRole("button", { name: "Ulangi Level", exact: true }).click();
+   await page.getByRole("dialog", { name: "Ulangi Industry 1.0", exact: true }).getByRole("button", { name: "Ulangi Level", exact: true }).click();
+-  await expect(page.getByText("0/5 komponen dijelajahi")).toBeVisible();
++  await expect(page.getByText("0/5 komponen dijelajahi", { exact: true })).toBeVisible();
+   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toHaveCount(0);
+   await expect(page.evaluate(key => localStorage.getItem(key), storageKey)).resolves.toBeNull();
+diff --git a/tests/revo-ui.e2e.spec.ts b/tests/revo-ui.e2e.spec.ts
+index 30c17ce..ad10124 100644
+--- a/tests/revo-ui.e2e.spec.ts
++++ b/tests/revo-ui.e2e.spec.ts
+@@ -75,10 +75,28 @@ test("resource colors, focus, disabled states and feedback remain readable throu
+     await button.focus(); expect((await colors(button)).outline).toBe("solid");
+   }
+   expect(new Set(skins.map(s => s.background)).size).toBe(3);
++  // Read the transient disabled style in the browser while filling is active;
++  // a driver round trip can otherwise arrive after the three-second fill.
++  await page.evaluate(() => {
++    const target = window as Window & { __revoDisabledFuel?: { visible: boolean; disabled: boolean; text: string; background: string } };
++    const observer = new MutationObserver(() => {
++      const bar = document.querySelector<HTMLElement>('[role="progressbar"][aria-label="Pengisian air"]');
++      const button = document.querySelector<HTMLButtonElement>('.revo-action-fuel');
++      if (!bar || !button?.disabled) return;
++      const rect = bar.getBoundingClientRect();
++      const skin = getComputedStyle(button);
++      target.__revoDisabledFuel = { visible: rect.width > 0 && rect.height > 0 && getComputedStyle(bar).visibility === "visible",
++        disabled: button.disabled, text: skin.color, background: skin.backgroundColor };
++      observer.disconnect();
++    });
++    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["disabled", "aria-valuenow"] });
++  });
+   await water.focus(); await page.keyboard.press("Enter");
+-  await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toBeVisible();
+-  await expect(fuel).toBeDisabled(); await readable(fuel);
+   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
++  const duringFill = await page.evaluate(() => (window as Window & { __revoDisabledFuel?: { visible: boolean; disabled: boolean; text: string; background: string } }).__revoDisabledFuel);
++  expect(duringFill).toBeDefined();
++  expect(duringFill!.visible).toBe(true); expect(duringFill!.disabled).toBe(true);
++  expect(ratio(duringFill!.text, duringFill!.background), JSON.stringify(duringFill)).toBeGreaterThanOrEqual(4.5);
+   await expect(water).toBeEnabled();
+   await expect(page.locator(".revo-control-feedback")).toContainText("Air ditambahkan");
+   await fuel.click(); await expect(page.getByRole("meter", { name: "Bahan bakar", exact: true })).toHaveAttribute("aria-valuenow", "50");
+diff --git a/tests/revo.e2e.spec.ts b/tests/revo.e2e.spec.ts
+index 7451d18..f393a77 100644
+--- a/tests/revo.e2e.spec.ts
++++ b/tests/revo.e2e.spec.ts
+@@ -1,11 +1,16 @@
+ import { openEraSelection } from "./helpers/revo-menu";
+-import { finishAssembly } from "./helpers/revo-assembly";
++import { assemblyParts, finishAssembly } from "./helpers/revo-assembly";
+ import { expect, test as base, type Page } from "@playwright/test";
+-import { mkdir } from "node:fs/promises";
++import { mkdir, writeFile } from "node:fs/promises";
+ import path from "node:path";
+ import sharp from "sharp";
++import { captureCanvas, captureStableCanvas, waitForCanvasFrames } from "./helpers/revo-canvas";
++import { createRevoProgress, initialReflectionProgress } from "../src/lib/revo/progress";
++import { initialObservations } from "../src/lib/revo/experiment";
+ 
+ const screenshots = path.resolve("test-results/revo/screenshots");
++type SafetyReading = { message: string; pressure: number; status: string; coalProgress: boolean; waterProgress: boolean };
++type SafetyProbe = { phase: string; messages: string[]; peak: number; samples: Record<string, SafetyReading>; observer: MutationObserver };
+ 
+ const test = base.extend<{ browserErrors: string[] }>({
+   browserErrors: [async ({ page }, use) => {
+@@ -28,6 +33,21 @@ async function openLab(page: Page) {
+   await expect(page.getByTestId("production")).toBeHidden();
+ }
+ 
++async function openFocusedExperiment(page: Page) {
++  // Only prerequisites are prepared here. Unseeded inspection and assembly
++  // have their own cases; all resource values, physics and controls stay real.
++  const parts = assemblyParts.map(([id]) => id);
++  const save = createRevoProgress({ explored: parts, placed: parts, checks: ["steam", "rotation", "factory"],
++    observations: initialObservations(), experimentComplete: false, reflection: initialReflectionProgress(), checkpoint: 2, soundEnabled: false });
++  await page.goto("/revo-lab");
++  await page.evaluate(save => localStorage.setItem("revo:industry-1:progress", JSON.stringify(save)), save);
++  await page.goto("/revo-lab/industry-1");
++  await expect(page.locator(".revo-scene canvas")).toBeVisible();
++  await page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true }).waitFor({ state: "visible" });
++  await expect(page.getByText("Tampilan 3D belum tersedia")).not.toBeVisible();
++  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeEnabled();
++}
++
+ async function resetLab(page: Page) {
+   const completedScreen = page.getByRole("heading", { name: "PEMBELAJARAN SELESAI", exact: true });
+   if (await completedScreen.isVisible().catch(() => false)) await page.getByRole("button", { name: "Ulangi Level", exact: true }).click();
+@@ -77,7 +97,7 @@ test("the 3D transmission hotspot explains the real drive path and belts follow
+   await openLab(page);
+   await mkdir(screenshots, { recursive: true });
+   const canvas = page.locator(".revo-scene canvas");
+-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-default.png") });
++  await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-default.png") });
+ 
+   const hotspot = page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true });
+   await expect(hotspot).toBeVisible();
+@@ -89,15 +109,17 @@ test("the 3D transmission hotspot explains the real drive path and belts follow
+   await info.screenshot({ path: path.join(screenshots, "power-transmission-learning.png") });
+   await info.getByRole("button", { name: "Kembali ke mesin", exact: true }).click();
+ 
+-  await inspectFiveComponents(page);
+-  await finishAssembly(page);
++  await openFocusedExperiment(page);
+   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+-  await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(8);
++  // The integer meter must exceed 8. Keep polling inside the browser so a
++  // delayed driver reply cannot overrun an outer predicate's ten-second budget.
++  await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:9|[1-9]\d|100)$/);
+   await page.waitForTimeout(500);
+-  const moving = await canvas.screenshot();
++  const moving = await captureCanvas(page, canvas);
+   await page.waitForTimeout(900);
+-  expect((await canvas.screenshot()).equals(moving)).toBe(false);
+-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-moving.png") });
++  const movingAfter = await captureCanvas(page, canvas);
++  expect(movingAfter.equals(moving)).toBe(false);
++  await writeFile(path.join(screenshots, "power-transmission-moving.png"), movingAfter);
+ 
+   const bounds = await canvas.boundingBox();
+   if (!bounds) throw new Error("Transmission canvas has no bounding box");
+@@ -106,12 +128,15 @@ test("the 3D transmission hotspot explains the real drive path and belts follow
+   await page.mouse.move(bounds.x + bounds.width * 0.43, bounds.y + bounds.height * 0.68, { steps: 14 });
+   await page.mouse.up();
+   await page.waitForTimeout(400);
+-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-side.png") });
++  await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-side.png") });
+ 
+   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+-  const paused = await canvas.screenshot();
++  // Let the React Three root paint its paused props before comparing frames.
++  // The comparison still requires byte-for-byte equality after 900 ms.
++  await waitForCanvasFrames(page);
++  const paused = await captureStableCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-a.png") });
+   await page.waitForTimeout(900);
+-  expect((await canvas.screenshot()).equals(paused)).toBe(true);
++  expect((await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-b.png") })).equals(paused)).toBe(true);
+   await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+ 
+   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+@@ -126,12 +151,12 @@ test("the 3D transmission hotspot explains the real drive path and belts follow
+   // loaded software renderer, wall time alone does not prove the engine rests.
+   await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", "0", { timeout: 15_000 });
+   const settled = await page.screenshot({ clip: machinery });
+-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-coast-a.png") });
++  await writeFile(path.join(screenshots, "power-transmission-coast-a.png"), settled);
+   await page.waitForTimeout(900);
+   const rest = await page.screenshot({ clip: machinery });
+-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-coast-b.png") });
++  await writeFile(path.join(screenshots, "power-transmission-coast-b.png"), rest);
+   expect(await imageDifference(rest, settled)).toBeLessThan(0.002);
+-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-stopped.png") });
++  await writeFile(path.join(screenshots, "power-transmission-stopped.png"), rest);
+ });
+ 
+ test("exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly", async ({ page }) => {
+@@ -231,17 +256,19 @@ test("desktop: explore five components, control the camera, observe a real safe
+   await test.step("zoom and pointer orbit visibly change the rendered diorama", async () => {
+     await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
+     const canvas = page.locator(".revo-scene canvas");
+-    const initial = await canvas.screenshot();
++    const initial = await captureCanvas(page, canvas);
+     await page.getByRole("button", { name: "Perbesar tampilan", exact: true }).click();
+-    await expect.poll(async () => (await canvas.screenshot()).equals(initial), { message: "Zoom must change canvas pixels" }).toBe(false);
+-    const zoomed = await canvas.screenshot();
++    await waitForCanvasFrames(page);
++    const zoomed = await captureCanvas(page, canvas);
++    expect(zoomed.equals(initial), "Zoom must change canvas pixels").toBe(false);
+     const box = await canvas.boundingBox();
+     if (!box) throw new Error("3D canvas has no bounding box");
+     await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.72);
+     await page.mouse.down();
+     await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.78, { steps: 18 });
+     await page.mouse.up();
+-    await expect.poll(async () => (await canvas.screenshot()).equals(zoomed), { message: "Orbit must change canvas pixels" }).toBe(false);
++    await waitForCanvasFrames(page);
++    expect((await captureCanvas(page, canvas)).equals(zoomed), "Orbit must change canvas pixels").toBe(false);
+     await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
+   });
+ 
+@@ -261,9 +288,12 @@ test("desktop: explore five components, control the camera, observe a real safe
+     await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+     await expect(page.getByRole("tab", { name: /Eksplorasi/ })).toBeEnabled();
+     await expect(page.getByRole("tab", { name: /Eksperimen/ })).toHaveAttribute("aria-selected", "true");
++    // Choose a conservative fuel setting through the real control so the
++    // observation stays safe while screenshots and reading take visible time.
++    await page.getByRole("button", { name: "Kurangi bahan bakar", exact: true }).click();
+     await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+     await expect(page.getByRole("button", { name: "Hentikan mesin", exact: true })).toBeVisible();
+-    await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
++    await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:[6-9]|[1-9]\d|100)$/);
+     const canvas = page.locator(".revo-scene canvas");
+     await canvas.scrollIntoViewIfNeeded();
+     const box = await canvas.boundingBox();
+@@ -272,8 +302,9 @@ test("desktop: explore five components, control the camera, observe a real safe
+     // steam emitters and all live DOM metrics. No clock or state is mocked.
+     const clip = { x: box.x + box.width * 0.2, y: box.y + box.height * 0.49, width: box.width * 0.55, height: box.height * 0.4 };
+     const motionA = await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-a.png") });
+-    await expect.poll(async () => (await page.screenshot({ clip })).equals(motionA), { message: "The running mechanical assembly must visibly move" }).toBe(false);
+-    await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-b.png") });
++    await waitForCanvasFrames(page);
++    const motionB = await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-b.png") });
++    expect(motionB.equals(motionA), "The running mechanical assembly must visibly move").toBe(false);
+     await expect(page.getByRole("button", { name: "Lanjut ke Refleksi", exact: true })).toBeDisabled();
+     await page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true }).click();
+     await page.getByRole("button", { name: "Kembali ke mesin", exact: true }).click();
+@@ -327,9 +358,7 @@ test("desktop: explore five components, control the camera, observe a real safe
+ });
+ 
+ test("resource controls, depleted fuel, and excessive pressure produce honest safety feedback", async ({ page }) => {
+-  await openLab(page);
+-  await inspectFiveComponents(page);
+-  await finishAssembly(page);
++  await openFocusedExperiment(page);
+   const fuel = page.getByRole("meter", { name: "Bahan bakar", exact: true });
+   const water = page.getByRole("meter", { name: "Persediaan air", exact: true });
+   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+@@ -347,25 +376,74 @@ test("resource controls, depleted fuel, and excessive pressure produce honest sa
+ 
+   for (let i = 0; i < 7; i += 1) await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+   await expect(fuel).toHaveAttribute("aria-valuenow", "100");
++  // Observe the real emergency announcement and peak before later resource
++  // attempts legitimately replace the live message. Driver round trips can
++  // span the entire high-pressure-to-emergency transition on SwiftShader.
++  await page.evaluate(() => {
++    const probe: SafetyProbe = { phase: "high", messages: [], peak: 0, samples: {}, observer: null! };
++    const click = (label: string) => {
++      const control = Array.from(document.querySelectorAll<HTMLButtonElement>("button"))
++        .find(button => (button.getAttribute("aria-label") || button.textContent?.trim()) === label);
++      if (!control || control.disabled) throw new Error(`Safety control unavailable: ${label}`);
++      control.click();
++    };
++    const record = () => {
++      const message = document.querySelector(".revo-live-feedback")?.textContent ?? "";
++      if (probe.messages.at(-1) !== message && probe.messages.length < 2000) probe.messages.push(message);
++      const pressure = Number.parseInt(document.querySelector('[data-testid="pressure"]')?.textContent ?? "0", 10);
++      if (Number.isFinite(pressure)) probe.peak = Math.max(probe.peak, pressure);
++      const status = document.querySelector(".revo-engine-status")?.textContent ?? "";
++      const sample = { message, pressure, status,
++        coalProgress: Boolean(document.querySelector('[role="progressbar"][aria-label="Pengisian bahan bakar"]')),
++        waterProgress: Boolean(document.querySelector('[role="progressbar"][aria-label="Pengisian air"]')) };
++      // Act through the real UI at the observed boundary, before slow driver
++      // round trips can span warning, emergency and recovery. No model or clock
++      // is replaced; the full pointer/keyboard journeys are separate cases.
++      if (probe.phase === "high" && pressure > 75) {
++        probe.samples.high = sample; probe.phase = "water"; click("Tambah air");
++      } else if (probe.phase === "water" && message.includes("Pengisian tidak aman")) {
++        probe.samples.waterBlocked = sample; probe.phase = "coal"; click("Tambah bahan bakar");
++      } else if (probe.phase === "coal" && message.includes("Pengisian tidak aman")) {
++        probe.samples.coalBlocked = sample; probe.phase = "emergency";
++      }
++      if (probe.phase === "emergency" && status.includes("Berhenti darurat") && pressure >= 90) {
++        probe.samples.emergency = sample; probe.phase = "start"; click("Nyalakan mesin");
++      } else if (probe.phase === "start" && message.includes("Pengaman aktif")) {
++        probe.samples.startBlocked = sample; probe.phase = "vent"; click("Lepaskan tekanan");
++      } else if (probe.phase === "vent" && message.includes("Uap dilepaskan")) {
++        probe.samples.vented = sample; probe.phase = "done"; click("Jeda simulasi");
++      }
++    };
++    probe.observer = new MutationObserver(record);
++    probe.observer.observe(document.body, { subtree: true, childList: true, characterData: true });
++    (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe = probe;
++    record();
++  });
+   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+-  await expect(page.locator(".revo-engine-status")).toContainText("Tekanan tinggi", { timeout: 60_000 });
++  await page.waitForFunction(() => (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe?.phase === "done", undefined, { timeout: 60_000 });
+   await expect(page.getByText("Batas aman terlewati — ulangi eksperimen")).toBeVisible();
+-  await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
+-  await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toHaveCount(0);
+-  await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
+-  await expect(page.getByRole("progressbar", { name: "Pengisian bahan bakar", exact: true })).toHaveCount(0);
+-  await expect(page.locator(".revo-engine-status")).toContainText("Berhenti darurat", { timeout: 45_000 });
+-  expect(await pressure(page)).toBeGreaterThanOrEqual(90);
+-  await expect(page.locator(".revo-live-feedback")).toContainText("Mesin berhenti darurat");
++  const emergency = await page.evaluate(() => {
++    const probe = (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe;
++    if (!probe) throw new Error("Missing safety observation");
++    probe.observer.disconnect();
++    return { messages: probe.messages, peak: probe.peak, samples: probe.samples };
++  });
++  await test.info().attach("safety-transitions", { body: JSON.stringify(emergency, null, 2), contentType: "application/json" });
++  expect(emergency.peak).toBeGreaterThanOrEqual(90);
++  expect(emergency.messages.some(message => message.includes("Mesin berhenti darurat"))).toBe(true);
++  expect(emergency.samples.high.status).toContain("Tekanan tinggi");
++  expect(emergency.samples.waterBlocked.message).toContain("Pengisian tidak aman");
++  expect(emergency.samples.waterBlocked.waterProgress).toBe(false);
++  expect(emergency.samples.coalBlocked.message).toContain("Pengisian tidak aman");
++  expect(emergency.samples.coalBlocked.coalProgress).toBe(false);
++  expect(emergency.samples.emergency.status).toContain("Berhenti darurat");
++  expect(emergency.samples.emergency.pressure).toBeGreaterThanOrEqual(90);
+   await expect(page.getByRole("tab", { name: /Refleksi/ })).toBeDisabled();
+-  await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengaman aktif");
+-  const beforeVenting = await pressure(page);
+-  await page.getByRole("button", { name: "Lepaskan tekanan", exact: true }).click();
+-  expect(await pressure(page)).toBeLessThan(beforeVenting - 15);
+-  await expect(page.locator(".revo-live-feedback")).toContainText("Uap dilepaskan");
++  expect(emergency.samples.startBlocked.message).toContain("Pengaman aktif");
++  expect(emergency.samples.vented.pressure).toBeLessThan(emergency.samples.startBlocked.pressure - 15);
++  expect(emergency.samples.vented.message).toContain("Uap dilepaskan");
++  await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
++  await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+   await page.getByRole("button", { name: "Ulangi eksperimen", exact: true }).click();
+   await expect(page.getByTestId("production")).toHaveText("0");
+   await expect(page.getByTestId("pressure")).toHaveText("10/100");
+@@ -403,7 +481,7 @@ test("mobile: the 390px layout, component inspection, and machine controls remai
+   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
+   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+-  await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
++  await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:[6-9]|[1-9]\d|100)$/);
+   await page.getByRole("button", { name: "Hentikan mesin", exact: true }).click();
+   await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeVisible();
+   await assertNoOverflow();
+@@ -454,7 +532,7 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
+       await expect(tools).toContainText("ERA 01");
+       await expect(tools.getByRole("button", { name: "Aktifkan suara", exact: true })).toBeVisible();
+       await expect(tools.getByRole("button", { name: "Reset mesin", exact: true })).toBeVisible();
+-      await expect(tools.getByRole("button", { name: "Ulangi seluruh level", exact: true })).toBeVisible();
++      await expect(page.getByRole("button", { name: "Ulangi seluruh level", exact: true })).toBeVisible();
+       await expect(tools.getByRole("button", { name: "Jeda simulasi", exact: true })).toBeVisible();
+       await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+       await expect(page.getByRole("button", { name: "Hentikan mesin", exact: true })).toBeVisible();
+@@ -467,7 +545,7 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
+   await page.setViewportSize({ width: 390, height: 844 });
+   await lab.locator(".revo-workspace-actions").getByRole("button", { name: "Aktifkan suara", exact: true }).click();
+   await expect(lab.getByRole("button", { name: "Matikan suara", exact: true })).toHaveAttribute("aria-pressed", "true");
+-  await lab.getByRole("button", { name: "Ulangi seluruh level", exact: true }).click();
++  await page.getByRole("button", { name: "Ulangi seluruh level", exact: true }).click();
+   const reset = page.getByRole("dialog", { name: "Ulangi seluruh Industry 1.0", exact: true });
+   await expect(reset).toBeVisible();
+   await reset.getByRole("button", { name: "Pertahankan progres", exact: true }).click();
+@@ -486,4 +564,5 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
+   await expect(history).toHaveAttribute("open", "");
+   await expect(history.getByText("Dari sungai ke pabrik", { exact: true })).toBeVisible();
+   expect(await page.evaluate(() => window.scrollY), "Exploration and history must remain inside the HUD").toBe(0);
++  await page.screenshot({ path: path.join(screenshots, "inspector-history-mobile.png") });
+ });

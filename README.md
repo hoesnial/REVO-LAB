@@ -35,13 +35,21 @@ npm run start -- --port 3001
 npm run test:e2e
 ```
 
-Set `REVO_BASE_URL` to use a different running server. Playwright requires a supported browser; the configuration uses local Google Chrome when available and otherwise uses Playwright's browser installation.
+Set `REVO_BASE_URL` to use a different running server. Playwright uses an available local Chromium browser (Chrome on macOS, Chrome or Edge on Windows, Chrome or Chromium on Linux), then falls back to Playwright's browser installation. Set `REVO_BROWSER_EXECUTABLE` to select a specific browser executable.
+
+In Windows PowerShell, use `npm.cmd` when forwarding command-line options:
+
+```powershell
+npm.cmd run start -- --port 3001
+# In another terminal:
+npm.cmd run test:e2e
+```
 
 ## Learning flow
 
 Menu → Era selection → learning objectives / Industry 1.0 briefing → five-part exploration → 3D assembly and knowledge checks → safe steam-engine observations (motion, output, and transmission) → historical reflection → learning summary.
 
-Industry 2.0 supports briefing, seven-part exploration, five assembly connections and three concept checks, followed by a conveyor experiment with four recorded observations. Reflection and the learning summary are not available yet. Industry 3.0 and 4.0 remain locked.
+Industry 2.0 supports briefing, seven-part exploration, five assembly connections and three concept checks, followed by a conveyor experiment with four recorded observations. Reflection now offers four observation-based draft questions, feedback, retries and a guarded learning summary. Industry 2.0 uses an independent V4 save with legacy migration. New content remains pending teacher validation. Industry 3.0 and 4.0 remain locked.
 
 Progress is stored locally in the browser. The simulator uses an educational model, not engineering-grade thermodynamics. See [docs/REVO-LAB.md](docs/REVO-LAB.md) for the full walkthrough, mechanics, accessibility notes, and known limitations.
 
@@ -62,3 +70,11 @@ The [REVO-009B.2 report](docs/REVO-009B2.md) covers the Industry 2.0 assembly ac
 The [REVO-009B.2.1 cross-era audit](docs/REVO-009B2-1.md) describes shared navigation, independent resumes and resets, and the browser comparisons.
 
 The [REVO-009B.3 experiment report](docs/REVO-009B3.md) explains the conveyor model, observation rules, save migration, and browser evidence.
+
+Verifikasi lanjutan 29 November 2026: [128 kasus browser PASS dan perbaikan 19 kegagalan QA65](docs/REVO-009B1-QA19-fixes.md).
+
+Implementasi lanjutan 30 November 2026: [Reflection, assessment, V4 dan Completed](docs/REVO-009B4BC-IMPLEMENTATION.md), [155 unit/158 browser beserta riwayat failure dan rerun](docs/REVO-009B4BC-REGRESSION-REPORT.md), [review guru](docs/REVO-009B4BC-TEACHER-REVIEW.md), [peta bukti laporan/publikasi](docs/REVO-PUBLICATION-EVIDENCE-MAP.md).
+
+## Git checkpoint and next account
+
+The implementation code is recorded in c572273ba7e1559805b0bff863b1623ba9c5aef8 on `feat/revo-industry-2-complete`. Push and pull request status must be verified after the manual Git workflow. Read the [checkpoint](docs/REVO-GIT-CHECKPOINT.md), [next task](docs/REVO-NEXT-TASK.md), [handoff prompt](docs/REVO-CODEX-HANDOFF-FINAL.txt), and [local artifact index](docs/REVO-ARCHIVED-ARTIFACTS.md). Historical reports retain their original execution dates and limitations.

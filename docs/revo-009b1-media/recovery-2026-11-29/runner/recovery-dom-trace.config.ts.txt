@@ -1,0 +1,14 @@
+import { defineConfig } from "../REVO-LAB/node_modules/@playwright/test";
+import path from "node:path";
+import base from "../REVO-LAB/playwright.revo.config";
+
+// Diagnostic A/B run: keep DOM/action/source evidence without the additional
+// awaited ARIA snapshot before/after each action. Accessibility assertions stay.
+export default defineConfig({
+  ...base,
+  testDir: path.resolve(__dirname, "../REVO-LAB/tests"),
+  use: {
+    ...base.use,
+    trace: { mode: "retain-on-failure", screenshots: false, snapshots: { dom: true, aria: false, screen: false }, sources: true },
+  },
+});

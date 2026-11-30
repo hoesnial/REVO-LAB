@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const cfg = require('./recovery-current.json');
+const architecture = JSON.parse(fs.readFileSync(path.join(cfg.out, 'architecture-audit.json'), 'utf8'));
+const lock = JSON.parse(fs.readFileSync(path.join(cfg.repo, 'package-lock.json'), 'utf8'));
+const rows = Object.entries(architecture.versions).map(([name, installed]) => ({ name, installed, locked: lock.packages['node_modules/' + name]?.version, matches: installed === lock.packages['node_modules/' + name]?.version }));
+const result = { checkedAt: new Date().toISOString(), lockfileVersion: lock.lockfileVersion, packages: rows, freshInstallPerformed: false };
+fs.writeFileSync(path.join(cfg.out, 'dependency-lock-verification.json'), JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify(result));
+if (rows.some(row => !row.matches)) process.exitCode = 1;
