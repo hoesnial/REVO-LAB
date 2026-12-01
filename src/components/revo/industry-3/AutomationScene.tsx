@@ -85,7 +85,13 @@ export default function AutomationScene({ selected = null, inspect, connections 
     cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
     const context = gl.getContext(), debug = context.getExtension("WEBGL_debug_renderer_info");
     if (debug && /swiftshader|llvmpipe|softpipe/i.test(String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)))) gl.setPixelRatio(.8);
-  }}><ExplorationCamera command={command} /><CameraRotation command={command} /><AutomationDioramaCore /><PortLines connections={connections} />
+  }}><ExplorationCamera command={command} /><CameraRotation command={command} />
+    <ambientLight intensity={1.35} color="#fff8ed" />
+    <hemisphereLight args={["#eef5ff", "#b0a088", 1]} />
+    <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
+      shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
+    <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
+    <AutomationDioramaCore /><PortLines connections={connections} />
     {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
   </Canvas></SceneBoundary>;
