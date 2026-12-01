@@ -14,7 +14,6 @@ import { automationFixture } from "./helpers/automation-progress";
 import { AUTOMATION_PROGRESS_KEY, serializeProgress as serializeAutomation } from "../src/lib/revo/industry-3/progress";
 
 const demo = "/revo-lab/industry-4-demo";
-const baseURL = process.env.REVO_BASE_URL ?? "http://127.0.0.1:3014";
 const runRoot = resolve("test-results", "industry-4", `${(process.env.REVO_SMART_RUN_ID ?? "local").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 80)}-${process.env.REVO_SMART_INVOCATION_ID}`);
 
 async function capture(page: Page, testInfo: TestInfo, name: string, provenance: string) {
@@ -50,78 +49,90 @@ async function finalDashboard(page: Page, id: ScenarioId) {
   if (id === "normal" || id === "recovery") { await expect(dashboard).toHaveAttribute("data-quality", "valid"); expect(Number(await dashboard.getAttribute("data-valid-packets"))).toBeGreaterThan(0); }
 }
 
-test("unseeded Smart Factory journey runs six real trials and completes with actual feedback", async ({ browser }, testInfo) => {
-  const recordVideo = process.env.REVO_SMART_RECORD_VIDEO === "1";
-  const context = await browser.newContext({ baseURL, viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce", ...(recordVideo ? { recordVideo: { dir: resolve(runRoot, "walkthrough"), size: { width: 1280, height: 720 } } } : {}) });
-  await context.tracing.start({ screenshots: false, snapshots: true, sources: true });
-  const page = await context.newPage(), errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
-  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
-  let failed = false;
-  try {
-    await page.goto(demo + "/briefing");
+test.describe("unseeded Smart Factory journey", () => {
+  if (process.env.REVO_SMART_RECORD_VIDEO === "1") test.use({ video: "on" });
+
+  for (const [device, width, height] of [["desktop", 1920, 1080], ["mobile", 320, 568]] as const)
+  test(`${device} runs six real trials and completes with actual feedback`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await page.goto(demo);
+    await expect(page).toHaveURL(demo + "/briefing");
     await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
-    await capture(page, testInfo, "desktop-briefing", "Actual application, empty local progress, no prerequisite fixture.");
+    await capture(page, testInfo, `${device}-briefing`, "Actual application, empty local progress, no prerequisite fixture.");
+    await page.getByRole("button", { name: "Aktifkan pratinjau 3D", exact: true }).click();
+    await expect(page.locator(".smart-briefing-art canvas")).toBeVisible();
     await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
     await expect(page.locator(".smart-canvas canvas")).toBeVisible();
-    await capture(page, testInfo, "desktop-explore-before", "Actual WebGL scene before exploration interactions.");
+    await capture(page, testInfo, `${device}-explore-before`, "Actual WebGL scene before exploration interactions.");
     for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
     await expect(page.getByText("10/10 komponen dipelajari", { exact: true })).toBeVisible();
-    await capture(page, testInfo, "desktop-explore-after", "Actual ten component selections in this unseeded journey.");
+    await capture(page, testInfo, `${device}-explore-after`, "Actual ten component selections in this unseeded journey.");
     await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
-    await capture(page, testInfo, "desktop-assembly-before", "No assembly fixture.");
+    await capture(page, testInfo, `${device}-assembly-before`, "No assembly fixture.");
     const first = CONNECTIONS[0], wrong = PARTS.find(part => part.id !== first.part)!;
     await page.getByLabel("Pilih komponen perakitan", { exact: true }).selectOption(wrong.id);
     await page.getByLabel("Pilih sambungan tujuan", { exact: true }).selectOption(first.port);
     await page.getByRole("button", { name: "Pasang sambungan", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Belum tepat" })).toBeVisible();
+    await expect(page.getByText("0/8 sambungan · 0/3 cek konsep", { exact: true })).toBeVisible();
     for (const connection of CONNECTIONS) {
       await page.getByLabel("Pilih komponen perakitan", { exact: true }).selectOption(connection.part);
       await page.getByLabel("Pilih sambungan tujuan", { exact: true }).selectOption(connection.port);
       await page.getByRole("button", { name: "Pasang sambungan", exact: true }).click();
     }
     for (const concept of CONCEPTS) { await page.getByRole("radio", { name: concept.options[concept.correct], exact: true }).check(); await page.getByRole("button", { name: "Periksa konsep", exact: true }).click(); }
-    await capture(page, testInfo, "desktop-assembly-after", "Actual eight connections and three concept checks.");
+    await expect(page.getByText("8/8 sambungan · 3/3 cek konsep", { exact: true })).toBeVisible();
+    await capture(page, testInfo, `${device}-assembly-after`, "Actual eight connections and three concept checks.");
     await page.getByRole("link", { name: "Mulai Eksperimen", exact: true }).click();
     await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeDisabled();
-    await capture(page, testInfo, "desktop-experiment-before", "Actual initial physical and digital simulation state.");
+    await capture(page, testInfo, `${device}-experiment-before`, "Actual initial physical and digital simulation state.");
     for (const [index, scenario] of SCENARIOS.entries()) {
       await page.getByLabel("Kondisi percobaan", { exact: true }).selectOption(String(index));
       await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
       if (scenario.id === "recovery") {
         await expect(page.getByRole("button", { name: "Pulihkan jaringan", exact: true })).toBeEnabled({ timeout: 15_000 });
-        await expect(page.locator(".smart-dashboard")).toHaveAttribute("data-stale", "true");
-        await capture(page, testInfo, "desktop-recovery-outage", "Actual outage observed before an explicit recovery action.");
+        await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+        const dashboard = page.getByRole("region", { name: "Dashboard Smart Factory", exact: true });
+        await expect(dashboard).toHaveAttribute("data-stale", "true");
+        const oldSample = await dashboard.getAttribute("data-snapshot-tick");
+        await capture(page, testInfo, `${device}-recovery-outage`, "Actual outage observed before an explicit recovery action.");
         await page.getByRole("button", { name: "Pulihkan jaringan", exact: true }).click();
+        await expect(dashboard.getByText("Terhubung", { exact: true })).toBeVisible();
+        await expect(dashboard).toHaveAttribute("data-stale", "true");
+        await expect(dashboard).toHaveAttribute("data-snapshot-tick", oldSample!);
+        await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
+        await expect(dashboard).toHaveAttribute("data-stale", "false");
+        await expect(dashboard).not.toHaveAttribute("data-snapshot-tick", oldSample!);
       }
       await expect(page.locator(".smart-run-state")).toContainText("Percobaan selesai", { timeout: 30_000 });
       await finalDashboard(page, scenario.id);
-      await capture(page, testInfo, `desktop-experiment-${scenario.id}`, "Actual terminal trial, not preseeded or randomly generated dashboard values.");
+      await capture(page, testInfo, `${device}-experiment-${scenario.id}`, "Actual terminal trial, not preseeded or randomly generated dashboard values.");
+      if (scenario.id === "network-off") {
+        const snapshot = page.getByRole("region", { name: "Snapshot telemetri terakhir", exact: true });
+        await snapshot.scrollIntoViewIfNeeded();
+        await capture(page, testInfo, `${device}-dashboard-stale`, "Actual stale snapshot after the network-outage trial.");
+      }
       await page.getByRole("button", { name: "Catat observasi", exact: true }).click();
       await expect(page.getByRole("button", { name: "Kondisi sudah dicatat", exact: true })).toBeDisabled();
     }
     await page.getByRole("link", { name: "Lanjut ke Refleksi", exact: true }).click();
-    await capture(page, testInfo, "desktop-reflection-before", "All six prerequisites earned by actual browser trials above.");
+    await capture(page, testInfo, `${device}-reflection-before`, "All six prerequisites earned by actual browser trials above.");
     for (const [index, question] of REFLECTION_QUESTIONS.entries()) {
       const option = question.options.find(item => index < 2 ? item.id !== question.correct : item.id === question.correct)!;
       await page.getByRole("radio", { name: option.text, exact: true }).check();
       await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click();
-      await capture(page, testInfo, `desktop-reflection-feedback-${index + 1}`, "Actual selected answer, check and feedback; not student research data.");
+      await capture(page, testInfo, `${device}-reflection-feedback-${index + 1}`, "Actual selected answer, check and feedback; not student research data.");
       if (index < REFLECTION_QUESTIONS.length - 1) await page.getByRole("button", { name: "Pertanyaan berikutnya", exact: true }).click();
     }
     await page.getByRole("button", { name: "Kirim refleksi dan lihat hasil", exact: true }).click();
     await expect(page).toHaveURL(demo + "/completed");
     await expect(page.getByText("4/6", { exact: false })).toBeVisible();
-    await capture(page, testInfo, "desktop-completed", "Actual score4/6 from four correct and two wrong answers in this walkthrough.");
+    await capture(page, testInfo, `${device}-completed`, "Actual score4/6 from four correct and two wrong answers in this walkthrough.");
     await noDocumentOverflow(page); expect(errors).toEqual([]);
-  } catch (error) { failed = true; throw error; }
-  finally {
-    const tracePath = resolve(runRoot, "walkthrough-trace.zip");
-    await context.tracing.stop(failed ? { path: tracePath } : {});
-    if (failed) await testInfo.attach("manual-context-trace", { path: tracePath, contentType: "application/zip" });
-    const video = page.video(); await context.close();
-    if (video) await testInfo.attach("actual-smart-walkthrough-video", { path: await video.path(), contentType: "video/webm" });
-  }
+  });
 });
 
 for (const stage of ["explore", "assembly", "experiment", "reflection", "completed"]) test(`direct demo ${stage} cannot invent learning evidence`, async ({ page }) => {
@@ -290,6 +301,29 @@ test("pause and hidden intervals do not advance the trial or earn an observation
   await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeDisabled();
 });
 
+test("a real trial reaches the same terminal telemetry with 4 FPS scheduling", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = callback => window.setTimeout(() => callback(performance.now()), 250);
+    window.cancelAnimationFrame = window.clearTimeout.bind(window);
+  });
+  await seed(page, "experiment");
+  await page.goto(demo + "/experiment");
+  await expect(page.locator(".smart-canvas canvas")).toBeVisible();
+  const frameDelay = await page.evaluate(() => new Promise<number>(resolve => {
+    const start = performance.now();
+    requestAnimationFrame(frame => resolve(frame - start));
+  }));
+  expect(frameDelay).toBeGreaterThanOrEqual(200);
+  await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
+  await expect(page.locator(".smart-run-state")).toHaveText("Percobaan selesai · 8.00 s", { timeout: 30_000 });
+  const dashboard = page.getByRole("region", { name: "Dashboard Smart Factory", exact: true });
+  await expect(dashboard).toHaveAttribute("data-physical-produced", "8");
+  await expect(dashboard).toHaveAttribute("data-digital-produced", "8");
+  await expect(dashboard).toHaveAttribute("data-snapshot-tick", "160");
+  await expect(dashboard).toHaveAttribute("data-valid-packets", "8");
+  await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeEnabled();
+});
+
 test("leaving and reentering the simulation releases timers and visibility listeners", async ({ page }) => {
   await page.addInitScript(() => {
     const intervals = new Set<number>(), listeners = new Set<EventListenerOrEventListenerObject>();
@@ -302,15 +336,31 @@ test("leaving and reentering the simulation releases timers and visibility liste
     Object.assign(window, { smartTestResources: { intervals, listeners } });
   });
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
-  await seed(page, "experiment"); await page.goto(demo + "/experiment"); await page.getByRole("link", { name: "Menu Utama", exact: true }).click();
-  const resources = () => page.evaluate(() => { const value = (window as unknown as { smartTestResources: { intervals: Set<number>; listeners: Set<unknown> } }).smartTestResources; return { intervals: value.intervals.size, listeners: value.listeners.size }; });
+  const resources = () => page.evaluate(() => {
+    const value = (window as unknown as { smartTestResources: { intervals: Set<number>; listeners: Set<unknown> } }).smartTestResources;
+    return { intervals: value.intervals.size, listeners: value.listeners.size, documentStart: performance.timeOrigin };
+  });
+  const openMenu = async () => {
+    await page.getByRole("link", { name: "Menu Utama", exact: true }).click();
+    await expect(page).toHaveURL("/revo-lab");
+    await expect(page.locator("canvas")).toHaveCount(0);
+  };
+
+  await seed(page, "experiment");
+  await page.goto(demo + "/experiment");
+  await expect(page.locator(".smart-canvas canvas")).toBeVisible();
+  await openMenu();
   const baseline = await resources();
   for (let index = 0; index < 3; index++) {
-    await page.goBack(); await expect(page.locator(".smart-canvas canvas")).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(demo + "/experiment");
+    await expect(page.locator(".smart-canvas canvas")).toBeVisible();
     await expect(page.locator(".smart-run-state")).toContainText("0.00 s");
     await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
-    await page.getByRole("link", { name: "Menu Utama", exact: true }).click();
-    await expect(page.locator("canvas")).toHaveCount(0); await expect.poll(resources).toEqual(baseline);
+    await expect.poll(async () => (await resources()).intervals).toBeGreaterThan(baseline.intervals);
+    await expect.poll(async () => (await resources()).listeners).toBeGreaterThan(baseline.listeners);
+    await openMenu();
+    await expect.poll(resources).toEqual(baseline);
   }
   expect(errors).toEqual([]);
 });
