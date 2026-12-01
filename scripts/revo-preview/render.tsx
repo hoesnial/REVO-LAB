@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { useRef } from "react";
 import { SteamPreviewModel } from "../../src/components/revo/FactoryScene";
 import { ElectricPreviewModel } from "../../src/components/revo/industry-2/ElectricScene";
-import { AutomationPreviewModel } from "../../src/components/revo/industry-3/AutomationScene";
+import AutomationDiorama from "../../src/components/revo/industry-3/AutomationDiorama";
 
 function CaptureFrame() {
   const frames = useRef(0);
@@ -15,7 +15,7 @@ function CaptureFrame() {
 }
 
 const era = new URLSearchParams(location.search).get("era") ?? "1";
-const model = era === "2" ? <ElectricPreviewModel /> : era === "3" ? <AutomationPreviewModel /> : <SteamPreviewModel />;
+const model = era === "2" ? <ElectricPreviewModel /> : era === "3" ? <AutomationDiorama /> : <SteamPreviewModel />;
 createRoot(document.getElementById("root")!).render(
   <Canvas shadows orthographic dpr={1} camera={{ position: [12, 11, 16], zoom: 68, near: .1, far: 100 }}
     gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}
