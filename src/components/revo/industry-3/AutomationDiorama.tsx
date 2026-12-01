@@ -68,8 +68,8 @@ function MachineFloor() {
   </group>;
 }
 
-function Link({ from, to, width, depth, color, edges = false }: {
-  from: [number, number, number]; to: [number, number, number]; width: number; depth: number; color: string; edges?: boolean;
+function Tube({ from, to, radius, color, band = 0 }: {
+  from: [number, number, number]; to: [number, number, number]; radius: number; color: string; band?: number;
 }) {
   const a = new Vector3(...from), b = new Vector3(...to);
   const dir = b.clone().sub(a);
@@ -77,43 +77,47 @@ function Link({ from, to, width, depth, color, edges = false }: {
   const quaternion = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir.normalize());
   const mid = a.clone().add(b).multiplyScalar(0.5);
   return <group position={[mid.x, mid.y, mid.z]} quaternion={quaternion}>
-    <Block position={[0, 0, 0]} size={[width, len, depth]} color={color} />
-    {edges && <>
-      <Rod start={[-width * 0.45, 0, 0]} end={[-width * 0.45, len, 0]} radius={width * 0.16} color="#7b887f" />
-      <Rod start={[width * 0.45, 0, 0]} end={[width * 0.45, len, 0]} radius={width * 0.16} color="#7b887f" />
-    </>}
+    <Cylinder position={[0, 0, 0]} radius={radius} length={len} color={color} />
+    {band > 0 && <Cylinder position={[0, len * band, 0]} radius={radius * 1.14} length={radius * 0.55} color="#3a4340" />}
   </group>;
+}
+
+function JointBall({ position, radius, color, squash = 1 }: {
+  position: [number, number, number]; radius: number; color: string; squash?: number;
+}) {
+  return <mesh position={position} scale={[1, squash, 1]}>
+    <sphereGeometry args={[radius, 24, 18]} />
+    <meshStandardMaterial color={color} metalness={0.35} roughness={0.4} />
+  </mesh>;
 }
 
 function RobotArmHero() {
   return <group position={[-1.7, 0, 0.25]} scale={1.38}>
     <Cylinder position={[0, 0.06, 0]} radius={0.62} length={0.12} color={steelDark} />
-    <Cylinder position={[0, 0.33, 0]} radius={0.4} length={0.42} color={steelMid} />
+    <Cylinder position={[0, 0.33, 0]} radius={0.4} length={0.42} color="#3a4340" />
     <Cylinder position={[0, 0.58, 0]} radius={0.44} length={0.1} color={amber} />
-    <Cylinder position={[0, 0.79, 0]} radius={0.22} length={0.32} color={steelMid} />
-    <Cylinder position={[0, 0.98, 0]} radius={0.27} length={0.08} color={steelDark} />
-    <Cylinder position={[0, 1.19, 0]} radius={0.11} length={0.36} color={machineGreen} />
-    <Block position={[0, 1.38, 0]} size={[0.54, 0.4, 0.5]} color={steelMid} />
-    {[-0.27, 0.27].map(x => <Cylinder key={x} position={[x, 1.38, 0]} radius={0.13} length={0.12} rotation={[0, 0, Math.PI / 2]} color={amber} />)}
-    <Block position={[0, 1.2, 0.12]} size={[0.4, 0.2, 0.24]} color={steelDark} />
-    <Link from={[0, 1.6, 0]} to={[0.6, 2.2, 0.04]} width={0.22} depth={0.32} color={steelMid} edges />
-    <Block position={[0.6, 2.2, 0.04]} size={[0.42, 0.42, 0.46]} color={steelDark} />
-    {[-0.24, 0.24].map(z => <Cylinder key={z} position={[0.6, 2.2, 0.04 + z]} radius={0.12} length={0.1} rotation={[Math.PI / 2, 0, 0]} color={amber} />)}
-    <Link from={[0.6, 2.2, 0.04]} to={[1.32, 1.52, 0.12]} width={0.2} depth={0.28} color={steelMid} edges />
-    <Block position={[1.32, 1.52, 0.12]} size={[0.36, 0.34, 0.38]} color={steelDark} />
-    {[-0.19, 0.19].map(z => <Cylinder key={z} position={[1.32, 1.52, 0.12 + z]} radius={0.1} length={0.08} rotation={[Math.PI / 2, 0, 0]} color={steelLight} />)}
-    <Link from={[1.32, 1.52, 0.12]} to={[1.7, 1.28, 0.14]} width={0.26} depth={0.24} color={steelLight} />
-    <group position={[1.7, 1.26, 0.14]}>
-      <Block position={[0, 0.26, 0]} size={[0.34, 0.1, 0.3]} color={steelDark} />
-      {[-0.16, 0.16].map(z => <group key={z}>
-        <Block position={[0, 0.2, z]} size={[0.3, 0.12, 0.12]} color={steelMid} />
-        <Block position={[0, 0.1, z]} size={[0.26, 0.18, 0.1]} rotation={[0, 0, z * 2.2]} color={red} />
-        <Block position={[0, 0.02, z]} size={[0.22, 0.08, 0.12]} color="#a83f2c" />
+    <Cylinder position={[0, 0.79, 0]} radius={0.22} length={0.32} color="#3a4340" />
+    <Cylinder position={[0, 0.98, 0]} radius={0.27} length={0.08} color={amber} />
+    <Cylinder position={[0, 1.2, 0]} radius={0.12} length={0.42} color="#3a4340" />
+    <JointBall position={[0, 1.55, 0]} radius={0.2} color={amber} squash={0.94} />
+    {[-0.15, 0.15].map(x => <JointBall key={x} position={[x, 1.55, 0]} radius={0.14} color="#3a4340" squash={0.86} />)}
+    <Tube from={[0, 1.78, 0]} to={[0.42, 2.35, 0.03]} radius={0.13} color={amber} band={0.42} />
+    <JointBall position={[0.42, 2.35, 0.03]} radius={0.19} color={amber} squash={0.9} />
+    <JointBall position={[0.62, 2.42, 0.04]} radius={0.11} color="#3a4340" squash={0.9} />
+    <Tube from={[0.42, 2.35, 0.03]} to={[1.12, 1.72, 0.1]} radius={0.11} color={amber} band={0.5} />
+    <JointBall position={[1.12, 1.72, 0.1]} radius={0.14} color="#3a4340" />
+    <Tube from={[1.12, 1.72, 0.1]} to={[1.48, 1.5, 0.12]} radius={0.1} color={amber} />
+    <Cylinder position={[1.48, 1.5, 0.12]} radius={0.13} length={0.18} color="#3a4340" />
+    <group position={[1.64, 1.42, 0.12]}>
+      <Block position={[0, 0.14, 0]} size={[0.3, 0.08, 0.26]} color={steelDark} />
+      {[-0.13, 0.13].map(z => <group key={z}>
+        <Cylinder position={[0, 0.08, z]} radius={0.045} length={0.18} rotation={[Math.PI / 2, 0, 0]} color={steelLight} />
+        <Cylinder position={[0.05, 0.01, z]} radius={0.05} length={0.16} rotation={[0, 0, z * 2.4]} color={red} />
+        <Block position={[0.1, -0.03, z]} size={[0.16, 0.05, 0.08]} color="#a83f2c" />
       </group>)}
-      <Block position={[0, 0.02, 0]} size={[0.3, 0.3, 0.3]} color="#c7cfc6" />
-      <Cylinder position={[0, 0.08, 0]} radius={0.06} length={0.16} color={steelDark} />
+      <Block position={[0, 0.02, 0]} size={[0.28, 0.28, 0.28]} color="#c7cfc6" />
+      <Cylinder position={[0, 0.06, 0]} radius={0.055} length={0.14} color={steelDark} />
     </group>
-    <Pipe points={[[0, 1.05, 0.3], [-0.4, 1.42, 0.5], [0.2, 1.9, 0.5], [0.75, 2.15, 0.35], [1.2, 1.75, 0.35]]} radius={0.03} color="#2a3530" />
   </group>;
 }
 
