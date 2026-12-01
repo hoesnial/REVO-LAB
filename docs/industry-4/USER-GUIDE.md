@@ -1,34 +1,55 @@
-# REVO-009D — Panduan Demo Independen
+# REVO-009D — Panduan demo Industri 4.0
 
-Workspace `D:\.codex\REVO-LAB-industry-4`, branch `feat/revo-industry-4`, baseline9736561. Menu produksi4.0 tetap terkunci. Entry demo tidak menyatakan integrasi akhir sudah selesai.
+**DRAFT — PENDING TEACHER VALIDATION.**
 
-Node22.12+ dan npm. Instal dengan `npm ci`, jalankan `npm run build`, lalu `npm run typecheck`, `npm run lint` dan `npm test`. Windows PowerShell dapat memakai `npm.cmd`.
+## Menjalankan dari PowerShell
 
-Untuk production lokal, dari workspace4.0 jalankan `npm.cmd run start -- --port 3014`, lalu buka [Briefing4.0](http://127.0.0.1:3014/revo-lab/industry-4-demo/briefing). Development memakai `npm.cmd run dev -- --port 3014`. Jangan menjalankan build/dev bersamaan pada folder `.next` milik server production yang sama; jangan menghentikan server anggota lain.
+Gunakan Node.js 22.12+ dan npm. Dari checkout baru, instal paket dan buat build lokal.
+
+```powershell
+Set-Location -LiteralPath 'D:\.codex\REVO-LAB-industry-4'
+npm.cmd ci
+npm.cmd run build
+npm.cmd run start -- --port 3014
+```
+
+Buka [demo Industri 4.0](http://127.0.0.1:3014/revo-lab/industry-4-demo). Rute dasar mengarah ke [Briefing](http://127.0.0.1:3014/revo-lab/industry-4-demo/briefing). Saat mengembangkan UI, jalankan `npm.cmd run dev -- --port 3014` pada sesi terpisah dari server produksi yang aktif.
 
 ## Alur demonstrasi
 
-1. Baca Briefing, tujuan, perbedaan otomasi lokal dan monitoring terhubung, serta label data simulasi. Mulai Eksplorasi.
-2. Buka sepuluh komponen lewat model/daftar. Telusuri perangkat fisik→sensor→controller→gateway→dashboard. Gunakan orbit, putar, zoom dan reset kamera. Tanpa WebGL, gunakan diagram dan daftar.
-3. Setelah10/10, Lanjut ke Perakitan. Pilih komponen dan port tujuan, Pasang sambungan. Pasangan salah menampilkan alasan tanpa menambah bukti. Selesaikan8 hubungan dan3 cek konsep.
-4. Mulai Eksperimen. Pilih kondisi, Jalankan simulasi dan bandingkan state fisik dengan snapshot digital, usia data, counter paket dan peringatan. Setelah Percobaan selesai, Catat observasi.
-5. Uji Normal, Jaringan terputus, Data sensor tidak valid, Gangguan mesin, Pemeliharaan berbasis kondisi dan Pemulihan sistem. Recovery memerlukan outage/stale teramati dahulu; tekan Pulihkan jaringan ketika tersedia, lalu tunggu paket valid baru. Klik pemulihan saja belum memperbarui snapshot atau menyelesaikan observasi.
-6. Jeda menghentikan waktu terlihat. Hidden tab tidak menimbun langkah. Mengubah kondisi memulai trial baru, sementara catatan terminal yang sudah sah tetap tersimpan.
-7. Setelah6/6 observasi, Lanjut ke Refleksi. Pilih, Periksa jawaban, baca feedback, lalu lanjut. Setelah6 jawaban diperiksa, Kirim refleksi dan lihat hasil.
-8. Completed menampilkan bukti dan skor aktual. Completion aktivitas tidak sama dengan penguasaan materi. Tinjau atau ulangi refleksi bila perlu.
+1. Baca Briefing dan gunakan **Aktifkan pratinjau 3D** jika ingin melihat diorama sebelum mulai. Pilih **Mulai Eksplorasi**.
+2. Buka sepuluh komponen melalui diorama atau daftar. Baca fungsi dan hubungannya. Gunakan tombol putar, zoom dan reset kamera. Jika WebGL gagal, gunakan diagram dan daftar.
+3. Pilih **Lanjut ke Perakitan**. Cocokkan komponen dengan port yang diminta pada setiap langkah, lalu pilih **Pasang sambungan**. Petunjuk tersedia. Selesaikan delapan sambungan dan tiga cek konsep.
+4. Pilih **Mulai Eksperimen**. Pilih kondisi dan **Jalankan simulasi**. Bandingkan mesin fisik, snapshot telemetri, usia data, jumlah paket dan aturan pemeliharaan. Pada akhir percobaan, pilih **Catat observasi**.
+5. Jalankan Normal, Jaringan terputus, Data sensor tidak valid, Gangguan mesin, Pemeliharaan berbasis kondisi dan Pemulihan sistem. Pada pemulihan, amati dahulu status stale, lalu pilih **Pulihkan jaringan** saat tombol aktif. Tunggu paket sah berikutnya untuk melihat snapshot mutakhir.
+6. Gunakan **Jeda simulasi** dan **Lanjutkan simulasi** untuk mengatur pengamatan. Tab yang tersembunyi menjeda simulasi. Mengubah kondisi memulai percobaan baru dan catatan yang sudah sah tetap tersedia.
+7. Setelah 6/6 dicatat, pilih **Lanjut ke Refleksi**. Pilih jawaban, periksa, baca feedback dan lanjutkan. Setelah enam soal diperiksa, pilih **Kirim refleksi dan lihat hasil**.
+8. Layar hasil menunjukkan bukti aktivitas dan skor jawaban yang dikirim. Gunakan **Tinjau Refleksi** untuk membaca kembali atau **Ulangi Refleksi** untuk mencoba lagi.
 
-## Data fisik dan digital
+## Mengelola progres dan akses
 
-Dashboard menunjukkan data simulasi, bukan pengukuran industri. Putus jaringan dapat membekukan snapshot digital sementara produksi lokal tetap berjalan. Paket invalid tidak boleh menggantikan snapshot valid terakhir. Pemeliharaan berdasarkan ambang model yang ditampilkan, bukan AI. Setelah koneksi pulih, tunggu penerimaan paket valid sebelum menganggap informasi mutakhir.
+Progres tersimpan dalam browser ini. Reload memulihkan bukti sah serta draft refleksi. Percobaan yang belum mencapai hasil terminal harus dijalankan lagi. Jika penyimpanan tidak tersedia, peringatan menjelaskan risiko progres sesi hilang setelah reload. Simpanan rusak atau versi mendatang dipertahankan sampai ada keputusan. Konflik tab memerlukan reload.
 
-Progres hanya pada browser/perangkat ini. Reload memulihkan bukti sah serta draft refleksi; trial yang masih berjalan tidak dijadikan observasi. Kegagalan penyimpanan memperingatkan bahwa sesi dapat hilang setelah reload. Simpanan rusak/versi depan tidak ditimpa otomatis. Repair memerlukan persetujuan. Konflik tab memerlukan reload.
+Reset perakitan mencabut bukti tahap turunannya. Reset eksperimen mencabut observasi dan refleksi. Reset seluruh demo membatasi perubahan pada kunci 4.0. Skor digunakan untuk latihan formatif.
 
-Reset perakitan mencabut bukti turunannya. Reset eksperimen mencabut observasi dan refleksi; Explore/Assembly tetap. Reset seluruh4.0 tidak menghapus save era lain. LocalStorage dapat dipalsukan, sehingga skor bukan nilai akademik resmi.
+Tekan Tab untuk berpindah, Enter/Space untuk menekan kontrol, panah untuk radio, dan Escape untuk menutup dialog atau detail komponen. Gunakan **Langsung ke kendali** untuk melewati navigasi. Pada layar sempit, ruang diorama, panel kendali atau daftar dapat digulir internal.
 
-Keyboard: Tab, Enter/Space, panah untuk radio dan Escape untuk dialog/informasi. Panel dan daftar dapat bergulir internal pada layar sempit. Viewport emulasi tidak membuktikan keberhasilan pada perangkat sekolah atau screen reader nyata.
+## Menjalankan quality gate lokal
 
-## Menjalankan tes4.0
+Setelah build dan server 3014 aktif, jalankan pada konsol PowerShell lain.
 
-Setelah build dan server3014 aktif: `$env:REVO_BASE_URL='http://127.0.0.1:3014'`, lalu `npm.cmd exec -- playwright test --config playwright.industry-4.config.ts`. Gunakan `REVO_SMART_RUN_ID` berbeda untuk tiap putaran agar bukti gagal tidak tertimpa. Video membutuhkan binary FFmpeg Playwright jika perekaman diaktifkan. Hasil aktual dilaporkan terpisah; jangan menganggap instruksi ini sebagai tes yang sudah PASS.
+```powershell
+Set-Location -LiteralPath 'D:\.codex\REVO-LAB-industry-4'
+$env:REVO_BASE_URL = 'http://127.0.0.1:3014'
+$env:REVO_SMART_RUN_ID = 'local-verification'
+npm.cmd exec -- playwright test --config playwright.industry-4.config.ts
+npm.cmd test
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd audit --omit=dev
+git diff --check
+```
 
-Materi DRAFT — PENDING TEACHER VALIDATION. Integrasi menu/registry/routes/shared progress masih **PENDING INTEGRATION**. Pengujian regresi menyeluruh era1.0–4.0 perlu dilakukan pada branch integrasi yang diotorisasi setelah finalisasi3.0 tersedia.
+Hasil Playwright tersimpan di `test-results/industry-4/` dengan direktori per invokasi. Untuk video opsional pada alur penuh, instal FFmpeg Playwright dan set `REVO_SMART_RECORD_VIDEO=1` sebelum menjalankan suite.
+
+[Laporan pengujian](TEST-REPORT.md) · [Arsitektur dan batas model](IMPLEMENTATION.md) · [Lembar review guru](TEACHER-REVIEW.md)

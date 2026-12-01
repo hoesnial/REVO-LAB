@@ -83,7 +83,7 @@ Refleksi mempunyai enam soal dengan tiga opsi ber-ID stabil, feedback spesifik, 
 | D-08 Responsif/akses |1920×1080,1366×768,768,390,320; tidak overflow horizontal, panel/kontrol terjangkau, keyboard/fokus/dialog | Browser viewport dan screenshot aktual |
 | D-09 Integrasi aman | Tidak mengubah file bersama atau era1–3; demo dapat berjalan mandiri; unlock produksi tetap | Git diff dan baseline smoke baca-saja |
 
-Semua baris di atas adalah rencana penerimaan, **belum otomatis PASS**. Hasil eksekusi, failure dan rerun harus dicatat pada laporan pengujian aktual. Tidak menambahkan skip atau melemahkan assertion untuk menyembunyikan error. Perangkat sekolah, Firefox/Safari dan screen reader formal diberi NOT TESTED jika tidak tersedia.
+Status aktual setiap kebutuhan dan riwayat putaran uji tersedia pada [laporan pengujian](TEST-REPORT.md). [Arsitektur implementasi](IMPLEMENTATION.md) merinci kepemilikan state, aturan telemetri, inventaris komponen dan keterbatasan. Tinjauan guru memakai [form validasi](TEACHER-REVIEW.md).
 
 ## Definition of Done independen
 
