@@ -1,6 +1,7 @@
 "use client";
 
 import { automationProgressRoute, REVO_ROUTES } from "@/lib/revo/routes";
+import { automationResumeLabel } from "@/lib/revo/industry-3/progress";
 import RevoBriefing from "../RevoBriefing";
 import { useAutomationProgress } from "./AutomationProgressProvider";
 
@@ -23,10 +24,7 @@ const objectives = [
 export default function AutomationBriefing() {
   const { progress, dispatch } = useAutomationProgress();
   const started = progress?.started ?? false;
-  const action = !started ? "Mulai Eksplorasi"
-    : progress!.reflection.active && progress!.reflection.result ? "Lanjutkan Refleksi 3.0"
-    : progress!.levelComplete ? "Lihat Hasil 3.0"
-    : "Lanjutkan Belajar 3.0";
+  const action = started ? automationResumeLabel(progress!) : "Mulai Eksplorasi";
   const href = progress ? started ? automationProgressRoute(progress) : REVO_ROUTES.automationExplore : undefined;
 
   return <RevoBriefing era="industry-3" period="1969–1989" title="Era Komputer & Otomasi"

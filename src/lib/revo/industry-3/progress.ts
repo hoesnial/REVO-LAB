@@ -77,6 +77,14 @@ export function reducer(state: Progress, action: Action): Progress {
   }
 }
 const nextRevision = (revision: number) => revision >= Number.MAX_SAFE_INTEGER ? 0 : revision + 1;
+export function automationResumeLabel(progress: Progress) {
+  if (progress.reflection.active) return "Lanjutkan Refleksi";
+  if (progress.levelComplete) return "Lihat Hasil";
+  if (progress.stage === "reflection") return "Lanjutkan Refleksi";
+  if (progress.stage === "experiment") return progress.experimentComplete ? "Tinjau Eksperimen" : "Lanjutkan Eksperimen";
+  if (progress.stage === "assembly") return progress.assemblyComplete ? "Tinjau Perakitan" : "Lanjutkan Perakitan";
+  return progress.stage === "explore" ? "Lanjutkan Eksplorasi" : "Mulai Eksplorasi";
+}
 export function readProgress(storage: Store): { progress: Progress; status: StorageStatus; readOnly: boolean; expectedRaw: string | null } {
   let raw: string | null;
   try { raw = storage.getItem(AUTOMATION_PROGRESS_KEY); } catch { return { progress: initialProgress(), status: "unavailable", readOnly: false, expectedRaw: null }; }
