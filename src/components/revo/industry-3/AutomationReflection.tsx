@@ -19,7 +19,7 @@ export default function AutomationReflection() {
   useEffect(() => {
     if (progress?.experimentComplete && !progress.reflection.active && !progress.reflection.result) dispatch({ type: "enter-reflection" });
   }, [progress, dispatch]);
-  if (!progress?.experimentComplete) return <AutomationAssessmentGate progress={progress} />;
+  if (!progress?.experimentComplete) return <AutomationAssessmentGate progress={progress} unlock="reflection" />;
   if (!progress.reflection.active && !progress.reflection.result) return <AutomationAssessmentGate progress={progress} loading />;
   return <ReflectionWorkspace progress={progress} />;
 }

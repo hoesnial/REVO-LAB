@@ -34,7 +34,7 @@ export default function AutomationExperiment() {
     const pageHide = () => pause(); window.addEventListener("pagehide", pageHide);
     return () => { active.current = false; clock(); window.removeEventListener("pagehide", pageHide); };
   }, [running, pause]);
-  if (!progress?.assemblyComplete) return <AutomationAssessmentGate progress={progress} />;
+  if (!progress?.assemblyComplete) return <AutomationAssessmentGate progress={progress} unlock="experiment" />;
   const currentScenario = SCENARIOS[scenario], observation = observationFor(trial);
   const recorded = observation && progress.observations.some(item => observationFor(item) === observation);
   const signal = (name: string, value: boolean) => <div><dt>{name}</dt><dd data-on={value}>{value ? "ON" : "OFF"}</dd></div>;
