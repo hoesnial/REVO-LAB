@@ -69,6 +69,7 @@ test.describe("unseeded Smart Factory journey", () => {
     await capture(page, testInfo, `${device}-explore-before`, "Actual WebGL scene before exploration interactions.");
     for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
     await expect(page.getByText("10/10 komponen dipelajari", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: PARTS.at(-1)!.name, exact: true })).toBeInViewport();
     await capture(page, testInfo, `${device}-explore-after`, "Actual ten component selections in this unseeded journey.");
     await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
     await capture(page, testInfo, `${device}-assembly-before`, "No assembly fixture.");
@@ -112,7 +113,9 @@ test.describe("unseeded Smart Factory journey", () => {
       await capture(page, testInfo, `${device}-experiment-${scenario.id}`, "Actual terminal trial, not preseeded or randomly generated dashboard values.");
       if (scenario.id === "network-off") {
         const snapshot = page.getByRole("region", { name: "Snapshot telemetri terakhir", exact: true });
-        await snapshot.scrollIntoViewIfNeeded();
+        const staleStatus = snapshot.getByText("Data stale — bukan kondisi terbaru", { exact: true });
+        await staleStatus.scrollIntoViewIfNeeded();
+        await expect(staleStatus).toBeInViewport();
         await capture(page, testInfo, `${device}-dashboard-stale`, "Actual stale snapshot after the network-outage trial.");
       }
       await page.getByRole("button", { name: "Catat observasi", exact: true }).click();
@@ -284,7 +287,9 @@ test("keyboard focus, information Escape, camera and reset dialog work at320", a
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto(demo + "/briefing");
   await expect(page.getByRole("link", { name: "Menu Utama", exact: true })).toBeVisible();
-  await page.keyboard.press("Tab");
+  // Navigation puts focus on the page heading. Tab backwards through the header to the skip link.
+  await expect(page.getByRole("heading", { name: "Smart Factory: Mesin & Data", exact: true })).toBeFocused();
+  for (let index = 0; index < 5; index++) await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("link", { name: "Langsung ke kendali", exact: true })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#smart-controls")).toBeFocused();
@@ -292,7 +297,9 @@ test("keyboard focus, information Escape, camera and reset dialog work at320", a
   await seed(page, "explore"); await page.goto(demo + "/explore");
   const first = page.locator(".smart-part-list button").first(); await first.focus(); await page.keyboard.press("Enter");
   await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: PARTS[0].name, exact: true })).toBeInViewport();
   await page.keyboard.press("Escape"); await expect(first).toBeFocused();
+  await expect(first).toBeInViewport();
   await page.getByRole("button", { name: "Perbesar kamera", exact: true }).focus(); await page.keyboard.press("Enter");
   const reset = page.getByRole("button", { name: "Reset progres 4.0", exact: true }); await reset.click();
   await expect(page.getByRole("dialog")).toBeVisible(); await page.keyboard.press("Escape"); await expect(reset).toBeFocused();
