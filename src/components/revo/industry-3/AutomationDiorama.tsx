@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { CanvasTexture, SRGBColorSpace } from "three";
+import { CanvasTexture, Quaternion, SRGBColorSpace, Vector3 } from "three";
 import { Block, Cylinder, Crate, Pipe, Rod } from "../ScenePrimitives";
 
 // Industry 3.0 diorama: an automation cell with a dominant articulated robot
@@ -68,28 +68,52 @@ function MachineFloor() {
   </group>;
 }
 
+function Link({ from, to, width, depth, color, edges = false }: {
+  from: [number, number, number]; to: [number, number, number]; width: number; depth: number; color: string; edges?: boolean;
+}) {
+  const a = new Vector3(...from), b = new Vector3(...to);
+  const dir = b.clone().sub(a);
+  const len = dir.length();
+  const quaternion = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir.normalize());
+  const mid = a.clone().add(b).multiplyScalar(0.5);
+  return <group position={[mid.x, mid.y, mid.z]} quaternion={quaternion}>
+    <Block position={[0, 0, 0]} size={[width, len, depth]} color={color} />
+    {edges && <>
+      <Rod start={[-width * 0.45, 0, 0]} end={[-width * 0.45, len, 0]} radius={width * 0.16} color="#7b887f" />
+      <Rod start={[width * 0.45, 0, 0]} end={[width * 0.45, len, 0]} radius={width * 0.16} color="#7b887f" />
+    </>}
+  </group>;
+}
+
 function RobotArmHero() {
   return <group position={[-1.7, 0, 0.25]} scale={1.38}>
-    <Block position={[0, 0.07, 0]} size={[1.55, 0.14, 1.55]} color={steelDark} />
-    <Cylinder position={[0, 0.4, 0]} radius={0.48} length={0.52} color={steelMid} />
-    <Cylinder position={[0, 0.68, 0]} radius={0.55} length={0.14} color={amber} />
-    <Cylinder position={[0, 1.12, 0]} radius={0.26} length={0.88} color="#3a4a43" />
-    <Block position={[0, 1.6, 0]} size={[0.5, 0.3, 0.5]} color={steelMid} />
-    <Cylinder position={[0, 1.62, 0]} radius={0.18} length={0.62} rotation={[0, 0, Math.PI / 2]} color={steelDark} />
-    <Block position={[-0.45, 2.05, 0.1]} size={[0.34, 1.1, 0.42]} rotation={[0.5, 0, 0]} color="#52645a" />
-    <Block position={[-0.62, 1.62, 0.1]} size={[0.4, 0.3, 0.4]} rotation={[0.5, 0, 0]} color={steelDark} />
-    <Cylinder position={[-0.02, 2.18, 0.28]} radius={0.24} length={0.28} rotation={[0.5, 0, 0]} color={amber} />
-    <Block position={[0.48, 1.78, 0.36]} size={[0.32, 1.05, 0.36]} rotation={[-0.82, 0.12, 0]} color="#5e6f64" />
-    <Block position={[0.68, 1.62, 0.38]} size={[0.4, 0.34, 0.36]} rotation={[-0.82, 0.12, 0]} color={steelDark} />
-    <Cylinder position={[0.82, 1.42, 0.42]} radius={0.16} length={0.18} rotation={[-0.82, 0.12, 0]} color={steelDark} />
-    <Block position={[1.02, 1.4, 0.42]} size={[0.26, 0.4, 0.2]} color={steelLight} />
-    {[-0.12, 0.12].map(side => <group key={side}>
-      <Block position={[1.24, 1.42, 0.42 + side]} size={[0.36, 0.11, 0.14]} rotation={[0, 0, side * 0.28]} color={red} />
-      <Block position={[1.46, 1.42 + side * 0.02, 0.42 + side]} size={[0.1, 0.12, 0.13]} rotation={[0, 0, side * 0.28]} color="#a83f2c" />
-    </group>)}
-    <Block position={[1.48, 1.4, 0.42]} size={[0.3, 0.3, 0.3]} color="#c7cfc6" />
-    <Cylinder position={[1.48, 1.45, 0.42]} radius={0.06} length={0.2} color={steelDark} />
-    <Pipe points={[[0, 1.1, 0.32], [-0.5, 1.5, 0.55], [0.1, 1.8, 0.6]]} radius={0.035} color="#2a3530" />
+    <Cylinder position={[0, 0.06, 0]} radius={0.62} length={0.12} color={steelDark} />
+    <Cylinder position={[0, 0.33, 0]} radius={0.4} length={0.42} color={steelMid} />
+    <Cylinder position={[0, 0.58, 0]} radius={0.44} length={0.1} color={amber} />
+    <Cylinder position={[0, 0.79, 0]} radius={0.22} length={0.32} color={steelMid} />
+    <Cylinder position={[0, 0.98, 0]} radius={0.27} length={0.08} color={steelDark} />
+    <Cylinder position={[0, 1.19, 0]} radius={0.11} length={0.36} color={machineGreen} />
+    <Block position={[0, 1.38, 0]} size={[0.54, 0.4, 0.5]} color={steelMid} />
+    {[-0.27, 0.27].map(x => <Cylinder key={x} position={[x, 1.38, 0]} radius={0.13} length={0.12} rotation={[0, 0, Math.PI / 2]} color={amber} />)}
+    <Block position={[0, 1.2, 0.12]} size={[0.4, 0.2, 0.24]} color={steelDark} />
+    <Link from={[0, 1.6, 0]} to={[0.6, 2.2, 0.04]} width={0.22} depth={0.32} color={steelMid} edges />
+    <Block position={[0.6, 2.2, 0.04]} size={[0.42, 0.42, 0.46]} color={steelDark} />
+    {[-0.24, 0.24].map(z => <Cylinder key={z} position={[0.6, 2.2, 0.04 + z]} radius={0.12} length={0.1} rotation={[Math.PI / 2, 0, 0]} color={amber} />)}
+    <Link from={[0.6, 2.2, 0.04]} to={[1.32, 1.52, 0.12]} width={0.2} depth={0.28} color={steelMid} edges />
+    <Block position={[1.32, 1.52, 0.12]} size={[0.36, 0.34, 0.38]} color={steelDark} />
+    {[-0.19, 0.19].map(z => <Cylinder key={z} position={[1.32, 1.52, 0.12 + z]} radius={0.1} length={0.08} rotation={[Math.PI / 2, 0, 0]} color={steelLight} />)}
+    <Link from={[1.32, 1.52, 0.12]} to={[1.7, 1.28, 0.14]} width={0.26} depth={0.24} color={steelLight} />
+    <group position={[1.7, 1.26, 0.14]}>
+      <Block position={[0, 0.26, 0]} size={[0.34, 0.1, 0.3]} color={steelDark} />
+      {[-0.16, 0.16].map(z => <group key={z}>
+        <Block position={[0, 0.2, z]} size={[0.3, 0.12, 0.12]} color={steelMid} />
+        <Block position={[0, 0.1, z]} size={[0.26, 0.18, 0.1]} rotation={[0, 0, z * 2.2]} color={red} />
+        <Block position={[0, 0.02, z]} size={[0.22, 0.08, 0.12]} color="#a83f2c" />
+      </group>)}
+      <Block position={[0, 0.02, 0]} size={[0.3, 0.3, 0.3]} color="#c7cfc6" />
+      <Cylinder position={[0, 0.08, 0]} radius={0.06} length={0.16} color={steelDark} />
+    </group>
+    <Pipe points={[[0, 1.05, 0.3], [-0.4, 1.42, 0.5], [0.2, 1.9, 0.5], [0.75, 2.15, 0.35], [1.2, 1.75, 0.35]]} radius={0.03} color="#2a3530" />
   </group>;
 }
 
