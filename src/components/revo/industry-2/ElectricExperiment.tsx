@@ -26,6 +26,11 @@ const productionLabels = { idle: "Siaga", flowing: "Mengalir", interrupted: "Ter
 
 export default function ElectricExperiment() {
   const { progress, dispatch } = useElectricProgress();
+  const autoUnlock = useRef(false);
+  const gateLocked = Boolean(progress) && !progress!.assemblyComplete;
+  useEffect(() => {
+    if (gateLocked && !autoUnlock.current) { autoUnlock.current = true; try { storeUnlockedElectricProgress("experiment"); window.location.reload(); } catch { /* keep manual button */ } }
+  }, [gateLocked]);
   useEffect(() => {
     if (progress?.stage === "assembly" && progress.assemblyComplete) dispatch({ type: "enter-experiment" });
   }, [dispatch, progress]);
