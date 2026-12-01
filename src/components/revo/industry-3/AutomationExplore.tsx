@@ -6,9 +6,17 @@ import { ArrowRight, Check, Minus, MoveHorizontal, Plus, RotateCcw, X } from "lu
 import { useEffect, useRef, useState } from "react";
 import { PARTS, type PartId } from "@/lib/revo/industry-3/content";
 import { REVO_ROUTES } from "@/lib/revo/routes";
+import RevoExplorationComplete from "../RevoExplorationComplete";
 import AutomationHud from "./AutomationHud";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
 import { useAutomationProgress } from "./AutomationProgressProvider";
+
+type FlowKind = "power" | "signal" | "material" | null;
+const FLOWS: { kind: Exclude<FlowKind, null>; name: string; symbol: string }[] = [
+  { kind: "power", name: "Daya", symbol: "⚡" },
+  { kind: "signal", name: "Sinyal", symbol: "⇄" },
+  { kind: "material", name: "Material", symbol: "▣" },
+];
 
 const AutomationScene = dynamic(() => import("./AutomationScene"), {
   ssr: false, loading: () => <p className="automation-scene-status" role="status">Memuat diorama otomasi…</p>,
@@ -18,6 +26,7 @@ export default function AutomationExplore() {
   const { progress, dispatch } = useAutomationProgress();
   const [selected, setSelected] = useState<PartId | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
+  const [flow, setFlow] = useState<FlowKind>(null);
   const [cameraCommand, setCameraCommand] = useState({ kind: "reset", serial: 0 });
   const detail = useRef<HTMLElement>(null);
   const partButtons = useRef<Partial<Record<PartId, HTMLButtonElement | null>>>({});
@@ -34,7 +43,7 @@ export default function AutomationExplore() {
   };
   const returnToParts = () => { setCardOpen(false); if (selected) partButtons.current[selected]?.focus({ preventScroll: true }); };
 
-  return <main className="automation-shell electric-explore revo-exploration" data-inspector-open={cardOpen && Boolean(selected)} data-exploration-complete={progress.exploreComplete || undefined} lang="id">
+  return <main className="electric-shell electric-explore revo-exploration" data-inspector-open={cardOpen && Boolean(selected)} data-exploration-complete={progress.exploreComplete || undefined} data-flow-active={Boolean(flow)} lang="id">
     <AutomationHud stage="explore" progress={progress} />
     <div className="electric-workspace">
       <section className="electric-stage" aria-label="Diorama sistem otomasi">
@@ -45,9 +54,14 @@ export default function AutomationExplore() {
           <p className="revo-explore-subtitle">Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>
         </div>
         <div className="electric-canvas automation-canvas">
-          <AutomationScene selected={selected} inspect={inspect} connections={0} command={cameraCommand} learned={progress.explored} />
+          <AutomationScene selected={selected} inspect={inspect} connections={0} command={cameraCommand} learned={progress.explored} path={flow} />
         </div>
         <div className="electric-scene-tools">
+          <div className="electric-paths" role="group" aria-label="Sorot jalur dalam diorama">
+            {FLOWS.map(({ kind, name, symbol }) => <button key={kind} type="button" className={`electric-path electric-path-${kind}`} aria-pressed={flow === kind} onClick={() => setFlow(flow === kind ? null : kind)}>
+              <span aria-hidden="true">{symbol}</span>{name}
+            </button>)}
+          </div>
           <div className="electric-camera-tools" role="group" aria-label="Kontrol kamera">
             {[{ kind: "left", label: "Putar kamera ke kiri", Icon: ArrowRight }, { kind: "right", label: "Putar kamera ke kanan", Icon: ArrowRight }, { kind: "zoom-in", label: "Perbesar kamera", Icon: Plus }, { kind: "zoom-out", label: "Perkecil kamera", Icon: Minus }].map(({ kind, label, Icon }) =>
               <button key={kind} type="button" className="electric-camera-button" aria-label={label} title={label} onClick={() => setCameraCommand(old => ({ kind, serial: old.serial + 1 }))}><Icon size={18} aria-hidden="true" /></button>)}
@@ -84,6 +98,8 @@ export default function AutomationExplore() {
         {status !== "unavailable" && <div className="electric-inspector-footer"><p role="status">Progres era 3.0 tersimpan di perangkat.</p></div>}
       </section>
     </div>
-    {progress.exploreComplete && <div className="electric-actions-bar"><Link className="electric-primary" href={REVO_ROUTES.automationAssembly}>Lanjut ke Perakitan<ArrowRight size={18} aria-hidden="true" /></Link></div>}
+    {progress.exploreComplete && <RevoExplorationComplete total={PARTS.length} action={
+      <Link className="revo-primary-button revo-explore-completion-action" href={REVO_ROUTES.automationAssembly} onNavigate={() => dispatch({ type: "start" })}>Lanjut ke Perakitan<ArrowRight size={18} aria-hidden="true" /></Link>
+    } />}
   </main>;
 }

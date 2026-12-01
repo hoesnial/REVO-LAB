@@ -68,6 +68,12 @@
 .automation-assembly-feedback.is-bad { background: #f6e4dc; border-color: #d6a995; color: #7c3d28; }
 .automation-assembly-summary { text-align: center; }
 .automation-assembly-summary h2 { margin-top: 4px; }
+
+/* Industry 2.0 layout parity: canvas merges into the stage and the scene
+   tools strip aligns to the lower-right of the gameplay area. */
+.electric-stage .automation-canvas { background: transparent; box-shadow: none; border-radius: 0; margin: 0; overflow: visible; }
+.electric-scene-tools { justify-content: flex-end; }
+.electric-paths { margin-right: auto; }
 .automation-field { display: grid; gap: 8px; margin: 12px 0 18px; font-weight: 700; font-size: 14px; }
 .automation-field select { width: 100%; min-width: 0; min-height: 44px; font: 500 15px "DM Sans", sans-serif; border: 1px solid #8e9f84; border-radius: 6px; background: #fffef8; color: #293d31; padding: 8px; }
 .automation-shell details { margin: 16px 0; }

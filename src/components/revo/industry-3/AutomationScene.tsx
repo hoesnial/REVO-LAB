@@ -61,14 +61,30 @@ function PortLines({ connections }: { connections: number }) {
   })}</group>;
 }
 
+function FlowOverlay({ path }: { path?: "power" | "signal" | "material" | null }) {
+  if (!path) return null;
+  const flows: Record<string, { color: string; links: [PartId, PartId][] }> = {
+    power: { color: "#e0a83c", links: [["supply", "motor"], ["motor", "driver"], ["driver", "actuator"]] },
+    signal: { color: "#3fb9d8", links: [["sensor", "plc"], ["plc", "driver"], ["plc", "actuator"], ["actuator", "sensor"]] },
+    material: { color: "#57a97c", links: [["product", "conveyor"], ["conveyor", "actuator"]] },
+  };
+  const flow = flows[path];
+  return <group>{flow.links.map(([from, to], index) => {
+    const a = AUTOMATION_ANCHORS[from] as Vec;
+    const b = AUTOMATION_ANCHORS[to] as Vec;
+    const mid: Vec = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 0.45, (a[2] + b[2]) / 2];
+    return <Line key={index} points={[a, mid, b]} color={flow.color} lineWidth={4} />;
+  })}</group>;
+}
+
 class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [] }: {
-  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[];
+export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path }: {
+  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null;
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
@@ -91,7 +107,7 @@ export default function AutomationScene({ selected = null, inspect, connections 
     <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
       shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
     <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
-    <AutomationDioramaCore /><PortLines connections={connections} />
+    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} />
     {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
   </Canvas></SceneBoundary>;
