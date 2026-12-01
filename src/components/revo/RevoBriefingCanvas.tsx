@@ -7,6 +7,7 @@ import { Box3, MathUtils, Spherical, Vector3, type Group, type OrthographicCamer
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { SteamPreviewModel } from "./FactoryScene";
 import { ElectricPreviewModel } from "./industry-2/ElectricScene";
+import { AutomationDioramaCore } from "./industry-3/AutomationDiorama";
 import type { BriefingEra, PreviewCameraCommand } from "./RevoBriefingPreview";
 
 const minPolar = .9;
@@ -70,7 +71,7 @@ function CameraRig({ era, command, visible }: { era: BriefingEra; command: Previ
   useEffect(() => { if (visible) invalidate(); }, [visible, invalidate]);
 
   return <>
-    <group ref={model}>{era === "industry-1" ? <SteamPreviewModel /> : <ElectricPreviewModel />}</group>
+    <group ref={model}>{era === "industry-1" ? <SteamPreviewModel /> : era === "industry-2" ? <ElectricPreviewModel /> : <AutomationDioramaCore />}</group>
     <OrbitControls ref={controls} enabled={visible} enablePan={false} enableDamping={false}
       minPolarAngle={minPolar} maxPolarAngle={maxPolar} rotateSpeed={.65} zoomSpeed={.65} />
   </>;

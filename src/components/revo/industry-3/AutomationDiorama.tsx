@@ -265,7 +265,7 @@ function YardDetails() {
   </group>;
 }
 
-export default function AutomationDiorama() {
+export function AutomationDioramaCore() {
   return <>
     <MachineFloor />
     <RobotArmHero />
@@ -280,6 +280,12 @@ export default function AutomationDiorama() {
     <CoolantTank />
     <LightMast />
     <YardDetails />
+  </>;
+}
+
+export default function AutomationDiorama() {
+  return <>
+    <AutomationDioramaCore />
     <directionalLight position={[5, 7, -4]} intensity={1.9} color="#d6ecf5" />
     <directionalLight position={[-4, 3, 5]} intensity={1.5} color="#fff2d8" />
     <pointLight position={[-1.7, 2.9, 0.4]} intensity={14} distance={8} color="#ffd9a0" />
