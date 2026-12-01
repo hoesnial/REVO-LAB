@@ -229,12 +229,19 @@ test("repair candidate needs consent and reset needs confirmation", async ({ pag
 
 test("another tab freezes writes and confirmed reset cannot overwrite its newer save", async ({ page, context }) => {
   await seed(page, "explore"); await page.goto(demo + "/explore");
+  const original = await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY);
+  expect(original).not.toBeNull();
   const second = await context.newPage(); await second.goto(demo + "/briefing");
   await second.evaluate(key => localStorage.setItem(key, "newer-other-tab-save"), SMART_PROGRESS_KEY);
   await expect(page.getByText(/Progres berubah di tab lain/)).toBeVisible();
   await page.getByRole("button", { name: "Reset simpanan 4.0", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Hapus simpanan 4.0", exact: true }).click();
   expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBe("newer-other-tab-save");
+  await expect(page.getByText(/Progres berubah di tab lain/)).toBeVisible();
+  await second.evaluate(({ key, raw }) => localStorage.setItem(key, raw!), { key: SMART_PROGRESS_KEY, raw: original });
+  await page.getByRole("button", { name: "Reset simpanan 4.0", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Hapus simpanan 4.0", exact: true }).click();
+  expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBe(original);
   await expect(page.getByText(/Progres berubah di tab lain/)).toBeVisible();
   await second.close();
 });
@@ -274,7 +281,15 @@ test("WebGL fallback retains meaningful exploration and progress", async ({ page
 });
 
 test("keyboard focus, information Escape, camera and reset dialog work at320", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 }); await seed(page, "explore"); await page.goto(demo + "/explore");
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(demo + "/briefing");
+  await expect(page.getByRole("link", { name: "Menu Utama", exact: true })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Langsung ke kendali", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#smart-controls")).toBeFocused();
+
+  await seed(page, "explore"); await page.goto(demo + "/explore");
   const first = page.locator(".smart-part-list button").first(); await first.focus(); await page.keyboard.press("Enter");
   await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeFocused();
   await page.keyboard.press("Escape"); await expect(first).toBeFocused();
