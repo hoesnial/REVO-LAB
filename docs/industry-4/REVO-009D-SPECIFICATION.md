@@ -17,6 +17,8 @@ Baseline: commit `97365616751ede50a593f8c3edf193339bdd5c3d` pada `feat/revo-indu
 
 Model adalah jaringan dan mesin virtual lokal. Tidak menghubungkan perangkat industri nyata, cloud, broker, backend, database atau akun siswa. Suhu/getaran dan produksi adalah besaran ilustratif yang dihitung deterministik; bukan hasil ukur industri atau model termodinamika tervalidasi. Aturan pemeliharaan bukan predictive maintenance berbasis AI. Referensi teknis dan batas penggunaan akhir dicatat pada laporan implementasi.
 
+Referensi primer: [NIST SP800-82r3, keamanan Operational Technology](https://csrc.nist.gov/pubs/sp/800/82/r3/final) membahas sistem OT beserta kebutuhan keamanan dan ketersediaannya; prototype ini hanya memakai pemisahan kendali lokal dan monitoring sebagai skenario pembelajaran, bukan implementasi panduan keamanan industri lengkap. [Program Smart Manufacturing Systems Design and Analysis NIST](https://www.nist.gov/programs-projects/smart-manufacturing-systems-design-and-analysis-program) menjadi konteks untuk sistem manufaktur dan integrasi informasi. Jaringan/paket pada model bukan implementasi protokol MQTT atau broker nyata.
+
 ## Komponen dan interaksi
 
 Sepuluh komponen: sumber daya, sensor industri, controller, gateway IIoT, jaringan virtual, motor, konveyor, aktuator, dashboard, dan pemantauan kondisi. Explore memiliki pemilihan mesh/daftar, sorotan, fungsi, hubungan, jalur data, orbit/putar/zoom/reset dan visited10/10. Alternatif DOM/diagram tetap menyediakan materi saat WebGL tidak tersedia.
