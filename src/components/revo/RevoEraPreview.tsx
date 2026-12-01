@@ -10,5 +10,5 @@ const previews = {
 
 export default function RevoEraPreview({ era, sizes }: { era: EraId; sizes: string }) {
   if (era === "industry-4") return <EraIllustration era={era} />;
-  return <Image src={`/revo/${era}-preview.webp`} alt={previews[era]} fill sizes={sizes} loading="eager" />;
+  return <Image src={`/revo/${era}-preview.webp`} alt={previews[era]} fill sizes={sizes} loading="eager" unoptimized />;
 }
