@@ -12,28 +12,39 @@
 .automation-shell button:disabled { cursor: default; opacity: .55; }
 .automation-shell :focus-visible { outline: 3px solid #a36c1c; outline-offset: 3px; }
 .automation-kicker { color: #586a52; font-weight: 800; font-size: 11px !important; letter-spacing: .13em; }
-.automation-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); flex: 1; min-height: 0; overflow: hidden; }
-.automation-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 55%, #e2e8d5, #f6f6f0 75%); }
-.automation-stage-title { padding: 24px 30px 0; }
-.automation-stage-title p:last-child { max-width: 650px; color: #4b5b48; }
-.automation-canvas { flex: 1; min-height: 0; position: relative; }
+.automation-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); flex: 1; min-height: 0; overflow: hidden; }
+.automation-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 55%, #e2e8d5, #f6f6f0 75%); position: relative; }
+.automation-stage-title { padding: 20px 28px 10px; }
+.automation-stage-title h1 { margin-bottom: 4px; }
+.automation-stage-title p:last-child { max-width: 680px; color: #4b5b48; margin: 0; }
+.automation-canvas { flex: 1; min-height: 0; position: relative; margin: 0 14px 12px; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #edf1e2, #f2f3ea); box-shadow: 0 6px 18px #293d3118, inset 0 0 0 1px #ced6c4; }
 .automation-canvas > div { width: 100%; height: 100%; }
-.automation-camera { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; }
-.automation-camera button { width: 44px; padding: 8px; }
-.automation-camera > span { font-size: 11px; margin-left: 8px; color: #4b5b48; }
+.automation-camera { position: absolute; right: 18px; bottom: 16px; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 6px; background: #fffdf2e6; border: 1px solid #cdd6c2; border-radius: 12px; box-shadow: 0 4px 14px #293d3122; }
+.automation-camera button { width: 42px; height: 42px; padding: 8px; border-radius: 9px; background: #f1f3e9; border: 1px solid #b7c3ad; color: #293d31; }
+.automation-camera button:hover { background: #e3ead9; }
+.automation-camera > span { font-size: 11px; margin-left: 6px; color: #4b5b48; white-space: nowrap; }
 .automation-panel { min-height: 0; min-width: 0; overflow: auto; padding: 24px; background: #fffdf2; border-left: 1px solid #d0d8c7; scrollbar-gutter: stable; }
-.automation-part-list { display: grid; gap: 6px; }
-.automation-part { display: grid; grid-template-columns: 30px 1fr; min-height: 44px; gap: 2px 10px; align-items: center; width: 100%; padding: 8px; border: 1px solid #b7c3ad; border-radius: 6px; background: #f1f3e9; text-align: left; font: 700 14px "DM Sans", sans-serif; color: #293d31; cursor: pointer; }
-.automation-part > span { grid-row: span 2; display: grid; place-items: center; height: 30px; border-radius: 50%; background: #dce4cf; }
-.automation-part small { font-size: 11px; font-weight: 500; }
-.automation-part[aria-pressed="true"] { background: #315848; color: #fffdf2; }
-.automation-part[aria-pressed="true"] > span { background: #4c705a; }
-.automation-component-card { border-top: 1px solid #bac7ac; margin-top: 20px; padding-top: 16px; }
+.automation-part-list { display: grid; gap: 8px; }
+.automation-part { display: grid; grid-template-columns: 36px 1fr auto; min-height: 56px; gap: 2px 12px; align-items: center; width: 100%; padding: 8px 12px; border: 1px solid #c2cdb6; border-radius: 10px; background: #f4f5ec; text-align: left; font: 700 14px "DM Sans", sans-serif; color: #293d31; cursor: pointer; transition: background .16s ease, border-color .16s ease, transform .12s ease; }
+.automation-part:hover { border-color: #8e9f84; background: #edf1e2; }
+.automation-part > span { grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #dce4cf; font-weight: 800; }
+.automation-part small { font-size: 11px; font-weight: 500; color: #5a6b57; }
+.automation-part.is-learned { background: #e9efe1; border-color: #aebfa4; }
+.automation-part.is-learned > span { background: #315848; color: #fffdf2; }
+.automation-part[aria-pressed="true"] { background: #315848; color: #fffdf2; border-color: #315848; }
+.automation-part[aria-pressed="true"] > span { background: #4c705a; color: #fffdf2; }
+.automation-part[aria-pressed="true"] small { color: #d7e4cf; }
+.automation-component-card { border-top: 1px solid #bac7ac; margin-top: 20px; padding-top: 16px; animation: automation-fade .22s ease; }
 .automation-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
 .automation-card-heading button { padding: 7px 10px; }
+.automation-explore-intro { border: 1px solid #c2cdb6; border-radius: 12px; padding: 16px; background: #f4f5ec; }
+.automation-explore-intro h2 { margin-top: 0; }
+.automation-explore-intro progress { margin-top: 12px; }
+@keyframes automation-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .automation-marker { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff9dc; color: #263d30; border: 2px solid #bc9952; box-shadow: 0 2px 8px #293d3130; font: 800 13px Manrope, sans-serif; cursor: pointer; }
 .automation-marker[aria-pressed="true"] { background: #315848; color: #fffdf2; }
-.automation-actions { flex-shrink: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid #cbd4bf; background: #f5f5e9; font-size: 13px; }
+.automation-actions { flex-shrink: 0; display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; border-top: 1px solid #cbd4bf; background: #f5f5e9; font-size: 13px; }
+.automation-actions .automation-primary { min-height: 52px; padding: 12px 24px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px #293d3126; }
 .automation-field { display: grid; gap: 8px; margin: 12px 0 18px; font-weight: 700; font-size: 14px; }
 .automation-field select { width: 100%; min-width: 0; min-height: 44px; font: 500 15px "DM Sans", sans-serif; border: 1px solid #8e9f84; border-radius: 6px; background: #fffef8; color: #293d31; padding: 8px; }
 .automation-shell details { margin: 16px 0; }
@@ -100,7 +111,9 @@
   .automation-part { flex: 0 0 145px; }
   .automation-component-card { margin-top: 10px; padding-top: 10px; }
   .automation-component-card p { margin: 8px 0; }
-  .automation-camera { padding: 4px 8px; }
+  .automation-canvas { margin: 0 8px 10px; border-radius: 10px; }
+  .automation-camera { right: 8px; bottom: 8px; padding: 4px; gap: 4px; }
+  .automation-camera button { width: 38px; height: 38px; padding: 7px; }
   .automation-camera > span { display: none; }
   .automation-actions { padding: 8px 12px; gap: 6px; flex-wrap: wrap; min-height: 60px; }
   .automation-actions > span, .automation-actions > strong { font-size: 11px; }

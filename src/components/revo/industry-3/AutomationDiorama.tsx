@@ -10,7 +10,7 @@ import { Block, Cylinder, Crate, Pipe, Rod } from "../ScenePrimitives";
 // metals, luminous screens/beams, and a machine-cell composition.
 const steelDark = "#333d39", steelMid = "#4b5751", steelLight = "#79867d";
 const machineGreen = "#355548", panelDark = "#283832";
-const amber = "#f2bc55", red = "#d86146", glowCyan = "#42dcae", glowAmber = "#ffe3a0";
+const amber = "#f2bc55", red = "#d86146", glowCyan = "#42dcae", glowAmber = "#ffe3a0", okLight = "#4a8e65";
 
 function makeFloorTexture() {
   const canvas = document.createElement("canvas"); canvas.width = canvas.height = 256;
@@ -265,6 +265,57 @@ function YardDetails() {
   </group>;
 }
 
+function MotorDriveCompact() {
+  return <group position={[2.05, 0, 1.75]}>
+    <Block position={[0, 0.14, 0]} size={[0.95, 0.28, 0.75]} color={steelDark} />
+    <Cylinder position={[0, 0.58, 0]} radius={0.2} length={0.6} rotation={[0, 0, Math.PI / 2]} color="#4b5751" />
+    {[-0.25, -0.08, 0.09, 0.26].map(z => <Cylinder key={z} position={[0, 0.58, 0.2 + z * 0.32]} radius={0.22} length={0.05} rotation={[0, 0, Math.PI / 2]} color="#6f8077" />)}
+    <Cylinder position={[0, 0.58, 0.82]} radius={0.16} length={0.1} rotation={[0, 0, Math.PI / 2]} color={amber} />
+    <Block position={[0, 0.9, 0]} size={[0.5, 0.3, 0.4]} color="#3a4340" />
+  </group>;
+}
+
+function DriverCabinet() {
+  return <group position={[-4.55, 0, 0.35]}>
+    <Block position={[0, 0.72, 0]} size={[0.85, 1.44, 0.6]} color={panelDark} />
+    <Block position={[0, 0.95, 0.31]} size={[0.6, 0.7, 0.03]} color="#0c1512" />
+    {[-0.2, 0, 0.2].map(x => <Block key={x} position={[x, 0.72, 0.31]} size={[0.12, 0.5, 0.03]} color="#3a4841" />)}
+    <Block position={[0, 0.28, 0]} size={[0.95, 0.24, 0.7]} color={steelDark} />
+    <Pipe points={[[-4.2, 1.5, 0.35], [-3.2, 1.5, 0.7], [2, 1.4, 1.7]]} radius={0.045} color={steelMid} />
+  </group>;
+}
+
+function ActuatorSorter() {
+  return <group position={[3.55, 0, 0.55]}>
+    <Block position={[0, 0.45, 0]} size={[0.55, 0.9, 0.5]} color={machineGreen} />
+    <Cylinder position={[-0.42, 0.45, 0]} radius={0.12} length={0.5} rotation={[0, 0, Math.PI / 2]} color={steelMid} />
+    <Block position={[-0.75, 0.42, 0]} size={[0.5, 0.18, 0.36]} color={red} />
+    <Pipe points={[[0, 0.95, 0], [-0.5, 1.1, 0], [0.8, 1.2, 0]]} radius={0.03} color="#2a3530" />
+  </group>;
+}
+
+function OperatorConsole() {
+  return <group position={[4.6, 0, 0.6]}>
+    <Block position={[0, 0.4, 0]} size={[0.9, 0.8, 0.6]} color={steelMid} />
+    <Block position={[0, 0.72, 0.31]} size={[0.66, 0.3, 0.04]} color="#0c1512" />
+    <GlowBox position={[0, 0.72, 0.33]} size={[0.5, 0.12, 0.02]} color={glowCyan} />
+    {[-0.22, 0.22].map((x, i) => <Cylinder key={x} position={[x, 0.42, 0.31]} radius={0.06} length={0.05} rotation={[Math.PI / 2, 0, 0]} color={i ? amber : okLight} />)}
+    <Block position={[0, 0.12, 0]} size={[1.05, 0.24, 0.75]} color={steelDark} />
+  </group>;
+}
+
+export const AUTOMATION_ANCHORS: Record<string, [number, number, number]> = {
+  supply: [-2.35, 0.95, 0.42],
+  plc: [-3.7, 1.85, 1.6],
+  sensor: [3.05, 1.9, 2.1],
+  motor: [2.05, 0.75, 1.75],
+  driver: [-4.55, 0.95, 0.35],
+  conveyor: [3.05, 1.15, 2.1],
+  actuator: [3.55, 0.85, 0.55],
+  panel: [4.6, 0.85, 0.6],
+  product: [3.05, 1.25, 3],
+};
+
 export function AutomationDioramaCore() {
   return <>
     <MachineFloor />
@@ -273,6 +324,10 @@ export function AutomationDioramaCore() {
     <PlcCabinet />
     <SensorGantry />
     <ConveyorSeg />
+    <MotorDriveCompact />
+    <DriverCabinet />
+    <ActuatorSorter />
+    <OperatorConsole />
     <HazardPosts />
     <OverheadCrane />
     <CableTray />
