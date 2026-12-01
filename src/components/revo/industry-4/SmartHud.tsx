@@ -17,7 +17,7 @@ export default function SmartHud({ stage, progress, onDialogOpen }: { stage: Sta
   return <>
     <a className="revo-skip" href="#smart-controls">Langsung ke kendali</a>
     <RevoScreenHeader gameplay step={`INDUSTRI 4.0 / ${stage === "briefing" ? "BRIEFING" : stage === "completed" ? "HASIL" : LEARNING_STAGES.find(item => item.id === stage)?.label.toUpperCase()}`} actions={<>
-      <Link className="revo-game-action" href={SMART_ROUTES.menu}><House size={17} /><span>Menu Utama</span></Link>
+      <Link className="revo-game-action" href={SMART_ROUTES.menu} aria-label="Menu Utama"><House size={17} /><span>Menu Utama</span></Link>
       <button className="revo-game-action" aria-label="Tujuan Pembelajaran" onClick={() => open("objectives")}><BookOpen size={17} /><span>Tujuan Pembelajaran</span></button>
       <button className="revo-game-action" aria-label="Reset progres 4.0" onClick={() => open("reset")}><RotateCw size={17} /><span>Reset</span></button>
     </>} />

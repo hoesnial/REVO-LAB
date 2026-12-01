@@ -8,7 +8,7 @@ export default function SmartStorageBoundary({ children }: { children: ReactNode
   const { progress, readOnly, status, dispatch, confirmRepair } = useSmartProgress();
   const [reset, setReset] = useState(false);
   if (!progress) return <main className="smart-shell smart-gate" aria-busy="true"><h1>Memuat progres Industri 4.0…</h1></main>;
-  if (readOnly) return <main className="smart-shell smart-gate" lang="id"><SmartHud stage="briefing" progress={progress} /><section><h1>Simpanan Industri 4.0 perlu ditinjau</h1>
+  if (readOnly) return <main className="smart-shell smart-gate" lang="id"><SmartHud stage="briefing" progress={progress} /><section id="smart-controls" tabIndex={-1}><h1>Simpanan Industri 4.0 perlu ditinjau</h1>
     <p>{status === "conflict" ? "Progres berubah di tab lain. Muat ulang agar simpanan tidak saling menimpa." : status === "repair-pending" ? "Data dapat dipulihkan sebagian. Perubahan belum ditulis sampai Anda menyetujui pemulihan." : status === "unsupported" ? "Versi simpanan belum didukung. Data asli tetap dipertahankan." : "Data simpanan rusak atau terlalu besar. Data asli tetap dipertahankan."}</p>
     {status === "repair-pending" && <button className="smart-primary" onClick={confirmRepair}>Setujui pemulihan</button>}
     <button className="smart-secondary" onClick={() => location.reload()}>Muat ulang halaman</button>
