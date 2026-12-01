@@ -184,8 +184,12 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
       <Block size={[1.9, 1.4, .16]} color={green} /><MonitorFace trial={trial} />
       <Block position={[0, -.9, .4]} size={[1.35, .09, .55]} color="#94a68d" rotation={[.14, 0, 0]} />
     </group>)}
-    {connections >= 1 && <Line points={[[-5, 1.45, -1.7], [-5, 1.8, -1.4], [-3.25, 1.8, -1.4], [-3.25, 1.4, -1.6]]} color={brass} lineWidth={3} />}
-    {connections >= 2 && <Line points={[[-5, .35, -1.7], [-5, .12, -1.3], [-5, .12, 2.2], [-4.15, .55, 2.1]]} color={brass} lineWidth={3} />}
+    {connections >= 1 && <>
+      <Line points={[[-5, 1.45, -1.7], [-5, 1.8, -1.4], [-3.25, 1.8, -1.4], [-3.25, 1.4, -1.6]]} color={brass} lineWidth={3} />
+      <Line points={[[-5, .35, -1.7], [-5, .12, -1.3], [-5, .12, 2.2], [-4.15, .55, 2.1]]} color={brass} lineWidth={3} />
+    </>}
+    {connections >= 2 && <Rod start={[-4.52, .55, 1.75]} end={[-4.55, .82, 1.22]} radius={.07} color={steel} />}
+    {connections >= 3 && <Rod start={[-4.15, 1.03, 1.75]} end={[-4.15, .86, 1.49]} radius={.045} color={brass} />}
     {showDataPaths && DATA_PATHS.filter(item => connections >= item.minimum).map(item => <Line key={item.from} points={item.points}
       color={selected === item.from ? "#bf9856" : dataColor} lineWidth={selected === item.from ? 4 : 2.5} dashed={!networkUp || !valid} dashSize={.18} gapSize={.12} />)}
     {inspect && PARTS.map(partInfo => <Marker key={partInfo.id} id={partInfo.id} active={selected === partInfo.id} inspect={inspect} />)}

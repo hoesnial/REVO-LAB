@@ -18,7 +18,9 @@ export default function SmartExperiment() {
   const pause = useCallback(() => { active.current = false; setRunning(false); }, []);
   const configure = (id: ScenarioId) => { pause(); const next = initialSmartTrial(id); model.current = next; setTrial(next); setMessage(""); };
   useEffect(() => {
-    active.current = running;
+    if (!running) return;
+
+    active.current = true;
     const clock = startSimulationClock(steps => {
       if (!active.current) return;
       const next = advanceSmartTrial(model.current, steps); model.current = next; setTrial(next);
