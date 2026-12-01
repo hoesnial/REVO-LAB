@@ -61,6 +61,26 @@ function PortLines({ connections }: { connections: number }) {
   })}</group>;
 }
 
+function InstalledOverlay({ installed }: { installed: { part: string; port: string }[] }) {
+  return <group>{installed.map((link, index) => {
+    const a = AUTOMATION_ANCHORS[link.part] ?? AUTOMATION_ANCHORS.supply;
+    const b = PORT_ANCHORS[link.port] ?? AUTOMATION_ANCHORS.plc;
+    const mid: Vec = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 0.4, (a[2] + b[2]) / 2];
+    return <Line key={index} points={[a, mid, b]} color="#e0a83c" lineWidth={4} />;
+  })}</group>;
+}
+
+const PORT_ANCHORS: Record<string, Vec> = {
+  "plc-power": [-3.7, 1.5, 1.6],
+  "control-rack": [-3.7, 1.1, 1.6],
+  "sensor-mount": [3.05, 1.7, 2.1],
+  "input-i0": [-3.7, 1.9, 1.6],
+  "conveyor-drive": [3.05, 1.1, 2.1],
+  "sort-gate": [3.55, 0.8, 0.55],
+  "outputs-q0-q1": [-4.55, 0.8, 0.35],
+  "feedback-i1": [-3.7, 2.2, 1.6],
+};
+
 function FlowOverlay({ path }: { path?: "power" | "signal" | "material" | null }) {
   if (!path) return null;
   const flows: Record<string, { color: string; links: [PartId, PartId][] }> = {
@@ -83,8 +103,8 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path }: {
-  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null;
+export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path, installed = [] }: {
+  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null; installed?: { part: string; port: string }[];
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
@@ -107,7 +127,7 @@ export default function AutomationScene({ selected = null, inspect, connections 
     <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
       shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
     <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
-    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} />
+    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} /><InstalledOverlay installed={installed} />
     {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
   </Canvas></SceneBoundary>;

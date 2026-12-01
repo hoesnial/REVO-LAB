@@ -15,6 +15,17 @@ const AutomationScene = dynamic(() => import("./AutomationScene"), {
   ssr: false, loading: () => <p className="automation-scene-status" role="status">Memuat diorama otomasi…</p>,
 });
 
+const PORT_ANCHORS: Record<string, [number, number, number]> = {
+  "plc-power": [-3.7, 1.5, 1.6],
+  "control-rack": [-3.7, 1.1, 1.6],
+  "sensor-mount": [3.05, 1.7, 2.1],
+  "input-i0": [-3.7, 1.9, 1.6],
+  "conveyor-drive": [3.05, 1.1, 2.1],
+  "sort-gate": [3.55, 0.8, 0.55],
+  "outputs-q0-q1": [-4.55, 0.8, 0.35],
+  "feedback-i1": [-3.7, 2.2, 1.6],
+};
+
 export default function AutomationAssembly() {
   const { progress, dispatch } = useAutomationProgress();
   const [part, setPart] = useState(""), [port, setPort] = useState(""), [message, setMessage] = useState("");
@@ -30,8 +41,15 @@ export default function AutomationAssembly() {
     if (part !== step.part || port !== step.port) { setOutcome("bad"); setMessage("Belum tepat. " + step.reason); return; }
     dispatch({ type: "connect", part, port }); setPart(""); setPort(""); setOutcome("ok"); setMessage("Sambungan benar. " + step.reason);
   };
+  const inspect = (id: PartId) => {
+    if (concept || !step) return;
+    if (!part) { setPart(id); setOutcome(""); setMessage(`Komponen ${id} dipilih. Pilih sambungan tujuan.`); return; }
+    if (id === step.part) { setPart(id); setOutcome(""); setMessage(`Komponen ${id} dipilih. Pilih sambungan tujuan.`); return; }
+    if (PORT_ANCHORS[String(id)]) { setPort(String(id)); setOutcome(""); return; }
+    setPart(id); setOutcome(""); setMessage(`Komponen ${id} dipilih. Pilih sambungan tujuan.`);
+  };
 
-  return <main className="automation-shell electric-assembly" lang="id">
+  return <main className="electric-shell electric-assembly" data-mobile-task-view={false} lang="id">
     <AutomationHud stage="assembly" progress={progress} />
     <div className="electric-workspace">
       <section className="electric-stage" aria-label="Diorama perakitan otomasi">
@@ -41,7 +59,7 @@ export default function AutomationAssembly() {
           <p className="electric-flow-caption">Model edukatif · Sambungan konseptual</p>
         </div>
         <div className="electric-canvas automation-canvas">
-          <AutomationScene selected={(part || null) as PartId | null} connections={progress.connections.length} command={cameraCommand} learned={progress.explored} />
+          <AutomationScene selected={(part || null) as PartId | null} inspect={inspect} connections={0} command={cameraCommand} learned={progress.explored} installed={progress.connections.map(id => CONNECTIONS.find(item => item.id === id)!).filter(Boolean)} />
         </div>
         <div className="electric-scene-tools electric-assembly-tools">
           <p className="electric-legend"><span><i aria-hidden="true" /> Daya</span><span><i aria-hidden="true" /> Sinyal</span></p>
@@ -55,6 +73,10 @@ export default function AutomationAssembly() {
       <section className="electric-assembly-panel" aria-labelledby="electric-assembly-title">
         <div className="electric-assembly-meter">
           <p className="electric-kicker">PERAKITAN OTOMASI</p>
+          {!progress.assemblyComplete && <>
+            <h2 id="electric-assembly-title" tabIndex={-1}>Susun sambungan</h2>
+            <p className="electric-assembly-instruction">Pilih sumber dan tujuan, lalu hubungkan komponen.</p>
+          </>}
           <div><strong role="status">{progress.connections.length}/8 sambungan · {progress.concepts.length}/3 cek konsep</strong><span>Gulir panel ↓</span></div>
           <progress className="electric-progress" max={CONNECTIONS.length + CONCEPTS.length} value={progress.connections.length + progress.concepts.length} aria-label="Progres perakitan" />
           {!progress.assemblyComplete && <div className="electric-assembly-steps" role="group" aria-label="Langkah perakitan">
@@ -66,7 +88,6 @@ export default function AutomationAssembly() {
         <div ref={panel} id="electric-controls" className="electric-assembly-body" tabIndex={0} aria-label="Panel perakitan yang dapat digulir">
           {step ? <>
             <p className="electric-kicker">LANGKAH {progress.connections.length + 1} DARI 8</p>
-            <h2 id="electric-assembly-title">{step.name}</h2>
             <p>Tujuan: <strong>{step.target}</strong></p>
             <div className="electric-assembly-pickers">
               <label>Komponen<select aria-label="Pilih komponen perakitan" value={part} onChange={event => setPart(event.target.value)}><option value="">Pilih komponen…</option>{PARTS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
