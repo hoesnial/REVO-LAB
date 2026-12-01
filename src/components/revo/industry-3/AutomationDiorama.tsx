@@ -92,7 +92,7 @@ function JointBall({ position, radius, color, squash = 1 }: {
 }
 
 function RobotArmHero() {
-  return <group position={[-1.7, 0, 0.25]} scale={1.38}>
+  return <group position={[-1.15, 0, 0.35]} scale={1.55}>
     <Cylinder position={[0, 0.06, 0]} radius={0.62} length={0.12} color={steelDark} />
     <Cylinder position={[0, 0.33, 0]} radius={0.4} length={0.42} color="#3a4340" />
     <Cylinder position={[0, 0.58, 0]} radius={0.44} length={0.1} color={amber} />
@@ -121,56 +121,46 @@ function RobotArmHero() {
   </group>;
 }
 
-function CncMachine() {
-  return <group position={[2.7, 0, -1.05]}>
-    <Block position={[0, 0.55, 0]} size={[1.8, 1.1, 1.4]} color={steelMid} />
-    <Block position={[0.28, 0.55, 0.72]} size={[0.03, 0.98, 0.03]} color={steelDark} />
-    {[-0.45, -0.15, 0.15, 0.45].map(x => <Block key={x} position={[x, 0.32, 0.72]} size={[0.2, 0.06, 0.04]} color="#202b26" />)}
-    <Block position={[0, 1.78, 0]} size={[0.85, 1.4, 1.02]} color="#55665b" />
-    <Block position={[0.5, 1.68, 0]} size={[0.66, 0.72, 0.78]} color="#687a6f" />
-    <Cylinder position={[0.08, 1.68, 0]} radius={0.14} length={0.75} rotation={[0, 0, Math.PI / 2]} color={steelLight} />
-    <Cylinder position={[-0.32, 1.68, 0]} radius={0.09} length={0.22} rotation={[0, 0, Math.PI / 2]} color={steelDark} />
-    <Rod start={[-0.6, 1.68, 0]} end={[-1.0, 1.68, 0]} radius={0.03} color="#cfd6cf" />
-    <Block position={[-0.75, 0.82, 0]} size={[0.72, 0.64, 1.0]} color="#79887e" />
-    <Block position={[-0.9, 1.2, 0]} size={[0.4, 0.4, 0.4]} color="#b7c2b9" />
-    <Block position={[0, 1.08, -0.72]} size={[0.85, 0.52, 0.07]} color="#0c1512" />
-    <GlowBox position={[0, 1.18, -0.7]} size={[0.55, 0.09, 0.02]} color={glowCyan} />
-    <GlowBox position={[0.18, 1.0, -0.7]} size={[0.4, 0.06, 0.02]} color={glowAmber} />
+function StackLight() {
+  return <group position={[-3.2, 3.0, 2.0]}>
+    <Cylinder position={[0, 0.15, 0]} radius={0.06} length={0.3} color={steelDark} />
+    {[0.34, 0.5, 0.66].map((y, i) => <Cylinder key={y} position={[0, y, 0]} radius={0.09} length={0.13} color={i === 2 ? amber : i === 1 ? "#57a97c" : red} />)}
   </group>;
 }
 
 function PlcCabinet() {
-  return <group position={[-3.7, 0, 1.6]}>
+  return <group position={[-3.2, 0, 2]}>
     {[-0.45, 0.45].map(x => <Block key={x} position={[x, 0.08, 0]} size={[0.4, 0.16, 0.8]} color={steelDark} />)}
     <Block position={[0, 1.45, 0]} size={[1.5, 2.9, 0.95]} color="#33463e" />
     <Block position={[0, 1.6, 0.5]} size={[1.25, 2.4, 0.04]} color={panelDark} />
-    <Block position={[0, 2.1, 0.53]} size={[1.0, 0.8, 0.05]} color="#0c1512" />
+    <Block position={[0, 2.1, 0.53]} size={[1, 0.8, 0.05]} color="#0c1512" />
     {Array.from({ length: 6 }, (_, i) => <GlowBox key={i} position={[-0.42 + i * 0.17, 2.18 - (i % 3) * 0.24, 0.56]} size={[0.12, 0.05, 0.02]} color={i % 3 === 0 ? glowCyan : i % 3 === 1 ? glowAmber : red} />)}
     {[-0.42, -0.25, -0.08, 0.09, 0.26, 0.43].map((x, i) => <Cylinder key={x} position={[x, 1.52, 0.53]} radius={0.045} length={0.06} rotation={[Math.PI / 2, 0, 0]} color={i < 3 ? amber : i === 3 ? "#57a97c" : red} />)}
     {[-0.18, 0.18].map((x, i) => <Block key={x} position={[x, 1.3, 0.53]} size={[0.16, 0.12, 0.04]} color={i ? red : "#3f6b54"} />)}
     <Block position={[0, 1.02, 0.53]} size={[0.9, 0.16, 0.03]} color="#7f9786" />
-    <Pipe points={[[0.5, 3.0, 0.1], [1.0, 3.4, 0.1], [1.0, 3.4, -1.6]]} radius={0.06} color={steelMid} />
+    <StackLight />
+    <Pipe points={[[0.5, 3.4, 0.1], [1, 3.7, 0.1], [1, 3.7, -1.6]]} radius={0.06} color={steelMid} />
     <Block position={[0.72, 2.6, 0.1]} size={[0.3, 0.4, 0.3]} color="#39463f" />
   </group>;
 }
 
 function SensorGantry() {
-  return <group position={[3.05, 0, 2.1]}>
-    {[-1.4, 1.4].map(z => <group key={z} position={[0, 0, z]}>
+  return <group position={[1.9, 0, 2.4]}>
+    {[-0.55, 0.55].map(z => <group key={z} position={[0, 0, z]}>
       <Block position={[0, 1.15, 0]} size={[0.16, 1.1, 0.16]} color={machineGreen} />
       <Block position={[0, 1.75, 0]} size={[0.18, 0.16, 0.18]} color={amber} />
       <GlowBox position={[0.1, 1.75, 0]} size={[0.06, 0.06, 0.05]} color={glowAmber} />
     </group>)}
-    <Block position={[0, 1.88, 0]} size={[0.15, 0.15, 3.0]} color={amber} />
-    <BeamRod start={[0, 1.76, -1.4]} end={[0, 1.76, 1.4]} color="#ffe9b0" />
-    <Block position={[0, 2.05, -0.2]} size={[0.34, 0.3, 0.4]} color={steelMid} />
-    <Cylinder position={[0.18, 2.05, -0.2]} radius={0.08} length={0.1} rotation={[0, Math.PI / 2, 0]} color="#0c1512" />
+    <Block position={[0, 1.88, 0]} size={[0.15, 0.15, 1.34]} color={amber} />
+    <BeamRod start={[0, 1.76, -0.55]} end={[0, 1.76, 0.55]} color="#ffe9b0" />
+    <Block position={[0, 2.05, 0]} size={[0.3, 0.28, 0.36]} color={steelMid} />
+    <Cylinder position={[0.16, 2.05, 0]} radius={0.07} length={0.08} rotation={[0, Math.PI / 2, 0]} color="#0c1512" />
   </group>;
 }
 
 function ConveyorSeg() {
   const beltTexture = useMemo(() => makeBeltTexture(), []);
-  return <group position={[3.05, 0, 2.1]}>
+  return <group position={[1.2, 0, 2.25]}>
     <Block position={[0, 0.6, 0]} size={[1.0, 0.55, 2.6]} color="#41534a" />
     <mesh position={[0, 0.9, 0]} receiveShadow>
       <boxGeometry args={[0.86, 0.08, 2.5]} />
@@ -196,49 +186,12 @@ function HazardPosts() {
   </group>)}</group>;
 }
 
-function OverheadCrane() {
-  return <group position={[0, 0, -0.6]}>
-    {[-4.5, 4.3].map(x => <group key={x} position={[x, 0, 0]}>
-      <Block position={[0, 1.7, 0]} size={[0.24, 3.4, 0.24]} color={steelMid} />
-      <Block position={[0, 0.12, 0]} size={[0.5, 0.22, 0.5]} color={steelDark} />
-    </group>)}
-    <Block position={[0, 3.52, 0]} size={[9.2, 0.22, 0.3]} color={steelMid} />
-    <Block position={[0, 3.42, -0.18]} size={[9.2, 0.08, 0.16]} color="#31403a" />
-    <Block position={[-0.6, 3.42, 0]} size={[1.0, 0.26, 0.42]} color={amber} />
-    <Rod start={[-0.6, 3.32, 0]} end={[-0.6, 2.6, 0]} radius={0.025} color={steelDark} />
-    <Block position={[-0.6, 2.55, 0]} size={[0.18, 0.16, 0.1]} color={steelLight} />
-  </group>;
-}
-
 function CableTray() {
   return <group position={[-0.8, 0, -1.7]}>
     <Block position={[0, 3.35, 0]} size={[5.2, 0.08, 0.3]} color={steelMid} />
     <Block position={[0, 3.28, -0.18]} size={[5.2, 0.05, 0.2]} color="#31403a" />
     {[-2.4, -1.2, 0, 1.2, 2.4].map(x => <Rod key={x} start={[x, 3.35, 0]} end={[x, 2.95, 0]} radius={0.02} color={steelDark} />)}
     {[-2.0, -0.6, 0.8, 2.2].map(x => <Pipe key={x} points={[[x, 3.12, 0], [x + 0.1, 2.9, 0.2], [x + 0.1, 2.5, 0.6]]} radius={0.025} color={amber} />)}
-  </group>;
-}
-
-function StoreRack() {
-  return <group position={[-4.5, 0, -2.2]}>
-    {[-0.45, 0.45].map(x => [-0.75, 0.75].map(z => <Block key={`${x}-${z}`} position={[x, 1.45, z]} size={[0.1, 2.9, 0.1]} color={steelMid} />))}
-    {[0.5, 1.5, 2.5].map(y => <Block key={y} position={[0, y, 0]} size={[1.1, 0.08, 1.7]} color="#404c46" />)}
-    <Block position={[0, 1.1, 0]} size={[0.6, 0.55, 0.7]} color="#3f6b54" metalness={0} />
-    <Block position={[0.18, 1.1, 0.2]} size={[0.6, 0.5, 0.7]} color={red} metalness={0} />
-    <Block position={[-0.2, 2.1, 0]} size={[0.7, 0.6, 0.8]} color={amber} metalness={0} />
-    <Block position={[0.1, 2.05, 0.3]} size={[0.6, 0.55, 0.7]} color="#c98f4e" metalness={0} />
-  </group>;
-}
-
-function CoolantTank() {
-  return <group position={[1.7, 0, -2.55]}>
-    <Block position={[0, 0.12, 0]} size={[1.3, 0.24, 1.3]} color={steelDark} />
-    <Cylinder position={[0, 1.35, 0]} radius={0.55} length={2.4} color={steelMid} />
-    <Cylinder position={[0, 2.62, 0]} radius={0.58} length={0.14} color={steelLight} />
-    <Cylinder position={[0, 2.74, 0]} radius={0.3} length={0.12} color={steelDark} />
-    <Block position={[0.52, 1.5, 0]} size={[0.08, 1.2, 0.08]} color={amber} />
-    <Block position={[-0.52, 1.0, 0]} size={[0.08, 0.8, 0.08]} color={amber} />
-    <Pipe points={[[0.4, 1.2, -0.4], [1.2, 1.2, -1.4], [2.2, 1.3, -1.45]]} radius={0.05} color={steelMid} />
   </group>;
 }
 
@@ -266,7 +219,7 @@ function YardDetails() {
 }
 
 function MotorDriveCompact() {
-  return <group position={[2.05, 0, 1.75]}>
+  return <group position={[0.9, 0, 1.75]}>
     <Block position={[0, 0.14, 0]} size={[0.95, 0.28, 0.75]} color={steelDark} />
     <Cylinder position={[0, 0.58, 0]} radius={0.2} length={0.6} rotation={[0, 0, Math.PI / 2]} color="#4b5751" />
     {[-0.25, -0.08, 0.09, 0.26].map(z => <Cylinder key={z} position={[0, 0.58, 0.2 + z * 0.32]} radius={0.22} length={0.05} rotation={[0, 0, Math.PI / 2]} color="#6f8077" />)}
@@ -276,17 +229,17 @@ function MotorDriveCompact() {
 }
 
 function DriverCabinet() {
-  return <group position={[-4.55, 0, 0.35]}>
+  return <group position={[-3.2, 0, 1.35]}>
     <Block position={[0, 0.72, 0]} size={[0.85, 1.44, 0.6]} color={panelDark} />
     <Block position={[0, 0.95, 0.31]} size={[0.6, 0.7, 0.03]} color="#0c1512" />
     {[-0.2, 0, 0.2].map(x => <Block key={x} position={[x, 0.72, 0.31]} size={[0.12, 0.5, 0.03]} color="#3a4841" />)}
     <Block position={[0, 0.28, 0]} size={[0.95, 0.24, 0.7]} color={steelDark} />
-    <Pipe points={[[-4.2, 1.5, 0.35], [-3.2, 1.5, 0.7], [2, 1.4, 1.7]]} radius={0.045} color={steelMid} />
+    <Pipe points={[[-2.9, 1.5, 1.35], [-1.4, 1.55, 1.6], [0.9, 1.4, 1.75]]} radius={0.045} color={steelMid} />
   </group>;
 }
 
 function ActuatorSorter() {
-  return <group position={[3.55, 0, 0.55]}>
+  return <group position={[2.4, 0, 2.2]}>
     <Block position={[0, 0.45, 0]} size={[0.55, 0.9, 0.5]} color={machineGreen} />
     <Cylinder position={[-0.42, 0.45, 0]} radius={0.12} length={0.5} rotation={[0, 0, Math.PI / 2]} color={steelMid} />
     <Block position={[-0.75, 0.42, 0]} size={[0.5, 0.18, 0.36]} color={red} />
@@ -295,7 +248,7 @@ function ActuatorSorter() {
 }
 
 function OperatorConsole() {
-  return <group position={[4.6, 0, 0.6]}>
+  return <group position={[1.2, 0, -2.6]}>
     <Block position={[0, 0.4, 0]} size={[0.9, 0.8, 0.6]} color={steelMid} />
     <Block position={[0, 0.72, 0.31]} size={[0.66, 0.3, 0.04]} color="#0c1512" />
     <GlowBox position={[0, 0.72, 0.33]} size={[0.5, 0.12, 0.02]} color={glowCyan} />
@@ -304,23 +257,31 @@ function OperatorConsole() {
   </group>;
 }
 
+function BinOutput() {
+  return <group position={[2.8, 0, 0.7]}>
+    <Block position={[0, 0.12, 0]} size={[1.1, 0.24, 1]} color={steelDark} />
+    <Block position={[0, 0.46, 0]} size={[0.9, 0.7, 0.8]} color="#315848" />
+    <Block position={[0.2, 0.5, 0]} size={[0.5, 0.4, 0.6]} color="#c98f4e" metalness={0} />
+    <Block position={[0.2, 0.5, 0.25]} size={[0.5, 0.35, 0.55]} color="#9fb4ab" metalness={0} />
+  </group>;
+}
+
 export const AUTOMATION_ANCHORS: Record<string, [number, number, number]> = {
-  supply: [-2.35, 0.95, 0.42],
-  plc: [-3.7, 1.85, 1.6],
-  sensor: [3.05, 1.92, 2.1],
-  motor: [2.05, 0.75, 1.75],
-  driver: [-4.55, 0.95, 0.35],
-  conveyor: [3.05, 1.12, 2.1],
-  actuator: [3.55, 0.85, 0.55],
-  panel: [4.6, 0.85, 0.6],
-  product: [3.05, 1.3, 3.1],
+  supply: [-1.15, 1, 0.45],
+  plc: [-3.2, 2, 2],
+  sensor: [1.9, 1.7, 2.4],
+  motor: [0.9, 0.75, 1.75],
+  driver: [-3.2, 1, 1.35],
+  conveyor: [1.2, 1.15, 2.25],
+  actuator: [2.4, 0.9, 2.2],
+  panel: [1.2, 0.85, -2.6],
+  product: [1.2, 1.25, 2.55],
 };
 
 export function AutomationDioramaCore() {
   return <>
     <MachineFloor />
     <RobotArmHero />
-    <CncMachine />
     <PlcCabinet />
     <SensorGantry />
     <ConveyorSeg />
@@ -328,11 +289,9 @@ export function AutomationDioramaCore() {
     <DriverCabinet />
     <ActuatorSorter />
     <OperatorConsole />
+    <BinOutput />
     <HazardPosts />
-    <OverheadCrane />
     <CableTray />
-    <StoreRack />
-    <CoolantTank />
     <LightMast />
     <YardDetails />
   </>;
