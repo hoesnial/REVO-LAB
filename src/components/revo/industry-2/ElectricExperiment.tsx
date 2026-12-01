@@ -29,7 +29,7 @@ export default function ElectricExperiment() {
   const autoUnlock = useRef(false);
   const gateLocked = Boolean(progress) && !progress!.assemblyComplete;
   useEffect(() => {
-    if (gateLocked && !autoUnlock.current) { autoUnlock.current = true; try { storeUnlockedElectricProgress("experiment"); window.location.reload(); } catch { /* keep manual button */ } }
+    if (process.env.NODE_ENV === "development" && gateLocked && !autoUnlock.current) { autoUnlock.current = true; try { storeUnlockedElectricProgress("experiment"); window.location.reload(); } catch { /* keep manual button */ } }
   }, [gateLocked]);
   useEffect(() => {
     if (progress?.stage === "assembly" && progress.assemblyComplete) dispatch({ type: "enter-experiment" });

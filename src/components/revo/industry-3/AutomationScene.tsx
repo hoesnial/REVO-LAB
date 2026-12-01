@@ -103,8 +103,23 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path, installed = [] }: {
-  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null; installed?: { part: string; port: string }[];
+function ExperimentVisual({ sim }: { sim?: { input: boolean; logic: boolean; output: boolean; actuator: boolean; feedback: boolean; running: boolean } }) {
+  if (!sim) return null;
+  const glow = (position: Vec, on: boolean, color: string) => on ? <mesh position={position}>
+    <boxGeometry args={[0.28, 0.28, 0.1]} />
+    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} toneMapped={false} />
+  </mesh> : null;
+  return <group>
+    {glow([3.05, 1.72, 2.1], sim.input, "#41d4c2")}
+    {glow([-3.7, 2.05, 1.62], sim.logic, "#ffdf9e")}
+    {glow([-4.55, 1.05, 0.35], sim.output, "#f2bc55")}
+    {glow([3.55, 1.05, 0.55], sim.actuator, "#d86146")}
+    {glow([-3.7, 1.52, 1.62], sim.feedback, "#57a97c")}
+  </group>;
+}
+
+export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path, installed = [], sim }: {
+  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null; installed?: { part: string; port: string }[]; sim?: { input: boolean; logic: boolean; output: boolean; actuator: boolean; feedback: boolean; running: boolean };
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
@@ -127,7 +142,7 @@ export default function AutomationScene({ selected = null, inspect, connections 
     <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
       shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
     <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
-    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} /><InstalledOverlay installed={installed} />
+    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} /><InstalledOverlay installed={installed} /><ExperimentVisual sim={sim} />
     {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
   </Canvas></SceneBoundary>;

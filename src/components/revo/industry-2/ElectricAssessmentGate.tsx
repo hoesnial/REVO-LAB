@@ -10,7 +10,7 @@ export default function ElectricAssessmentGate({ progress, completed = false, lo
   const auto = useRef(false);
   const locked = !progress || (unlock === "experiment" ? !progress.assemblyComplete : unlock === "reflection" ? !progress.experimentComplete : false);
   useEffect(() => {
-    if (unlock && locked && progress && !loading && !auto.current) { auto.current = true; try { storeUnlockedElectricProgress(unlock); window.location.reload(); } catch { /* keep manual button */ } }
+    if (process.env.NODE_ENV === "development" && unlock && locked && progress && !loading && !auto.current) { auto.current = true; try { storeUnlockedElectricProgress(unlock); window.location.reload(); } catch { /* keep manual button */ } }
   }, [unlock, locked, progress, loading]);
   const next = !progress || progress.stage === "briefing" ? [REVO_ROUTES.electricBriefing, "Buka Briefing"]
     : !progress.exploreComplete ? [REVO_ROUTES.electricExplore, "Kembali ke Eksplorasi"]
