@@ -24,7 +24,7 @@ Regresi batch menu dijalankan ulang terhadap production build port 3001.
    - Halaman 0: menampilkan era playable (1.0, 2.0, 3.0), menyembunyikan kartu konsep 4.0.
    - Halaman 1: menampilkan era 3.0 dan 4.0 (pager "Era 3–4"), menyembunyikan dua kartu pertama.
 2. `AutomationBriefing.tsx`: label CTA briefing kini membedakan retry aktif — bila `reflection.active` dan `reflection.result` ada (percobaan ulang sedang berjalan), tombol menampilkan **"Lanjutkan Refleksi 3.0"** alih-alih "Lihat Hasil 3.0". Perilaku navigasi tidak berubah; label hilang saat retry dibatalkan/dikirim.
-3. Kartu era menu (tindak lanjut umpan balik desain): Industri 3.0 kini memakai pratinjau diorama asli `public/revo/industry-3-preview.webp` yang di-render dari `AutomationScene` (melalui `scripts/revo-preview/`), menyamakan gaya dengan Industri 1.0/2.0. Industri 4.0 tetap kartu konsep SVG. Tes `era cards` diperbarui mencakup 3 gambar pratinjau tanpa mengurangi cakupan.
+3. Kartu era menu (tindak lanjut umpan balik desain): Industri 3.0 kini memakai pratinjau diorama asli `public/revo/industry-3-preview.webp` yang di-render dari `AutomationDiorama` (melalui `scripts/revo-preview/`), menyamakan gaya dengan Industri 1.0/2.0. Diorama menampilkan lengan robot, konveyor otomatis dengan roller dan kargo, kabinet PLC dengan layar/indikator, gantry sensor dengan berkas deteksi, stasiun mesin/pers, motor-drive, lantai berpola dan gudang — miniatur berdimensi dengan palet hijau/kuningan/krem yang sama. Industri 4.0 tetap kartu konsep SVG. Tes `era cards` memverifikasi 3 gambar pratinjau tanpa mengurangi cakupan.
 
 ## 4. Hasil pengujian aktual (source/build/config sama)
 
