@@ -2,11 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, Check, Minus, MoveHorizontal, Plus, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Minus, MoveHorizontal, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PARTS, type PartId } from "@/lib/revo/industry-3/content";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoExplorationComplete from "../RevoExplorationComplete";
+import RevoComponentInfo from "../RevoComponentInfo";
 import AutomationHud from "./AutomationHud";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
 import { useAutomationProgress } from "./AutomationProgressProvider";
@@ -63,7 +64,7 @@ export default function AutomationExplore() {
             </button>)}
           </div>
           <div className="electric-camera-tools" role="group" aria-label="Kontrol kamera">
-            {[{ kind: "left", label: "Putar kamera ke kiri", Icon: ArrowRight }, { kind: "right", label: "Putar kamera ke kanan", Icon: ArrowRight }, { kind: "zoom-in", label: "Perbesar kamera", Icon: Plus }, { kind: "zoom-out", label: "Perkecil kamera", Icon: Minus }].map(({ kind, label, Icon }) =>
+            {[{ kind: "left", label: "Putar kamera ke kiri", Icon: ArrowLeft }, { kind: "right", label: "Putar kamera ke kanan", Icon: ArrowRight }, { kind: "zoom-in", label: "Perbesar kamera", Icon: Plus }, { kind: "zoom-out", label: "Perkecil kamera", Icon: Minus }].map(({ kind, label, Icon }) =>
               <button key={kind} type="button" className="electric-camera-button" aria-label={label} title={label} onClick={() => setCameraCommand(old => ({ kind, serial: old.serial + 1 }))}><Icon size={18} aria-hidden="true" /></button>)}
             <button type="button" className="electric-camera-button" aria-label="Reset kamera" title="Reset kamera"
               onClick={() => setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 }))}><RotateCcw size={18} aria-hidden="true" /></button>
@@ -88,12 +89,16 @@ export default function AutomationExplore() {
         </ul>
         {cardOpen && selected && <article ref={detail} id="electric-detail" className="electric-detail revo-component-card" aria-label="Informasi komponen" tabIndex={0}
           aria-live="polite" aria-atomic="true" onKeyDown={event => { if (event.key === "Escape") returnToParts(); }}>
-          <div className="automation-card-heading"><span>{PARTS.find(item => item.id === selected)!.role}</span><button className="electric-secondary" aria-label="Tutup informasi komponen" onClick={returnToParts}><X size={16} aria-hidden="true" /> Tutup</button></div>
-          <h3>{PARTS.find(item => item.id === selected)!.name}</h3>
-          <p>{PARTS.find(item => item.id === selected)!.description}</p>
-          <p><strong>Hubungannya:</strong> {PARTS.find(item => item.id === selected)!.relationship}</p>
+          <RevoComponentInfo heading="h3" number={String(PARTS.findIndex(item => item.id === selected) + 1).padStart(2, "0")}
+            subtitle={`Kategori ${PARTS.find(item => item.id === selected)!.role}`}
+            name={PARTS.find(item => item.id === selected)!.name}
+            description={PARTS.find(item => item.id === selected)!.description}
+            relationship={PARTS.find(item => item.id === selected)!.relationship}
+            actions={<>
+              <button aria-label="Tutup informasi komponen" title="Tutup informasi komponen" onClick={returnToParts}><X size={18} aria-hidden="true" /></button>
+              <button aria-label="Jelajahi komponen berikutnya" onClick={() => inspect(PARTS[(PARTS.findIndex(item => item.id === selected) + 1) % PARTS.length].id)}><ArrowRight size={18} aria-hidden="true" /></button>
+            </>} />
           <p className="electric-detail-feedback"><Check size={14} aria-hidden="true" /> Komponen sudah dijelajahi</p>
-          <div className="electric-detail-actions"><button className="electric-secondary" aria-label="Jelajahi komponen berikutnya" onClick={() => inspect(PARTS[(PARTS.findIndex(item => item.id === selected) + 1) % PARTS.length].id)}>Komponen berikutnya<ArrowRight size={16} aria-hidden="true" /></button></div>
         </article>}
         {status !== "unavailable" && <div className="electric-inspector-footer"><p role="status">Progres era 3.0 tersimpan di perangkat.</p></div>}
       </section>

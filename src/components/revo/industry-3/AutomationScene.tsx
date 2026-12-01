@@ -23,7 +23,7 @@ function Marker({ id, selected, learned, inspect }: { id: PartId; selected: bool
     const next = new CanvasTexture(surface); next.colorSpace = SRGBColorSpace; return next;
   }, [id, selected, learned]);
   useEffect(() => () => texture.dispose(), [texture]);
-  const scale = selected ? 0.78 : 0.62;
+  const scale = selected ? 0.86 : 0.7;
   return <sprite position={AUTOMATION_ANCHORS[id]} scale={[scale, scale, scale]} renderOrder={4}
     onClick={event => { event.stopPropagation(); if (event.delta <= 5) inspect(id); }}>
     <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />

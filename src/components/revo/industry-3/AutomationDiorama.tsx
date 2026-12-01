@@ -307,13 +307,13 @@ function OperatorConsole() {
 export const AUTOMATION_ANCHORS: Record<string, [number, number, number]> = {
   supply: [-2.35, 0.95, 0.42],
   plc: [-3.7, 1.85, 1.6],
-  sensor: [3.05, 1.9, 2.1],
+  sensor: [3.05, 1.92, 2.1],
   motor: [2.05, 0.75, 1.75],
   driver: [-4.55, 0.95, 0.35],
-  conveyor: [3.05, 1.15, 2.1],
+  conveyor: [3.05, 1.12, 2.1],
   actuator: [3.55, 0.85, 0.55],
   panel: [4.6, 0.85, 0.6],
-  product: [3.05, 1.25, 3],
+  product: [3.05, 1.3, 3.1],
 };
 
 export function AutomationDioramaCore() {
