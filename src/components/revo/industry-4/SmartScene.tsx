@@ -44,6 +44,34 @@ function Marker({ id, active, target, inspect }: {
   </Html>;
 }
 
+function FactoryDeck() {
+  const texture = useMemo(() => {
+    const surface = document.createElement("canvas");
+    surface.width = 512;
+    surface.height = 320;
+    const context = surface.getContext("2d")!;
+    context.fillStyle = "#d4dccf";
+    context.fillRect(0, 0, surface.width, surface.height);
+    context.lineWidth = 1.2;
+    context.strokeStyle = "#8da198";
+    for (let x = 0; x <= surface.width; x += 32) {
+      context.beginPath(); context.moveTo(x, 0); context.lineTo(x, surface.height); context.stroke();
+    }
+    for (let y = 0; y <= surface.height; y += 32) {
+      context.beginPath(); context.moveTo(0, y); context.lineTo(surface.width, y); context.stroke();
+    }
+    const map = new CanvasTexture(surface);
+    map.colorSpace = SRGBColorSpace;
+    map.anisotropy = 2;
+    return map;
+  }, []);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <mesh position={[0, .002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+    <planeGeometry args={[11.86, 7.36]} />
+    <meshStandardMaterial map={texture} roughness={.78} metalness={.03} />
+  </mesh>;
+}
+
 function ConveyorRollers() {
   const rollers = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -159,6 +187,7 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths, ta
     <directionalLight position={[6, 4, -5]} intensity={.85} color="#d5e7ed" />
     <Block position={[0, -.24, 0]} size={[12, .19, 7.5]} color="#62796d" metalness={0} />
     <Block position={[0, -.075, 0]} size={[11.96, .15, 7.46]} color="#d3dac8" metalness={0} />
+    <FactoryDeck />
     <Block position={[-.25, .008, .5]} size={[9.8, .016, 2.7]} color="#aab9aa" metalness={0} />
     <Block position={[-.25, .02, 2.03]} size={[8.8, .013, .06]} color="#e3ba65" metalness={0} />
     <Block position={[-1.13, .02, -1.76]} size={[8.52, .018, .22]} color="#688277" />
@@ -166,10 +195,14 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths, ta
     <Block position={[0, 1.35, -3.55]} size={[11.6, 2.7, .16]} color="#dae0cb" metalness={0} />
     {[-5.2, -2.6, 0, 2.6, 5.2].map(x => <group key={x}>
       <Block position={[x, 1.6, -3.39]} size={[.12, 3.2, .18]} color={green} />
-      <Block position={[x, 2.15, -3.44]} size={[2.1, .9, .06]} color="#aabfae" metalness={0} />
-      <Block position={[x, 2.15, -3.37]} size={[2.1, .045, .04]} color="#70917b" />
+      <Block position={[x, 2.15, -3.44]} size={[2.1, .9, .06]} color="#74928a" metalness={.08} />
+      <Block position={[x, 2.17, -3.398]} size={[1.98, .77, .03]} color="#c3d5c9" metalness={.12} />
+      <Block position={[x, 2.15, -3.37]} size={[2.08, .048, .04]} color="#50756b" />
+      <Block position={[x + .46, 2.16, -3.37]} size={[.05, .82, .04]} color="#50756b" />
     </group>)}
     <Block position={[0, 3.02, -3.35]} size={[11.8, .18, .24]} color={green} />
+    <Block position={[0, 1.09, -3.41]} size={[11.55, .08, .12]} color="#729387" />
+    <Block position={[0, .43, -3.43]} size={[11.56, .07, .12]} color="#89a397" />
     {part("conveyor", <>
       <Block position={[-.6, .65, .65]} size={[8, .35, 1.22]} color={green} />
       <Block position={[-.6, .85, .65]} size={[7.9, .06, 1.02]} color="#344d43" />

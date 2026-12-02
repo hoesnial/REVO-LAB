@@ -117,5 +117,5 @@ export default function SmartCamera({ command, selected, showMarkers }: {
   });
 
   return <OrbitControls ref={controls} target={INITIAL_TARGET} enablePan={false} enableDamping={false}
-    minPolarAngle={.53} maxPolarAngle={1.31} onChange={invalidate} />;
+    minPolarAngle={.53} maxPolarAngle={1.31} onChange={() => invalidate()} />;
 }
