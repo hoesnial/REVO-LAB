@@ -57,7 +57,7 @@ function ReflectionWorkspace({ progress }: { progress: SmartProgress }) {
     <p className="smart-draft-note">{REFLECTION_DRAFT_LABEL} · Latihan formatif</p>
     <div className="smart-assessment-body">
       <aside className="smart-assessment-evidence" aria-label="Bukti enam kondisi"><h2>Catatan pembanding</h2><SmartEvidence progress={progress} />
-        <p>Data simulasi pembelajaran; bukan data pabrik nyata atau prediksi AI.</p>
+        <p>Gunakan usia rekaman dan status validasi saat membandingkan kondisi.</p>
         <Link className="smart-secondary" href={SMART_ROUTES.smartExperiment}>Tinjau eksperimen</Link></aside>
       <section id="smart-controls" tabIndex={0} className="smart-assessment-panel" aria-label={active ? "Pertanyaan refleksi" : "Tinjauan refleksi"}>
         <h1>Refleksi Industri 4.0</h1>

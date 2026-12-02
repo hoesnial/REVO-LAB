@@ -71,3 +71,25 @@
   .smart-completed-metrics > div { padding: 10px; }
   .smart-draft-note { padding: 5px 8px; }
 }
+
+.smart-assessment-actions { justify-content: flex-end; }
+.smart-assessment-actions > * { flex: 0 1 auto; }
+.smart-assessment-panel { padding-top: 15px; }
+.smart-assessment-panel h1 { font-size: clamp(22px, 2.5vw, 32px); margin-bottom: 9px; }
+.smart-assessment-panel h2 { font-size: 17px; margin: 8px 0; }
+.smart-reflection-progress { display: grid; gap: 4px; margin: 0 0 9px; }
+.smart-reflection-progress p { margin: 0; font-size: 13px; font-weight: 750; }
+.smart-reflection-progress progress { height: 6px; }
+.smart-reflection-options legend { font-size: clamp(15px, 1.3vw, 19px); padding-bottom: 4px; }
+.smart-reflection-option { margin-block: 6px; padding: 8px 11px; min-height: 44px; }
+.smart-reflection-option .revo-answer-copy { font-size: 15px; line-height: 1.43; }
+.smart-completed-status { display: inline-flex; align-items: center; gap: 7px; background: #deecdf; color: #29543d; border-radius: 6px; padding: 5px 9px; font-size: 13px !important; font-weight: 850; }
+.smart-score-card { display: inline-block; padding: 12px 17px; margin: 5px 0 10px; border-radius: 10px; border: 1px solid #afc4b4; background: #e8efe2; }
+.smart-completed-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 17px; }
+.smart-completed-metrics dt { font-size: 13px; min-height: 2.5em; }
+.smart-completed-metrics dd { margin: 4px 0 0; font-size: clamp(20px, 2.25vw, 31px); color: #29533f; }
+@media (max-width: 720px) {
+  .smart-assessment-actions > * { flex: 1 1 auto; }
+  .smart-assessment-panel { padding: 10px 12px; }
+  .smart-completed-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
