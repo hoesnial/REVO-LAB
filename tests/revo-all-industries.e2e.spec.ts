@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { initialObservations } from "../src/lib/revo/experiment";
-import { REVO_PROGRESS_KEY, normalizeProgress } from "../src/lib/revo/progress";
+import { REVO_PROGRESS_KEY, createRevoProgress, initialReflectionProgress } from "../src/lib/revo/progress";
 import { ELECTRIC_PROGRESS_KEY, serializeElectricProgress } from "../src/lib/revo/industry-2/progress-v4";
 import { AUTOMATION_PROGRESS_KEY, serializeProgress as serializeAutomation } from "../src/lib/revo/industry-3/progress";
 import { SMART_PROGRESS_KEY, serializeProgress as serializeSmart } from "../src/lib/revo/industry-4/progress";
@@ -10,13 +10,11 @@ import { smartFixture } from "./helpers/smart-progress";
 
 test("four saves coexist on the 320 px menu and resetting Smart Factory preserves the other eras", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  const steam = normalizeProgress({
-    version: 2, selectedEra: "industry-1", checkpoint: 0, explored: ["boiler"],
-    assembly: { placed: [], checks: [] }, observations: initialObservations(),
-    reflection: { answers: [], draftAnswer: null, checked: false, resultAnswers: null, retaking: false },
-    preferences: { soundEnabled: false },
+  const steam = createRevoProgress({
+    checkpoint: 0, explored: ["boiler"], placed: [], checks: [],
+    observations: initialObservations(), experimentComplete: false, levelComplete: false,
+    reflection: initialReflectionProgress(), soundEnabled: false,
   });
-  expect(steam).not.toBeNull();
   const saves = {
     [REVO_PROGRESS_KEY]: JSON.stringify(steam),
     [ELECTRIC_PROGRESS_KEY]: serializeElectricProgress(electricExperimentReady()),
