@@ -1,0 +1,214 @@
+{
+  "updatedAt": "2026-11-30T16:00:00.000Z",
+  "status": "VERIFICATION_COMPLETE",
+  "baseline": "e89edf1c70148f228da8ff5cbcfad9d037d5f682",
+  "branch": "fix/revo-industry-3-finalization",
+  "implementationCommit": "8504825c03cfd7c9447a6871778ff81a74c1a681",
+  "files": [
+    {
+      "path": "playwright.revo.config.ts",
+      "bytes": 2508,
+      "sha256": "f42336890c9439c3be23445ce4dba8185f20447d07c751b231cd6945e4a3f24f"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/assembly/page.tsx",
+      "bytes": 148,
+      "sha256": "fa257897b8952d5f9fcd1ca9186b262d380fbdead4c16026c9c29502668f264a"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/automation.css",
+      "bytes": 10762,
+      "sha256": "bf9fec6889b5f59d9d7522b3e65480d3375e0d902104a79b40a7745d2526502b"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/briefing/page.tsx",
+      "bytes": 148,
+      "sha256": "6fc9cc5baac0a4cb928e66695e42549ca67872b75401a49bc38e8f976b558968"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/completed/page.tsx",
+      "bytes": 166,
+      "sha256": "288d9f50e5669d9b743724ff770130591e9277e677e63ab866a96a313fa88840"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/experiment/page.tsx",
+      "bytes": 154,
+      "sha256": "2ba8c17db554039803250143c47da4e43edd136ca54e90024376f50a4c7672ad"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/layout.tsx",
+      "bytes": 521,
+      "sha256": "5999293c6dbee6c94a0c4e338caaa984458440daddaea079c5b0f19e46f4cc5e"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/page.tsx",
+      "bytes": 145,
+      "sha256": "c3d53e0b2f9e1886b34cb58d0683f7b19d7953939006f6bd01941db49307f1da"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/reflection.css",
+      "bytes": 6559,
+      "sha256": "2d9e62845f3006f66d0e9c68afaacdc80c52523b0621bd6cc167f387f0e41a71"
+    },
+    {
+      "path": "src/app/revo-lab/industry-3/reflection/page.tsx",
+      "bytes": 154,
+      "sha256": "4f2dd0e3c35d1398678a95f5cf5c9fc0893b6f8ea18f0cec6ecd4530d1f37261"
+    },
+    {
+      "path": "src/components/revo/RevoExperience.tsx",
+      "bytes": 2928,
+      "sha256": "3d72c77aeb0486cda516848882bab72be6411076ae0a898dab05f03122a5e3b2"
+    },
+    {
+      "path": "src/components/revo/RevoMainMenu.tsx",
+      "bytes": 12384,
+      "sha256": "f5966507e49ea1731c725afac5bf60009fba9608315ecd9cde60134be35d9709"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationAssembly.tsx",
+      "bytes": 4551,
+      "sha256": "eb75fbb777ced4479278bf8b8e59cb68b010495f7f93d4d5fe153fbdde41e7f1"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationAssessmentGate.tsx",
+      "bytes": 866,
+      "sha256": "a4617397333fe57724ac97ef19597bb82b0490d7a05a2bcf8837c9f63695f326"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationBriefing.tsx",
+      "bytes": 2575,
+      "sha256": "3bf8d2c3c7a77a12e41f3cab480e9dae73d1e38618a0b9d39716fc094146c560"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationEvidence.tsx",
+      "bytes": 713,
+      "sha256": "122fcd1b577367b1904d1fe802cff6d72b4466ee010b3e33af4796a8936751f1"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationExperiment.tsx",
+      "bytes": 6954,
+      "sha256": "3fa0f3e12dca1c0ebe19ba2655a5c7c3642d8eb2b67c8448f6dd4e93e06ba886"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationExplore.tsx",
+      "bytes": 3122,
+      "sha256": "4d0f8255f5544f85d84e74b34044458204cad111ef77971f2833060cd27a9165"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationHud.tsx",
+      "bytes": 3904,
+      "sha256": "6f7764dcac049e1b21fd7e09dcca9054d299ebed54a2f7f935f5cf1ec3c5e8da"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationLevelCompleted.tsx",
+      "bytes": 2963,
+      "sha256": "cfdab2b90bd086c65f3e23bb247d93cf8c41039421153605ceb0c833f74775a0"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationProgressProvider.tsx",
+      "bytes": 2933,
+      "sha256": "6a15e1c90c529f304ffc2b98211a70ebe609bd90203962068bf87f0cd2f5908e"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationReflection.tsx",
+      "bytes": 10059,
+      "sha256": "ef0091406ae81c58b1c833e1481ce9d7c299d1e1ad6ba8fc1df46c40ce16f18a"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationScene.tsx",
+      "bytes": 11600,
+      "sha256": "b058a32e5878ecb33fa9abce258237774aecd2d4aab1c4e8e62fba2d7eade5c0"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationStorageBoundary.tsx",
+      "bytes": 2347,
+      "sha256": "d6faf384e0884843f94c827328afc344cd8b1026cdf8759aca4987ca8bbb4bc8"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationWorkspace.tsx",
+      "bytes": 2497,
+      "sha256": "d8cd827d5471f4bbbb0866b1a6a6b87aa8d0d21480c8ca03aede040480a26a66"
+    },
+    {
+      "path": "src/lib/revo/eras.ts",
+      "bytes": 1674,
+      "sha256": "7f3c888381c58701dc82e59ae54a4ffe5cc2cb28d3b2a2ef1f56e9d0d15a62b5"
+    },
+    {
+      "path": "src/lib/revo/industry-3/content.ts",
+      "bytes": 5047,
+      "sha256": "2a996e7c4875ffcea5f12196f6d11493fa5cc97c446dcb7cfa50820990ecca69"
+    },
+    {
+      "path": "src/lib/revo/industry-3/progress.ts",
+      "bytes": 8537,
+      "sha256": "98cf27a20db66de7f4fccdb8a3cb450a4f65778b7e6a979b7768951b15e56f6b"
+    },
+    {
+      "path": "src/lib/revo/industry-3/reflection-questions.ts",
+      "bytes": 4117,
+      "sha256": "79b4c3d84b88d5352a14d1bd00e74a073b744dbde7d31c3f627e5c789e6f1e42"
+    },
+    {
+      "path": "src/lib/revo/industry-3/reflection.ts",
+      "bytes": 7845,
+      "sha256": "89a16832b8958b0fb1db60127d80c9d1a0d7afe8b76ff0b1e8a56b855be1329c"
+    },
+    {
+      "path": "src/lib/revo/industry-3/simulation.ts",
+      "bytes": 4759,
+      "sha256": "c9d61752f76bf305f469644f85c4888bcd1e453c42d579af0fbf4c269ddcf49d"
+    },
+    {
+      "path": "src/lib/revo/routes.ts",
+      "bytes": 4013,
+      "sha256": "aa9655c6148bc3b895b8efeca83c725d1c9ad93ceb9a8152bd2f8e24bb7e869c"
+    },
+    {
+      "path": "tests/helpers/automation-progress.ts",
+      "bytes": 1550,
+      "sha256": "2abb93b29fda93a63687aab86c1174f7d1d3b785212d8d516b4785b72e793e45"
+    },
+    {
+      "path": "tests/revo-automation.e2e.spec.ts",
+      "bytes": 16585,
+      "sha256": "9e64a16f5a86fca83e05f129e9489facab76c9fef35153aaa4392d93b78ca1bc"
+    },
+    {
+      "path": "tests/revo-automation.test.ts",
+      "bytes": 13377,
+      "sha256": "5a3cab427d7be59413c3b6c6d2442b3e923d2409e0062ded22aef8ccd05de50f"
+    },
+    {
+      "path": "tests/revo-journey.e2e.spec.ts",
+      "bytes": 11476,
+      "sha256": "13658d97687d952f5a29de93888f8b0d2e182e8a3f6a3b8afd21b584eb80b3d4"
+    },
+    {
+      "path": "tests/revo-menu.e2e.spec.ts",
+      "bytes": 13968,
+      "sha256": "9e9303c33969ced41c805ef8701c7771fa3d9e609cfcc31ffbfffd3e12206abb"
+    },
+    {
+      "path": "src/app/revo-lab/design-system.css",
+      "bytes": 29713,
+      "sha256": "42c00b9f235be6b105206e1e1947afa5b19060d772396086b890de9b46a7b030"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationBriefing.tsx",
+      "bytes": 2675,
+      "sha256": "fbd68ebdf2aad74793304a4c34130ef30a9ea272b162582f0be746cecb77d6b2"
+    }
+  ],
+  "hashMode": "Working-tree bytes; excludes this manifest and documentation to avoid self-reference.",
+  "newUnitPassed": 39,
+  "totalUnitPassed": 194,
+  "newBrowserPassed": 23,
+  "baselineBrowserPassedSoFar": 158,
+  "baselineBrowserExpected": 158,
+  "regressionStatus": "COMPLETE",
+  "push": false,
+  "merge": false,
+  "deploy": false
+}

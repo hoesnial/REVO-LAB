@@ -163,15 +163,16 @@ test("era cards show static scene previews and only available eras can be opened
     const cards = page.locator(".revo-menu-era-card");
     await expect(cards).toHaveCount(4);
     const photos = cards.locator("img");
-    await expect(photos).toHaveCount(2);
-    for (const [index, era] of ["industry-1", "industry-2"].entries()) {
+    await expect(photos).toHaveCount(3);
+    for (const [index, era] of ["industry-1", "industry-2", "industry-3"].entries()) {
       const image = photos.nth(index);
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0 && el.currentSrc.includes(".webp"))).toBe(true);
       await expect(image).toHaveAttribute("src", new RegExp(`${era}-preview\\.webp`));
       await expect(image).toHaveCSS("object-fit", "contain");
       await expect(cards.nth(index).getByRole("link")).toHaveAttribute("href", `/revo-lab/${era}/briefing`);
     }
-    for (const index of [2, 3]) {
+    await expect(cards.nth(2).getByRole("link")).toHaveAttribute("href", "/revo-lab/industry-3/briefing");
+    for (const index of [3]) {
       await expect(cards.nth(index).getByText("Pratinjau konsep", { exact: true })).toHaveCount(1);
       await expect(cards.nth(index).getByRole("img", { name: /Pratinjau konsep/, includeHidden: true })).toHaveCount(1);
       await expect(cards.nth(index).getByRole("link")).toHaveCount(0);
@@ -187,7 +188,7 @@ test("era cards show static scene previews and only available eras can be opened
   await page.keyboard.press("Enter");
   await expect(next).toBeFocused();
   await expect(page.getByRole("article", { name: "Industri 4.0" })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("article", { name: "Industri 3.0" }).getByText("Pratinjau konsep")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("article", { name: "Industri 3.0" }).getByRole("link", { name: "Jelajahi Industri 3.0" })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0" })).toHaveCount(0);
   await page.getByRole("button", { name: "Era sebelumnya" }).click();
   await expect(page.getByRole("article", { name: "Industri 2.0" })).toBeInViewport({ ratio: 1 });

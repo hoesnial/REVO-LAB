@@ -1,0 +1,224 @@
+.automation-shell { --auto-ink: #293d31; --auto-green: #315848; display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; background: var(--revo-background, #f6f6f0); color: var(--auto-ink); font-family: "DM Sans", sans-serif; }
+.automation-shell *, .automation-shell *::before, .automation-shell *::after { box-sizing: border-box; }
+.automation-shell h1, .automation-shell h2, .automation-shell h3 { font-family: Manrope, sans-serif; line-height: 1.2; }
+.automation-shell h1 { font-size: clamp(22px, 2.6vw, 36px); letter-spacing: -.045em; margin: 5px 0 10px; }
+.automation-shell h2 { font-size: 23px; margin: 10px 0 14px; }
+.automation-shell p, .automation-shell li { font-size: 16px; line-height: 1.55; }
+.automation-shell p { margin: 8px 0 14px; }
+.automation-primary, .automation-secondary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; padding: 10px 16px; font: 700 14px "DM Sans", sans-serif; cursor: pointer; text-decoration: none; text-align: center; border: 1px solid transparent; }
+.automation-primary { background: var(--revo-action-learning, #315848); color: #fffdf2; }
+.automation-primary:hover { background: #244535; }
+.automation-secondary { background: #edf0e5; color: #293d31; border-color: #a0ae99; }
+.automation-shell button:disabled { cursor: default; opacity: .55; }
+.automation-shell :focus-visible { outline: 3px solid #a36c1c; outline-offset: 3px; }
+.automation-kicker { color: #586a52; font-weight: 800; font-size: 11px !important; letter-spacing: .13em; }
+.automation-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); flex: 1; min-height: 0; overflow: hidden; }
+.automation-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 55%, #e2e8d5, #f6f6f0 75%); position: relative; }
+.automation-stage-title { padding: 20px 28px 10px; }
+.automation-stage-title h1 { margin-bottom: 4px; }
+.automation-stage-title p:last-child { max-width: 680px; color: #4b5b48; margin: 0; }
+.automation-canvas { flex: 1; min-height: 0; position: relative; margin: 0 14px 12px; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #edf1e2, #f2f3ea); box-shadow: 0 6px 18px #293d3118, inset 0 0 0 1px #ced6c4; }
+.automation-canvas > div { width: 100%; height: 100%; }
+.automation-camera { position: absolute; top: 14px; right: 18px; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 6px; background: #fffdf2e6; border: 1px solid #cdd6c2; border-radius: 12px; box-shadow: 0 4px 14px #293d3122; }
+.automation-camera button { width: 42px; height: 42px; padding: 8px; border-radius: 9px; background: #f1f3e9; border: 1px solid #b7c3ad; color: #293d31; }
+.automation-camera button:hover { background: #e3ead9; }
+.automation-camera > span { font-size: 11px; margin-left: 6px; color: #4b5b48; white-space: nowrap; }
+.automation-panel { min-height: 0; min-width: 0; overflow: auto; padding: 24px; background: #fffdf2; border-left: 1px solid #d0d8c7; scrollbar-gutter: stable; }
+.automation-scene-tools { flex-shrink: 0; padding: 0 14px 12px; }
+.automation-part-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.automation-part { display: grid; grid-template-columns: 32px 1fr auto; flex: 0 0 auto; min-width: 190px; min-height: 52px; gap: 2px 10px; align-items: center; padding: 8px 12px; border: 1px solid #c2cdb6; border-radius: 10px; background: #f4f5ec; text-align: left; font: 700 14px "DM Sans", sans-serif; color: #293d31; cursor: pointer; transition: background .16s ease, border-color .16s ease, transform .12s ease; }
+.automation-part:hover { border-color: #8e9f84; background: #edf1e2; }
+.automation-part > span { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #dce4cf; font-weight: 800; }
+.automation-part small { font-size: 11px; font-weight: 500; color: #5a6b57; }
+.automation-part.is-learned { background: #e9efe1; border-color: #aebfa4; }
+.automation-part.is-learned > span { background: #315848; color: #fffdf2; }
+.automation-part[aria-pressed="true"] { background: #315848; color: #fffdf2; border-color: #315848; }
+.automation-part[aria-pressed="true"] > span { background: #4c705a; color: #fffdf2; }
+.automation-part[aria-pressed="true"] small { color: #d7e4cf; }
+.automation-component-card { border-top: 1px solid #bac7ac; margin-top: 20px; padding-top: 16px; animation: automation-fade .22s ease; }
+.automation-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.automation-card-heading button { padding: 7px 10px; }
+.automation-explore-intro { border: 1px solid #c2cdb6; border-radius: 12px; padding: 16px; background: #f4f5ec; }
+.automation-explore-intro h2 { margin-top: 0; }
+.automation-explore-intro progress { margin-top: 12px; }
+@keyframes automation-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.automation-marker { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff9dc; color: #263d30; border: 2px solid #bc9952; box-shadow: 0 2px 8px #293d3130; font: 800 13px Manrope, sans-serif; cursor: pointer; }
+.automation-marker[aria-pressed="true"] { background: #315848; color: #fffdf2; }
+.automation-actions { flex-shrink: 0; display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px; border-top: 1px solid #cbd4bf; background: #f5f5e9; font-size: 13px; }
+.automation-actions .automation-primary { min-height: 52px; padding: 12px 24px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px #293d3126; }
+
+.automation-card { border: 1px solid #c2cdb6; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #f4f5ec; }
+.automation-card h2 { margin-top: 2px; }
+.automation-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+.automation-chain-node { display: grid; gap: 4px; justify-items: center; padding: 10px 6px; border-radius: 10px; border: 1px solid #b7c3ad; background: #edf1e3; text-align: center; transition: background .18s ease, border-color .18s ease; }
+.automation-chain-node span { font-weight: 800; font-size: 13px; }
+.automation-chain-node small { font-size: 10px; letter-spacing: .06em; color: #5a6b57; }
+.automation-chain-node.is-on { background: #315848; border-color: #315848; color: #fffdf2; }
+.automation-chain-node.is-on small { color: #d7e4cf; }
+.automation-assembly-meter { border: 1px solid #c2cdb6; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; background: #f4f5ec; }
+.automation-assembly-meter > div + progress { margin-top: 10px; }
+.automation-assembly-steps { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.automation-assembly-step { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid #b7c3ad; background: #fffdf2; font-size: 12px; font-weight: 800; color: #5a6b57; }
+.automation-assembly-step[aria-current="step"] { background: #315848; border-color: #315848; color: #fffdf2; }
+.automation-workbench { border: 1px solid #c2cdb6; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fffef8; }
+.automation-workbench h2 { margin-top: 2px; }
+.automation-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.automation-assembly-feedback { padding: 10px 14px; border-radius: 10px; border: 1px solid #c2cdb6; }
+.automation-assembly-feedback.is-ok { background: #e3efe2; border-color: #9dbb97; color: #28553d; }
+.automation-assembly-feedback.is-bad { background: #f6e4dc; border-color: #d6a995; color: #7c3d28; }
+.automation-assembly-summary { text-align: center; }
+.automation-assembly-summary h2 { margin-top: 4px; }
+
+/* Industry 2.0 layout parity: canvas merges into the stage and the scene
+   tools strip aligns to the lower-right of the gameplay area. */
+.electric-stage .automation-canvas { background: transparent; box-shadow: none; border-radius: 0; margin: 0; overflow: visible; }
+.electric-scene-tools { justify-content: flex-end; }
+.electric-paths { margin-right: auto; }
+.automation-field { display: grid; gap: 8px; margin: 12px 0 18px; font-weight: 700; font-size: 14px; }
+.automation-field select { width: 100%; min-width: 0; min-height: 44px; font: 500 15px "DM Sans", sans-serif; border: 1px solid #8e9f84; border-radius: 6px; background: #fffef8; color: #293d31; padding: 8px; }
+.automation-shell details { margin: 16px 0; }
+.automation-shell summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 700; font-size: 14px; }
+.automation-connection-list { padding-left: 0; list-style: none; }
+.automation-connection-list li { padding: 5px 0; font-size: 13px; }
+.automation-connection-list [data-complete="true"] { color: #28553d; font-weight: 700; }
+.automation-options { border: 0; margin: 0; padding: 0; }
+.automation-options legend { line-height: 1.5; margin-bottom: 16px; }
+.automation-options label { display: flex; gap: 12px; align-items: center; padding: 12px; min-height: 52px; margin-bottom: 8px; border: 1px solid #b4c3a8; border-radius: 6px; }
+.automation-options input { width: 20px; height: 20px; accent-color: #315848; flex-shrink: 0; }
+.automation-feedback { min-height: 24px; font-weight: 600; color: #34573d; }
+.automation-run-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.automation-run-state { color: #4d6048; font-size: 13px !important; }
+.automation-signals, .automation-summary { margin: 16px 0; }
+.automation-signals > div, .automation-summary > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #d1dac6; padding: 8px 0; }
+.automation-signals dt { font-size: 13px; }
+.automation-signals dd, .automation-summary dd { margin: 0; font-weight: 800; text-align: right; }
+.automation-signals dd { font-size: 12px; background: #e8ede1; color: #425340; padding: 3px 8px; border-radius: 4px; }
+.automation-signals dd[data-on="true"] { background: #315848; color: #fffdf2; }
+.automation-result { border-left: 4px solid #a5823e; padding: 10px 14px; background: #edf1e3; margin: 16px 0; }
+.automation-result h3 { font-size: 18px; }
+.automation-evidence { list-style: none; padding: 0; display: grid; gap: 12px; }
+.automation-evidence li { display: grid; gap: 4px; padding: 12px; border: 1px solid #bdcbb2; border-radius: 6px; }
+.automation-evidence span { font-size: 14px; }
+.automation-evidence small { font-size: 12px; line-height: 1.5; }
+.automation-gate section { max-width: 650px; margin: auto; padding: 24px; overflow: auto; }
+.automation-gate section > button { margin: 6px; }
+.automation-storage-warning { position: fixed; z-index: 70; top: 0; left: 0; right: 0; margin: 0; padding: 8px; background: #f8e6b5; color: #473d22; text-align: center; font: 600 13px "DM Sans", sans-serif; }
+.automation-briefing-body { overflow: auto; min-height: 0; flex: 1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding: 32px 6vw; }
+.automation-briefing-body h1, .automation-completed-hero h1 { font-size: clamp(30px, 4vw, 54px); }
+.automation-lead { font-size: 22px !important; font-weight: 700; }
+.automation-objectives { padding-left: 22px; }
+.automation-objectives li { margin: 10px 0; }
+.automation-draft-note { font-size: 11px !important; letter-spacing: .05em; font-weight: 800; color: #586a52; }
+.automation-briefing-body figure { margin: 0; text-align: center; }
+.automation-briefing-art { height: 380px; min-width: 0; background: #e7eddd; border-radius: 12px; overflow: hidden; }
+.automation-briefing-body figcaption { font-size: 12px; padding: 16px; }
+.automation-briefing-diagram { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 24px; }
+.automation-briefing-diagram span { padding: 25px 15px; background: #315848; color: #fffdf2; border-radius: 8px; font-size: 14px; font-weight: 800; }
+.automation-briefing-diagram p { flex-basis: 100%; font-size: 12px; letter-spacing: .05em; }
+.automation-completed-body { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 40px 6vw; }
+.automation-score { display: block; font: 800 72px Manrope, sans-serif; color: #315848; }
+.automation-score small { display: block; font: 500 15px "DM Sans", sans-serif; }
+.automation-fallback { height: 100%; display: grid; align-content: center; padding: 20px; text-align: center; }
+.automation-fallback svg { width: 100%; max-height: 70%; }
+.automation-shell progress { width: 100%; accent-color: #315848; }
+.automation-storage-frame > .automation-storage-warning { position: static; }
+.automation-completed-body { align-self: center; }
+@media (min-width: 1000px) { .automation-explore .automation-workspace { grid-template-columns: minmax(0, 1fr) 350px; } }
+@media (max-width: 760px) {
+  .automation-shell .revo-game-header { min-height: 58px; padding: 8px 12px; flex-shrink: 0; }
+  .automation-shell .revo-game-header .revo-game-action span { display: none; }
+  .automation-shell .revo-game-header .revo-flow-step { font-size: 9px; }
+  .automation-shell .revo-stage-track { flex-shrink: 0; }
+  .automation-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) minmax(200px, .85fr); overflow: auto; }
+  .automation-stage-title { padding: 12px 16px 0; }
+  .automation-stage-title h1 { font-size: 23px; margin-bottom: 6px; }
+  .automation-stage-title p:last-child { font-size: 13px; line-height: 1.4; margin-bottom: 2px; }
+  .automation-stage-title .automation-kicker { display: none; }
+  .automation-panel { border-left: 0; border-top: 1px solid #cbd5be; padding: 16px; min-height: 200px; }
+  .automation-panel p, .automation-panel li { font-size: 15px; }
+  .automation-part-list { display: flex; overflow-x: auto; padding-bottom: 8px; }
+  .automation-part { flex: 0 0 145px; }
+  .automation-component-card { margin-top: 10px; padding-top: 10px; }
+  .automation-component-card p { margin: 8px 0; }
+  .automation-canvas { margin: 0 8px 10px; border-radius: 10px; }
+  .automation-camera { top: 8px; right: 8px; padding: 4px; gap: 4px; }
+  .automation-camera button { width: 38px; height: 38px; padding: 7px; }
+  .automation-camera > span { display: none; }
+  .automation-actions { padding: 8px 12px; gap: 6px; flex-wrap: wrap; min-height: 60px; }
+  .automation-actions > span, .automation-actions > strong { font-size: 11px; }
+  .automation-actions .automation-primary, .automation-actions .automation-secondary { padding: 8px 10px; font-size: 12px; }
+  .automation-pickers { grid-template-columns: 1fr; }
+  .automation-chain { grid-template-columns: 1fr 1fr; }
+  .automation-assembly-steps { gap: 6px; }
+  .automation-briefing-body, .automation-completed-body { display: block; padding: 24px 20px; }
+  .automation-briefing-art { height: 260px; }
+  .automation-briefing-body figure { margin: 24px 0; }
+  .automation-briefing .automation-actions > span { max-width: 120px; }
+  .automation-marker { width: 30px; height: 30px; font-size: 11px; }
+}
+
+.revo-experience .automation-explore-shell[data-flow-active="true"] .electric-stage {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.automation-explore-shell .automation-flow-explanation {
+  margin: 0 var(--explore-inset) 4px;
+  padding: 6px 10px;
+  background: var(--revo-surface-paper);
+  border: 1px solid var(--revo-border-default);
+  border-radius: 6px;
+  color: var(--revo-text-ink);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.automation-assembly-shell .automation-connection-legend { display: flex; gap: 9px; flex-wrap: wrap; margin-right: auto; }
+.automation-connection-legend i[data-kind="power"] { border-color: #b77719; }
+.automation-connection-legend i[data-kind="signal"] { border-color: #167d98; }
+.automation-connection-legend i[data-kind="mechanical"] { border-color: #328452; }
+.automation-assembly-shell .electric-assembly-feedback:empty { display: none; }
+.automation-assembly-shell .electric-concept-options { min-width: 0; }
+.automation-assembly-shell .electric-concept-options .revo-answer-card { min-width: 0; white-space: normal; }
+
+.revo-experience .automation-experiment-shell .electric-run-status { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.automation-experiment-shell .electric-run-status > div { min-width: 0; overflow-wrap: anywhere; }
+.automation-experiment-shell .electric-run-status dt { gap: 3px; }
+.automation-experiment-shell .electric-run-status dt svg { width: 12px; height: 12px; }
+.revo-experience .automation-experiment-shell .electric-run-settings { grid-template-columns: minmax(0, 1fr); }
+.automation-experiment-shell .electric-run-settings .electric-field { display: grid; gap: 4px; min-width: 0; }
+.automation-experiment-shell .electric-run-settings select {
+  width: 100%; min-width: 0; min-height: 42px; padding: 7px 9px; border: 1px solid var(--revo-border-default);
+  border-radius: var(--revo-control-radius); background: var(--revo-surface-paper); color: var(--revo-text-ink); font: inherit;
+}
+.revo-experience .automation-experiment-shell .electric-experiment-actions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  row-gap: 4px;
+}
+.automation-experiment-shell .automation-run-state {
+  grid-column: 1 / -1; margin: 0; color: var(--revo-text-secondary); font-variant-numeric: tabular-nums;
+}
+.revo-experience .automation-experiment-shell .electric-experiment-actions > :is(button, a) { min-width: 0; white-space: normal; }
+
+@media (max-width: 950px) {
+  .revo-experience .automation-experiment-shell .electric-run-status { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .automation-explore-shell .automation-flow-explanation { margin-inline: 8px; font-size: 12px; }
+  .automation-experiment-shell .electric-experiment-scene-footer { padding: 0 6px 4px; gap: 3px; }
+  .revo-experience .automation-experiment-shell .electric-run-status > div { padding: 3px 2px; }
+  .revo-experience .automation-experiment-shell .electric-run-status dt { font-size: 10px; }
+  .revo-experience .automation-experiment-shell .electric-run-status dd { margin-top: 2px; font-size: 11px; }
+}
+@media (max-width: 360px) and (max-height: 650px) {
+  .revo-experience .automation-experiment-shell[data-mobile-task-view="false"] .electric-workspace {
+    grid-template-rows: minmax(190px, 55%) minmax(0, 1fr);
+  }
+  .revo-experience .automation-experiment-shell[data-mobile-task-view="true"] .electric-workspace {
+    grid-template-rows: minmax(104px, 27%) minmax(0, 1fr);
+  }
+  .automation-experiment-shell[data-mobile-task-view="true"] .automation-canvas,
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-camera-tools,
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-flow-caption { display: none; }
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-experiment-scene-footer { margin-top: auto; }
+  .revo-experience .automation-experiment-shell .electric-experiment-actions { padding: 5px 7px 7px; }
+  .automation-assembly-shell .automation-connection-legend { font-size: 10px; column-gap: 7px; }
+  .automation-assembly-shell .automation-connection-legend i { width: 12px; }
+}

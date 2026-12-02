@@ -28,7 +28,7 @@ interface BriefingProps {
 export default function RevoBriefing({ era, period, title, intro, theme, caption, summaries, objectives, context, href,
   action = "Mulai Eksplorasi", onEnter, saveMessage }: BriefingProps) {
   const [objectivesOpen, setObjectivesOpen] = useState(false);
-  const number = era === "industry-1" ? 1 : 2;
+  const number = era === "industry-1" ? 1 : era === "industry-2" ? 2 : 3;
 
   return <main className="revo-briefing" lang="id" aria-label={`Briefing Revolusi Industri ${number}.0`}>
     <div className="revo-menu-skyline" aria-hidden="true" />

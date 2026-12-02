@@ -1,55 +1,48 @@
-Lanjutkan proyek REVO-LAB dari checkpoint yang sudah selesai sampai B.4B/C. Gunakan bahasa Indonesia dan bukti aktual.
+HANDOFF INDUSTRI 4.0 — REVO-LAB (ditulis 30 November 2026)
 
-REPOSITORY DAN STATUS GIT
+Pekerjaan Industri 3.0 selesai untuk prototipe internal. Serah terima kepada pengembang Industri 4.0. Gunakan bahasa Indonesia dan bukti aktual; jangan mengarang hasil validasi guru, data siswa, atau klaim penelitian.
+
+1. REPOSITORY DAN STATUS GIT
 - Repository: https://github.com/hoesnial/REVO-LAB
-- Branch sumber: feat/revo-industry-2-complete
-- Commit kode yang sudah dibuat secara manual: c572273ba7e1559805b0bff863b1623ba9c5aef8
-- Branch target GitHub: https://github.com/hoesnial/REVO-LAB/tree/feat/revo-industry-2-complete
-- Commit kode c572273ba7e1559805b0bff863b1623ba9c5aef8 dan commit dokumentasi awal 7bb49bb02478efb369395c669bc42578d3987a9b sudah dibuat dan dipush secara manual. Hash lokal/remote telah dicocokkan. Branch sudah tersedia di GitHub.
-- Pull Request #1: https://github.com/hoesnial/REVO-LAB/pull/1; status OPEN, base main, compare feat/revo-industry-2-complete. Belum merge atau deployment. GitHub menampilkan 0 checks CI; hasil PASS yang dilaporkan berasal dari pengujian lokal.
-- Gunakan HEAD terbaru origin/feat/revo-industry-2-complete agar pemutakhiran dokumentasi setelah pembukaan PR turut diperoleh. Hash kode di atas adalah checkpoint implementasi; HEAD terakhir cabang dapat lebih baru karena commit dokumentasi. Jangan mencari hash commit dokumentasi di dalam file yang menjadi isi commit itu sendiri.
-- Jika memakai komputer yang sama, gunakan D:\.codex\2026-11-25\g\REVO-LAB dan periksa perubahan lokal terlebih dahulu. Jangan clone di atas workspace tersebut. Jika di komputer baru, clone branch yang sudah dipublikasikan ke folder baru.
+- Branch baseline Industri 3.0: feat/revo-industry-3 (checkpoint 97365616751ede50a593f8c3edf193339bdd5c3d)
+- Branch finalisasi: fix/revo-industry-3-finalization (commit final: 313800e56c22ffcc9f5a2d1462e383f04cd7a24e)
+- Status push: PUSH TERBLOKIR (403) — akun git samueltbn27 belum memiliki izin tulis ke hoesnial/REVO-LAB. Branch lengkap tersedia lokal; setelah izin diberikan, jalankan: git push -u origin fix/revo-industry-3-finalization, lalu buka Pull Request dari branch ini menuju feat/revo-industry-3.
+- Pull Request #2: https://github.com/hoesnial/REVO-LAB/pull/2 (compare feat/revo-industry-3 → feat/revo-industry-2-complete; belum merge)
+- Pull Request finalisasi: BELUM DIBUAT karena push terblokir (403). Setelah push berhasil, buat PR dari fix/revo-industry-3-finalization menuju feat/revo-industry-3. Jangan merge tanpa persetujuan tim.
+- Industri 4.0 tetap terkunci (briefingHref=null); jangan membukanya paksa. Main tidak diubah; tidak ada deployment.
 
-MENGAMBIL SOURCE PADA KOMPUTER BARU
-Jalankan hanya pada direktori tujuan baru yang tidak menimpa pekerjaan lain:
-git clone --branch feat/revo-industry-2-complete https://github.com/hoesnial/REVO-LAB.git REVO-LAB
-cd REVO-LAB
-git log -3 --oneline
-Baca dokumen handoff ini sebelum mengubah kode. Pada workspace yang sudah ada, periksa git status dahulu; jangan clone ulang di atas foldernya.
+2. CARA MENDAPATKAN SOURCE
+- Clone branch finalisasi: git clone --branch fix/revo-industry-3-finalization https://github.com/hoesnial/REVO-LAB.git REVO-LAB
+- Atau clone feat/revo-industry-3 setelah PR #2 di-merge. Gunakan HEAD terbaru; jangan menimpa workspace lama.
+- Sebelum edit: git status, remote, HEAD, dan pastikan tidak ada sesi lain yang menulis workspace.
 
-YANG SUDAH TERSEDIA
-- Industri 1.0: Briefing, Explore lima komponen, Assembly lima bagian dan tiga cek, Experiment uap, Reflection tiga soal, Level Completed, save terpisah serta pengendalian waktu/audio/navigasi.
-- Industri 2.0: Briefing, Explore tujuh komponen, Assembly lima sambungan dan tiga cek, Experiment empat kondisi, Reflection empat soal dengan feedback/score/retry, Progress V4 dan Completed.
-- V4: revo:industry-2:progress:v4. Legacy revo:industry-2:progress V1/V2/V3 dimigrasikan secara konservatif; progress.ts V3 tetap sebagai adaptor. Tidak mengarang observasi/refleksi. Repair perlu consent, konflik tab meminta reload, reset memakai tombstone, save Industri 1.0 tidak disentuh.
-- Skor 0-4 formatif, completion berdasarkan bukti dan submit lengkap, tanpa ambang penguasaan. Hasil terbaru menggantikan hasil lama setelah retry disubmit. Materi electric-reflection-draft-2 tetap DRAFT — PENDING TEACHER VALIDATION.
-- User melaporkan sudah mencoba localhost dan mencapai Completed Industri 2.0. Ini laporan pengguna, bukan validasi guru atau studi efektivitas.
+3. RUN APLIKASI
+- Node 22.12+; npm ci; npm run build (menghasilkan tipe Next), lalu npm run typecheck, npm run lint, npm test.
+- Dev: npm run dev; buka http://127.0.0.1:3000/revo-lab.
+- Browser test: setelah build, npm.cmd run start -- --port 3001, lalu pada terminal lain npm.cmd run test:e2e. Jika binary Playwright FFmpeg belum ada, pasang dengan npx playwright install ffmpeg (dibutuhkan suite video). REVO_BASE_URL dapat mengarah ke server lain.
 
-VALIDASI YANG BOLEH DIKUTIP
-- Gate baru sebelum commit: build/typecheck/lint PASS, unit 155 PASS, audit produksi 0 pada pemeriksaan; lihat docs/REVO-GIT-CHECKPOINT.md.
-- Browser 158 PASS (128 lama +30 baru) adalah baseline historis B.4B/C dalam 17 batch source/build sama. Tidak dijalankan ulang pada checkpoint Git, karena 148 hash runtime/test/config/package identik. Jangan menyebut158 browser sebagai eksekusi baru.
-- Histori tetap memuat tiga failure dan dua rerun manual file: exact PNG reduced-motion listrik (belum terbukti penyebabnya), tes eksplorasi membaca key I2 lama (diperbaiki), dan timeout klik ketel sebelum audio (penyebab belum terbukti). Empat diagnostik privat gerak juga disimpan dan tidak dihitung sebagai 158 kasus. Jangan melemahkan assertion/timeout/retry untuk menyembunyikan masalah.
+4. GATE FINAL INDUSTRI 3.0 (30 November 2026)
+- Unit 194 PASS (155 baseline + 39 baru); browser 181 PASS (158 baseline + 23 Industri 3.0; 0 fail/skip/flaky; 0 retry).
+- Typecheck/lint/production build PASS; npm audit --omit=dev 0 kerentanan.
+- Bukti: screenshots asli docs/revo-009c-media/2026-11-30/finalization/*.png; video walkthrough industry-3-walkthrough.webm (SHA-256 7de0b625c79266647d8ed84c394b57bc255fd71048ead98de62a444eb6c932d5), tersimpan lokal.
+- Perbaikan finalisasi: pager kartu era design-system.css (Industri 3.0 tampil di halaman "Era 3–4" ≤700 px) dan label CTA briefing saat retry aktif ("Lanjutkan Refleksi 3.0"). Root cause: laporan finalisasi.
 
-WAJIB DIBACA
-AGENTS.md; README.md; docs/REVO-PROJECT-STATUS.md; docs/REVO-GIT-CHECKPOINT.md; docs/REVO-NEXT-TASK.md; docs/REVO-DESIGN-SYSTEM.md; docs/REVO-009B4BC-IMPLEMENTATION.md; docs/REVO-009B4BC-REGRESSION-REPORT.md; docs/REVO-009B4BC-TEACHER-REVIEW.md; docs/REVO-PUBLICATION-EVIDENCE-MAP.md. Delapan docs/REVO-009B4A-* adalah snapshot spesifikasi historis;65 protokol rencana tidak otomatis 65 PASS.
+5. ARSITEKTUR UTAMA
+- Next.js App Router 16.4.6, React 19, TypeScript, R3F/Three/Drei. Ikuti lockfile dan panduan next di node_modules/next/dist/docs.
+- src/app/revo-lab: rute/layout/CSS; src/components/revo: shell/provider/komponen bersama + industry-2 + industry-3; src/lib/revo: konten/progres/gates (industry-3/ memuat progress.ts, content.ts, simulation.ts, reflection.ts, reflection-questions.ts); src/hooks: waktu/audio; tests: Vitest/Playwright; public/revo: aset.
+- routes.ts: registri navigasi (automation* untuk 3.0); eras.ts: briefingHref adalah bendera ketersediaan tunggal. RevoExperience mempertahankan sesi hidden/inert dan membungkus provider tiga era.
+- Progres: revo:industry-1:progress (V2), revo:industry-2:progress:v4 (V4), revo:industry-3:progress:v4 (V4 terpisah). Konflik tab membekukan tulis; reset memakai tombstone; perbaikan non-kanonik butuh consent; data rusak tetap raw sampai reset eksplisit.
+- Design system: ui-refinements.css/design-system.css/cross-era.css + RevoScreenHeader/RevoDialog; materi compact ≥15 px, panel bergulir internal, aksi terjangkau 320 px, keyboard/fokus/kontras/reduced-motion/fallback WebGL.
 
-ARSITEKTUR DAN CARA MENJALANKAN
-- Next.js App Router 16.4.6, React 19, TypeScript, R3F/Three/Drei. Ikuti lockfile dan panduan Next terpasang node_modules/next/dist/docs yang relevan sebelum menulis kode.
-- src/app/revo-lab: route/layout/CSS; src/components/revo: shell/provider/komponen bersama dan industry-2; src/lib/revo: konten/progress/gates; src/lib/simulation: model/clock; src/hooks: waktu/audio; tests: Vitest/Playwright; public/revo: aset runtime.
-- RevoExperience mempertahankan sesi uap hidden/inert dan membungkus provider dua era. routes.ts adalah registri navigasi; eras.ts memakai briefingHref sebagai ketersediaan. Jaga isolasi progress dan siklus hidup setiap era.
-- Node 22.12+; npm ci; npm run build untuk menghasilkan tipe Next, lalu npm run typecheck, npm run lint, npm test. Jalankan npm run dev dan buka http://127.0.0.1:3000/revo-lab. PowerShell dapat memakai npm.cmd.
-- Browser test: setelah build, jalankan npm.cmd run start -- --port 3001, lalu npm.cmd run test:e2e pada terminal lain. Pilih Chrome/Edge lokal atau instal browser Playwright jika belum tersedia. Jangan menghentikan server milik pengguna.
-- next-env.d.ts lokal menunjuk .next/dev/types dari generator development dan sengaja tidak masuk commit baru. Versi repository menunjuk tipe build; jalankan build dahulu pada clone baru. Jangan menghapus cache/simpanan pengguna untuk merapikan status.
+6. KONVENSI DAN HUTANG TEKNIS
+- Jangan membawa state/konten era lain; jangan redesain global; jangan refactor besar tanpa kebutuhan. Tidak ada backend/auth/database/PII/telemetri yang diotorisasi.
+- Diketahui: model edukatif (bukan emulator PLC/termodinamika); delta gerak listrik 50 ms (FPS rendah = debt); clock uap backlog 5 detik; localStorage bukan nilai akademik resmi; validasi guru, perangkat sekolah, Firefox/Safari, screen reader formal, profiling panjang, clean-install CI, studi siswa NOT TESTED.
+- Materi 3.0 (dan refleksi) DRAFT — PENDING TEACHER VALIDATION.
 
-DESAIN DAN KONVENSI
-Gunakan token ui-refinements.css/design-system.css dan cross-era.css serta RevoScreenHeader/RevoDialog. Materi compact minimal 15 px, panel bergulir internal, aksi terjangkau pada 320 px, keyboard/fokus/kontras/reduced-motion/fallback. Jangan membawa state/content 1.0 ke era lain atau mendesain ulang besar tanpa kebutuhan. Tidak ada backend/auth/database/PII/telemetri baru yang diotorisasi.
+7. REKOMENDASI BASELINE INDUSTRI 4.0
+- Mulai dari HEAD feat/revo-industry-3 setelah PR #2 di-merge, atau fix/revo-industry-3-finalization.
+- Audit/spesifikasi dulu: tujuan, sumber primer, perbedaan konektivitas/data vs kendali lokal 3.0, kontrak save/privasi, threat model, test matrix. Jangan menulis fitur produksi sebelum proposal disetujui tim.
+- Pertahankan isolasi progres dan lifecycle; tambahkan rute di routes.ts + eras.ts secara konsisten; jangan mengubah era 1–3.
 
-INDUSTRI 3.0 DAN TASK PERTAMA
-Implementasi sekarang hanya kartu konsep terkunci THE AGE OF AUTOMATION, tema Komputer · Otomatisasi; briefingHref=null. Belum ada simulator, schema progres, bank soal, atau roadmap rinci 3.0 yang telah disetujui. Jangan menyebut file/proposal baru sebagai fitur yang sudah tersedia.
-Mulai dengan AUDIT DAN SPESIFIKASI KESIAPAN INDUSTRI 3.0: baca roadmap/arsitektur/desain aktual; petakan tujuan belajar dengan sumber primer dan status draf; usulkan interaksi/model, isolasi save, routes, gate/observasi, assessment, fallback, threat model dan test matrix. Pisahkan fakta kode, usulan, keputusan pengguna dan review guru. Jangan membuka era atau menulis fitur produksi sebelum proposal disetujui. Jangan mengulang pengembangan 1.0/2.0 atau menerapkan overlay ZIP lama.
-
-BATASAN DAN ARSIP
-Belum ada validasi guru, perangkat sekolah, Firefox/Safari, screen reader formal, clean-install CI, profiling heap/GPU panjang, atau studi siswa. Model kualitatif/localStorage bukan nilai akademik resmi; tujuan produksi massal dan dampak sosial belum diukur memadai. Delta gerak listrik dibatasi 50 ms sehingga FPS rendah tetap technical debt; clock uap membatasi backlog terlihat 5 detik. Jangan menjanjikan kesiapan kelas/SINTA atau mengarang data, N-gain, p-value, jumlah peserta maupun persetujuan.
-Trace ZIP dan video audit baru diabaikan oleh .gitignore; source/aset runtime/tests/docs/screenshot/hasil terpilih tetap dapat diklon. Raw tersimpan lokal, tercatat pada docs/REVO-ARCHIVED-ARTIFACTS.md. Backup penuh REVO-LAB-B4BC-source-and-evidence-2026-11-30.zip berukuran 211680065 byte, SHA-256 5f58ce5f7729e40ecb35b4781f3125a3e3ef94a55f26f37ed815ff1e1c8cfac7, 1641 payload terverifikasi; tidak dimasukkan sebagai Git biasa. Akun lain pada komputer berbeda perlu meminta backup itu untuk raw evidence; clone branch cukup untuk source runnable.
-
-ATURAN KERJA
-Periksa Git/remote/HEAD/status dan perubahan pengguna sebelum edit. Jangan force push/reset --hard/clean, menimpa perubahan, menghapus bukti, merge atau deploy. Pastikan tidak ada sesi lain yang menulis workspace saat Git dimutasi; bila tidak dapat dipastikan, minta pengguna memastikan. Jangan mulai visual tambahan yang sudah dibatalkan. Pekerjaan Git kini dipilih manual oleh pengguna: jangan mengambil alih commit/push tanpa instruksi baru. Simpan checkpoint berkala; sisa quota akun tidak terlihat dari tool ini, jangan mengarang angkanya.
+8. CHECKPOINT DAN USAGE LIMIT
+- Simpan commit lokal + manifest + hasil tes setiap milestone. Jangan mengarang sisa kuota. Lanjutkan dari prompt handoff ini tanpa mengulang implementasi 3.0.

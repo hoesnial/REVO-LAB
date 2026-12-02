@@ -71,7 +71,8 @@ test("unfinished eras explain their disabled state and have no playable route", 
   await expect(page).toHaveURL(/\/revo-lab$/);
   await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true })).toHaveCount(1);
   await expect(page.getByRole("article", { name: "Industri 2.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
-  for (const [id, title] of [["industry-3", "Industri 3.0"], ["industry-4", "Industri 4.0"]]) {
+  await expect(page.getByRole("article", { name: "Industri 3.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 3.0" })).toHaveAttribute("href", "/revo-lab/industry-3/briefing");
+  for (const [id, title] of [["industry-4", "Industri 4.0"]]) {
     const card = page.getByRole("article", { name: title, exact: true });
     await expect(card).toHaveAttribute("data-playable", "false");
     await expect(card.getByText("Belum tersedia", { exact: true })).toBeVisible();

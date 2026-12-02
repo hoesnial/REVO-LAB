@@ -1,4 +1,22 @@
-# REVO - Task Berikutnya: Audit Kesiapan Industri 3.0
+# REVO-009C — Task Aktif dan Langkah Berikutnya
+
+## Status final 30 November 2026
+
+Finalisasi Industri 3.0 selesai pada branch `fix/revo-industry-3-finalization`: perbaikan pager menu 3.0, label retry briefing, dan regresi penuh (unit 194 PASS, browser 181 PASS, typecheck/lint/build PASS, audit 0). PR #2 menuju `feat/revo-industry-3` diperbarui dengan ringkasan finalisasi. Lihat [laporan finalisasi](REVO-009C-FINALIZATION-REPORT.md), [checkpoint](REVO-CHECKPOINT.md), [hasil tes](REVO-TEST-RESULTS.md), dan [handoff Industri 4.0](REVO-CODEX-HANDOFF-FINAL.txt).
+
+Task berikutnya (anggota tim lain): **Industri 4.0**. Rekomendasi baseline: gunakan HEAD `feat/revo-industry-3` (setelah PR #2 di-merge oleh tim) atau branch finalisasi; tinjau tujuan, sumber primer, perbedaan konektivitas/data dari kendali lokal 3.0, kontrak save/privasi, dan test matrix. Belum ada konsep atau implementasi 4.0 yang disetujui. Validasi guru dan pengujian perangkat sasaran tetap pekerjaan tersendiri.
+
+---
+
+## Task aktif historis (30 November 2026, sebelum finalisasi)
+
+Task Full Development Industri 3.0 sudah diotorisasi pengguna, memperbarui usulan audit-only di bawah. Implementasi tersedia pada commit lokal 8504825, branch feat/revo-industry-3; regresi baseline, kurasi bukti dan dokumentasi akhir sedang diselesaikan. Lihat [checkpoint](REVO-CHECKPOINT.md) dan [hasil pengujian aktual](REVO-TEST-RESULTS.md) sebelum melanjutkan. Jangan mengulang implementasi yang sudah tersedia atau memulai runner paralel.
+
+Industri 4.0 tidak dikerjakan dalam task ini. Setelah 3.0 dinyatakan selesai untuk prototipe internal, rekomendasi tahap berikutnya adalah audit/specifikasi 4.0 pada mandat baru: tinjau tujuan, sumber primer, perbedaan konektivitas/data dari kendali lokal 3.0, kontrak save/privasi dan test matrix. Belum ada konsep atau implementasi 4.0 yang disetujui dari rekomendasi ini. Validasi guru dan pengujian perangkat sasaran tetap pekerjaan tersendiri.
+
+---
+
+# Snapshot historis — Usulan Audit Kesiapan Industri 3.0
 
 30 November 2026, Asia/Jakarta. **Usulan task pertama akun kedua; belum dieksekusi.** Source 1.0/2.0 tersedia di commit kode c572273ba7e1559805b0bff863b1623ba9c5aef8 pada branch feat/revo-industry-2-complete. Branch sudah dipublikasikan dan [PR #1](https://github.com/hoesnial/REVO-LAB/pull/1) terbuka untuk review; belum merge/deploy. Gunakan HEAD terbaru branch untuk mengambil pemutakhiran dokumentasi. [Status checkpoint](REVO-GIT-CHECKPOINT.md), [prompt lengkap](REVO-CODEX-HANDOFF-FINAL.txt).
 

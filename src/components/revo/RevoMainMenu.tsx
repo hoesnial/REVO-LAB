@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bookmark, ChartNoAxesColumnIncreasing, CheckCircle2, CircleHelp, Cog, Hand, Info, LockKeyhole, MousePointer2, ScanSearch, Settings, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
-import { electricProgressRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
+import { automationProgressRoute, electricProgressRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
 import { hasSavedProgress } from "@/lib/revo/progress";
 import { electricResumeLabel } from "@/lib/revo/industry-2/progress-v4";
 import { PARTS } from "@/lib/revo/industry-2/content";
@@ -14,6 +14,7 @@ import RevoDialog from "./RevoDialog";
 import { useRevoInterfaceMotion } from "./RevoExperience";
 import { useRevoProgress } from "./RevoProgressProvider";
 import { useElectricProgress } from "./industry-2/ElectricProgressProvider";
+import { useAutomationProgress } from "./industry-3/AutomationProgressProvider";
 
 const menuThemes = {
   "industry-1": "Mesin Uap & Mekanisasi",
@@ -37,18 +38,20 @@ export default function RevoMainMenu() {
   const closeDialog = () => setDialog(null);
   const { hydrated, progress, storageStatus } = useRevoProgress();
   const { progress: electric, status: electricStatus } = useElectricProgress();
+  const { progress: automation, status: automationStatus } = useAutomationProgress();
+  const resumeAutomation = automation?.started ? automation : null;
   const resumeElectric = electric && electric.stage !== "briefing" ? electric : null;
   const canResumeSteam = hydrated && hasSavedProgress(progress) ? progress : null;
   const steamStage = canResumeSteam ? (canResumeSteam.checkpoint === 4 ? "Selesai" : LEARNING_STAGES[canResumeSteam.checkpoint].label) : null;
   const electricStage = resumeElectric ? resumeElectric.reflection.active ? "Refleksi" : resumeElectric.levelComplete ? "Selesai"
     : LEARNING_STAGES.find(stage => stage.id === resumeElectric.stage)?.label : null;
-  const saveWarning = storageStatus === "unavailable" || electricStatus === "unavailable"
+  const saveWarning = storageStatus === "unavailable" || electricStatus === "unavailable" || automationStatus === "unavailable"
     ? "Penyimpanan perangkat tidak tersedia. Progres sesi dapat hilang saat halaman dimuat ulang."
     : electricStatus === "conflict" || electricStatus === "repair-pending" || electricStatus === "unsupported"
       ? "Progres Industri 2.0 perlu ditinjau. Buka era tersebut untuk memulihkan simpanan dengan aman."
     : storageStatus === "malformed" || storageStatus === "unsupported" || electricStatus === "invalid"
       ? "Ada simpanan era yang tidak dapat dibuka. Mulai perjalanan baru di era tersebut."
-      : "";
+      : automationStatus !== "available" ? "Progres Industri 3.0 perlu ditinjau. Buka era tersebut untuk memulihkan simpanan dengan aman." : "";
 
   return <main className="revo-menu revo-menu-eras" lang="id" aria-label="Menu utama REVO">
     <div className="revo-menu-skyline" aria-hidden="true" />
@@ -90,7 +93,7 @@ export default function RevoMainMenu() {
       </nav>
     </div>
     <footer className="revo-menu-footer revo-menu-era-footer">
-      {(canResumeSteam || resumeElectric) && <nav className="revo-menu-resume" aria-label="Lanjutkan progres per era">
+      {(canResumeSteam || resumeElectric || resumeAutomation) && <nav className="revo-menu-resume" aria-label="Lanjutkan progres per era">
         <strong className="revo-menu-resume-label"><Bookmark size={17} aria-hidden="true" />Lanjutkan Belajar</strong>
         {canResumeSteam && <Link href={REVO_ROUTES.simulator} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={canResumeSteam.levelComplete && canResumeSteam.checkpoint === 4 ? "Lihat Hasil" : "Lanjutkan"} aria-describedby="revo-resume-steam" title={steamStage ?? undefined}>
           <span id="revo-resume-steam">Industry 1.0</span><span aria-hidden="true">{steamStage}</span><ArrowRight size={15} aria-hidden="true" />
@@ -98,16 +101,18 @@ export default function RevoMainMenu() {
         {resumeElectric && <Link href={electricProgressRoute(resumeElectric)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 2.0 ${electricResumeLabel(resumeElectric)}`}>
           <span>Industry 2.0</span><span aria-hidden="true">{electricStage}</span><ArrowRight size={15} aria-hidden="true" />
         </Link>}
+        {resumeAutomation && <Link href={automationProgressRoute(resumeAutomation)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 3.0 ${resumeAutomation.stage === "completed" ? "Lihat Hasil" : "Lanjutkan"}`}><span>Industry 3.0</span><span aria-hidden="true">{resumeAutomation.stage === "completed" ? "Selesai" : LEARNING_STAGES.find(item => item.id === resumeAutomation.stage)?.label}</span><ArrowRight size={15} aria-hidden="true" /></Link>}
       </nav>}
       {saveWarning && <p className="revo-menu-era-note" role="status">{saveWarning}</p>}
       <button className="revo-menu-chrome revo-menu-about" aria-label="Tentang REVO" onClick={() => setDialog("about")}><Info size={21} aria-hidden="true" /></button>
     </footer>
     {dialog === "progress" && <RevoDialog title="Progres Saya" onClose={closeDialog}>
       <h2>Progres Saya</h2>
-      <p>{!hydrated || !electric ? "Memuat progres perangkat…" : canResumeSteam || resumeElectric ? "Progres belajar pada perangkat ini." : "Belum ada progres tersimpan. Pilih kartu era untuk mulai belajar."}</p>
+      <p>{!hydrated || !electric || !automation ? "Memuat progres perangkat…" : canResumeSteam || resumeElectric || resumeAutomation ? "Progres belajar pada perangkat ini." : "Belum ada progres tersimpan. Pilih kartu era untuk mulai belajar."}</p>
       <ul className="revo-menu-progress-list">
         <li><strong>Industri 1.0</strong><span>{steamStage ?? "Belum dimulai"} · {canResumeSteam?.explored.length ?? 0}/{components.length} komponen</span></li>
         <li><strong>Industri 2.0</strong><span>{electricStage ?? "Belum dimulai"} · {resumeElectric?.explored.length ?? 0}/{PARTS.length} komponen</span></li>
+        <li><strong>Industri 3.0</strong><span>{resumeAutomation ? resumeAutomation.levelComplete ? "Selesai" : "Sedang dipelajari" : "Belum dimulai"} · {resumeAutomation?.explored.length ?? 0}/9 komponen</span></li>
       </ul>
       <Link href={REVO_ROUTES.menu} className="revo-primary-button">Pilih Era<ArrowRight size={16} aria-hidden="true" /></Link>
     </RevoDialog>}
