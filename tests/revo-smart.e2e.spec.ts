@@ -84,6 +84,8 @@ test.describe("unseeded Smart Factory journey", () => {
       await page.getByLabel("Pilih sambungan tujuan", { exact: true }).selectOption(connection.port);
       await page.getByRole("button", { name: "Pasang sambungan", exact: true }).click();
     }
+    await expect(page.getByRole("button", { name: "Periksa konsep", exact: true })).toBeVisible();
+    await capture(page, testInfo, `${device}-concept-check`, "Actual concept check after connecting eight components.");
     for (const concept of CONCEPTS) { await page.getByRole("radio", { name: concept.options[concept.correct], exact: true }).check(); await page.getByRole("button", { name: "Periksa konsep", exact: true }).click(); }
     await expect(page.getByText("8/8 sambungan · 3/3 cek konsep", { exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-assembly-after`, "Actual eight connections and three concept checks.");
@@ -104,9 +106,13 @@ test.describe("unseeded Smart Factory journey", () => {
         await expect(dashboard.getByText("Terhubung", { exact: true })).toBeVisible();
         await expect(dashboard).toHaveAttribute("data-stale", "true");
         await expect(dashboard).toHaveAttribute("data-snapshot-tick", oldSample!);
+        await expect(dashboard.locator("[data-recovery=waiting]")).toBeVisible();
+        await capture(page, testInfo, `${device}-recovery-link-restored`, "Link restored during a pause while the dashboard still retains the previous valid sample.");
         await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
         await expect(dashboard).toHaveAttribute("data-stale", "false");
         await expect(dashboard).not.toHaveAttribute("data-snapshot-tick", oldSample!);
+        await expect(dashboard.locator("[data-recovery=received]")).toBeVisible();
+        await expect(dashboard.locator("[data-recovery=waiting]")).toHaveCount(0);
       }
       await expect(page.locator(".smart-run-state")).toContainText("Percobaan selesai", { timeout: 30_000 });
       await finalDashboard(page, scenario.id);
@@ -134,7 +140,10 @@ test.describe("unseeded Smart Factory journey", () => {
     await expect(page).toHaveURL(demo + "/completed");
     await expect(page.getByText("4/6", { exact: false })).toBeVisible();
     await capture(page, testInfo, `${device}-completed`, "Actual score4/6 from four correct and two wrong answers in this walkthrough.");
-    await noDocumentOverflow(page); expect(errors).toEqual([]);
+    await noDocumentOverflow(page);
+    await page.getByRole("link", { name: "Kembali ke Demo 4.0", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Lihat Hasil 4.0", exact: true })).toHaveAttribute("href", demo + "/completed");
+    expect(errors).toEqual([]);
   });
 });
 
@@ -144,7 +153,57 @@ for (const stage of ["explore", "assembly", "experiment", "reflection", "complet
   expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBeNull();
 });
 
-for (const [width, height] of [[1920, 1080], [1366, 768], [768, 1024], [390, 844], [320, 568]]) test(`independent Smart Factory screens fit ${width}x${height}`, async ({ page }, testInfo) => {
+test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain gate", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(demo);
+  await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+  const canvas = page.locator(".smart-canvas canvas");
+  const source = page.getByRole("button", { name: "Pilih pada model: Catu daya", exact: true });
+  await expect(source).toBeVisible();
+  await expect(canvas).toBeVisible();
+
+  const assertMarkersFit = async () => {
+    const bounds = await canvas.boundingBox();
+    expect(bounds).not.toBeNull();
+    const markers = page.getByRole("button", { name: /^Pilih pada model:/ });
+    await expect(markers).toHaveCount(PARTS.length);
+    for (const marker of await markers.all()) {
+      const box = await marker.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(bounds!.x - 1);
+      expect(box!.y).toBeGreaterThanOrEqual(bounds!.y - 1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1);
+    }
+  };
+  await assertMarkersFit();
+  const initial = (await source.boundingBox())!;
+  await source.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Catu daya", exact: true })).toBeInViewport();
+  await expect.poll(async () => Math.abs((await source.boundingBox())!.x - initial.x)).toBeGreaterThan(10);
+  await assertMarkersFit();
+  const reset = page.getByRole("button", { name: "Reset kamera", exact: true });
+  await reset.click();
+  await expect.poll(async () => Math.abs((await source.boundingBox())!.x - initial.x)).toBeLessThan(3);
+
+  for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
+  await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
+  await source.click();
+  const target = page.getByRole("button", { name: "Pilih pada model: Edge controller", exact: true });
+  await expect(target).toHaveAttribute("data-target", "true");
+  await target.click();
+  await expect(page.getByLabel("Pilih komponen perakitan")).toHaveValue("supply");
+  await expect(page.getByLabel("Pilih sambungan tujuan")).toHaveValue("production-power");
+  await expect(page.getByText("0/8 sambungan · 0/3 cek konsep")).toBeVisible();
+  await page.getByRole("button", { name: "Pasang sambungan", exact: true }).click();
+  await expect(page.getByText("1/8 sambungan · 0/3 cek konsep")).toBeVisible();
+  await expect(target).not.toHaveAttribute("data-target", "true");
+  await noDocumentOverflow(page);
+});
+
+for (const [width, height] of [[1920, 1080], [1600, 900], [1366, 768], [768, 1024], [390, 844], [320, 568]]) test(`independent Smart Factory screens fit ${width}x${height}`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height });
   await page.goto(demo + "/briefing");
   await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
@@ -155,7 +214,15 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [768, 1024], [390, 844
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     if (["explore", "assembly", "experiment"].includes(stage)) await expect(page.locator(".smart-canvas canvas")).toBeVisible();
     if (stage === "explore") { await page.locator(".smart-part-list button").first().click(); await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeVisible(); }
-    if (stage === "experiment") await expect(page.getByRole("region", { name: "Dashboard Smart Factory", exact: true })).toBeVisible();
+    if (stage === "experiment") {
+      await expect(page.getByRole("region", { name: "Dashboard Smart Factory", exact: true })).toBeVisible();
+      if (width >= 1366) {
+        await expect(page.getByRole("heading", { name: "Kondisi fisik aktual", exact: true })).toBeInViewport({ ratio: .9 });
+        await expect(page.getByRole("heading", { name: "Rekaman dashboard", exact: true })).toBeInViewport({ ratio: .9 });
+        await expect(page.getByRole("button", { name: "Jalankan simulasi", exact: true })).toBeInViewport({ ratio: .9 });
+        await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeInViewport({ ratio: .9 });
+      }
+    }
     await noDocumentOverflow(page);
     await capture(page, testInfo, `${width}-${stage}-fixture`, "Actual application UI with canonical prerequisite fixture generated by the reducer. Not earned observations or student data.");
   }
