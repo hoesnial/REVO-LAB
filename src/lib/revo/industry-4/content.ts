@@ -1,0 +1,30 @@
+export const DRAFT_LABEL = "DRAFT — PENDING TEACHER VALIDATION";
+export const PARTS = [
+  { id: "supply", name: "Catu daya", role: "Energi fisik", description: "Menyediakan energi untuk mesin dan perangkat kendali pada model pabrik.", relationship: "Energi listrik berbeda dari pesan data. Putus jaringan tidak sama dengan memutus catu daya." },
+  { id: "sensor", name: "Sensor industri", role: "Pengukuran", description: "Menghasilkan sampel suhu dan getaran model beserta informasi kondisi mesin.", relationship: "Nilai harus diperiksa sebelum dipercaya. Sampel yang tidak valid tidak menggantikan data terakhir yang sah." },
+  { id: "controller", name: "Edge controller", role: "Kendali lokal", description: "Menjalankan urutan produksi lokal dan menyiapkan data kondisi untuk gateway.", relationship: "Dalam model ini, kendali lokal tetap bekerja saat jaringan monitoring terputus. Kebijakan ini bukan aturan semua mesin nyata." },
+  { id: "gateway", name: "IIoT gateway", role: "Penghubung data", description: "Meneruskan paket kondisi dari pengendali lokal menuju jaringan monitoring virtual.", relationship: "Gateway menghubungkan informasi perangkat dengan dashboard; gateway bukan sumber tenaga motor." },
+  { id: "network", name: "Jaringan virtual", role: "Komunikasi", description: "Menghubungkan gateway dan dashboard dalam simulasi lokal, tanpa internet atau perangkat industri nyata.", relationship: "Paket dapat tidak sampai ketika jaringan putus. Dashboard harus menandai usia data, bukan mengarang angka baru." },
+  { id: "motor", name: "Motor produksi", role: "Penggerak", description: "Menghasilkan gerak mekanis yang menggerakkan lini produksi model.", relationship: "Kondisi motor adalah fakta fisik model. Ketersediaan informasi tentang motor bergantung pada pengiriman data yang sah." },
+  { id: "conveyor", name: "Konveyor produksi", role: "Aliran material", description: "Memindahkan objek selama mesin lokal berjalan.", relationship: "Gerak fisik dapat terus berlangsung walaupun dashboard masih menampilkan jumlah produksi lama." },
+  { id: "actuator", name: "Aktuator lini", role: "Aksi fisik", description: "Bagian mekanis yang bekerja mengikuti siklus pengendali lokal dan aliran benda kerja.", relationship: "Dashboard mengamati sistem. Menampilkan status tidak berarti dashboard sedang mengendalikan aktuator melalui jaringan." },
+  { id: "dashboard", name: "Dashboard monitoring", role: "Informasi digital", description: "Menampilkan snapshot terakhir yang tervalidasi, nomor paket, waktu sampel, usia data dan peringatan.", relationship: "Informasi digital harus dibaca bersama kualitas dan kesegarannya. Nilai lama tetap diberi label stale." },
+  { id: "condition", name: "Pemantauan kondisi", role: "Aturan perawatan", description: "Membandingkan suhu dan getaran tervalidasi dengan ambang edukatif yang terlihat.", relationship: "Peringatan berbasis ambang adalah aturan sederhana, bukan prediksi AI dan bukan diagnosis mesin nyata." },
+] as const;
+export type PartId = typeof PARTS[number]["id"];
+export const CONNECTIONS = [
+  { id: "power", name: "Siapkan daya produksi", part: "supply", port: "production-power", target: "Rangkaian daya mesin", reason: "Jalur daya menyediakan energi; pesan jaringan tidak memutar motor." },
+  { id: "drive", name: "Pasang penggerak lini", part: "motor", port: "conveyor-drive", target: "Penggerak konveyor", reason: "Motor terhubung pada aliran material, bukan pada port data dashboard." },
+  { id: "sensor", name: "Pasang sensor kondisi", part: "sensor", port: "machine-monitor", target: "Titik pantau mesin", reason: "Sensor mengamati kondisi fisik yang akan dikirim sebagai data." },
+  { id: "input", name: "Hubungkan sensor ke controller", part: "sensor", port: "controller-input", target: "Input edge controller", reason: "Pengendali menerima sampel sensor dan informasi kondisi mesin." },
+  { id: "gateway", name: "Hubungkan controller ke gateway", part: "controller", port: "gateway-input", target: "Masukan IIoT gateway", reason: "Gateway membawa informasi keluar dari kendali lokal menuju monitoring." },
+  { id: "network", name: "Konfigurasikan jaringan virtual", part: "network", port: "gateway-uplink", target: "Jalur komunikasi gateway", reason: "Jalur virtual ini membawa paket; tidak mengubah rangkaian daya atau aturan kendali lokal." },
+  { id: "dashboard", name: "Hubungkan dashboard", part: "gateway", port: "dashboard-feed", target: "Penerima data monitoring", reason: "Dashboard hanya memperbarui snapshot dari paket sah yang diterima." },
+  { id: "condition", name: "Aktifkan aturan kondisi", part: "condition", port: "validated-telemetry", target: "Data tervalidasi untuk perawatan", reason: "Peringatan menggunakan data sah serta ambang yang transparan, bukan angka acak atau prediksi AI." },
+] as const;
+export type ConnectionId = typeof CONNECTIONS[number]["id"];
+export const CONCEPTS = [
+  { id: "connected", prompt: "Apa yang ditambahkan pada otomasi lokal dalam model Industri 4.0 ini?", options: ["Sekadar lebih banyak motor", "Konektivitas dan informasi kondisi yang tervalidasi", "Mengganti semua mesin dengan dashboard"], correct: 1, explanation: "Fokusnya hubungan perangkat fisik dan data yang dapat dipantau, bukan hanya gerak otomatis." },
+  { id: "network", prompt: "Jaringan monitoring terputus. Apa yang terjadi pada model ini?", options: ["Motor selalu langsung mati", "Dashboard boleh menebak data baru", "Mesin lokal dapat tetap berjalan, tetapi informasi dashboard menjadi stale"], correct: 2, explanation: "Kontrol lokal dan komunikasi dipisahkan. Dashboard harus menyatakan bahwa data tidak mutakhir." },
+  { id: "validation", prompt: "Sebelum memperbarui dashboard, apa yang harus dilakukan pada paket sensor?", options: ["Periksa format, rentang nilai, urutan dan waktu sampel", "Percaya semua paket yang datang", "Ganti nilai kosong dengan angka acak"], correct: 0, explanation: "Validasi membantu mencegah informasi tidak sah menggantikan snapshot terakhir yang benar." },
+] as const;
