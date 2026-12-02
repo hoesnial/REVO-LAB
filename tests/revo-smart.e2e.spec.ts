@@ -66,12 +66,15 @@ test.describe("unseeded Smart Factory journey", () => {
     await expect(page.locator(".smart-briefing-art canvas")).toBeVisible();
     await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
     await expect(page.locator(".smart-canvas canvas")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Pilih pada model: Catu daya", exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-explore-before`, "Actual WebGL scene before exploration interactions.");
     for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
     await expect(page.getByText("10/10 komponen dipelajari", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: PARTS.at(-1)!.name, exact: true })).toBeInViewport();
     await capture(page, testInfo, `${device}-explore-after`, "Actual ten component selections in this unseeded journey.");
     await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
+    await expect(page).toHaveURL(demo + "/assembly");
+    await expect(page.getByRole("button", { name: "Pilih pada model: Catu daya", exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-assembly-before`, "No assembly fixture.");
     const first = CONNECTIONS[0], wrong = PARTS.find(part => part.id !== first.part)!;
     await page.getByLabel("Pilih komponen perakitan", { exact: true }).selectOption(wrong.id);
@@ -128,6 +131,7 @@ test.describe("unseeded Smart Factory journey", () => {
       await expect(page.getByRole("button", { name: "Kondisi sudah dicatat", exact: true })).toBeDisabled();
     }
     await page.getByRole("link", { name: "Lanjut ke Refleksi", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Refleksi Industri 4.0", exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-reflection-before`, "All six prerequisites earned by actual browser trials above.");
     for (const [index, question] of REFLECTION_QUESTIONS.entries()) {
       const option = question.options.find(item => index < 2 ? item.id !== question.correct : item.id === question.correct)!;
@@ -194,7 +198,11 @@ test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain
 
   for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
   await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
-  await source.click();
+  await expect(page).toHaveURL(demo + "/assembly");
+  const sourceSelector = page.getByLabel("Pilih komponen perakitan", { exact: true });
+  await expect(sourceSelector).toBeVisible();
+  await page.getByRole("region", { name: "Diorama Smart Factory", exact: true }).getByRole("button", { name: "Pilih pada model: Catu daya", exact: true }).click();
+  await expect(sourceSelector).toHaveValue("supply");
   const target = page.getByRole("button", { name: "Pilih pada model: Edge controller", exact: true });
   await expect(target).toHaveAttribute("data-target", "true");
   await target.click();
