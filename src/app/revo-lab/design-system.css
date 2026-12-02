@@ -308,7 +308,7 @@
 .revo-menu-era-status svg { flex-shrink: 0; }
 .revo-menu-era-card[data-playable="true"] .revo-menu-era-status { background: var(--revo-action-learning); color: var(--revo-text-primary); }
 .revo-menu-era-art {
-  position: relative; align-self: stretch; min-width: 0; height: clamp(96px, min(21.5vw, calc(100dvh - 510px)), 315px);
+  position: relative; align-self: stretch; min-width: 0; height: clamp(96px, min(21.5vw, calc(100dvh - 534px)), 315px);
   display: grid; place-items: center; margin-inline: calc(-1 * var(--revo-space-3));
 }
 .revo-menu-era-art img {
