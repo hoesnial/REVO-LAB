@@ -21,6 +21,14 @@ flowchart LR
 
 Next.js App Router menyediakan menu dan tahap. Industri 1.0 menyimpan sebagian besar tahap di satu simulator, sedangkan 2.0–4.0 memakai rute masing-masing. Komponen React dan R3F/Three menyajikan model di browser. Seluruh era dapat dimulai mandiri dari Briefing. Bukti tahap dalam era yang sama menentukan akses menuju tahap berikutnya dan ringkasan hasil. Provider masing-masing era membuat status tersimpan tersedia di menu. Pada 4.0, dashboard membaca snapshot paket valid dari model yang sama dengan scene fisik sehingga usia data terlihat ketika koneksi putus.
 
+| Modul | Tanggung jawab |
+| --- | --- |
+| Registri era dan menu | Memetakan kartu, aset, route Briefing dan ringkasan simpanan. Menampilkan dua kartu per halaman pada layar sempit. |
+| Pengendali tahap | Menentukan apakah bukti progres mengizinkan Assembly, Experiment, Reflection atau Level Completed. |
+| Scene dan simulasi | Menampilkan model interaktif dan mengubah kondisi model berdasarkan pilihan serta waktu simulasi. |
+| Cek konsep dan refleksi | Memberi umpan balik per jawaban dan menyimpan hasil penilaian formatif sesuai jawaban yang dikirim. |
+| Provider progres tiap era | Memuat, memvalidasi, memigrasi dan menyimpan data era pada origin browser. Menangani reset dan kondisi penyimpanan bermasalah. |
+
 | Era | Komponen dan kegiatan |
 | --- | --- |
 | 1.0 · Uap | Ketel, pipa, piston, roda gila, mesin tekstil. Eksperimen mengamati gerak, transmisi dan produksi pada batas model. |
@@ -36,9 +44,13 @@ Next.js App Router menyediakan menu dan tahap. Industri 1.0 menyimpan sebagian b
 | Rute 4.0 dan prasyarat | `/revo-lab/industry-4` menuju Briefing. Enam halaman resmi memakai satu implementasi. Bookmark demo dialihkan ke tahap resmi dengan prasyarat yang sama. Tes `revo-smart`. |
 | Penyimpanan dan batas akses | V2 uap dan kunci V4 yang terpisah untuk 2.0, 3.0, 4.0. Kunci 4.0 mempertahankan progres demo kompatibel. Simpanan lama yang tersimpan pada origin berbeda tetap terikat ke origin tersebut. Jalur belajar 2.0 memerlukan bukti normal. Riwayat pintasan demo ada dalam parent Git. |
 | Simulasi dan lifecycle | Suite uap, listrik, otomasi, Smart Factory dan lintas era menguji gerak, jeda, pemulihan, fallback, audio yang tersedia dan cleanup. |
-| Assessment dan review guru | Skor formatif ditampilkan sesuai jawaban. Penyelesaian aktivitas berasal dari bukti tahap. [Form 3.0](REVO-009C-TEACHER-REVIEW.md), [form 4.0](industry-4/TEACHER-REVIEW.md) dan [paket review awal](revo-delivery/01-project-overview.md). |
+| Assessment dan review guru | Skor formatif ditampilkan sesuai jawaban. Penyelesaian aktivitas berasal dari bukti tahap. [Form integrasi empat era](REVO-010-TEACHER-REVIEW.md), [form 3.0](REVO-009C-TEACHER-REVIEW.md), [form 4.0](industry-4/TEACHER-REVIEW.md) dan [paket review awal](revo-delivery/01-project-overview.md). |
 
 Simpanan browser dapat diedit oleh pengguna dan tidak menyediakan integritas untuk nilai resmi. Pemantauan kondisi 4.0 memakai ambang transparan pada model. Data sensor dan jaringan disimulasikan lokal. Validasi guru, penelitian siswa, perangkat fisik sekolah, pembaca layar formal dan browser di luar cakupan bukti tetap perlu pengujian yang sesuai.
+
+## Kontribusi yang tercatat dalam Git
+
+Samuel Tambunan mencatat finalisasi diorama dan sel otomasi Industri 3.0 dalam commit 5fcc7ef serta mencatat merge dua checkpoint dalam e64cf6d. Commit yang ditulis atas nama Git **ilham** mencakup implementasi dan penyempurnaan Smart Factory, telemetri, proyeksi penanda 3D, pengujian 4.0 dan checkpoint f737c92. Periksa perubahan masing-masing melalui riwayat Git dari kedua parent.
 
 ## Kandidat GitHub
 
@@ -56,3 +68,5 @@ npm.cmd run start -- --port 3010
 ```
 
 Buka [menu utama](http://127.0.0.1:3010/revo-lab) dan pilih era. Pada ponsel gunakan pager **Berikutnya** untuk 3.0 dan 4.0. Untuk mengulang, buka pengaturan reset pada era yang sedang dipelajari dan konfirmasi era yang disebut dialog. Gunakan profil browser biasa bila ingin menyimpan progres di perangkat ini.
+
+Pilih **Mulai Eksplorasi** dari Briefing. Buka setiap komponen yang diwajibkan melalui penanda atau daftar, selesaikan sambungan dan cek konsep, lalu jalankan dan catat kondisi eksperimen yang tersedia. Periksa jawaban refleksi sebelum mengirim. Teruskan dari menu melalui **Lanjutkan Belajar** atau buka ringkasan melalui **Lihat Hasil**. Pengulangan refleksi tersedia pada ringkasan era dan mempertahankan bukti tahap sebelumnya.
