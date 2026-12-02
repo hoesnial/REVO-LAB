@@ -163,8 +163,8 @@ test("era cards show static scene previews and only available eras can be opened
     const cards = page.locator(".revo-menu-era-card");
     await expect(cards).toHaveCount(4);
     const photos = cards.locator("img");
-    await expect(photos).toHaveCount(2);
-    for (const [index, era] of ["industry-1", "industry-2"].entries()) {
+    await expect(photos).toHaveCount(3);
+    for (const [index, era] of ["industry-1", "industry-2", "industry-3"].entries()) {
       const image = photos.nth(index);
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0 && el.currentSrc.includes(".webp"))).toBe(true);
       await expect(image).toHaveAttribute("src", new RegExp(`${era}-preview\\.webp`));

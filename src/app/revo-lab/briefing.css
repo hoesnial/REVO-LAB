@@ -132,6 +132,19 @@
 .revo-briefing-camera-button:hover { background: var(--revo-surface-subtle); }
 .revo-briefing-camera-note { grid-row: 5; color: var(--revo-text-muted); font-size: var(--revo-type-caption); }
 
+/* Industry 3.0 briefing: same shell, slightly stronger preview balance and
+   denser art so the automation diorama reads clearly on presentation screens. */
+.revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-content {
+  grid-template: "lead viewer" auto "summary viewer" minmax(min-content, 1fr) / minmax(0, .68fr) minmax(0, 1fr);
+}
+.revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-lead { align-self: center; }
+.revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-preview { padding: var(--revo-space-4); }
+.revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-preview-art { min-height: clamp(300px, 42vh, 460px); }
+@media (max-width: 760px) {
+  .revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-preview { padding: var(--revo-space-3); }
+  .revo-briefing[aria-label="Briefing Revolusi Industri 3.0"] .revo-briefing-preview-art { min-height: clamp(200px, 44vw, 280px); }
+}
+
 .revo-briefing-footer-bar {
   display: flex; align-items: center; justify-content: space-between; gap: var(--revo-space-3);
   margin-inline: var(--briefing-inset); border-top: 1px solid var(--briefing-rule);

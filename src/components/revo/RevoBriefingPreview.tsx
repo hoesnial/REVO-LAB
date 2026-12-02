@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Box, Image as ImageIcon, Minus, Plus, RotateCcw 
 import { Component, useState, type ReactNode } from "react";
 import RevoEraPreview from "./RevoEraPreview";
 
-export type BriefingEra = "industry-1" | "industry-2";
+export type BriefingEra = "industry-1" | "industry-2" | "industry-3";
 export type CameraAction = "left" | "right" | "zoom-in" | "zoom-out" | "reset";
 export type PreviewCameraCommand = { action: CameraAction; id: number };
 

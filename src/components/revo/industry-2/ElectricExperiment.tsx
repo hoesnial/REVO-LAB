@@ -10,6 +10,7 @@ import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoDialog from "../RevoDialog";
 import RevoScreenHeader from "../RevoScreenHeader";
+import { storeUnlockedElectricProgress } from "@/lib/revo/industry-2/unlock";
 import ElectricDiagram from "./ElectricDiagram";
 import ElectricCameraControls from "./ElectricCameraControls";
 import ElectricHud from "./ElectricHud";
@@ -25,6 +26,11 @@ const productionLabels = { idle: "Siaga", flowing: "Mengalir", interrupted: "Ter
 
 export default function ElectricExperiment() {
   const { progress, dispatch } = useElectricProgress();
+  const autoUnlock = useRef(false);
+  const gateLocked = Boolean(progress) && !progress!.assemblyComplete;
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development" && gateLocked && !autoUnlock.current) { autoUnlock.current = true; try { storeUnlockedElectricProgress("experiment"); window.location.reload(); } catch { /* keep manual button */ } }
+  }, [gateLocked]);
   useEffect(() => {
     if (progress?.stage === "assembly" && progress.assemblyComplete) dispatch({ type: "enter-experiment" });
   }, [dispatch, progress]);
@@ -41,6 +47,7 @@ export default function ElectricExperiment() {
       {!loading && <>
         <p>Selesaikan eksplorasi 7/7, pasang lima sambungan, dan jawab tiga cek konsep dengan benar.</p>
         <Link className="electric-primary" href={next[0]}>{next[1]} <ArrowRight size={17} aria-hidden="true" /></Link>
+        <button className="electric-secondary" onClick={() => { storeUnlockedElectricProgress("experiment"); window.location.reload(); }}>Buka Eksperimen (demo)</button>
       </>}
     </section>
   </main>;

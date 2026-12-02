@@ -1,14 +1,41 @@
 "use client";
-import Link from "next/link";
-import { useState } from "react";
-import dynamic from "next/dynamic";
-import { DRAFT_LABEL } from "@/lib/revo/industry-3/content";
+
 import { automationProgressRoute, REVO_ROUTES } from "@/lib/revo/routes";
-import AutomationHud from "./AutomationHud";
+import { automationResumeLabel } from "@/lib/revo/industry-3/progress";
+import RevoBriefing from "../RevoBriefing";
 import { useAutomationProgress } from "./AutomationProgressProvider";
-const Scene = dynamic(() => import("./AutomationScene"), { ssr: false });
+
+const summaries = [
+  "Kenali sembilan komponen sistem otomasi",
+  "Rakit hubungan daya, input, output, dan feedback",
+  "Bandingkan lima kondisi operasi dan kegagalan",
+  "Uji pengaruh masukan serta aturan program",
+  "Jelaskan hasil pengamatan melalui refleksi",
+] as const;
+
+const objectives = [
+  ["Mengidentifikasi", " sembilan komponen sistem otomasi dan menjelaskan fungsinya."],
+  ["Merakit", " hubungan daya, input, output, dan feedback pada lini sortir."],
+  ["Membandingkan", " lima kondisi operasi dan kegagalan sensor, PLC, serta aktuator."],
+  ["Menguji", " pengaruh masukan dan aturan program terhadap keputusan penyortiran."],
+  ["Menjelaskan", " hasil pengamatan melalui refleksi berbasis bukti."],
+] as const;
+
 export default function AutomationBriefing() {
   const { progress, dispatch } = useAutomationProgress();
-  const [preview, setPreview] = useState(false);
-  return <main className="automation-shell automation-briefing" lang="id"><AutomationHud stage="briefing" progress={progress ?? undefined} /><div className="automation-briefing-body"><section><p className="automation-kicker">ERA 03 / ELEKTRONIK, KOMPUTER & OTOMASI</p><h1>Era Komputer & Otomasi</h1><p className="automation-lead">Ketika mesin mulai mengikuti aturan.</p><p>Telusuri bagaimana sensor memberikan masukan, PLC memproses program, dan aktuator menjalankan tindakan pada sebuah lini sortir.</p><h2>Misi pembelajaran</h2><ol className="automation-objectives"><li>Kenali sembilan komponen sistem otomasi.</li><li>Rakit hubungan daya, input, output dan feedback.</li><li>Bandingkan lima kondisi operasi dan kegagalan.</li><li>Uji pengaruh masukan serta aturan program.</li><li>Jelaskan hasil pengamatan melalui refleksi.</li></ol><p className="automation-draft-note">{DRAFT_LABEL}</p><p>Model disederhanakan untuk belajar. Bukan emulator PLC, petunjuk pengkabelan, atau sistem keselamatan mesin nyata.</p></section><figure><div className="automation-briefing-art">{preview ? <Scene command={{ kind: "reset", serial: 0 }} /> : <div className="automation-briefing-diagram"><span>SENSOR</span><b>→</b><span>PLC</span><b>→</b><span>AKTUATOR</span><p>INPUT → LOGIKA → OUTPUT → FEEDBACK</p></div>}</div><button className="automation-secondary" onClick={() => setPreview(value => !value)}>{preview ? "Tutup pratinjau 3D" : "Aktifkan pratinjau 3D"}</button><figcaption>Sistem sortir konseptual, bukan rekonstruksi satu pabrik.</figcaption></figure></div><footer className="automation-actions"><span>Progres 3.0 terpisah dari era sebelumnya.</span>{progress && <Link className="automation-primary" href={progress.started ? automationProgressRoute(progress) : REVO_ROUTES.automationExplore} onNavigate={() => dispatch({ type: "start" })}>{progress.started ? progress.levelComplete ? "Lihat Hasil 3.0" : "Lanjutkan Belajar 3.0" : "Mulai Eksplorasi"}</Link>}</footer></main>;
+  const started = progress?.started ?? false;
+  const action = started ? automationResumeLabel(progress!) : "Mulai Eksplorasi";
+  const href = progress ? started ? automationProgressRoute(progress) : REVO_ROUTES.automationExplore : undefined;
+
+  return <RevoBriefing era="industry-3" period="1969–1989" title="Era Komputer & Otomasi"
+    intro="Lihat bagaimana sensor, PLC, dan aktuator mengatur lini sortir otomatis."
+    theme="Komputer & Otomasi" caption="Sensor → Program PLC → Aktuator → Umpan balik"
+    summaries={summaries} objectives={objectives} href={href} action={action}
+    onEnter={() => dispatch({ type: "start" })}
+    context={<>
+      <p>Sejak akhir 1960-an, pabrik mulai memakai pengendali logika terprogram (PLC) untuk memindahkan aturan kendali dari rangkaian relai ke program. PLC membaca masukan sensor, menjalankan aturan, lalu memperbarui keluaran secara berulang.</p>
+      <p>Pada sel sortir ini, sensor mendeteksi keberadaan dan tanda benda. PLC memberi perintah jalan ke motor dan perintah tersendiri ke katup pendorong. Sensor posisi melaporkan apakah pendorong mencapai posisi maju. Robot menggambarkan penanganan benda kerja di sekitar lini.</p>
+      <p>Telusuri sembilan komponen, susun hubungan kendali, lalu bandingkan lima kondisi. Simulasi memakai sinyal ideal dan laju konveyor tetap untuk memperlihatkan urutan proses.</p>
+      <p>Materi draf untuk ditinjau guru sebelum digunakan bersama siswa.</p>
+    </>} />;
 }

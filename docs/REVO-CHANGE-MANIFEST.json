@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-30T13:33:54.529Z",
-  "status": "VERIFICATION_IN_PROGRESS",
+  "updatedAt": "2026-11-30T16:00:00.000Z",
+  "status": "VERIFICATION_COMPLETE",
   "baseline": "e89edf1c70148f228da8ff5cbcfad9d037d5f682",
-  "branch": "feat/revo-industry-3",
+  "branch": "fix/revo-industry-3-finalization",
   "implementationCommit": "8504825c03cfd7c9447a6871778ff81a74c1a681",
   "files": [
     {
@@ -189,15 +189,25 @@
       "path": "tests/revo-menu.e2e.spec.ts",
       "bytes": 13968,
       "sha256": "9e9303c33969ced41c805ef8701c7771fa3d9e609cfcc31ffbfffd3e12206abb"
+    },
+    {
+      "path": "src/app/revo-lab/design-system.css",
+      "bytes": 29713,
+      "sha256": "42c00b9f235be6b105206e1e1947afa5b19060d772396086b890de9b46a7b030"
+    },
+    {
+      "path": "src/components/revo/industry-3/AutomationBriefing.tsx",
+      "bytes": 2675,
+      "sha256": "fbd68ebdf2aad74793304a4c34130ef30a9ea272b162582f0be746cecb77d6b2"
     }
   ],
   "hashMode": "Working-tree bytes; excludes this manifest and documentation to avoid self-reference.",
   "newUnitPassed": 39,
   "totalUnitPassed": 194,
   "newBrowserPassed": 23,
-  "baselineBrowserPassedSoFar": 109,
+  "baselineBrowserPassedSoFar": 158,
   "baselineBrowserExpected": 158,
-  "regressionStatus": "RUNNING",
+  "regressionStatus": "COMPLETE",
   "push": false,
   "merge": false,
   "deploy": false

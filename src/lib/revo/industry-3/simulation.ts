@@ -1,34 +1,50 @@
+import { SIMULATION } from "@/lib/simulation/simulationConstants";
+
 export type Configuration = { sensor: boolean; controller: boolean; actuator: boolean; marked: boolean; program: "marked" | "all" };
 export const BASE_CONFIG: Configuration = { sensor: true, controller: true, actuator: true, marked: true, program: "marked" };
 export const SCENARIOS = [
-  { id: "normal", name: "Operasi normal", instruction: "Jalankan objek bertanda. Amati input sensor, keputusan PLC, perintah Q1 dan gerakan penyortir.", config: BASE_CONFIG, conclusion: "Sensor mendeteksi tanda, PLC menyimpan keputusan, pendorong bergerak dan objek masuk jalur sortir." },
-  { id: "sensor-fault", name: "Sensor gagal", instruction: "Bandingkan dengan normal: objek bertanda ada, tetapi sensor tidak mengirim sinyal.", config: { ...BASE_CONFIG, sensor: false }, conclusion: "Objek tetap bergerak, tetapi input hilang sehingga PLC tidak memerintah sortir. Tidak semua kerusakan menghentikan motor." },
-  { id: "controller-stop", name: "PLC berhenti", instruction: "Amati motor dan objek ketika pengendali STOP. Model ini menetapkan seluruh output OFF.", config: { ...BASE_CONFIG, controller: false }, conclusion: "Tanpa output pengendali, motor dan penyortir tidak bekerja pada model. Ini kebijakan output-off model, bukan aturan semua fault PLC nyata." },
-  { id: "actuator-fault", name: "Aktuator macet", instruction: "Sensor dan PLC berfungsi. Bandingkan perintah Q1 dengan posisi aktual dan feedback I1.", config: { ...BASE_CONFIG, actuator: false }, conclusion: "Q1 sempat ON, tetapi pendorong tidak bergerak dan feedback posisi tidak aktif. Objek lolos lurus." },
-  { id: "unmarked", name: "Objek tanpa tanda", instruction: "Jalankan objek tanpa tanda dengan aturan sortir bertanda. Bandingkan keputusan dengan normal.", config: { ...BASE_CONFIG, marked: false }, conclusion: "Sensor mendeteksi keberadaan tanpa tanda. Aturan sortir bertanda mempertahankan jalur lurus secara sengaja, bukan karena kerusakan." },
+  { id: "normal", name: "Operasi normal", instruction: "Amati I0 saat objek tiba, I2 saat tanda terbaca, lalu Q1 dan I1 saat pendorong bekerja.", config: BASE_CONFIG, conclusion: "Sensor membaca objek (I0) dan tanda (I2). PLC menyimpan keputusan sampai objek tiba di pendorong. Q1 mengaktifkan katup, pendorong maju, dan I1 mengonfirmasi posisi maju." },
+  { id: "sensor-fault", name: "Sensor gagal", instruction: "Bandingkan I0 dan I2 dengan operasi normal ketika stasiun deteksi gagal mengirim masukan.", config: { ...BASE_CONFIG, sensor: false }, conclusion: "Q0 tetap ON dan konveyor bergerak. Stasiun deteksi gagal sehingga I0 dan I2 tetap OFF. PLC tidak menerima syarat untuk mengaktifkan Q1." },
+  { id: "controller-stop", name: "PLC berhenti", instruction: "Amati Q0, Q1, dan posisi objek ketika PLC dalam mode STOP.", config: { ...BASE_CONFIG, controller: false }, conclusion: "Saat STOP, PLC tidak menjalankan aturan. Model ini menetapkan Q0 dan Q1 OFF sehingga objek tetap di awal. Keluaran PLC nyata saat STOP mengikuti konfigurasi perangkat." },
+  { id: "actuator-fault", name: "Aktuator macet", instruction: "Bandingkan perintah Q1, gerak pendorong, dan umpan balik posisi maju I1.", config: { ...BASE_CONFIG, actuator: false }, conclusion: "Q1 sempat ON. Pendorong macet, I1 tetap OFF, dan objek lolos lewat jalur lurus." },
+  { id: "unmarked", name: "Objek tanpa tanda", instruction: "Bandingkan I0 dengan I2 ketika objek tanpa tanda melewati stasiun deteksi.", config: { ...BASE_CONFIG, marked: false }, conclusion: "I0 mendeteksi objek dan I2 tetap OFF. Aturan sortir bertanda mempertahankan jalur lurus karena syarat sortir tidak terpenuhi." },
 ] as const;
 export type ScenarioId = typeof SCENARIOS[number]["id"];
-export type Trial = { config: Configuration; ticks: number; x: number; input: boolean; markInput: boolean; latched: boolean; motor: boolean; command: boolean; actual: boolean; feedback: boolean; sorted: boolean; done: boolean; sawInput: boolean; sawCommand: boolean; sawFeedback: boolean; distance: number };
-export const STEP_SECONDS = .05;
+export type Trial = { config: Configuration; ticks: number; x: number; input: boolean; markInput: boolean; latched: boolean; motor: boolean; command: boolean; actual: boolean; feedback: boolean; sorted: boolean; done: boolean; sawInput: boolean; sawCommand: boolean; sawFeedback: boolean; distance: number; detectedAt?: number };
+export const STEP_SECONDS = SIMULATION.fixedStep;
+const BELT_START = -3;
+const BELT_END = 3.5;
+const STOP_OBSERVATION_STEPS = 60;
+const TRANSFER_DELAY_STEPS = 34;
+const PUSHER_COMMAND_STEPS = 14;
+const DIVERT_AFTER_STEPS = 4;
+
 export function initialTrial(config: Configuration = BASE_CONFIG): Trial {
-  return { config: { ...config }, ticks: 0, x: -3, input: false, markInput: false, latched: false, motor: false, command: false, actual: false, feedback: false, sorted: false, done: false, sawInput: false, sawCommand: false, sawFeedback: false, distance: 0 };
+  return { config: { ...config }, ticks: 0, x: BELT_START, input: false, markInput: false, latched: false, motor: false, command: false, actual: false, feedback: false, sorted: false, done: false, sawInput: false, sawCommand: false, sawFeedback: false, distance: 0 };
 }
-/** Educational discrete scan: ideal sensing/logic/output; not a vendor PLC emulator. */
+
+/** This teaching model transports a single object at constant speed; the PLC uses elapsed scans after I0. */
 export function stepTrial(old: Trial): Trial {
   if (old.done) return old;
-  const { config } = old, ticks = old.ticks + 1;
+  const { config } = old;
+  const ticks = old.ticks + 1;
   const motor = config.controller;
-  const x = motor ? Math.min(3.5, -3 + ticks * STEP_SECONDS) : old.x;
-  const input = config.sensor && x >= -.8 && x <= -.1;
-  const markInput = input && config.marked;
-  const latched = config.controller && (old.latched || (input && (config.program === "all" || markInput)));
-  const command = latched && x >= .9 && x <= 1.6;
+  const x = motor ? Math.min(BELT_END, BELT_START + ticks * STEP_SECONDS) : old.x;
+  const input = config.sensor && x >= -.8 && x <= -.4;
+  const markInput = input && config.marked && x >= -.65 && x <= -.55;
+  const detectedAt = old.detectedAt ?? (input ? ticks : undefined);
+  const latched = config.controller && (old.latched || (config.program === "all" ? input : markInput));
+  const commandAge = detectedAt === undefined ? -1 : ticks - detectedAt - TRANSFER_DELAY_STEPS;
+  const command = latched && commandAge >= 0 && commandAge < PUSHER_COMMAND_STEPS;
   const actual = command && config.actuator;
-  // One educational scan of ideal position feedback delay.
+  // The position input is sampled one scan after the pusher begins to extend.
   const feedback = actual && old.actual;
-  const sorted = old.sorted || (actual && x >= 1.1);
-  return { config, ticks, x, input, markInput, latched, motor, command, actual, feedback, sorted, done: motor ? x >= 3.5 : ticks >= 60,
-    sawInput: old.sawInput || input, sawCommand: old.sawCommand || command, sawFeedback: old.sawFeedback || feedback, distance: x + 3 };
+  const sorted = old.sorted || (feedback && commandAge >= DIVERT_AFTER_STEPS);
+  const done = motor ? x >= BELT_END : ticks >= STOP_OBSERVATION_STEPS;
+  const next = { config, ticks, x, input, markInput, latched, motor, command, actual, feedback, sorted, done,
+    sawInput: old.sawInput || input, sawCommand: old.sawCommand || command, sawFeedback: old.sawFeedback || feedback, distance: x - BELT_START };
+  // Terminal evidence retains the existing save shape.
+  return !done && detectedAt !== undefined ? { ...next, detectedAt } : next;
 }
 export function advanceTrial(trial: Trial, steps: number): Trial {
   if (!Number.isSafeInteger(steps) || steps < 0 || steps > 100_000) return trial;
@@ -39,6 +55,19 @@ export const simulateTrial = (config: Configuration) => advanceTrial(initialTria
 export function trialOutcome(trial: Trial) {
   return !trial.config.controller ? "Output mati · objek berhenti" : trial.sorted ? "Objek masuk jalur sortir" : "Objek lolos jalur lurus";
 }
+
+/** Summarize the complete trial from captured evidence and the fixed single-object model. */
+export function observationSignals(trial: Trial) {
+  return {
+    presence: trial.sawInput,
+    mark: trial.sawInput && trial.config.marked,
+    motor: trial.motor,
+    command: trial.sawCommand,
+    actuator: trial.sawCommand && trial.config.actuator,
+    feedback: trial.sawFeedback,
+  };
+}
+
 export function observationFor(trial: Trial): ScenarioId | null {
   if (!trial || !trial.done) return null;
   if (!trial.config) return null;
