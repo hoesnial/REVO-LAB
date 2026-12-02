@@ -2,44 +2,120 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
-import { OrthographicCamera, Vector3 } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { MathUtils, OrthographicCamera, Vector3 } from "three";
 import type { OrbitControls as Orbit } from "three-stdlib";
+import type { PartId } from "@/lib/revo/industry-4/content";
+import { FACTORY_OUTLINE, MARKERS, type Point } from "./smart-scene-layout";
 
-export type SmartCameraCommand = { kind: string; serial: number };
+export type SmartCameraCommand = { kind: "left" | "right" | "zoom-in" | "zoom-out" | "reset"; serial: number };
+export const FACTORY_CAMERA_POSITION: Point = [9.5, 8.1, 14];
+const INITIAL_TARGET: Point = [0, 1.05, 0];
+const VERTICAL_AXIS = new Vector3(0, 1, 0);
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
-/** Camera framing only. Physical and telemetry time never depend on render FPS. */
-export default function SmartCamera({ command }: { command: SmartCameraCommand }) {
+function range(points: Point[], axis: Vector3) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const [x, y, z] of points) {
+    const projection = axis.x * x + axis.y * y + axis.z * z;
+    min = Math.min(min, projection);
+    max = Math.max(max, projection);
+  }
+  return { midpoint: (max + min) / 2, span: max - min };
+}
+
+/** Reframe the same factory after orbit, selection or viewport changes. */
+export default function SmartCamera({ command, selected, showMarkers }: {
+  command: SmartCameraCommand; selected: PartId | null; showMarkers: boolean;
+}) {
   const { camera, size, invalidate } = useThree();
   const controls = useRef<Orbit>(null);
-  const seen = useRef(-1), scale = useRef(.93), lastFit = useRef(0), lastZoom = useRef(0);
-  useEffect(() => { invalidate(); }, [command.serial, size.width, size.height, invalidate]);
-  useFrame(() => {
-    if (!controls.current) return;
-    const view = camera as OrthographicCamera, orbit = controls.current;
-    if (lastFit.current && Math.abs(view.zoom - lastZoom.current) > .01)
-      scale.current = Math.max(.6, Math.min(1.8, view.zoom / lastFit.current));
-    if (seen.current !== command.serial) {
-      seen.current = command.serial;
-      if (command.kind === "reset") {
-        orbit.target.set(0, 1.1, 0); view.position.set(11, 10.1, 14); view.lookAt(orbit.target);
-        scale.current = .93; orbit.update();
-      } else if (command.kind === "zoom-in") scale.current = Math.min(1.8, scale.current * 1.16);
-      else if (command.kind === "zoom-out") scale.current = Math.max(.6, scale.current / 1.16);
-      else if (["left", "right", "rotate-left", "rotate-right"].includes(command.kind)) {
-        const direction = command.kind.includes("left") ? -.23 : .23;
-        view.position.sub(orbit.target).applyAxisAngle(new Vector3(0, 1, 0), direction).add(orbit.target);
-        view.lookAt(orbit.target); orbit.update();
-      }
+  const state = useRef({ command: -1, selected, focus: selected, scale: 1, fit: 0, zoom: 0 });
+  const vectors = useMemo(() => ({ right: new Vector3(), up: new Vector3(), shift: new Vector3(), part: new Vector3() }), []);
+  const reduced = useRef(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(reducedMotionQuery);
+    const update = () => { reduced.current = media.matches; invalidate(); };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [invalidate]);
+  useEffect(() => { invalidate(); }, [command.serial, selected, size.width, size.height, showMarkers, invalidate]);
+
+  useFrame((_, delta) => {
+    const orbit = controls.current;
+    if (!orbit || !size.width || !size.height) return;
+    const view = camera as OrthographicCamera;
+    const current = state.current;
+    if (current.fit && Math.abs(view.zoom - current.zoom) > .01) {
+      current.scale = MathUtils.clamp(view.zoom / current.fit, .65, 1.75);
     }
-    const right = new Vector3(1, 0, 0).applyQuaternion(view.quaternion);
-    const up = new Vector3(0, 1, 0).applyQuaternion(view.quaternion);
-    const span = (v: Vector3) => Math.abs(v.x) * 6.2 + Math.abs(v.y) * 2.1 + Math.abs(v.z) * 4.2;
-    const fit = Math.min(size.width / (2 * span(right)), size.height / (2 * span(up))) * .94;
-    orbit.minZoom = fit * .6; orbit.maxZoom = fit * 1.8;
-    const zoom = fit * scale.current; lastFit.current = fit; lastZoom.current = zoom;
-    if (Math.abs(view.zoom - zoom) > .01) { view.zoom = zoom; view.updateProjectionMatrix(); invalidate(); }
+    if (current.selected !== selected) {
+      current.selected = selected;
+      current.focus = selected;
+      current.scale = 1;
+    }
+
+    let reset = false;
+    if (current.command !== command.serial) {
+      reset = command.kind === "reset";
+      if (reset) {
+        current.focus = current.command === -1 ? selected : null;
+        current.scale = 1;
+        orbit.target.set(...INITIAL_TARGET);
+        view.position.set(...FACTORY_CAMERA_POSITION);
+        orbit.update();
+      } else if (command.kind === "zoom-in" || command.kind === "zoom-out") {
+        current.scale = MathUtils.clamp(current.scale * (command.kind === "zoom-in" ? 1.15 : 1 / 1.15), .65, 1.75);
+      } else {
+        view.position.sub(orbit.target).applyAxisAngle(VERTICAL_AXIS, command.kind === "left" ? -.24 : .24).add(orbit.target);
+        orbit.update();
+      }
+      current.command = command.serial;
+    }
+
+    const { right, up, shift, part } = vectors;
+    right.set(1, 0, 0).applyQuaternion(view.quaternion);
+    up.set(0, 1, 0).applyQuaternion(view.quaternion);
+    const horizontal = range(FACTORY_OUTLINE, right);
+    const vertical = range(FACTORY_OUTLINE, up);
+    const padding = showMarkers ? 44 : 12;
+    const fit = Math.min(
+      Math.min(size.width * .83, size.width - padding) / horizontal.span,
+      Math.min(size.height * .91, size.height - padding) / vertical.span,
+    );
+    if (fit <= 0) return;
+
+    let targetX = horizontal.midpoint;
+    let targetY = vertical.midpoint;
+    if (current.focus) {
+      part.set(...MARKERS[current.focus]);
+      targetX += MathUtils.clamp((part.dot(right) - targetX) * .26, -horizontal.span * .055, horizontal.span * .055);
+      targetY += MathUtils.clamp((part.dot(up) - targetY) * .24, -vertical.span * .045, vertical.span * .045);
+    }
+    shift.copy(right).multiplyScalar(targetX - orbit.target.dot(right)).addScaledVector(up, targetY - orbit.target.dot(up));
+    if (shift.lengthSq() > .000014) {
+      const blend = reset || reduced.current ? 1 : 1 - Math.exp(-13 * Math.min(delta || .017, .08));
+      shift.multiplyScalar(blend);
+      orbit.target.add(shift);
+      view.position.add(shift);
+      orbit.update();
+      invalidate();
+    }
+
+    orbit.minZoom = fit * .65;
+    orbit.maxZoom = fit * 1.75;
+    current.fit = fit;
+    current.zoom = fit * current.scale;
+    if (Math.abs(view.zoom - current.zoom) > .01) {
+      view.zoom = current.zoom;
+      view.updateProjectionMatrix();
+      invalidate();
+    }
   });
-  return <OrbitControls ref={controls} target={[0, 1.1, 0]} enablePan={false} enableDamping={false}
-    minPolarAngle={.45} maxPolarAngle={1.35} onChange={() => invalidate()} />;
+
+  return <OrbitControls ref={controls} target={INITIAL_TARGET} enablePan={false} enableDamping={false}
+    minPolarAngle={.53} maxPolarAngle={1.31} onChange={invalidate} />;
 }

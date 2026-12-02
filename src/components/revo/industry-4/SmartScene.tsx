@@ -1,33 +1,23 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Line } from "@react-three/drei";
+import { Html, Line } from "@react-three/drei";
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CanvasTexture, Group, Mesh, MeshStandardMaterial, SRGBColorSpace } from "three";
-import { PARTS, type PartId } from "@/lib/revo/industry-4/content";
+import { CanvasTexture, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, SRGBColorSpace } from "three";
+import { PARTS, type ConnectionId, type PartId } from "@/lib/revo/industry-4/content";
 import { MAINTENANCE_LIMITS, type SmartTrial } from "@/lib/revo/industry-4/simulation";
 import { Block, Cylinder, Rod } from "../ScenePrimitives";
-import SmartCamera, { type SmartCameraCommand } from "./SmartCamera";
+import SmartCamera, { FACTORY_CAMERA_POSITION, type SmartCameraCommand } from "./SmartCamera";
+import { MARKERS, PATH_STYLE, SCENE_WIRES, type Point } from "./smart-scene-layout";
 
-type Vec = [number, number, number];
 export type SmartSceneProps = {
   selected?: PartId | null; inspect?: (id: PartId) => void; trial?: SmartTrial;
   connections?: number; command: SmartCameraCommand; showDataPaths?: boolean;
+  target?: PartId; previewConnection?: ConnectionId;
 };
 
 const green = "#436b5b", steel = "#899e8c", brass = "#bf9856", dataBlue = "#4a8196";
-const POSITIONS: Record<PartId, Vec> = {
-  supply: [-5, 1.95, -2.1], sensor: [-4.35, 1.8, 1.95], controller: [-3.25, 2.45, -2],
-  gateway: [-.25, 2.6, -2.45], network: [2.1, 2.65, -2.6], motor: [-4.3, 1.05, 1.55],
-  conveyor: [.5, .95, 1.45], actuator: [1.35, 1.95, -.65], dashboard: [4.45, 2.65, 1.55], condition: [2.7, 1.8, -.65],
-};
-const DATA_PATHS: { from: PartId; minimum: number; points: Vec[] }[] = [
-  { from: "sensor", minimum: 4, points: [[-4.15, 1.22, 1.75], [-4.15, 2.15, 1.75], [-3.25, 2.15, 1.75], [-3.25, 1.8, -1.7]] },
-  { from: "controller", minimum: 5, points: [[-2.75, 1.45, -1.65], [-2.5, 2.4, -1.65], [-.35, 2.4, -1.65], [-.35, 1.9, -2.1]] },
-  { from: "gateway", minimum: 6, points: [[.2, 1.9, -2.3], [.8, 2.35, -2.3], [1.85, 2.35, -2.3]] },
-  { from: "network", minimum: 7, points: [[2.25, 2.2, -2.4], [3.5, 2.2, -2.4], [4.4, 2.2, -.3], [4.4, 1.85, 1.2]] },
-  { from: "condition", minimum: 8, points: [[4.45, 1.45, 1.3], [3.9, 1.6, .6], [2.7, 1.6, .6], [2.7, 1.3, -.55]] },
-];
+
 
 function Selectable({ id, active, inspect, children }: { id: PartId; active: boolean; inspect?: (id: PartId) => void; children: ReactNode }) {
   const group = useRef<Group>(null);
@@ -41,22 +31,73 @@ function Selectable({ id, active, inspect, children }: { id: PartId; active: boo
   return <group ref={group} onClick={event => { if (inspect && event.delta <= 5) { event.stopPropagation(); inspect(id); } }}>{children}</group>;
 }
 
-function Marker({ id, active, inspect }: { id: PartId; active: boolean; inspect: (id: PartId) => void }) {
-  const texture = useMemo(() => {
-    const surface = document.createElement("canvas"); surface.width = surface.height = 96;
-    const context = surface.getContext("2d")!;
-    context.beginPath(); context.arc(48, 48, 41, 0, Math.PI * 2);
-    context.fillStyle = active ? "#efd269" : "#fff9e0"; context.fill();
-    context.strokeStyle = "#315646"; context.lineWidth = 4; context.stroke();
-    context.fillStyle = "#283f32"; context.font = "bold 36px sans-serif"; context.textAlign = "center"; context.textBaseline = "middle";
-    context.fillText(String(PARTS.findIndex(part => part.id === id) + 1), 48, 50);
-    const next = new CanvasTexture(surface); next.colorSpace = SRGBColorSpace; return next;
-  }, [id, active]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return <sprite position={POSITIONS[id]} scale={[.64, .64, .64]} renderOrder={5}
-    onClick={event => { event.stopPropagation(); if (event.delta <= 5) inspect(id); }}>
-    <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
-  </sprite>;
+function Marker({ id, active, target, inspect }: {
+  id: PartId; active: boolean; target: boolean; inspect: (id: PartId) => void;
+}) {
+  const index = PARTS.findIndex(part => part.id === id);
+  return <Html position={MARKERS[id]} center zIndexRange={[9, 2]}>
+    <button type="button" className="smart-marker" aria-label={`Pilih pada model: ${PARTS[index].name}`}
+      title={PARTS[index].name} aria-pressed={active} data-target={target || undefined}
+      onPointerDown={event => event.stopPropagation()} onClick={event => { event.stopPropagation(); inspect(id); }}>
+      {index + 1}
+    </button>
+  </Html>;
+}
+
+function ConveyorRollers() {
+  const rollers = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const mesh = rollers.current;
+    if (!mesh) return;
+    const matrix = new Matrix4().makeRotationX(Math.PI / 2);
+    for (let index = 0; index < 30; index++) {
+      matrix.setPosition(-4.39 + index * .26, .905, .65);
+      mesh.setMatrixAt(index, matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, []);
+  return <instancedMesh ref={rollers} args={[undefined, undefined, 30]}>
+    <cylinderGeometry args={[.049, .049, .98, 10]} />
+    <meshStandardMaterial color="#9ba89e" metalness={.36} roughness={.44} />
+  </instancedMesh>;
+}
+
+const NETWORK_ROUTE = [...SCENE_WIRES[5].points, ...SCENE_WIRES[6].points.slice(1)];
+const powerFeed: Point[] = [[-5, .35, -1.7], [-5, .12, -1.3], [-5, .12, 2.2], [-4.15, .55, 2.1]];
+const localControl: Point[] = [[-3.2, .44, -1.65], [-3.2, .15, -.65], [1.2, .15, -.65], [1.2, .7, -.65]];
+const PULSE_TICKS = 8;
+
+function FactoryPaths({ connections, previewConnection, showDataPaths, trial }: {
+  connections: number; previewConnection?: ConnectionId; showDataPaths: boolean; trial?: SmartTrial;
+}) {
+  if (!showDataPaths) return null;
+  const disconnected = trial && (!trial.network.connected || !trial.network.gatewayOnline);
+  const rejected = trial?.dashboard.quality === "invalid";
+  const accepted = trial?.dashboard.snapshot?.sampledAtTick;
+  const age = accepted === undefined || !trial ? Infinity : trial.ticks - accepted;
+  // A pulse depicts a packet already accepted by the model. Time advances with the trial.
+  const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pulse = Boolean(trial && !disconnected && !rejected && age < PULSE_TICKS);
+  const routeProgress = pulse ? (motionAllowed ? age / PULSE_TICKS : .68) * (NETWORK_ROUTE.length - 1) : 0;
+  const segment = Math.floor(routeProgress), fraction = routeProgress - segment;
+  const start = NETWORK_ROUTE[segment], end = NETWORK_ROUTE[segment + 1];
+  const pulsePosition = start.map((coordinate, axis) => coordinate + (end[axis] - coordinate) * fraction) as Point;
+  return <>
+    {connections >= 1 && <Line points={powerFeed} color={PATH_STYLE.power.color} lineWidth={2.6} />}
+    {connections >= 2 && <Line points={localControl} color={PATH_STYLE.control.color} lineWidth={2.8} dashed dashSize={.3} gapSize={.16} />}
+    {SCENE_WIRES.map((wire, index) => {
+      const preview = wire.id === previewConnection && index >= connections;
+      if (index >= connections && !preview) return null;
+      const style = PATH_STYLE[wire.kind];
+      const interrupted = wire.kind === "data" && (disconnected && (index === 5 || index === 6) || rejected && index === 3);
+      return <Line key={wire.id} points={wire.points} color={interrupted ? "#a34d38" : style.color}
+        lineWidth={preview ? 3.8 : 2.6} dashed={preview || Boolean(style.dashed || style.dotted || interrupted)}
+        dashSize={preview ? .12 : interrupted || style.dashed ? .28 : .09} gapSize={interrupted ? .24 : .12} />;
+    })}
+    {pulse && <mesh position={pulsePosition}><sphereGeometry args={[.085, 10, 8]} />
+      <meshBasicMaterial color="#165d8f" toneMapped={false} /></mesh>}
+  </>;
 }
 
 /** Only last validated telemetry is drawn on the digital screen, never live physical substitutes. */
@@ -102,7 +143,7 @@ function RuleFace({ alert, stale, quality, hasSnapshot }: { alert: boolean; stal
   return <mesh position={[0, 0, .26]}><planeGeometry args={[.73, .63]} /><meshBasicMaterial map={texture} toneMapped={false} /></mesh>;
 }
 
-function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: Required<Pick<SmartSceneProps, "selected" | "connections" | "showDataPaths">> & Pick<SmartSceneProps, "inspect" | "trial">) {
+function FactoryModel({ selected, inspect, trial, connections, showDataPaths, target, previewConnection, shadows }: { shadows: boolean } & Required<Pick<SmartSceneProps, "selected" | "connections" | "showDataPaths">> & Pick<SmartSceneProps, "inspect" | "trial" | "target" | "previewConnection">) {
   const part = (id: PartId, children: ReactNode) => <Selectable id={id} active={selected === id} inspect={inspect}>{children}</Selectable>;
   const phase = trial?.physical.position ?? .24;
   const actuatorPhase = (phase * 2) % 1;
@@ -110,12 +151,17 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
   const networkUp = trial ? trial.network.connected && trial.network.gatewayOnline : true;
   const valid = trial?.sensor.valid ?? true, fault = trial?.physical.motorFailed ?? false;
   const physicalRunning = trial?.physical.running ?? false;
-  const dataColor = !networkUp ? "#a4874a" : !valid ? "#a65d46" : dataBlue;
   return <>
-    <ambientLight intensity={1.2} color="#fff6df" />
-    <directionalLight position={[-4, 8, 7]} intensity={2.4} color="#fff1d1" />
-    <directionalLight position={[6, 4, -5]} intensity={.75} color="#bedee3" />
-    <Block position={[0, -.17, 0]} size={[12, .32, 7.5]} color="#d2d8c0" metalness={0} />
+    <hemisphereLight intensity={1.35} color="#f6f3df" groundColor="#617866" />
+    <directionalLight position={[-4, 8, 7]} intensity={2.2} color="#fff2da" castShadow={shadows}
+      shadow-mapSize={[512, 512]} shadow-camera-left={-7} shadow-camera-right={7}
+      shadow-camera-top={7} shadow-camera-bottom={-7} shadow-bias={-.0008} />
+    <directionalLight position={[6, 4, -5]} intensity={.85} color="#d5e7ed" />
+    <Block position={[0, -.24, 0]} size={[12, .19, 7.5]} color="#62796d" metalness={0} />
+    <Block position={[0, -.075, 0]} size={[11.96, .15, 7.46]} color="#d3dac8" metalness={0} />
+    <Block position={[-.25, .008, .5]} size={[9.8, .016, 2.7]} color="#aab9aa" metalness={0} />
+    <Block position={[-.25, .02, 2.03]} size={[8.8, .013, .06]} color="#e3ba65" metalness={0} />
+    <Block position={[-1.13, .02, -1.76]} size={[8.52, .018, .22]} color="#688277" />
     <Block position={[0, .01, -3.25]} size={[11.7, .08, .12]} color={brass} />
     <Block position={[0, 1.35, -3.55]} size={[11.6, 2.7, .16]} color="#dae0cb" metalness={0} />
     {[-5.2, -2.6, 0, 2.6, 5.2].map(x => <group key={x}>
@@ -126,20 +172,26 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
     <Block position={[0, 3.02, -3.35]} size={[11.8, .18, .24]} color={green} />
     {part("conveyor", <>
       <Block position={[-.6, .65, .65]} size={[8, .35, 1.22]} color={green} />
-      <Block position={[-.6, .88, .65]} size={[7.9, .09, 1.02]} color="#344d43" />
-      {Array.from({ length: 28 }, (_, i) => <Block key={i} position={[-4.3 + i * .275, .936, .65]} size={[.045, .026, .99]} color="#93a891" />)}
+      <Block position={[-.6, .85, .65]} size={[7.9, .06, 1.02]} color="#344d43" />
+      <ConveyorRollers />
+      <Block position={[-.6, .97, 1.19]} size={[7.94, .095, .08]} color="#597667" />
+      <Block position={[-.6, .97, .10]} size={[7.94, .095, .08]} color="#597667" />
       {[-4.35, -1.8, .8, 3.1].map(x => <group key={x}>{[.15, 1.15].map(z => <Block key={z} position={[x, .31, z]} size={[.13, .62, .13]} color={green} />)}</group>)}
       {[-4.55, 3.35].map(x => <Cylinder key={x} position={[x, .82, .65]} radius={.18} length={1.14} rotation={[Math.PI / 2, 0, 0]} color={brass} />)}
       {[0, .5].map(offset => <group key={offset} position={[-4 + ((phase + offset) % 1) * 7.15, 1.15, .65]}><Block size={[.55, .4, .53]} color="#d1a36e" metalness={0} /><Block position={[0, .215, 0]} size={[.15, .025, .4]} color="#466b58" /></group>)}
     </>)}
     {part("motor", <group position={[-4.15, .55, 1.75]}>
       <Block position={[0, -.29, 0]} size={[1.18, .2, .74]} color={green} />
-      <Cylinder radius={.31} length={.85} rotation={[0, 0, Math.PI / 2]} color={fault ? "#98614d" : "#548274"} />
+      <Cylinder radius={.31} length={.85} radialSegments={20} rotation={[0, 0, Math.PI / 2]} color={fault ? "#a54e39" : "#4d7972"} />
+      <Block position={[0, .30, .07]} size={[.34, .17, .31]} color="#405d55" />
+      <Block position={[0, .4, .07]} size={[.16, .023, .12]} color={fault ? "#df684b" : physicalRunning ? "#add691" : "#b4bc9a"} />
       {[-.28, -.14, 0, .14, .28].map(x => <Cylinder key={x} position={[x, 0, 0]} radius={.35} length={.04} rotation={[0, 0, Math.PI / 2]} color={steel} />)}
       <group rotation={[phase * Math.PI * 16, 0, 0]}><Block position={[.47, 0, 0]} size={[.045, .15, .44]} color={brass} /><Block position={[.47, 0, 0]} size={[.045, .44, .08]} color={brass} /></group>
     </group>)}
     {part("sensor", <group position={[-4.15, 1.03, 1.75]}>
-      <Block size={[.3, .28, .3]} color={brass} /><Cylinder position={[0, .23, 0]} radius={.07} length={.18} color="#d6dbbd" />
+      <Block size={[.32, .28, .32]} color={brass} />
+      <Block position={[0, .05, .18]} size={[.25, .15, .04]} color="#334a42" />
+      <Cylinder position={[0, .23, 0]} radius={.07} length={.18} color="#d6dbbd" />
       <Rod start={[0, .1, .16]} end={[.8, .45, .16]} radius={.025} color={dataBlue} />
       <Cylinder position={[.13, .05, .17]} radius={.04} length={.04} rotation={[Math.PI / 2, 0, 0]} color={!valid ? "#b75d43" : "#76ab85"} />
     </group>)}
@@ -147,9 +199,14 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
       <Block size={[.72, 1.5, .62]} color="#a4b09a" />
       {[-.4, -.2, 0, .2, .4].map(y => <Block key={y} position={[0, y, .34]} size={[.5, .055, .04]} color="#536e58" />)}
       <Block position={[0, .57, .35]} size={[.4, .2, .05]} color="#d8bd7d" />
+      <Block position={[0, -.56, .36]} size={[.56, .22, .07]} color="#465c50" />
+      {[-.17, 0, .17].map(x => <Block key={x} position={[x, -.55, .405]} size={[.09, .11, .038]} color="#cda967" />)}
     </group>)}
     {part("controller", <group position={[-3.25, 1.05, -2.05]}>
-      <Block size={[1.45, 2.1, .74]} color={green} /><Block position={[0, .42, .4]} size={[1.15, .52, .06]} color="#d2d9bd" />
+      <Block size={[1.45, 2.1, .74]} color={green} />
+      <Block position={[0, .09, .39]} size={[1.24, 1.62, .08]} color="#839e88" />
+      <Block position={[0, .42, .45]} size={[1.05, .43, .045]} color="#29493f" />
+      <Block position={[0, .44, .478]} size={[.78, .105, .016]} color="#a2b9a3" />
       {[-.4, -.14, .14, .4].map((x, index) => <Cylinder key={x} position={[x, -.1, .42]} radius={.055} length={.04} rotation={[Math.PI / 2, 0, 0]} color={(index === 0 || (index === 1 && physicalRunning) || (index === 2 && valid) || (index === 3 && networkUp)) ? "#dfc565" : "#6a8270"} />)}
       <Block position={[.5, -.53, .42]} size={[.06, .45, .06]} color={brass} />
       <Block position={[-.25, -.65, .41]} size={[.8, .15, .05]} color="#748f76" />
@@ -169,6 +226,7 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
       <Block size={[1.16, 2.1, .7]} color="#557769" /><Block position={[0, .53, .39]} size={[.92, .38, .07]} color="#244a3e" />
       {[-.31, -.1, .1, .31].map(x => <Block key={x} position={[x, .04, .4]} size={[.13, .12, .09]} color={networkUp ? "#d6c274" : "#9b6950"} />)}
       <Block position={[0, -.55, .39]} size={[.8, .3, .05]} color="#b8c6ad" />
+      {[-.24, 0, .24].map(x => <Block key={x} position={[x, -.55, .425]} size={[.16, .125, .033]} color="#294438" />)}
       {[-.42, .42].map(x => <Rod key={x} start={[x, 1.05, 0]} end={[x, 1.45, 0]} radius={.025} color={steel} />)}
     </group>)}
     {part("network", <group position={[2.1, 1.05, -2.5]}>
@@ -181,19 +239,13 @@ function FactoryModel({ selected, inspect, trial, connections, showDataPaths }: 
     {part("dashboard", <group position={[4.45, 1.7, 1.5]} rotation={[0, -.15, 0]}>
       <Block position={[0, -.7, 0]} size={[.14, 1.4, .16]} color={green} />
       <Block position={[0, -1.5, .07]} size={[1.7, .13, .85]} color={green} />
-      <Block size={[1.9, 1.4, .16]} color={green} /><MonitorFace trial={trial} />
+      <Block size={[1.95, 1.44, .16]} color="#314c42" /><MonitorFace trial={trial} />
+      <Block position={[.81, -.64, .09]} size={[.11, .025, .02]} color={trial?.dashboard.stale ? "#d8a757" : "#a2c497"} />
       <Block position={[0, -.9, .4]} size={[1.35, .09, .55]} color="#94a68d" rotation={[.14, 0, 0]} />
     </group>)}
-    {connections >= 1 && <>
-      <Line points={[[-5, 1.45, -1.7], [-5, 1.8, -1.4], [-3.25, 1.8, -1.4], [-3.25, 1.4, -1.6]]} color={brass} lineWidth={3} />
-      <Line points={[[-5, .35, -1.7], [-5, .12, -1.3], [-5, .12, 2.2], [-4.15, .55, 2.1]]} color={brass} lineWidth={3} />
-    </>}
-    {connections >= 2 && <Rod start={[-4.52, .55, 1.75]} end={[-4.55, .82, 1.22]} radius={.07} color={steel} />}
-    {connections >= 3 && <Rod start={[-4.15, 1.03, 1.75]} end={[-4.15, .86, 1.49]} radius={.045} color={brass} />}
-    {showDataPaths && DATA_PATHS.filter(item => connections >= item.minimum).map(item => <Line key={item.from} points={item.points}
-      color={selected === item.from ? "#bf9856" : dataColor} lineWidth={selected === item.from ? 4 : 2.5} dashed={!networkUp || !valid} dashSize={.18} gapSize={.12} />)}
-    {inspect && PARTS.map(partInfo => <Marker key={partInfo.id} id={partInfo.id} active={selected === partInfo.id} inspect={inspect} />)}
-    {selected && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[POSITIONS[selected][0], .04, POSITIONS[selected][2]]}><ringGeometry args={[.48, .55, 32]} /><meshBasicMaterial color="#c09c4d" /></mesh>}
+    <FactoryPaths connections={connections} previewConnection={previewConnection} showDataPaths={showDataPaths} trial={trial} />
+    {inspect && PARTS.map(({ id }) => <Marker key={id} id={id} active={selected === id} target={target === id} inspect={inspect} />)}
+    {selected && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[MARKERS[selected][0], .036, MARKERS[selected][2]]}><ringGeometry args={[.48, .56, 32]} /><meshBasicMaterial color="#b98424" /></mesh>}
   </>;
 }
 
@@ -203,8 +255,8 @@ class SmartSceneBoundary extends Component<{ children: ReactNode; fallback: Reac
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function SmartScene({ selected = null, inspect, trial, connections = 8, command, showDataPaths = true }: SmartSceneProps) {
-  const [available, setAvailable] = useState<boolean | null>(null), [software, setSoftware] = useState(false);
+export default function SmartScene({ selected = null, inspect, trial, connections = 8, command, showDataPaths = true, target, previewConnection }: SmartSceneProps) {
+  const [available, setAvailable] = useState<boolean | null>(null), [software, setSoftware] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
   useEffect(() => {
     try { const probe = document.createElement("canvas").getContext("webgl2"); setAvailable(Boolean(probe)); probe?.getExtension("WEBGL_lose_context")?.loseContext(); }
@@ -221,12 +273,14 @@ export default function SmartScene({ selected = null, inspect, trial, connection
   </div>;
   if (available === null) return <p className="smart-scene-loading" role="status">Memuat Smart Factory…</p>;
   if (!available) return fallback;
-  return <SmartSceneBoundary fallback={fallback}><Canvas orthographic camera={{ position: [11, 10.1, 14], near: .1, far: 80 }}
+  return <SmartSceneBoundary fallback={fallback}><Canvas shadows={software === false} orthographic camera={{ position: FACTORY_CAMERA_POSITION, near: .1, far: 80 }}
     dpr={software ? .8 : [1, 1.35]} frameloop="demand" gl={{ antialias: true, alpha: true }} fallback={fallback}
     onCreated={({ gl }) => {
       const context = gl.getContext(), debug = context.getExtension("WEBGL_debug_renderer_info");
-      if (debug) setSoftware(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL))));
+      setSoftware(!debug || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL))));
       const lost = (event: Event) => { event.preventDefault(); cleanup.current?.(); cleanup.current = null; setAvailable(false); };
       gl.domElement.addEventListener("webglcontextlost", lost); cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
-    }}><SmartCamera command={command} /><FactoryModel selected={selected} inspect={inspect} trial={trial} connections={connections} showDataPaths={showDataPaths} /></Canvas></SmartSceneBoundary>;
+    }}><SmartCamera command={command} selected={selected} showMarkers={Boolean(inspect)} />
+    <FactoryModel shadows={software === false} selected={selected} inspect={inspect} trial={trial} connections={connections} showDataPaths={showDataPaths}
+      target={target} previewConnection={previewConnection} /></Canvas></SmartSceneBoundary>;
 }
