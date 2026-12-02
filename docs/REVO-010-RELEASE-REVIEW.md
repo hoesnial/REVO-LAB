@@ -46,6 +46,8 @@ Next.js App Router menyediakan menu dan tahap. Industri 1.0 menyimpan sebagian b
 | Simulasi dan lifecycle | Suite uap, listrik, otomasi, Smart Factory dan lintas era menguji gerak, jeda, pemulihan, fallback, audio yang tersedia dan cleanup. |
 | Assessment dan review guru | Skor formatif ditampilkan sesuai jawaban. Penyelesaian aktivitas berasal dari bukti tahap. [Form integrasi empat era](REVO-010-TEACHER-REVIEW.md), [form 3.0](REVO-009C-TEACHER-REVIEW.md), [form 4.0](industry-4/TEACHER-REVIEW.md) dan [paket review awal](revo-delivery/01-project-overview.md). |
 
+[Matriks pengujian integrasi](REVO-010-TEST-MATRIX.md) mencatat spesifikasi yang memeriksa setiap requirement dan cara menjalankannya.
+
 Simpanan browser dapat diedit oleh pengguna dan tidak menyediakan integritas untuk nilai resmi. Pemantauan kondisi 4.0 memakai ambang transparan pada model. Data sensor dan jaringan disimulasikan lokal. Validasi guru, penelitian siswa, perangkat fisik sekolah, pembaca layar formal dan browser di luar cakupan bukti tetap perlu pengujian yang sesuai.
 
 ## Kontribusi yang tercatat dalam Git
