@@ -1,6 +1,6 @@
 # REVO — Jelajah Revolusi Industri
 
-REVO is a fullscreen educational game about the Industrial Revolution. Explore a stylized steam-powered textile factory, assemble its main components, run a safe steam-engine experiment, and reflect on the historical impact.
+REVO is a fullscreen educational game about four Industrial Revolutions. Explore and assemble steam, electricity, local automation, and connected Smart Factory systems, then compare experimental observations and reflect on each era.
 
 This repository contains the REVO application only.
 
@@ -12,11 +12,11 @@ This repository contains the REVO application only.
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The root route opens the REVO menu; the application routes live under `/revo-lab`.
+Open [the main menu](http://127.0.0.1:3000/revo-lab) and choose any of the four eras. Each era has its own stage prerequisites and browser save. The [release review](docs/REVO-010-RELEASE-REVIEW.md) lists the integration, evidence, and production-build commands.
 
 ## Build and test
 
@@ -49,7 +49,7 @@ npm.cmd run test:e2e
 
 Menu → Era selection → learning objectives / Industry 1.0 briefing → five-part exploration → 3D assembly and knowledge checks → safe steam-engine observations (motion, output, and transmission) → historical reflection → learning summary.
 
-Industry 2.0 supports briefing, seven-part exploration, five assembly connections and three concept checks, followed by a conveyor experiment with four recorded observations. Reflection offers four observation-based draft questions, feedback, retries and a guarded learning summary. Industry 2.0 uses an independent V4 save with legacy migration. Industry 3.0 now adds a PLC/sensor/actuator sorting model, nine-part exploration, eight assembly connections, three concept checks, five experiment observations, five reflection questions and a guarded summary. New content remains pending teacher validation. Industry 4.0 remains locked.
+Industry 2.0 supports seven components, five connections, three concept checks, four conveyor conditions and formative reflection. Industry 3.0 adds an automation cell with a robot, CNC and local PLC control. Industry 4.0 adds a connected Smart Factory with six experiments comparing live equipment with the last valid dashboard snapshot. All four eras are available from the menu. New learning content remains pending teacher validation.
 
 Progress is stored locally in the browser. The simulator uses an educational model, not engineering-grade thermodynamics. See [docs/REVO-LAB.md](docs/REVO-LAB.md) for the full walkthrough, mechanics, accessibility notes, and known limitations.
 
@@ -77,6 +77,6 @@ Implementasi lanjutan 30 November 2026: [Reflection, assessment, V4 dan Complete
 
 ## Git checkpoint and next account
 
-Industry 3.0 has been finalized on `fix/revo-industry-3-finalization` (from `feat/revo-industry-3` checkpoint `9736561`): the menu pager fix, briefing retry label, and a full regression gate — 194 unit PASS, 181 browser PASS (158 baseline + 23 industry 3.0), typecheck/lint/build PASS, production audit 0. Read the [finalization report](docs/REVO-009C-FINALIZATION-REPORT.md), [actual test results](docs/REVO-TEST-RESULTS.md), [checkpoint](docs/REVO-CHECKPOINT.md), [demo guide](docs/REVO-009C-USER-GUIDE.md), and [current handoff](docs/REVO-CODEX-HANDOFF-FINAL.txt). Pull request #2 and the finalization pull request are open for review; nothing has been merged or deployed. The paragraph below describes the earlier published 2.0 checkpoint.
+The integration worktree includes the Industry 3.0 checkpoint `5fcc7ef` and Industry 4.0 polish `f737c92` through merge `e64cf6d`. See the [REVO-010 release review](docs/REVO-010-RELEASE-REVIEW.md). The [Industry 3.0 finalization report](docs/REVO-009C-FINALIZATION-REPORT.md) and [Industry 4.0 polish report](docs/industry-4/REVO-009D.1-FINAL.md) document the earlier branch checks.
 
 The implementation code is recorded in c572273ba7e1559805b0bff863b1623ba9c5aef8 on `feat/revo-industry-2-complete`. The branch has been pushed manually and [pull request #1](https://github.com/hoesnial/REVO-LAB/pull/1) is open for review. Use the latest head of that branch for the documentation refresh. The PR has not been merged or deployed. Read the [checkpoint](docs/REVO-GIT-CHECKPOINT.md), [next task](docs/REVO-NEXT-TASK.md), [handoff prompt](docs/REVO-CODEX-HANDOFF-FINAL.txt), and [local artifact index](docs/REVO-ARCHIVED-ARTIFACTS.md). Historical reports retain their original execution dates and limitations.
