@@ -167,6 +167,7 @@ test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain
     expect(bounds).not.toBeNull();
     const markers = page.getByRole("button", { name: /^Pilih pada model:/ });
     await expect(markers).toHaveCount(PARTS.length);
+    const placed: { x: number; y: number }[] = [];
     for (const marker of await markers.all()) {
       const box = await marker.boundingBox();
       expect(box).not.toBeNull();
@@ -174,6 +175,9 @@ test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain
       expect(box!.y).toBeGreaterThanOrEqual(bounds!.y - 1);
       expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
       expect(box!.y + box!.height).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1);
+      const center = { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 };
+      for (const other of placed) expect(Math.hypot(center.x - other.x, center.y - other.y)).toBeGreaterThanOrEqual(box!.width);
+      placed.push(center);
     }
   };
   await assertMarkersFit();

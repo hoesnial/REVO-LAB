@@ -9,6 +9,7 @@ import { MAINTENANCE_LIMITS, type SmartTrial } from "@/lib/revo/industry-4/simul
 import { Block, Cylinder, Rod } from "../ScenePrimitives";
 import SmartCamera, { FACTORY_CAMERA_POSITION, type SmartCameraCommand } from "./SmartCamera";
 import { MARKERS, PATH_STYLE, SCENE_WIRES, type Point } from "./smart-scene-layout";
+import { smartMarkerPosition } from "./smart-marker-layout";
 
 export type SmartSceneProps = {
   selected?: PartId | null; inspect?: (id: PartId) => void; trial?: SmartTrial;
@@ -35,7 +36,8 @@ function Marker({ id, active, target, inspect }: {
   id: PartId; active: boolean; target: boolean; inspect: (id: PartId) => void;
 }) {
   const index = PARTS.findIndex(part => part.id === id);
-  return <Html position={MARKERS[id]} center zIndexRange={[9, 2]}>
+  const calculatePosition = useMemo(() => smartMarkerPosition(id), [id]);
+  return <Html position={MARKERS[id]} center zIndexRange={[9, 2]} calculatePosition={calculatePosition}>
     <button type="button" className="smart-marker" aria-label={`Pilih pada model: ${PARTS[index].name}`}
       title={PARTS[index].name} aria-pressed={active} data-target={target || undefined}
       onPointerDown={event => event.stopPropagation()} onClick={event => { event.stopPropagation(); inspect(id); }}>
