@@ -1,8 +1,10 @@
-import type { CalculatePosition } from "@react-three/drei";
+import type { Html } from "@react-three/drei";
+import type { ComponentProps } from "react";
 import { MathUtils, Vector3, type Camera } from "three";
 import type { PartId } from "@/lib/revo/industry-4/content";
 import { MARKERS } from "./smart-scene-layout";
 
+type CalculatePosition = NonNullable<ComponentProps<typeof Html>["calculatePosition"]>;
 type Pixel = [number, number];
 const ids = Object.keys(MARKERS) as PartId[];
 const point = new Vector3();
