@@ -66,7 +66,7 @@ export default function SmartDashboard({ trial }: { trial: SmartTrial }) {
         {reading("Paket terbaru", packet ? `#${packet.sequence} · ${sampleSeconds(packet.sampledAtTick)}` : "Menunggu")}
         {reading("Suhu paket", packet?.temperature == null ? "—" : `${packet.temperature.toFixed(1)} °C`)}
       </dl>
-      <p>Telemetri adalah pengiriman data kondisi perangkat. Aturan pemeliharaan simulasi memeriksa suhu ≥ {MAINTENANCE_LIMITS.temperature} °C atau getaran ≥ {MAINTENANCE_LIMITS.vibration} pada rekaman valid.</p>
+      <p>Telemetri adalah pengiriman data kondisi perangkat. Jejak biru pada model menandai paket valid yang diterima. Aturan pemeliharaan simulasi memeriksa suhu ≥ {MAINTENANCE_LIMITS.temperature} °C atau getaran ≥ {MAINTENANCE_LIMITS.vibration} pada rekaman valid.</p>
     </details>
   </div>;
 }

@@ -26,6 +26,7 @@ export function smartMarkerPosition(id: PartId): CalculatePosition {
     const previous = cache.get(camera);
     if (previous && !signature.some((value, index) => value !== previous.signature[index])) return previous.positions.get(id)!;
 
+    camera.updateMatrixWorld();
     const positions = new Map<PartId, Pixel>();
     const placed: Pixel[] = [];
     const padding = diameter / 2 + 2;
