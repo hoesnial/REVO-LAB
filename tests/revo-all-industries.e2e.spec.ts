@@ -12,7 +12,7 @@ test("four saves coexist on the 320 px menu and resetting Smart Factory preserve
   await page.setViewportSize({ width: 320, height: 568 });
   const steam = createRevoProgress({
     checkpoint: 0, explored: ["boiler"], placed: [], checks: [],
-    observations: initialObservations(), experimentComplete: false, levelComplete: false,
+    observations: initialObservations(), experimentComplete: false,
     reflection: initialReflectionProgress(), soundEnabled: false,
   });
   const saves = {
