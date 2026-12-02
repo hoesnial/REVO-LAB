@@ -31,6 +31,8 @@ test.describe("actual walkthrough", () => {
     await page.getByRole("link", { name: "Lanjut ke Perakitan" }).click(); await screenshot(page, "desktop-assembly-before");
     await page.getByLabel("Pilih komponen perakitan").selectOption("plc"); await page.getByLabel("Pilih sambungan tujuan").selectOption("plc-power"); await page.getByRole("button", { name: "Pasang sambungan" }).click(); await expect(page.getByRole("status").filter({ hasText: "Belum tepat" })).toBeVisible();
     for (const c of CONNECTIONS) { await page.getByLabel("Pilih komponen perakitan").selectOption(c.part); await page.getByLabel("Pilih sambungan tujuan").selectOption(c.port); await page.getByRole("button", { name: "Pasang sambungan" }).click(); }
+    await expect(page.getByRole("button", { name: "Periksa konsep", exact: true })).toBeVisible();
+    await screenshot(page, "desktop-concept-check");
     for (const concept of CONCEPTS) { await page.getByRole("radio", { name: concept.options[concept.correct], exact: true }).check(); await page.getByRole("button", { name: "Periksa konsep", exact: true }).click(); }
     await screenshot(page, "desktop-assembly-after"); await page.getByRole("link", { name: "Mulai Eksperimen", exact: true }).click();
     await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeDisabled(); await screenshot(page, "desktop-experiment-before");
@@ -136,7 +138,11 @@ test("keyboard component focus, Escape, camera and reset dialog work at 320", as
 });
 test("pause, hidden tab, page exit and changed program do not invent observations", async ({ page }) => {
   await seed(page, "experiment"); await page.goto(root + "/experiment"); await page.getByRole("button", { name: "Jalankan simulasi" }).click(); await expect(page.getByText(/Simulasi berjalan/)).toBeVisible(); await page.getByRole("button", { name: "Jeda simulasi" }).click();
-  const paused = await page.locator(".automation-run-state").textContent(); await page.waitForTimeout(500); expect(await page.locator(".automation-run-state").textContent()).toBe(paused);
+  const runState = page.locator(".automation-run-state");
+  await expect(runState).toHaveText(/^Simulasi dijeda/);
+  const paused = await runState.textContent();
+  await page.waitForTimeout(500);
+  expect(await runState.textContent()).toBe(paused);
   await page.getByRole("button", { name: "Lanjutkan simulasi" }).click(); await page.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, value: true }); document.dispatchEvent(new Event("visibilitychange")); }); await expect(page.getByText(/Simulasi dijeda/)).toBeVisible();
   await page.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, value: false }); document.dispatchEvent(new Event("visibilitychange")); }); await expect(page.getByText(/Simulasi dijeda/)).toBeVisible();
   await page.getByRole("link", { name: "Menu Utama", exact: true }).click(); await page.getByRole("link", { name: "Industry 3.0 Lanjutkan", exact: true }).click(); await expect(page.getByText(/Simulasi dijeda · 0.00/)).toBeVisible(); await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeDisabled();

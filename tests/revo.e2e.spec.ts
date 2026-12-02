@@ -349,6 +349,7 @@ test("desktop: explore five components, control the camera, observe a real safe 
       await expect(dialog.getByText("Tepat!", { exact: true })).toBeVisible();
       await expect(dialog.locator(".revo-quiz-feedback p")).not.toBeEmpty();
       if (i === 0) {
+        await page.screenshot({ path: path.join(screenshots, "industry-1-reflection-feedback.png") });
         // Returning through menu/era/briefing must keep the open quiz's own
         // step, selected answer, feedback and score, not just the lab reducer.
         await page.goBack();

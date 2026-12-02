@@ -145,7 +145,7 @@ test("era selection and briefing fit target viewports with accessible internal s
       expect(Math.max(...cardTops) - Math.min(...cardTops)).toBeLessThanOrEqual(1);
     }
     await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).scrollIntoViewIfNeeded();
-    if (width === 1440 || width === 390) await page.screenshot({ path: path.join(screenshots, `era-selection-${width}.png`), style: "nextjs-portal {visibility:hidden}" });
+    if ([1440, 1366, 1280, 390].includes(width)) await page.screenshot({ path: path.join(screenshots, `era-selection-${width}.png`), style: "nextjs-portal {visibility:hidden}" });
     await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
     await assertNoDocumentScroll(page);
     await assertFitsViewport(page, page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }));

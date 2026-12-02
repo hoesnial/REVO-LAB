@@ -145,8 +145,13 @@ test.describe("unseeded Smart Factory journey", () => {
     await expect(page.getByText("4/6", { exact: false })).toBeVisible();
     await capture(page, testInfo, `${device}-completed`, "Actual score4/6 from four correct and two wrong answers in this walkthrough.");
     await noDocumentOverflow(page);
-    await page.getByRole("link", { name: "Kembali ke Demo 4.0", exact: true }).click();
-    await expect(page.getByRole("link", { name: "Lihat Hasil 4.0", exact: true })).toHaveAttribute("href", smart + "/completed");
+    await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+    await expect(page).toHaveURL("/revo-lab");
+    const resultLink = page.getByRole("link", { name: "Industry 4.0 Lihat Hasil", exact: true });
+    await expect(resultLink).toHaveAttribute("href", smart + "/completed");
+    await resultLink.click();
+    await expect(page).toHaveURL(smart + "/completed");
+    await expect(page.getByText("4/6", { exact: false })).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

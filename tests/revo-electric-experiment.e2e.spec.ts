@@ -164,7 +164,7 @@ test("records four exact causal observations, restores them stopped, and resets 
   expect(await key(page, steamKey)).toBe(originalSteam);
 });
 
-test("real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes", async ({ page }) => {
+test("real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await directReady(page);
   await expect(canvas(page)).toBeVisible();
@@ -172,6 +172,14 @@ test("real 3D motion respects Start, interruption, reduced motion, dialog, hidde
   await status(page, normal);
   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "active");
   const pixel = () => captureCanvas(page, canvas(page));
+  const expectFrozenFrame = async (label: string, frame: Buffer) => {
+    const later = await pixel();
+    if (!later.equals(frame)) {
+      await testInfo.attach(label + "-reference", { body: frame, contentType: "image/png" });
+      await testInfo.attach(label + "-actual", { body: later, contentType: "image/png" });
+    }
+    expect(later.equals(frame), label + " must keep the 3D frame frozen").toBe(true);
+  };
   await waitForCanvasFrames(page);
   const moving = await pixel();
   await waitForCanvasFrames(page);
@@ -182,7 +190,7 @@ test("real 3D motion respects Start, interruption, reduced motion, dialog, hidde
   await waitForCanvasFrames(page);
   const stopped = await captureStableCanvas(page, canvas(page));
   await page.waitForTimeout(900);
-  expect((await pixel()).equals(stopped)).toBe(true);
+  await expectFrozenFrame("power-off", stopped);
   await control(page, "Listrik").press("Space");
   await status(page, normal);
   // Wait for the restored motion frame so "still" cannot match the preceding outage.
@@ -192,7 +200,7 @@ test("real 3D motion respects Start, interruption, reduced motion, dialog, hidde
   await waitForCanvasFrames(page);
   const reduced = await captureStableCanvas(page, canvas(page));
   await page.waitForTimeout(900);
-  expect((await pixel()).equals(reduced)).toBe(true);
+  await expectFrozenFrame("reduced-motion", reduced);
   await page.getByRole("button", { name: "Tujuan Pembelajaran" }).press("Enter");
   await expect(page.getByRole("dialog", { name: "Tujuan Pembelajaran" })).toBeVisible();
   await page.keyboard.press("Escape");

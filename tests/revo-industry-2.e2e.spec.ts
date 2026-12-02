@@ -519,7 +519,11 @@ test("keyboard completes Assembly without WebGL and shows the connection diagram
   await page.getByRole("button", { name: "Mulai Cek Konsep" }).press("Enter");
   for (const concept of CONCEPTS) {
     const correct = concept.options.find(option => option.id === concept.correct)!;
-    await page.getByRole("radio", { name: correct.text }).press("Space");
+    await expect(page.getByRole("heading", { name: concept.question, exact: true })).toBeFocused();
+    const answer = page.getByRole("radio", { name: correct.text });
+    await answer.press("Space");
+    await expect(answer).toBeChecked();
+    await expect(checking(page)).toBeEnabled();
     await checking(page).press("Enter");
     if (concept.id !== "C3") await page.getByRole("button", { name: "Cek berikutnya" }).press("Enter");
   }

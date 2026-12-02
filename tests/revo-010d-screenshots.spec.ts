@@ -1,6 +1,6 @@
 /**
  * REVO-010D Visual Evidence — Screenshot Capture
- * Run: npx playwright test tests/revo-010d-screenshots.spec.ts --config playwright.revo.config.ts
+ * Run: npx playwright test --config playwright.010d.config.ts
  *
  * Captures screenshots for all required viewport × stage combinations.
  * Also measures document overflow at each state.
@@ -9,8 +9,8 @@ import { test, expect, type Page } from "@playwright/test";
 import path from "path";
 import fs from "fs";
 
-const BASE = "http://127.0.0.1:3001";
-const OUT = path.resolve("docs/revo-010d-media");
+const BASE = process.env.REVO_BASE_URL ?? "http://127.0.0.1:3001";
+const OUT = path.resolve(process.env.REVO_LEGACY_VISUAL_DIR ?? "test-results/revo/010d-visual");
 
 const VIEWPORTS = [
   { name: "desktop-1440x900", width: 1440, height: 900, mobile: false },
@@ -123,7 +123,8 @@ for (const vp of VIEWPORTS) {
     await page.reload({ waitUntil: "networkidle" });
 
     const expTab = page.getByRole("tab", { name: /Eksperimen/i });
-    if (await expTab.isVisible()) await expTab.click();
+    await expect(expTab).toBeEnabled();
+    await expTab.click();
     await page.waitForTimeout(1500);
 
     await capture(page, `industry-1-experiment--${vp.name}`);
@@ -211,6 +212,7 @@ for (const vp of VIEWPORTS) {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
 
+    await expect(page.getByRole("heading", { name: "Rakit penggerak konveyor", exact: true })).toBeVisible();
     await capture(page, `industry-2-assembly--${vp.name}`);
     const { ok, detail } = await checkOverflow(page);
     expect(ok, `Overflow at ${vp.name}: ${detail}`).toBe(true);
@@ -256,6 +258,7 @@ for (const vp of VIEWPORTS) {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
 
+    await expect(page.getByRole("heading", { name: "Uji penggerak konveyor", exact: true })).toBeVisible();
     await capture(page, `industry-2-experiment--${vp.name}`);
     const { ok, detail } = await checkOverflow(page);
     expect(ok, `Overflow at ${vp.name}: ${detail}`).toBe(true);

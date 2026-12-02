@@ -32,6 +32,13 @@ test("four saves coexist on the 320 px menu and resetting Smart Factory preserve
   await expect(page.getByRole("link", { name: "Jelajahi Industri 4.0" })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await testInfo.attach("320-menu-empat-progres-fixture", { body: await page.screenshot(), contentType: "image/png" });
+  await page.getByRole("button", { name: "Progres Saya", exact: true }).click();
+  const progressDialog = page.getByRole("dialog", { name: "Progres Saya" });
+  await expect(progressDialog.getByRole("listitem")).toHaveCount(4);
+  await expect(progressDialog.getByRole("listitem").filter({ hasText: "Industri 4.0" })).toContainText("Selesai · 10/10");
+  await testInfo.attach("320-panel-progres-empat-era-fixture", { body: await page.screenshot(), contentType: "image/png" });
+  await progressDialog.getByRole("button", { name: "Tutup dialog", exact: true }).click();
+  await expect(progressDialog).toBeHidden();
   await resume.getByRole("link", { name: "Industry 4.0 Lihat Hasil" }).click();
   await expect(page).toHaveURL("/revo-lab/industry-4/completed");
   await page.getByRole("button", { name: "Ulangi Refleksi" }).click();

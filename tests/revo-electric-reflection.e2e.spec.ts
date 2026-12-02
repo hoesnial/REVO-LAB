@@ -32,11 +32,12 @@ async function seed(page: Page, raw: string | null = ready(), legacy: string | n
     localStorage.setItem(steamKey, steam);
   }, { key: ELECTRIC_PROGRESS_KEY, old: ELECTRIC_LEGACY_KEY, steamKey, raw, legacy, steam: steamSave });
 }
-async function answerAll(page: Page, correctCount = 4) {
+async function answerAll(page: Page, correctCount = 4, captureFirstFeedback?: () => Promise<void>) {
   for (const [index, question] of REFLECTION_QUESTIONS.entries()) {
     const option = question.options.find(item => index < correctCount ? item.id === question.correct : item.id !== question.correct)!;
     await page.getByRole("radio", { name: option.text, exact: true }).check();
     await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click();
+    if (index === 0) await captureFirstFeedback?.();
     if (index < REFLECTION_QUESTIONS.length - 1) await page.getByRole("button", { name: "Pertanyaan berikutnya" }).click();
   }
   await page.getByRole("button", { name: "Kirim refleksi dan lihat hasil" }).click();
@@ -358,7 +359,10 @@ test("an unseeded journey completes actual exploration, assembly, observations a
   await page.getByRole("link", { name: "Lanjutkan ke Refleksi", exact: true }).click();
   await expect(page.getByRole("button", { name: "Periksa jawaban" })).toBeVisible();
   await capture("2-reflection");
-  await answerAll(page, 4);
+  await answerAll(page, 4, async () => {
+    await expect(page.getByText("Tepat!", { exact: true })).toBeVisible();
+    await capture("2-reflection-feedback");
+  });
   expect((await saved(page)).reflection.result.answers).toEqual(Object.fromEntries(REFLECTION_QUESTIONS.map(question => [question.id, question.correct])));
   await expect(page.locator(".electric-completed-metrics dd")).toHaveText(["7/7", "5/5", "4/4", "4/4"]);
   await capture("2-completed");
