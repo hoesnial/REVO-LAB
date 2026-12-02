@@ -7,6 +7,7 @@ import { Check, Circle, CircleDot, X } from "lucide-react";
 import { REFLECTION_DRAFT_LABEL, REFLECTION_QUESTIONS } from "@/lib/revo/industry-3/reflection-questions";
 import { questionIndex, readyToSubmit, reflectionScore } from "@/lib/revo/industry-3/reflection";
 import type { AutomationProgress } from "@/lib/revo/industry-3/progress";
+import { SCENARIOS } from "@/lib/revo/industry-3/simulation";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoDialog from "../RevoDialog";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
@@ -19,7 +20,7 @@ export default function AutomationReflection() {
   useEffect(() => {
     if (progress?.experimentComplete && !progress.reflection.active && !progress.reflection.result) dispatch({ type: "enter-reflection" });
   }, [progress, dispatch]);
-  if (!progress?.experimentComplete) return <AutomationAssessmentGate progress={progress} unlock="reflection" />;
+  if (!progress?.experimentComplete) return <AutomationAssessmentGate progress={progress} />;
   if (!progress.reflection.active && !progress.reflection.result) return <AutomationAssessmentGate progress={progress} loading />;
   return <ReflectionWorkspace progress={progress} />;
 }
@@ -27,8 +28,10 @@ export default function AutomationReflection() {
 function ReflectionWorkspace({ progress }: { progress: AutomationProgress }) {
   const { dispatch, status } = useAutomationProgress();
   const router = useRouter();
-  const formId = useId(), heading = useRef<HTMLHeadingElement>(null), feedback = useRef<HTMLDivElement>(null);
-  const previousCursor = useRef(progress.reflection.active?.cursor);
+  const formId = useId();
+  const prompt = useRef<HTMLLegendElement>(null);
+  const review = useRef<HTMLHeadingElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
   const [dialog, setDialog] = useState<"reset" | "cancel" | null>(null);
   const { active, result } = progress.reflection;
   const index = active ? questionIndex(active.cursor) : 0;
@@ -38,15 +41,15 @@ function ReflectionWorkspace({ progress }: { progress: AutomationProgress }) {
   const checkedCount = active ? REFLECTION_QUESTIONS.filter(item => active.responses[item.id]?.checked).length : 0;
   const selected = question.options.find(option => option.id === response?.selectedOptionId);
   const score = result ? reflectionScore(result) : null;
+  const previous = useRef({ cursor: active?.cursor, checked });
   useEffect(() => {
     const cursor = active?.cursor;
-    if (cursor !== previousCursor.current) {
-      heading.current?.focus({ preventScroll: true });
-      heading.current?.scrollIntoView({ block: "start" });
-    }
-    previousCursor.current = cursor;
-  }, [active?.cursor]);
-  useEffect(() => { if (checked) feedback.current?.scrollIntoView({ block: "nearest" }); }, [checked, active?.cursor]);
+    const target = cursor !== previous.current.cursor ? (cursor ? prompt.current : review.current)
+      : checked && !previous.current.checked ? feedback.current : null;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest" });
+    previous.current = { cursor, checked };
+  }, [active?.cursor, checked]);
 
   const submit = () => {
     const next = dispatch({ type: "submit-reflection" });
@@ -56,19 +59,21 @@ function ReflectionWorkspace({ progress }: { progress: AutomationProgress }) {
     <AutomationHud stage="reflection" progress={progress} />
     <p className="automation-draft-note">{REFLECTION_DRAFT_LABEL} · Latihan formatif</p>
     <div className="automation-assessment-body">
-      <aside className="automation-assessment-evidence" aria-label="Bukti lima kondisi"><h2>Catatan pembanding</h2><AutomationEvidence progress={progress} />
-        <p>Model logika diskrit edukatif; bukan emulator PLC atau perangkat keselamatan.</p>
+      <aside className="automation-assessment-evidence" tabIndex={0} aria-label="Bukti lima kondisi"><h2>Catatan pembanding</h2><AutomationEvidence progress={progress} />
+        <p>Catatan merangkum sinyal dan gerak selama satu percobaan. Sinyal yang sempat aktif bisa sudah padam pada akhir percobaan.</p>
         <Link className="automation-secondary" href={REVO_ROUTES.automationExperiment}>Tinjau eksperimen</Link></aside>
       <section id="automation-controls" tabIndex={0} className="automation-assessment-panel" aria-label={active ? "Pertanyaan refleksi" : "Tinjauan refleksi"}>
         <h1>Refleksi Industri 3.0</h1>
-        <details className="automation-evidence-mobile"><summary>Lihat catatan lima kondisi</summary><AutomationEvidence progress={progress} /></details>
         {active ? <form id={formId} onSubmit={event => { event.preventDefault(); dispatch({ type: "check-reflection" }); }}>
-          {result && <p className="automation-assessment-info">Percobaan ulang {active.attemptNumber}. Hasil sebelumnya {score!.correct}/{score!.total} tetap tersedia sampai refleksi baru dikirim.</p>}
+          {score && <p className="automation-assessment-info">Percobaan ulang {active.attemptNumber}. Hasil sebelumnya {score.correct}/{score.total} tetap tersedia sampai refleksi baru dikirim.</p>}
           <div className="automation-reflection-progress"><p>Pertanyaan {index + 1} dari {REFLECTION_QUESTIONS.length} · {checkedCount}/{REFLECTION_QUESTIONS.length} diperiksa</p>
             <progress className="automation-progress" max={REFLECTION_QUESTIONS.length} value={checkedCount} aria-label="Jawaban refleksi diperiksa" /></div>
-          <h2 ref={heading} tabIndex={-1}>Hubungkan pengamatanmu</h2>
+          <details key={question.id} className="automation-question-evidence">
+            <summary>Catatan soal ini · {question.observations.map(id => SCENARIOS.find(scenario => scenario.id === id)?.name).join(" dan ")}</summary>
+            <AutomationEvidence progress={progress} scenarios={question.observations} />
+          </details>
           <fieldset className="automation-reflection-options" disabled={checked}>
-            <legend>{question.prompt}</legend>
+            <legend ref={prompt} tabIndex={-1}>{question.prompt}</legend>
             {question.options.map((option, optionIndex) => {
               const chosen = response?.selectedOptionId === option.id;
               const correct = checked && option.id === question.correct;
@@ -85,15 +90,17 @@ function ReflectionWorkspace({ progress }: { progress: AutomationProgress }) {
               </label>;
             })}
           </fieldset>
-          <div className="automation-reflection-feedback" ref={feedback} aria-live="polite" aria-atomic="true">
-            {checked && selected && <><strong>{selected.id === question.correct ? "Tepat!" : "Belum tepat. Mari kita pelajari."}</strong>
-              <p>{selected.feedback}</p></>}
+          <div className="automation-reflection-feedback" ref={feedback} tabIndex={checked ? -1 : undefined}
+            role={checked ? "group" : undefined} aria-labelledby={checked ? formId + "-feedback-title" : undefined}
+            aria-describedby={checked ? formId + "-feedback-copy" : undefined}>
+            {checked && selected && <><strong id={formId + "-feedback-title"}>{selected.id === question.correct ? "Tepat!" : "Belum tepat. Mari kita pelajari."}</strong>
+              <p id={formId + "-feedback-copy"}>{selected.feedback}</p></>}
           </div>
           {result && <button type="button" className="automation-secondary" onClick={() => setDialog("cancel")}>Batalkan percobaan ulang</button>}
-        </form> : result && <>
-          <h2 ref={heading} tabIndex={-1}>Tinjauan hasil refleksi</h2>
-          <p className="automation-reflection-score">{score!.correct}/{score!.total} <small>jawaban benar · {score!.percent.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</small></p>
-          <p>Hasil percobaan {result.attemptNumber}. Selesai latihan berbeda dari menguasai seluruh materi; kamu dapat meninjau alasan dan mencoba kembali.</p>
+        </form> : result && score && <>
+          <h2 ref={review} tabIndex={-1}>Tinjauan hasil refleksi</h2>
+          <p className="automation-reflection-score">{score.correct}/{score.total} <small>jawaban benar · {score.percent.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</small></p>
+          <p>Hasil percobaan {result.attemptNumber}. Tinjau alasan tiap jawaban untuk memperdalam pemahamanmu sebelum mencoba kembali.</p>
           <ol className="automation-reflection-review">{REFLECTION_QUESTIONS.map(item => {
             const answer = item.options.find(option => option.id === result.answers[item.id])!;
             const correct = answer.id === item.correct;
@@ -102,6 +109,7 @@ function ReflectionWorkspace({ progress }: { progress: AutomationProgress }) {
           })}</ol>
           <button className="automation-secondary" onClick={() => setDialog("reset")}>Hapus hasil refleksi</button>
         </>}
+        <details className="automation-evidence-mobile"><summary>Lihat catatan lima kondisi</summary><AutomationEvidence progress={progress} /></details>
         <p className="automation-assessment-save">{status === "available" ? "Progres tersimpan di perangkat ini." : "Progres sesi belum dijamin tersimpan. Perhatikan pesan penyimpanan."}</p>
       </section>
     </div>

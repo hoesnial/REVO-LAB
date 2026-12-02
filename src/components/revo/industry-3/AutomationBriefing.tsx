@@ -29,12 +29,13 @@ export default function AutomationBriefing() {
 
   return <RevoBriefing era="industry-3" period="1969–1989" title="Era Komputer & Otomasi"
     intro="Lihat bagaimana sensor, PLC, dan aktuator mengatur lini sortir otomatis."
-    theme="Komputer & Otomasi" caption="Input → Logika → Output → Feedback"
+    theme="Komputer & Otomasi" caption="Sensor → Program PLC → Aktuator → Umpan balik"
     summaries={summaries} objectives={objectives} href={href} action={action}
     onEnter={() => dispatch({ type: "start" })}
     context={<>
-      <p>Sejak akhir 1960-an, pengendali logika terprogram (PLC) menggantikan rangkaian relai untuk mengatur mesin pabrik. Sensor memberikan masukan, PLC menjalankan aturan program, dan aktuator menghasilkan gerakan nyata pada lini produksi.</p>
-      <p>Telusuri sembilan komponen, rakit hubungan daya–input–output–feedback, lalu bandingkan lima kondisi operasi dan kegagalan. Diorama adalah penyederhanaan edukatif, bukan emulator PLC atau petunjuk pengkabelan mesin nyata.</p>
+      <p>Sejak akhir 1960-an, pabrik mulai memakai pengendali logika terprogram (PLC) untuk memindahkan aturan kendali dari rangkaian relai ke program. PLC membaca masukan sensor, menjalankan aturan, lalu memperbarui keluaran secara berulang.</p>
+      <p>Pada sel sortir ini, sensor mendeteksi keberadaan dan tanda benda. PLC memberi perintah jalan ke motor dan perintah tersendiri ke katup pendorong. Sensor posisi melaporkan apakah pendorong mencapai posisi maju. Robot menggambarkan penanganan benda kerja di sekitar lini.</p>
+      <p>Telusuri sembilan komponen, susun hubungan kendali, lalu bandingkan lima kondisi. Simulasi memakai sinyal ideal dan laju konveyor tetap untuk memperlihatkan urutan proses.</p>
       <p>Materi draf untuk ditinjau guru sebelum digunakan bersama siswa.</p>
     </>} />;
 }

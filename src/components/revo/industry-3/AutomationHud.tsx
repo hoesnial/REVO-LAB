@@ -15,12 +15,13 @@ export default function AutomationHud({ stage, progress, onDialogOpen }: { stage
   const [dialog, setDialog] = useState<"reset" | "objectives" | "help" | null>(null);
   const close = () => setDialog(null);
   const open = (value: "reset" | "objectives" | "help") => { onDialogOpen?.(); setDialog(value); };
-  const step = LEARNING_STAGES.find(item => item.id === stage);
+  const step = LEARNING_STAGES.find(item => item.id === stage)?.label ?? (stage === "completed" ? "Ringkasan" : "Briefing");
+  const controls = stage === "reflection" || stage === "completed" ? "automation-controls" : "electric-controls";
   return <>
-    <a className="revo-skip" href="#electric-controls" onClick={event => { const controls = document.getElementById("electric-controls"); if (controls) { event.preventDefault(); controls.focus(); } }}>
+    {stage !== "briefing" && <a className="revo-skip" href={`#${controls}`} onClick={event => { const target = document.getElementById(controls); if (target) { event.preventDefault(); target.focus(); } }}>
       {stage === "explore" ? "Langsung ke daftar komponen" : "Langsung ke kendali"}
-    </a>
-    <RevoScreenHeader gameplay step={stage === "explore" ? "INDUSTRI 3.0 / EKSPLORASI" : `03 / ${step?.label.toUpperCase()}`} back={stage === "explore" ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined} actions={<>
+    </a>}
+    <RevoScreenHeader gameplay step={stage === "explore" ? "INDUSTRI 3.0 / EKSPLORASI" : `03 / ${step.toUpperCase()}`} back={stage === "explore" ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined} actions={<>
       <Link className="revo-game-action" href={REVO_ROUTES.menu} title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
       <button className="revo-game-action" aria-label="Tujuan Pembelajaran" onClick={() => open("objectives")}><BookOpen size={17} aria-hidden="true" /><span>Tujuan Pembelajaran</span></button>
       {stage === "explore" && <button className="revo-game-action" aria-label="Panduan belajar" onClick={() => open("help")}><CircleHelp size={17} /><span>Panduan belajar</span></button>}

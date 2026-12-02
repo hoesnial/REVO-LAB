@@ -1,4 +1,4 @@
-.automation-assessment {
+.automation-shell.automation-assessment {
   display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   color: var(--revo-text-ink); background: var(--revo-background); overflow: hidden;
 }
@@ -15,6 +15,8 @@
 .automation-evidence-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .automation-evidence-list li { border: 1px solid #a1b39e; background: #fffdf2; border-radius: 8px; padding: 12px; }
 .automation-evidence-list p { margin: 5px 0; font-size: 15px; }
+.automation-assessment .automation-question-evidence { margin: 0 0 14px; padding: 0 10px; border: 1px solid #a4b3a0; border-radius: 6px; }
+.automation-assessment .automation-question-evidence[open] { padding-bottom: 10px; }
 .automation-assessment-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 16px; border-top: 1px solid #a4b3a0; background: #f6f6f0; }
 .automation-assessment-actions > * { flex: 1 1 140px; white-space: normal; text-align: center; line-height: 1.35; }
 .automation-assessment .automation-primary, .automation-assessment .automation-secondary { font-size: 15px; font-weight: 700; }
@@ -51,7 +53,7 @@
 .automation-storage-frame { height: 100dvh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
 .automation-storage-warning { margin: 0; padding: 7px 12px; background: #ece4cc; color: #514322; font-size: 13px; line-height: 1.4; }
 .automation-storage-content { min-height: 0; overflow: hidden; }
-.automation-storage-content > :is(.automation-shell, .revo-briefing) { height: 100%; min-height: 0; }
+.automation-storage-content > :is(.automation-shell, .electric-shell, .revo-briefing) { height: 100%; min-height: 0; }
 .automation-gate-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .automation-gate > section { max-height: 100%; overflow: auto; }
 @media (max-width: 720px) {

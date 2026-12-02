@@ -2,13 +2,58 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
-import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CanvasTexture, SRGBColorSpace, Vector3 } from "three";
-import { PARTS, type PartId } from "@/lib/revo/industry-3/content";
-import { AUTOMATION_ANCHORS, AutomationDioramaCore } from "./AutomationDiorama";
+import { Component, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { CanvasTexture, Quaternion, SRGBColorSpace, Vector3 } from "three";
+import { CONNECTIONS, PARTS, type PartId } from "@/lib/revo/industry-3/content";
+import { AUTOMATION_ANCHORS, AutomationDioramaCore, AutomationLighting, type AutomationVisualState } from "./AutomationDiorama";
+import { AUTOMATION_MATERIAL_PATHS } from "./AutomationConveyorModel";
 import ExplorationCamera from "../ExplorationCamera";
 type Vec = [number, number, number];
 type Command = { kind: string; serial: number };
+const hotspotOffsets: Record<PartId, Vec> = {
+  supply: [-0.08, 0.35, 0.12], plc: [0, 0.48, 0.1], sensor: [0, 0.71, 0.03],
+  motor: [-0.32, 0.70, -0.12], driver: [0, 0.45, 0.12], conveyor: [0, -0.26, 0.43],
+  actuator: [0.14, 0.39, 0.06], panel: [0, 0.35, 0], product: [-0.05, 0.17, 0.21],
+};
+
+type Connection = typeof CONNECTIONS[number];
+type PortId = Connection["port"];
+type FlowKind = "power" | "signal" | "material";
+
+const flowColors = { power: "#b77719", signal: "#167d98", material: "#328452", mechanical: "#328452" };
+const portPins: Record<PortId, { position: Vec; callout: Vec; label: string }> = {
+  "plc-power": { position: [-3.81, 1.10, -2.17], callout: [-4.02, 0.88, -1.93], label: "24V" },
+  "control-rack": { position: [-3.72, 1.41, -2.31], callout: [-4.75, 1.10, -1.86], label: "REL" },
+  "sensor-mount": { position: [-0.60, 0.87, 2.64], callout: [-0.62, 1.15, 2.95], label: "DET" },
+  "input-i0": { position: [-3.41, 1.77, -2.19], callout: [-3.36, 2.29, -2.09], label: "I0/I2" },
+  "conveyor-drive": { position: [-2.35, 0.76, 1.62], callout: [-2.50, 0.52, 1.93], label: "POR" },
+  "sort-gate": { position: [1.36, 1.10, 1.60], callout: [1.83, 1.21, 1.51], label: "SOR" },
+  "outputs-q0-q1": { position: [-2.99, 1.10, -2.17], callout: [-2.64, 1.00, -1.86], label: "Q0" },
+  "feedback-i1": { position: [-3.31, 1.77, -2.19], callout: [-2.63, 2.23, -2.09], label: "I1" },
+};
+
+const controlPower: Vec[] = [[-4.51, 0.94, -2.21], [-4.51, 0.81, -2.17], [-3.81, 0.81, -2.17], portPins["plc-power"].position];
+const drivePower: Vec[] = [[-4.84, 0.25, -2.29], [-2.04, 0.25, -2.29], [-2.04, 0.85, -2.22]];
+const motorPower: Vec[] = [[-2.04, 0.85, -2.22], [-2.04, 0.11, -1.91], [-3.66, 0.11, -1.91], [-3.66, 0.11, 1.44], [-2.35, 0.11, 1.44], [-2.35, 0.69, 1.25]];
+const sensorSignal: Vec[] = [[-0.60, 0.86, 1.51], [-0.60, 0.12, 1.38], [-3.60, 0.12, 1.38], [-3.60, 0.12, -2.20], [-3.41, 0.81, -2.17], portPins["input-i0"].position];
+const motorSignal: Vec[] = [portPins["outputs-q0-q1"].position, [-2.99, 0.94, -2.14], [-2.12, 0.94, -2.14], [-2.12, 1.14, -2.14]];
+const sortSignal: Vec[] = [[-2.91, 1.10, -2.17], [-2.91, 0.84, -2.20], [-3.55, 0.11, -2.20], [-3.55, 0.11, 1.34], [1.28, 0.11, 1.34], [1.28, 0.11, 2.71], [1.66, 0.86, 3.03]];
+const feedbackSignal: Vec[] = [[1.48, 1.30, 2.826], [1.43, 0.14, 2.71], [1.43, 0.14, 1.47], [-3.50, 0.14, 1.47], [-3.50, 0.14, -2.20], [-3.31, 0.83, -2.16], portPins["feedback-i1"].position];
+const panelSignal: Vec[] = [[1.3, 1.1, -2.11], [1.3, 0.12, -1.87], [-3.5, 0.12, -1.87], [-3.5, 1.43, -2.20]];
+
+const flowPaths: Record<FlowKind, Vec[][]> = {
+  power: [controlPower, drivePower, motorPower],
+  signal: [panelSignal, sensorSignal, motorSignal, sortSignal, feedbackSignal],
+  material: AUTOMATION_MATERIAL_PATHS.map(path => path.map(([x, y, z]): Vec => [x, y + 0.15, z])),
+};
+
+const installedPaths: Partial<Record<PortId, Vec[][]>> = {
+  "plc-power": [controlPower],
+  "input-i0": [sensorSignal],
+  "sort-gate": [sortSignal],
+  "outputs-q0-q1": [motorSignal],
+  "feedback-i1": [feedbackSignal],
+};
 
 function Marker({ id, selected, learned, inspect }: { id: PartId; selected: boolean; learned: boolean; inspect: (id: PartId) => void }) {
   const texture = useMemo(() => {
@@ -23,78 +68,154 @@ function Marker({ id, selected, learned, inspect }: { id: PartId; selected: bool
     const next = new CanvasTexture(surface); next.colorSpace = SRGBColorSpace; return next;
   }, [id, selected, learned]);
   useEffect(() => () => texture.dispose(), [texture]);
-  const scale = selected ? 0.86 : 0.7;
-  return <sprite position={AUTOMATION_ANCHORS[id]} scale={[scale, scale, scale]} renderOrder={4}
+  const scale = selected ? 0.76 : 0.63;
+  const [x, y, z] = AUTOMATION_ANCHORS[id];
+  const [dx, dy, dz] = hotspotOffsets[id];
+  return <sprite position={[x + dx, y + dy, z + dz]} scale={[scale, scale, scale]} renderOrder={4}
     onClick={event => { event.stopPropagation(); if (event.delta <= 5) inspect(id); }}>
     <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
   </sprite>;
 }
 
 function Target({ id, inspect }: { id: PartId; inspect: (id: PartId) => void }) {
-  const radius = id === "product" ? 0.8 : id === "conveyor" ? 1.25 : id === "sensor" ? 1.05 : 1;
+  const radius = id === "conveyor" ? 0.68 : id === "motor" || id === "panel" ? 0.43 : 0.29;
   return <mesh position={AUTOMATION_ANCHORS[id]} onClick={event => { if (event.delta <= 5) { event.stopPropagation(); inspect(id); } }}>
     <sphereGeometry args={[radius, 10, 8]} />
     <meshBasicMaterial transparent opacity={0} depthWrite={false} />
   </mesh>;
 }
 
+function PortMarker({ id, selected, inspect }: { id: PortId; selected: boolean; inspect: (id: PortId) => void }) {
+  const { position, callout, label } = portPins[id];
+  const texture = useMemo(() => {
+    const surface = document.createElement("canvas");
+    surface.width = 168;
+    surface.height = 74;
+    const context = surface.getContext("2d")!;
+    context.beginPath();
+    context.roundRect(6, 6, 156, 62, 18);
+    context.fillStyle = selected ? "#f6d67e" : "#203b36";
+    context.fill();
+    context.fillStyle = selected ? "#182e2a" : "#fff9e1";
+    context.font = "bold 42px sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(label, 84, 38, 140);
+    const map = new CanvasTexture(surface);
+    map.colorSpace = SRGBColorSpace;
+    return map;
+  }, [label, selected]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <group name={`port-${id}`}>
+    <Line points={[position, callout]} color={selected ? "#a87322" : "#42685d"} lineWidth={1.3} depthTest={false} />
+    <sprite position={callout} scale={[0.8, 0.35, 1]} renderOrder={6}
+      onClick={event => { event.stopPropagation(); if (event.delta <= 5) inspect(id); }}>
+      <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
+    </sprite>
+  </group>;
+}
+
 function CameraRotation({ command }: { command: Command }) {
   const { camera, invalidate } = useThree();
+  const { kind, serial } = command;
   useEffect(() => {
-    if (command.kind !== "left" && command.kind !== "right") return;
+    if (kind !== "left" && kind !== "right") return;
     const target = new Vector3(0, 2, 0);
-    camera.position.sub(target).applyAxisAngle(new Vector3(0, 1, 0), command.kind === "left" ? -.22 : .22).add(target);
+    camera.position.sub(target).applyAxisAngle(new Vector3(0, 1, 0), kind === "left" ? -.22 : .22).add(target);
     camera.lookAt(target); invalidate();
-  }, [command, camera, invalidate]);
+  }, [kind, serial, camera, invalidate]);
   return null;
 }
 
-function PortLines({ connections }: { connections: number }) {
-  const links: [PartId, PartId][] = [["supply", "plc"], ["sensor", "plc"], ["driver", "plc"], ["actuator", "plc"]];
-  if (connections <= 0) return null;
-  const visible = links.slice(0, Math.min(connections, links.length));
-  return <group>{visible.map(([from, to], index) => {
-    const a = AUTOMATION_ANCHORS[from] as Vec;
-    const b = AUTOMATION_ANCHORS[to] as Vec;
-    const mid: Vec = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 0.35, (a[2] + b[2]) / 2];
-    return <Line key={index} points={[a, mid, b]} color="#c19a54" lineWidth={2.5} />;
+function DirectionalTrace({ points, color, showThrough = false }: { points: Vec[]; color: string; showThrough?: boolean }) {
+  const arrows = points.slice(1).flatMap((point, index) => {
+    const start = new Vector3(...points[index]);
+    const direction = new Vector3(...point).sub(start);
+    const distance = direction.length();
+    if (distance < 0.45 || Math.abs(direction.y) > distance * 0.68) return [];
+    return [{
+      index,
+      position: start.addScaledVector(direction, 0.59),
+      orientation: new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction.normalize()),
+    }];
+  });
+  return <group>
+    <Line points={points} color={color} lineWidth={showThrough ? 3.1 : 2.1} depthTest={!showThrough} depthWrite={false} renderOrder={2} />
+    {arrows.map(({ index, position, orientation }) => <mesh key={index} position={position} quaternion={orientation} renderOrder={3}>
+      <coneGeometry args={[0.078, 0.21, 8]} />
+      <meshBasicMaterial color={color} depthTest={!showThrough} depthWrite={false} toneMapped={false} />
+    </mesh>)}
+  </group>;
+}
+
+function ConnectionOverlay({ installed }: { installed: readonly Connection[] }) {
+  return <group>{installed.map(link => {
+    const paths = installedPaths[link.port];
+    return <group key={link.id}>
+      {paths?.map((points, i) => <DirectionalTrace key={i} points={points} color={flowColors[link.kind === "power" ? "power" : "signal"]} />)}
+      {link.kind === "mechanical" && <mesh position={portPins[link.port].position} renderOrder={2}>
+        <sphereGeometry args={[0.075, 12, 9]} />
+        <meshBasicMaterial color={flowColors.mechanical} depthTest={false} depthWrite={false} toneMapped={false} />
+      </mesh>}
+    </group>;
   })}</group>;
 }
 
-function InstalledOverlay({ installed }: { installed: { part: string; port: string }[] }) {
-  return <group>{installed.map((link, index) => {
-    const a = AUTOMATION_ANCHORS[link.part] ?? AUTOMATION_ANCHORS.supply;
-    const b = PORT_ANCHORS[link.port] ?? AUTOMATION_ANCHORS.plc;
-    const mid: Vec = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 0.4, (a[2] + b[2]) / 2];
-    return <Line key={index} points={[a, mid, b]} color="#e0a83c" lineWidth={4} />;
-  })}</group>;
-}
-
-const PORT_ANCHORS: Record<string, Vec> = {
-  "plc-power": [-3.7, 1.5, 1.6],
-  "control-rack": [-3.7, 1.1, 1.6],
-  "sensor-mount": [3.05, 1.7, 2.1],
-  "input-i0": [-3.7, 1.9, 1.6],
-  "conveyor-drive": [3.05, 1.1, 2.1],
-  "sort-gate": [3.55, 0.8, 0.55],
-  "outputs-q0-q1": [-4.55, 0.8, 0.35],
-  "feedback-i1": [-3.7, 2.2, 1.6],
-};
-
-function FlowOverlay({ path }: { path?: "power" | "signal" | "material" | null }) {
+function FlowOverlay({ path }: { path?: FlowKind | null }) {
   if (!path) return null;
-  const flows: Record<string, { color: string; links: [PartId, PartId][] }> = {
-    power: { color: "#e0a83c", links: [["supply", "motor"], ["motor", "driver"], ["driver", "actuator"]] },
-    signal: { color: "#3fb9d8", links: [["sensor", "plc"], ["plc", "driver"], ["plc", "actuator"], ["actuator", "sensor"]] },
-    material: { color: "#57a97c", links: [["product", "conveyor"], ["conveyor", "actuator"]] },
-  };
-  const flow = flows[path];
-  return <group>{flow.links.map(([from, to], index) => {
-    const a = AUTOMATION_ANCHORS[from] as Vec;
-    const b = AUTOMATION_ANCHORS[to] as Vec;
-    const mid: Vec = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 0.45, (a[2] + b[2]) / 2];
-    return <Line key={index} points={[a, mid, b]} color={flow.color} lineWidth={4} />;
-  })}</group>;
+  return <group>{flowPaths[path].map((points, index) => (
+    <DirectionalTrace key={index} points={points} color={flowColors[path]} showThrough />
+  ))}</group>;
+}
+
+function LiveSignals({ sim }: { sim: AutomationVisualState }) {
+  return <group>
+    {sim.input && <DirectionalTrace points={sensorSignal} color="#2aa4a0" />}
+    {sim.output && <DirectionalTrace points={sortSignal} color="#278eac" />}
+    {sim.feedback && <DirectionalTrace points={feedbackSignal} color="#4fa954" />}
+  </group>;
+}
+
+function DiagramNode({ x, y, width, name }: { x: number; y: number; width: number; name: string }) {
+  return <g transform={`translate(${x} ${y})`}>
+    <rect x={-width / 2} y={-23} width={width} height={46} rx={7} fill="#31594d" />
+    <text y={6} textAnchor="middle" fill="#fffdf2" fontSize={17}>{name}</text>
+  </g>;
+}
+
+const diagrams = {
+  material: {
+    label: "Aliran benda kerja dari konveyor melalui sensor ke dua wadah keluaran",
+    paths: ["M92 113H159", "M269 113H337", "M441 113H472V64H520", "M441 113H472V171H520"],
+    nodes: [[52, 113, 80, "Masuk"], [214, 113, 110, "Sensor"], [389, 113, 104, "Pendorong"], [572, 64, 104, "Sortir"], [572, 171, 104, "Lurus"]],
+  },
+  power: {
+    label: "Daya kendali dari catu 24 V menuju PLC, suplai utama menuju driver, dan daya driver menuju motor",
+    paths: ["M124 53H242", "M124 154H214", "M372 154H481"],
+    nodes: [[67, 53, 114, "Catu 24 V"], [294, 53, 104, "PLC"], [67, 154, 114, "Daya utama"], [293, 154, 158, "Driver motor"], [534, 154, 106, "Motor"]],
+  },
+  signal: {
+    label: "Sensor I0 dan I2 menuju PLC. Q0 menuju driver motor, Q1 menuju katup aktuator, dan I1 kembali ke PLC.",
+    paths: ["M149 86H248", "M356 70H438V39H467", "M356 103H438V138H467", "M523 161V190H301V109"],
+    nodes: [[80, 86, 138, "Sensor I0/I2"], [302, 86, 108, "PLC"], [546, 39, 158, "Q0 · Driver"], [546, 138, 158, "Q1 · Katup"]],
+  },
+} as const;
+
+function AutomationDiagram({ path = "signal" }: { path?: FlowKind }) {
+  const head = useId();
+  const diagram = diagrams[path];
+  const color = flowColors[path];
+  return <div className="automation-fallback">
+    <svg viewBox="0 0 632 222" role="img" aria-label={diagram.label}>
+      <defs><marker id={head} viewBox="0 0 12 12" markerWidth="4" markerHeight="4" refX="11" refY="6" orient="auto">
+        <path d="M1 1L11 6 1 11Z" fill={color} />
+      </marker></defs>
+      {diagram.paths.map(p => <path key={p} d={p} fill="none" stroke={color} strokeWidth="3" markerEnd={`url(#${head})`} />)}
+      {diagram.nodes.map(([x, y, width, name]) => <DiagramNode key={name} x={x} y={y} width={width} name={name} />)}
+      {path === "signal" && <text x="394" y="212" textAnchor="middle" fill="#294e3d" fontSize="16">I1 · Posisi pendorong</text>}
+    </svg>
+    <p role="status">Tampilan 3D tidak tersedia. Daftar komponen dan simulasi logika tetap dapat digunakan.</p>
+  </div>;
 }
 
 class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
@@ -103,23 +224,10 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function ExperimentVisual({ sim }: { sim?: { input: boolean; logic: boolean; output: boolean; actuator: boolean; feedback: boolean; running: boolean } }) {
-  if (!sim) return null;
-  const glow = (position: Vec, on: boolean, color: string) => on ? <mesh position={position}>
-    <boxGeometry args={[0.28, 0.28, 0.1]} />
-    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} toneMapped={false} />
-  </mesh> : null;
-  return <group>
-    {glow([3.05, 1.72, 2.1], sim.input, "#41d4c2")}
-    {glow([-3.7, 2.05, 1.62], sim.logic, "#ffdf9e")}
-    {glow([-4.55, 1.05, 0.35], sim.output, "#f2bc55")}
-    {glow([3.55, 1.05, 0.55], sim.actuator, "#d86146")}
-    {glow([-3.7, 1.52, 1.62], sim.feedback, "#57a97c")}
-  </group>;
-}
-
-export default function AutomationScene({ selected = null, inspect, connections = 8, command, learned = [], path, installed = [], sim }: {
-  selected?: PartId | null; inspect?: (id: PartId) => void; connections?: number; command: Command; learned?: readonly PartId[]; path?: "power" | "signal" | "material" | null; installed?: { part: string; port: string }[]; sim?: { input: boolean; logic: boolean; output: boolean; actuator: boolean; feedback: boolean; running: boolean };
+export default function AutomationScene({ selected = null, inspect, port, inspectPort, connections = 0, command, learned = [], path, installed, sim }: {
+  selected?: PartId | null; inspect?: (id: PartId) => void; port?: string | null; inspectPort?: (id: PortId) => void;
+  connections?: number; command: Command; learned?: readonly PartId[]; path?: FlowKind | null;
+  installed?: readonly Connection[]; sim?: AutomationVisualState;
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
@@ -127,23 +235,22 @@ export default function AutomationScene({ selected = null, inspect, connections 
     try { const probe = document.createElement("canvas").getContext("webgl2"); setAvailable(Boolean(probe)); probe?.getExtension("WEBGL_lose_context")?.loseContext(); } catch { setAvailable(false); }
     return () => cleanup.current?.();
   }, []);
-  const fallback = <div className="automation-fallback"><svg viewBox="0 0 620 240" role="img" aria-label="Diagram input sensor ke PLC lalu output motor dan aktuator"><rect x="10" y="80" width="125" height="80" rx="8" fill="#456b60" /><rect x="230" y="55" width="140" height="125" rx="8" fill="#31584c" /><rect x="465" y="45" width="145" height="70" rx="8" fill="#678574" /><rect x="465" y="145" width="145" height="70" rx="8" fill="#678574" /><path d="M135 120H230M370 100H465M370 165H465" stroke="#bd954d" strokeWidth="8" /><g fill="#fffdf2" fontSize="20" textAnchor="middle"><text x="72" y="125">Sensor</text><text x="300" y="120">PLC</text><text x="538" y="87">Motor</text><text x="538" y="187">Aktuator</text></g></svg><p role="status">Tampilan 3D tidak tersedia. Daftar komponen dan simulasi logika tetap dapat digunakan.</p></div>;
+  const fallback = <AutomationDiagram path={path ?? undefined} />;
   if (available === null) return <p role="status">Memuat diorama otomasi…</p>;
   if (!available) return fallback;
-  return <SceneBoundary fallback={fallback}><Canvas orthographic camera={{ position: [11, 11, 14], near: .1, far: 80 }} dpr={[.8, 1.25]} frameloop="demand" gl={{ antialias: true, alpha: true }} fallback={fallback} onCreated={({ gl }) => {
+  return <SceneBoundary fallback={fallback}><Canvas shadows orthographic camera={{ position: [11, 11, 14], near: .1, far: 80 }} dpr={[.8, 1.25]} frameloop="demand" gl={{ antialias: true, alpha: true }} fallback={fallback} onCreated={({ gl }) => {
     const lost = (event: Event) => { event.preventDefault(); setAvailable(false); };
     gl.domElement.addEventListener("webglcontextlost", lost);
     cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
     const context = gl.getContext(), debug = context.getExtension("WEBGL_debug_renderer_info");
     if (debug && /swiftshader|llvmpipe|softpipe/i.test(String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)))) gl.setPixelRatio(.8);
   }}><ExplorationCamera command={command} /><CameraRotation command={command} />
-    <ambientLight intensity={1.35} color="#fff8ed" />
-    <hemisphereLight args={["#eef5ff", "#b0a088", 1]} />
-    <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
-      shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
-    <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
-    <AutomationDioramaCore /><PortLines connections={connections} /><FlowOverlay path={path} /><InstalledOverlay installed={installed} /><ExperimentVisual sim={sim} />
+    <AutomationLighting />
+    <AutomationDioramaCore sim={sim} />
+    {sim ? <LiveSignals sim={sim} /> : <ConnectionOverlay installed={installed ?? CONNECTIONS.slice(0, connections)} />}
+    <FlowOverlay path={path} />
     {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
+    {inspectPort && <group>{CONNECTIONS.map(link => <PortMarker key={link.id} id={link.port} selected={port === link.port} inspect={inspectPort} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
   </Canvas></SceneBoundary>;
 }

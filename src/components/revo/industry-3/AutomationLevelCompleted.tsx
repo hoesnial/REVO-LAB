@@ -1,16 +1,49 @@
 "use client";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { DRAFT_LABEL } from "@/lib/revo/industry-3/content";
+import { CONCEPTS, CONNECTIONS, PARTS } from "@/lib/revo/industry-3/content";
 import { reflectionScore } from "@/lib/revo/industry-3/reflection";
+import { REFLECTION_DRAFT_LABEL } from "@/lib/revo/industry-3/reflection-questions";
+import { SCENARIOS } from "@/lib/revo/industry-3/simulation";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import AutomationHud from "./AutomationHud";
 import AutomationEvidence from "./AutomationEvidence";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
 import { useAutomationProgress } from "./AutomationProgressProvider";
+
 export default function AutomationLevelCompleted() {
-  const { progress, dispatch } = useAutomationProgress(), router = useRouter();
+  const { progress, dispatch, status } = useAutomationProgress();
+  const router = useRouter();
   if (!progress?.levelComplete || !progress.reflection.result) return <AutomationAssessmentGate progress={progress} />;
-  const score = reflectionScore(progress.reflection.result);
-  return <main className="automation-shell automation-completed" lang="id"><AutomationHud stage="completed" progress={progress} /><div className="automation-completed-body"><section className="automation-completed-hero"><p className="automation-kicker">LEVEL COMPLETED / INDUSTRI 3.0</p><h1>Rantai kendali telah kamu jelajahi.</h1><p>Kamu menyelesaikan aktivitas belajar, dari masukan sensor sampai membandingkan perintah dengan aksi.</p><strong className="automation-score">{score.correct}/{score.total}<small>jawaban benar · latihan formatif</small></strong><p>Percobaan {progress.reflection.result.attemptNumber}. Penyelesaian aktivitas berbeda dari penguasaan materi. Kamu dapat meninjau penjelasan atau mencoba lagi.</p>{progress.reflection.active && <p role="status">Percobaan ulang masih berlangsung. Ini hasil sebelumnya.</p>}<p className="automation-draft-note">{DRAFT_LABEL}</p></section><section><h2>Bukti perjalananmu</h2><dl className="automation-summary"><div><dt>Explore</dt><dd>{progress.explored.length}/9 komponen</dd></div><div><dt>Assembly</dt><dd>{progress.connections.length}/8 sambungan</dd></div><div><dt>Concept Check</dt><dd>{progress.concepts.length}/3 konsep</dd></div><div><dt>Experiment</dt><dd>{progress.observations.length}/5 observasi</dd></div><div><dt>Reflection</dt><dd>{Object.keys(progress.reflection.result.answers).length}/5 jawaban diperiksa dan dikirim</dd></div></dl><h2>Dari input menjadi aksi</h2><p>Sensor memberi informasi. PLC menjalankan aturan. Driver dan motor menyediakan gerak. Aktuator dapat menerima perintah tanpa bergerak ketika macet; feedback membantu melihat perbedaannya.</p><AutomationEvidence progress={progress} /><p>Industri 4.0 belum tersedia.</p></section></div><footer className="automation-actions"><Link className="automation-secondary" href={REVO_ROUTES.menu}>Kembali ke Menu</Link><Link className="automation-secondary" href={REVO_ROUTES.automationReflection}>Tinjau Refleksi</Link><button className="automation-primary" onClick={() => { dispatch({ type: "retry-reflection" }); router.push(REVO_ROUTES.automationReflection); }}>Ulangi Refleksi</button></footer></main>;
+  const { result, active } = progress.reflection;
+  const score = reflectionScore(result);
+  return <main className="automation-shell automation-assessment automation-completed" lang="id">
+    <AutomationHud stage="completed" progress={progress} />
+    <p className="automation-draft-note">{REFLECTION_DRAFT_LABEL} · Hasil latihan</p>
+    <section id="automation-controls" tabIndex={0} className="automation-completed-body" aria-label="Ringkasan pembelajaran Industri 3.0">
+      <h1>Latihan Industri 3.0 selesai</h1>
+      {active && <p className="automation-assessment-info" role="status">Ini hasil sebelumnya. Percobaan ulang masih berlangsung.</p>}
+      <dl className="automation-completed-metrics">
+        <div><dt>Eksplorasi</dt><dd>{progress.explored.length}/{PARTS.length}</dd><small>komponen dipelajari</small></div>
+        <div><dt>Perakitan</dt><dd>{progress.connections.length}/{CONNECTIONS.length}</dd><small>{progress.concepts.length}/{CONCEPTS.length} cek konsep</small></div>
+        <div><dt>Eksperimen</dt><dd>{progress.observations.length}/{SCENARIOS.length}</dd><small>kondisi dicatat</small></div>
+        <div><dt>Refleksi</dt><dd>{score.correct}/{score.total}</dd><small>{score.percent.toLocaleString("id-ID")}% jawaban benar</small></div>
+      </dl>
+      <p>Skor latihan formatif untuk percobaan {result.attemptNumber}. Buka tinjauan refleksi untuk membaca alasan tiap jawaban.</p>
+      <h2>Lima kondisi yang dibandingkan</h2>
+      <AutomationEvidence progress={progress} />
+      <h2>Dari deteksi ke aksi</h2>
+      <p>Sensor menyampaikan keberadaan dan tanda benda kerja ke PLC. Program menentukan kapan perintah sortir diberikan. Saat pendorong macet, bandingkan perintah Q1, umpan balik posisi I1, dan jalur benda kerja untuk menilai apa yang terjadi.</p>
+      <p className="automation-assessment-save">{status === "available" ? "Hasil tersimpan di perangkat ini." : "Hasil sesi belum dijamin tersimpan. Perhatikan pesan penyimpanan."}</p>
+    </section>
+    <footer className="automation-assessment-actions automation-completed-actions">
+      <Link className="automation-primary" href={REVO_ROUTES.menu}>Kembali ke Menu</Link>
+      <Link className="automation-secondary" href={REVO_ROUTES.automationReflection}>{active ? "Lanjutkan Refleksi" : "Tinjau Refleksi"}</Link>
+      {!active && <button className="automation-secondary" onClick={() => {
+        const next = dispatch({ type: "retry-reflection" });
+        if (next?.reflection.active) router.push(REVO_ROUTES.automationReflection);
+      }}>Ulangi Refleksi</button>}
+    </footer>
+  </main>;
 }

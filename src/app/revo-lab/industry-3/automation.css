@@ -156,3 +156,69 @@
   .automation-briefing .automation-actions > span { max-width: 120px; }
   .automation-marker { width: 30px; height: 30px; font-size: 11px; }
 }
+
+.revo-experience .automation-explore-shell[data-flow-active="true"] .electric-stage {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.automation-explore-shell .automation-flow-explanation {
+  margin: 0 var(--explore-inset) 4px;
+  padding: 6px 10px;
+  background: var(--revo-surface-paper);
+  border: 1px solid var(--revo-border-default);
+  border-radius: 6px;
+  color: var(--revo-text-ink);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.automation-assembly-shell .automation-connection-legend { display: flex; gap: 9px; flex-wrap: wrap; margin-right: auto; }
+.automation-connection-legend i[data-kind="power"] { border-color: #b77719; }
+.automation-connection-legend i[data-kind="signal"] { border-color: #167d98; }
+.automation-connection-legend i[data-kind="mechanical"] { border-color: #328452; }
+.automation-assembly-shell .electric-assembly-feedback:empty { display: none; }
+.automation-assembly-shell .electric-concept-options { min-width: 0; }
+.automation-assembly-shell .electric-concept-options .revo-answer-card { min-width: 0; white-space: normal; }
+
+.revo-experience .automation-experiment-shell .electric-run-status { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.automation-experiment-shell .electric-run-status > div { min-width: 0; overflow-wrap: anywhere; }
+.automation-experiment-shell .electric-run-status dt { gap: 3px; }
+.automation-experiment-shell .electric-run-status dt svg { width: 12px; height: 12px; }
+.revo-experience .automation-experiment-shell .electric-run-settings { grid-template-columns: minmax(0, 1fr); }
+.automation-experiment-shell .electric-run-settings .electric-field { display: grid; gap: 4px; min-width: 0; }
+.automation-experiment-shell .electric-run-settings select {
+  width: 100%; min-width: 0; min-height: 42px; padding: 7px 9px; border: 1px solid var(--revo-border-default);
+  border-radius: var(--revo-control-radius); background: var(--revo-surface-paper); color: var(--revo-text-ink); font: inherit;
+}
+.revo-experience .automation-experiment-shell .electric-experiment-actions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  row-gap: 4px;
+}
+.automation-experiment-shell .automation-run-state {
+  grid-column: 1 / -1; margin: 0; color: var(--revo-text-secondary); font-variant-numeric: tabular-nums;
+}
+.revo-experience .automation-experiment-shell .electric-experiment-actions > :is(button, a) { min-width: 0; white-space: normal; }
+
+@media (max-width: 950px) {
+  .revo-experience .automation-experiment-shell .electric-run-status { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .automation-explore-shell .automation-flow-explanation { margin-inline: 8px; font-size: 12px; }
+  .automation-experiment-shell .electric-experiment-scene-footer { padding: 0 6px 4px; gap: 3px; }
+  .revo-experience .automation-experiment-shell .electric-run-status > div { padding: 3px 2px; }
+  .revo-experience .automation-experiment-shell .electric-run-status dt { font-size: 10px; }
+  .revo-experience .automation-experiment-shell .electric-run-status dd { margin-top: 2px; font-size: 11px; }
+}
+@media (max-width: 360px) and (max-height: 650px) {
+  .revo-experience .automation-experiment-shell[data-mobile-task-view="false"] .electric-workspace {
+    grid-template-rows: minmax(190px, 55%) minmax(0, 1fr);
+  }
+  .revo-experience .automation-experiment-shell[data-mobile-task-view="true"] .electric-workspace {
+    grid-template-rows: minmax(104px, 27%) minmax(0, 1fr);
+  }
+  .automation-experiment-shell[data-mobile-task-view="true"] .automation-canvas,
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-camera-tools,
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-flow-caption { display: none; }
+  .automation-experiment-shell[data-mobile-task-view="true"] .electric-experiment-scene-footer { margin-top: auto; }
+  .revo-experience .automation-experiment-shell .electric-experiment-actions { padding: 5px 7px 7px; }
+  .automation-assembly-shell .automation-connection-legend { font-size: 10px; column-gap: 7px; }
+  .automation-assembly-shell .automation-connection-legend i { width: 12px; }
+}

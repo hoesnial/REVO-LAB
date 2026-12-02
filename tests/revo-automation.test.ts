@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PARTS, CONNECTIONS, CONCEPTS } from "@/lib/revo/industry-3/content";
-import { SCENARIOS, BASE_CONFIG, initialTrial, advanceTrial, simulateTrial, observationFor, trialOutcome } from "@/lib/revo/industry-3/simulation";
+import { SCENARIOS, BASE_CONFIG, initialTrial, advanceTrial, simulateTrial, observationFor, observationSignals, trialOutcome } from "@/lib/revo/industry-3/simulation";
 import { initialProgress, reducer, normalizeProgress, serializeProgress, readProgress, saveProgress, AUTOMATION_PROGRESS_KEY, MAX_SAVE_BYTES, type Progress } from "@/lib/revo/industry-3/progress";
 import { REFLECTION_QUESTIONS, REFLECTION_CONTENT_REVISION } from "@/lib/revo/industry-3/reflection-questions";
 import { reflectionScore } from "@/lib/revo/industry-3/reflection";
@@ -39,6 +39,33 @@ describe("automation model causality", () => {
     for (let i = 0; i < 200; i++) { command = advanceTrial(before, 1); if (command.command) break; before = command; }
     expect(before.sawCommand).toBe(false); expect(command.command).toBe(true); expect(command.feedback).toBe(false);
     expect(advanceTrial(command, 1).feedback).toBe(true);
+  });
+  it("samples the mark separately and commands the pusher after elapsed transit scans", () => {
+    let trial = initialTrial();
+    while (!trial.input && !trial.done) trial = advanceTrial(trial, 1);
+    expect(trial.input).toBe(true);
+    expect([trial.markInput, trial.latched, trial.command]).toEqual([false, false, false]);
+    const detected = trial;
+    while (!trial.markInput && !trial.done) trial = advanceTrial(trial, 1);
+    expect([trial.markInput, trial.latched, trial.command]).toEqual([true, true, false]);
+    const beforeCommand = advanceTrial(detected, 33);
+    expect([beforeCommand.input, beforeCommand.markInput, beforeCommand.latched, beforeCommand.command]).toEqual([false, false, true, false]);
+    const commanded = advanceTrial(beforeCommand, 1);
+    expect([commanded.command, commanded.actual, commanded.feedback]).toEqual([true, true, false]);
+    const confirmed = advanceTrial(commanded, 1);
+    expect([confirmed.command, confirmed.feedback, confirmed.sorted]).toEqual([true, true, false]);
+    expect(advanceTrial(confirmed, 3).sorted).toBe(true);
+    expect(simulateTrial(BASE_CONFIG)).not.toHaveProperty("detectedAt");
+  });
+  it.each([
+    [0, [true, true, true, true, true, true]],
+    [1, [false, false, true, false, false, false]],
+    [2, [false, false, false, false, false, false]],
+    [3, [true, true, true, true, false, false]],
+    [4, [true, false, true, false, false, false]],
+  ] as const)("keeps reading and movement distinct in evidence for condition %d", (index, expected) => {
+    const { presence, mark, motor, command, actuator, feedback } = observationSignals(simulateTrial(SCENARIOS[index].config));
+    expect([presence, mark, motor, command, actuator, feedback]).toEqual(expected);
   });
   it("sensor fault allows transport but supplies no detection", () => { const trial = simulateTrial(SCENARIOS[1].config); expect([trial.sawInput, trial.sawCommand, trial.sorted]).toEqual([false, false, false]); expect(trial.distance).toBeGreaterThan(6); });
   it("controller STOP is explicitly output-off", () => { const trial = simulateTrial(SCENARIOS[2].config); expect(trial.distance).toBe(0); expect(trial.motor).toBe(false); expect(trialOutcome(trial)).toContain("berhenti"); });
