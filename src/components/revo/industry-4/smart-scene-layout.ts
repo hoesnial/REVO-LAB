@@ -5,7 +5,7 @@ export type Point = [number, number, number];
 export const MARKERS: Record<PartId, Point> = {
   supply: [-5.4, 2.2, -2.6], sensor: [-5, 2.18, 1.97], controller: [-3.27, 2.72, -2.25],
   gateway: [-.25, 2.95, -2.53], network: [2.25, 2.87, -2.7], motor: [-4.4, 1.06, 2.53],
-  conveyor: [-.38, 1.03, 1.66], actuator: [1.02, 2.15, -.36], dashboard: [4.58, 2.8, 1.52], condition: [3.18, 1.85, -.85],
+  conveyor: [-.38, 1.03, 1.66], actuator: [1.02, 2.15, -.36], dashboard: [4.58, 2.8, 1.52], condition: [3.02, 2.53, -.68],
 };
 
 export const FACTORY_OUTLINE: Point[] = [

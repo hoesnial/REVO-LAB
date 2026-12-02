@@ -17,7 +17,7 @@
 }
 .smart-shell *, .smart-shell *::before, .smart-shell *::after { box-sizing: border-box; }
 .smart-shell h1, .smart-shell h2, .smart-shell h3 { font-family: Manrope, sans-serif; line-height: 1.2; }
-.smart-shell h1 { font-size: clamp(23px, 2.45vw, 36px); letter-spacing: -.045em; margin: 0 0 6px; }
+.smart-shell h1 { font-size: clamp(23px, 2.45vw, 36px); letter-spacing: -.045em; margin: 0 0 6px; width: fit-content; max-width: 100%; }
 .smart-shell h2 { font-size: 21px; margin: 0 0 9px; }
 .smart-shell h3 { font-size: 17px; margin: 0 0 8px; }
 .smart-shell p, .smart-shell li { font-size: 15px; line-height: 1.5; }

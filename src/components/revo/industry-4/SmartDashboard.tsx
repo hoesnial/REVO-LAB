@@ -39,7 +39,7 @@ export default function SmartDashboard({ trial }: { trial: SmartTrial }) {
           {reading("Getaran tercatat", snapshot?.vibration.toFixed(1) ?? "—")}
           {reading("Keadaan mesin", snapshot ? snapshot.machineRunning ? "Berjalan" : "Berhenti" : "—")}
           {reading("Waktu sampel", snapshot ? sampleSeconds(snapshot.sampledAtTick) : "—")}
-          {reading("Umur data", Number.isFinite(dashboard.dataAge) ? `${dashboard.dataAge.toFixed(2)} s` : "—")}
+          {reading("Umur data", snapshot && Number.isFinite(dashboard.dataAge) ? `${dashboard.dataAge.toFixed(2)} s` : "—")}
         </dl>
       </section>
     </div>
