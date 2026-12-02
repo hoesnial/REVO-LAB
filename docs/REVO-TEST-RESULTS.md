@@ -1,5 +1,25 @@
 # REVO-009C — Hasil Pengujian Aktual
 
+## Hasil final 30 November 2026 (finalisasi)
+
+Regresi tuntas pada branch `fix/revo-industry-3-finalization` (dari checkpoint 9736561), source/build/config sama, server production port 3001.
+
+| Gate | Hasil final |
+| --- | --- |
+| Unit | 194 PASS (12 file; 155 baseline + 39 baru) |
+| Browser menu (9) | 9 PASS |
+| Browser Industri 3.0 (23) | 23 PASS |
+| Regresi baseline (158) | 158 PASS |
+| Total browser | 181 PASS, 0 fail/skip/flaky, 0 retry |
+| Typecheck / lint / production build | PASS |
+| Audit produksi (`npm audit --omit=dev`) | 0 kerentanan |
+
+Perbaikan dalam finalisasi: pager kartu era (`design-system.css`) kini menampilkan Industri 3.0 pada halaman "Era 3–4" tanpa menyembunyikannya, dan label CTA Briefing membedakan retry aktif ("Lanjutkan Refleksi 3.0"). Root cause dan rerun terekam di [REVO-009C-FINALIZATION-REPORT.md](REVO-009C-FINALIZATION-REPORT.md). Lingkungan: binary Playwright FFmpeg dipasang setelah kegagalan koleksi (bukan kegagalan aplikasi). Seluruh riwayat di bawah tetap dipertahankan.
+
+---
+
+## Snapshot sementara (historis)
+
 Snapshot sementara 30 November 2026; regresi masih berlangsung. Baseline implementasi e89edf1, commit kode 3.0 8504825. Jangan membaca jumlah di bawah sebagai hasil final seluruh proyek.
 
 | Gate | Hasil aktual |

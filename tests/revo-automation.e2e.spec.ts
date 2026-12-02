@@ -22,6 +22,10 @@ test.describe("actual walkthrough", () => {
     await expect(page.getByRole("heading", { name: "Era Komputer & Otomasi" })).toBeVisible(); await screenshot(page, "desktop-briefing");
     await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
     await expect(page.locator(".automation-canvas canvas")).toBeVisible(); await screenshot(page, "desktop-explore-before");
+    await page.getByRole("button", { name: "Sinyal", exact: true }).click();
+    await expect(page.getByText(/I0 dan I2 masuk dari stasiun deteksi/)).toBeVisible();
+    await screenshot(page, "desktop-explore-signals");
+    await page.getByRole("button", { name: "Sinyal", exact: true }).click();
     for (const part of PARTS) await page.locator(".automation-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
     await expect(page.getByText("9/9 komponen dipelajari")).toBeVisible(); await screenshot(page, "desktop-explore-after");
     await page.getByRole("link", { name: "Lanjut ke Perakitan" }).click(); await screenshot(page, "desktop-assembly-before");
@@ -30,9 +34,11 @@ test.describe("actual walkthrough", () => {
     for (const concept of CONCEPTS) { await page.getByRole("radio", { name: concept.options[concept.correct], exact: true }).check(); await page.getByRole("button", { name: "Periksa konsep", exact: true }).click(); }
     await screenshot(page, "desktop-assembly-after"); await page.getByRole("link", { name: "Mulai Eksperimen", exact: true }).click();
     await expect(page.getByRole("button", { name: "Catat observasi", exact: true })).toBeDisabled(); await screenshot(page, "desktop-experiment-before");
+    const outcomes = ["Objek masuk jalur sortir", "Objek lolos jalur lurus", "Output mati · objek berhenti", "Objek lolos jalur lurus", "Objek lolos jalur lurus"];
     for (let index = 0; index < SCENARIOS.length; index++) {
       await page.getByLabel("Kondisi percobaan", { exact: true }).selectOption(String(index)); await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
       await expect(page.getByText(/Percobaan selesai ·/)).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByRole("heading", { name: outcomes[index], exact: true })).toBeVisible();
       await screenshot(page, `desktop-experiment-${SCENARIOS[index].id}`); await page.getByRole("button", { name: "Catat observasi", exact: true }).click();
     }
     await page.getByRole("link", { name: "Lanjut ke Refleksi", exact: true }).click(); await screenshot(page, "desktop-reflection-before");
@@ -46,7 +52,12 @@ test.describe("actual walkthrough", () => {
     await expect(page.getByText("3/5", { exact: false })).toBeVisible(); await screenshot(page, "desktop-completed"); await noOverflow(page); expect(errors).toEqual([]);
   });
 });
-for (const suffix of ["", "/assembly", "/experiment", "/reflection", "/completed"]) test(`direct URL ${suffix || "explore"} cannot invent prerequisites`, async ({ page }) => { await page.goto(root + suffix); await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya" })).toBeVisible(); expect(await page.evaluate(key => localStorage.getItem(key), AUTOMATION_PROGRESS_KEY)).toBeNull(); });
+for (const suffix of ["", "/assembly", "/experiment", "/reflection", "/completed"]) test(`direct URL ${suffix || "explore"} cannot invent prerequisites`, async ({ page }) => {
+  await page.goto(root + suffix);
+  await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Buka.*demo/i })).toHaveCount(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), AUTOMATION_PROGRESS_KEY)).toBeNull();
+});
 for (const [width, height] of [[1920, 1080], [1366, 768], [768, 1024], [390, 844], [320, 568]]) test(`all industry 3 screens fit ${width}x${height}`, async ({ page }) => {
   await page.setViewportSize({ width, height });
   for (const stage of ["explore", "assembly", "experiment", "reflection", "completed"] as const) {
@@ -56,10 +67,37 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [768, 1024], [390, 844
   }
 });
 test("draft and checked feedback survive reload; menu resumes industry 3", async ({ page }) => {
-  await seed(page, "reflection"); await page.goto(root + "/reflection"); const q = REFLECTION_QUESTIONS[0];
-  await page.getByRole("radio", { name: q.options[1].text, exact: true }).check(); await page.reload(); await expect(page.getByRole("radio", { name: q.options[1].text, exact: true })).toBeChecked();
-  await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click(); await expect(page.getByText("Belum tepat. Mari kita pelajari.")).toBeVisible(); await page.reload(); await expect(page.getByText("Belum tepat. Mari kita pelajari.")).toBeVisible();
-  await page.getByRole("button", { name: "Pertanyaan berikutnya" }).click(); await page.getByRole("link", { name: "Menu Utama", exact: true }).click(); await page.getByRole("link", { name: "Industry 3.0 Lanjutkan", exact: true }).click(); await expect(page.getByText("Pertanyaan 2 dari 5", { exact: false })).toBeVisible();
+  await seed(page, "reflection");
+  await page.goto(root + "/reflection");
+  const [normalQuestion, faultQuestion] = REFLECTION_QUESTIONS;
+  const evidence = page.locator(".automation-question-evidence");
+  const evidenceSummary = evidence.locator("summary");
+  await evidenceSummary.press("Enter");
+  await expect(evidence.getByRole("heading", { name: "Operasi normal", exact: true })).toBeVisible();
+  await expect(evidence.getByText(/I0 keberadaan sempat aktif · I2 tanda sempat aktif/)).toBeVisible();
+
+  const answer = page.getByRole("radio", { name: normalQuestion.options[1].text, exact: true });
+  await answer.check();
+  await page.reload();
+  await expect(answer).toBeChecked();
+  await page.getByRole("button", { name: "Periksa jawaban", exact: true }).press("Enter");
+  const feedback = page.locator(".automation-reflection-feedback");
+  await expect(feedback).toContainText("Belum tepat. Mari kita pelajari.");
+  await expect(feedback).toBeFocused();
+  await page.reload();
+  await expect(feedback).toContainText("Belum tepat. Mari kita pelajari.");
+
+  await page.getByRole("button", { name: "Pertanyaan berikutnya" }).press("Enter");
+  const prompt = page.locator(".automation-reflection-options legend");
+  await expect(prompt).toHaveText(faultQuestion.prompt);
+  await expect(prompt).toBeFocused();
+  await evidenceSummary.press("Enter");
+  await expect(evidence.getByRole("heading", { name: "Sensor gagal", exact: true })).toBeVisible();
+  await expect(evidence.getByText(/Q0 perintah motor sempat aktif · Q1 perintah pendorong tetap nonaktif/)).toBeVisible();
+
+  await page.getByRole("link", { name: "Menu Utama", exact: true }).click();
+  await page.getByRole("link", { name: "Industry 3.0 Lanjutkan", exact: true }).click();
+  await expect(page.getByText("Pertanyaan 2 dari 5", { exact: false })).toBeVisible();
 });
 test("retry preserves old result until a new submit", async ({ page }) => {
   await seed(page, "completed"); await page.goto(root + "/completed"); await page.getByRole("button", { name: "Ulangi Refleksi" }).click(); await expect(page.getByText(/Hasil sebelumnya 5\/5/)).toBeVisible(); await page.reload(); await expect(page.getByText(/Hasil sebelumnya 5\/5/)).toBeVisible();

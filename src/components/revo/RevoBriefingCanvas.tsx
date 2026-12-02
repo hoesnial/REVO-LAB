@@ -7,6 +7,7 @@ import { Box3, MathUtils, Spherical, Vector3, type Group, type OrthographicCamer
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { SteamPreviewModel } from "./FactoryScene";
 import { ElectricPreviewModel } from "./industry-2/ElectricScene";
+import { AutomationDioramaCore, AutomationLighting } from "./industry-3/AutomationDiorama";
 import type { BriefingEra, PreviewCameraCommand } from "./RevoBriefingPreview";
 
 const minPolar = .9;
@@ -70,7 +71,7 @@ function CameraRig({ era, command, visible }: { era: BriefingEra; command: Previ
   useEffect(() => { if (visible) invalidate(); }, [visible, invalidate]);
 
   return <>
-    <group ref={model}>{era === "industry-1" ? <SteamPreviewModel /> : <ElectricPreviewModel />}</group>
+    <group ref={model}>{era === "industry-1" ? <SteamPreviewModel /> : era === "industry-2" ? <ElectricPreviewModel /> : <AutomationDioramaCore />}</group>
     <OrbitControls ref={controls} enabled={visible} enablePan={false} enableDamping={false}
       minPolarAngle={minPolar} maxPolarAngle={maxPolar} rotateSpeed={.65} zoomSpeed={.65} />
   </>;
@@ -95,11 +96,13 @@ export default function RevoBriefingCanvas({ era, command, onReady, onFailure }:
       cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
       onReady();
     }}>
-    <ambientLight intensity={1.35} color="#fff8ed" />
-    <hemisphereLight args={["#eef5ff", "#b0a088", 1]} />
-    <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
-      shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
-    <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
+    {era === "industry-3" ? <AutomationLighting /> : <>
+      <ambientLight intensity={1.35} color="#fff8ed" />
+      <hemisphereLight args={["#eef5ff", "#b0a088", 1]} />
+      <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.035} />
+      <directionalLight position={[6, 4, -5]} intensity={1.15} color="#dceaf3" />
+    </>}
     <CameraRig era={era} command={command} visible={visible} />
   </Canvas>;
 }
