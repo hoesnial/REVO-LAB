@@ -13,7 +13,7 @@ import { ELECTRIC_PROGRESS_KEY, ELECTRIC_LEGACY_KEY, serializeElectricProgress }
 import { automationFixture } from "./helpers/automation-progress";
 import { AUTOMATION_PROGRESS_KEY, serializeProgress as serializeAutomation } from "../src/lib/revo/industry-3/progress";
 
-const demo = "/revo-lab/industry-4-demo";
+const smart = "/revo-lab/industry-4";
 const runRoot = resolve("test-results", "industry-4", `${(process.env.REVO_SMART_RUN_ID ?? "local").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 80)}-${process.env.REVO_SMART_INVOCATION_ID}`);
 
 async function capture(page: Page, testInfo: TestInfo, name: string, provenance: string) {
@@ -25,7 +25,7 @@ async function capture(page: Page, testInfo: TestInfo, name: string, provenance:
   testInfo.annotations.push({ type: "media-provenance", description: `${name}: ${provenance}` });
 }
 async function seed(page: Page, stage: SmartFixtureStage, correctCount: number = REFLECTION_QUESTIONS.length) {
-  await page.goto(demo + "/briefing");
+  await page.goto(smart + "/briefing");
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: SMART_PROGRESS_KEY, value: serializeProgress(smartFixture(stage, correctCount)) });
 }
 async function noDocumentOverflow(page: Page) {
@@ -58,8 +58,8 @@ test.describe("unseeded Smart Factory journey", () => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
-    await page.goto(demo);
-    await expect(page).toHaveURL(demo + "/briefing");
+    await page.goto(smart);
+    await expect(page).toHaveURL(smart + "/briefing");
     await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-briefing`, "Actual application, empty local progress, no prerequisite fixture.");
     await page.getByRole("button", { name: "Aktifkan pratinjau 3D", exact: true }).click();
@@ -73,7 +73,7 @@ test.describe("unseeded Smart Factory journey", () => {
     await expect(page.getByRole("heading", { name: PARTS.at(-1)!.name, exact: true })).toBeInViewport();
     await capture(page, testInfo, `${device}-explore-after`, "Actual ten component selections in this unseeded journey.");
     await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
-    await expect(page).toHaveURL(demo + "/assembly");
+    await expect(page).toHaveURL(smart + "/assembly");
     await expect(page.getByRole("button", { name: "Pilih pada model: Catu daya", exact: true })).toBeVisible();
     await capture(page, testInfo, `${device}-assembly-before`, "No assembly fixture.");
     const first = CONNECTIONS[0], wrong = PARTS.find(part => part.id !== first.part)!;
@@ -141,25 +141,25 @@ test.describe("unseeded Smart Factory journey", () => {
       if (index < REFLECTION_QUESTIONS.length - 1) await page.getByRole("button", { name: "Pertanyaan berikutnya", exact: true }).click();
     }
     await page.getByRole("button", { name: "Kirim refleksi dan lihat hasil", exact: true }).click();
-    await expect(page).toHaveURL(demo + "/completed");
+    await expect(page).toHaveURL(smart + "/completed");
     await expect(page.getByText("4/6", { exact: false })).toBeVisible();
     await capture(page, testInfo, `${device}-completed`, "Actual score4/6 from four correct and two wrong answers in this walkthrough.");
     await noDocumentOverflow(page);
     await page.getByRole("link", { name: "Kembali ke Demo 4.0", exact: true }).click();
-    await expect(page.getByRole("link", { name: "Lihat Hasil 4.0", exact: true })).toHaveAttribute("href", demo + "/completed");
+    await expect(page.getByRole("link", { name: "Lihat Hasil 4.0", exact: true })).toHaveAttribute("href", smart + "/completed");
     expect(errors).toEqual([]);
   });
 });
 
-for (const stage of ["explore", "assembly", "experiment", "reflection", "completed"]) test(`direct demo ${stage} cannot invent learning evidence`, async ({ page }) => {
-  await page.goto(demo + "/" + stage);
+for (const stage of ["explore", "assembly", "experiment", "reflection", "completed"]) test(`direct canonical ${stage} cannot invent learning evidence`, async ({ page }) => {
+  await page.goto(smart + "/" + stage);
   await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya", exact: true })).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBeNull();
 });
 
 test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain gate", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto(demo);
+  await page.goto(smart);
   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
   const canvas = page.locator(".smart-canvas canvas");
   const source = page.getByRole("button", { name: "Pilih pada model: Catu daya", exact: true });
@@ -198,7 +198,7 @@ test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain
 
   for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
   await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
-  await expect(page).toHaveURL(demo + "/assembly");
+  await expect(page).toHaveURL(smart + "/assembly");
   const sourceSelector = page.getByLabel("Pilih komponen perakitan", { exact: true });
   await expect(sourceSelector).toBeVisible();
   await page.getByRole("region", { name: "Diorama Smart Factory", exact: true }).getByRole("button", { name: "Pilih pada model: Catu daya", exact: true }).click();
@@ -217,12 +217,12 @@ test("laptop framing, keyboard-accessible marker and 3D assembly keep the domain
 
 for (const [width, height] of [[1920, 1080], [1600, 900], [1366, 768], [768, 1024], [390, 844], [320, 568]]) test(`independent Smart Factory screens fit ${width}x${height}`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height });
-  await page.goto(demo + "/briefing");
+  await page.goto(smart + "/briefing");
   await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
   await noDocumentOverflow(page);
   await capture(page, testInfo, `${width}-briefing`, "Actual initial briefing; no learning prerequisite fixture.");
   for (const stage of ["explore", "assembly", "experiment", "reflection", "completed"] as const) {
-    await seed(page, stage); await page.goto(demo + "/" + stage);
+    await seed(page, stage); await page.goto(smart + "/" + stage);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     if (["explore", "assembly", "experiment"].includes(stage)) await expect(page.locator(".smart-canvas canvas")).toBeVisible();
     if (stage === "explore") { await page.locator(".smart-part-list button").first().click(); await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeVisible(); }
@@ -241,7 +241,7 @@ for (const [width, height] of [[1920, 1080], [1600, 900], [1366, 768], [768, 102
 });
 
 test("draft, checked feedback and cursor survive reload", async ({ page }) => {
-  await seed(page, "reflection"); await page.goto(demo + "/reflection");
+  await seed(page, "reflection"); await page.goto(smart + "/reflection");
   const first = REFLECTION_QUESTIONS[0], wrong = first.options.find(option => option.id !== first.correct)!;
   const radio = page.getByRole("radio", { name: wrong.text, exact: true });
   await radio.check(); await page.reload(); await expect(radio).toBeChecked();
@@ -254,13 +254,13 @@ test("draft, checked feedback and cursor survive reload", async ({ page }) => {
 });
 
 test("zero formative score still completes the activity and retry retains old results", async ({ page }) => {
-  await seed(page, "completed", 0); await page.goto(demo + "/completed");
+  await seed(page, "completed", 0); await page.goto(smart + "/completed");
   await expect(page.locator(".smart-score")).toContainText("0/6");
   await page.getByRole("button", { name: "Ulangi Refleksi", exact: true }).click();
   await expect(page.getByText(/Hasil sebelumnya 0\/6/)).toBeVisible();
   await page.reload(); await expect(page.getByText(/Hasil sebelumnya 0\/6/)).toBeVisible();
-  await page.goto(demo + "/completed"); await expect(page.getByText("Percobaan ulang masih berlangsung. Ini hasil sebelumnya.", { exact: true })).toBeVisible();
-  await page.goto(demo + "/reflection"); await page.getByRole("button", { name: "Batalkan percobaan ulang", exact: true }).click();
+  await page.goto(smart + "/completed"); await expect(page.getByText("Percobaan ulang masih berlangsung. Ini hasil sebelumnya.", { exact: true })).toBeVisible();
+  await page.goto(smart + "/reflection"); await page.getByRole("button", { name: "Batalkan percobaan ulang", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Ya, lanjutkan", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Tinjauan hasil refleksi", exact: true })).toBeVisible();
 });
@@ -271,27 +271,27 @@ test("whole era reset preserves valid saved bytes from eras1 through3", async ({
   expect(steam).not.toBeNull();
   const otherSaves = { [REVO_PROGRESS_KEY]: JSON.stringify(steam), [ELECTRIC_PROGRESS_KEY]: serializeElectricProgress(electricExperimentReady()), [ELECTRIC_LEGACY_KEY]: "legacy-byte-marker", [AUTOMATION_PROGRESS_KEY]: serializeAutomation(automationFixture("completed")) };
   await page.evaluate(saves => { for (const [key, value] of Object.entries(saves)) localStorage.setItem(key, value); }, otherSaves);
-  await page.goto(demo + "/completed");
+  await page.goto(smart + "/completed");
   await page.getByRole("button", { name: "Reset progres 4.0", exact: true }).click();
   await page.getByRole("button", { name: "Hapus progres 4.0", exact: true }).click();
-  await expect(page).toHaveURL(demo + "/briefing"); await page.reload();
+  await expect(page).toHaveURL(smart + "/briefing"); await page.reload();
   await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
   expect(await page.evaluate(keys => Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)])), Object.keys(otherSaves))).toEqual(otherSaves);
 });
 
 test("resetting experiment invalidates observations and reflection but retains assembly", async ({ page }) => {
-  await seed(page, "completed"); await page.goto(demo + "/experiment");
+  await seed(page, "completed"); await page.goto(smart + "/experiment");
   await page.getByRole("button", { name: "Reset Eksperimen", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Hapus catatan 4.0", exact: true }).click();
   await expect(page.getByText("0/6 kondisi dicatat", { exact: true })).toBeVisible();
-  await page.goto(demo + "/completed"); await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya", exact: true })).toBeVisible();
+  await page.goto(smart + "/completed"); await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya", exact: true })).toBeVisible();
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), SMART_PROGRESS_KEY);
   expect(saved.connections).toHaveLength(CONNECTIONS.length); expect(saved.concepts).toHaveLength(CONCEPTS.length); expect(saved.observations).toEqual([]); expect(saved.reflection.result).toBeNull();
 });
 
 for (const [name, raw] of [["malformed", "{broken"], ["future", JSON.stringify({ version: 99 })], ["oversize", "x".repeat(MAX_SAVE_BYTES + 1)]]) test(`${name} storage remains unchanged until an explicit decision`, async ({ page }) => {
-  await page.goto(demo + "/briefing"); await page.evaluate(({ key, raw }) => localStorage.setItem(key, raw), { key: SMART_PROGRESS_KEY, raw });
-  await page.goto(demo + "/explore");
+  await page.goto(smart + "/briefing"); await page.evaluate(({ key, raw }) => localStorage.setItem(key, raw), { key: SMART_PROGRESS_KEY, raw });
+  await page.goto(smart + "/explore");
   await expect(page.getByRole("heading", { name: "Simpanan Industri 4.0 perlu ditinjau", exact: true })).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBe(raw);
 });
@@ -299,7 +299,7 @@ for (const [name, raw] of [["malformed", "{broken"], ["future", JSON.stringify({
 test("repair candidate needs consent and reset needs confirmation", async ({ page }) => {
   await seed(page, "experiment");
   await page.evaluate(key => { const raw = JSON.parse(localStorage.getItem(key)!); raw.levelComplete = true; localStorage.setItem(key, JSON.stringify(raw)); }, SMART_PROGRESS_KEY);
-  await page.goto(demo + "/experiment"); await expect(page.getByRole("button", { name: "Setujui pemulihan", exact: true })).toBeVisible();
+  await page.goto(smart + "/experiment"); await expect(page.getByRole("button", { name: "Setujui pemulihan", exact: true })).toBeVisible();
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).levelComplete, SMART_PROGRESS_KEY)).toBe(true);
   await page.getByRole("button", { name: "Setujui pemulihan", exact: true }).click(); await expect(page.getByRole("region", { name: "Dashboard Smart Factory", exact: true })).toBeVisible();
   expect(await page.evaluate(key => Object.hasOwn(JSON.parse(localStorage.getItem(key)!), "levelComplete"), SMART_PROGRESS_KEY)).toBe(false);
@@ -310,10 +310,10 @@ test("repair candidate needs consent and reset needs confirmation", async ({ pag
 });
 
 test("another tab freezes writes and confirmed reset cannot overwrite its newer save", async ({ page, context }) => {
-  await seed(page, "explore"); await page.goto(demo + "/explore");
+  await seed(page, "explore"); await page.goto(smart + "/explore");
   const original = await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY);
   expect(original).not.toBeNull();
-  const second = await context.newPage(); await second.goto(demo + "/briefing");
+  const second = await context.newPage(); await second.goto(smart + "/briefing");
   await second.evaluate(key => localStorage.setItem(key, "newer-other-tab-save"), SMART_PROGRESS_KEY);
   await expect(page.getByText(/Progres berubah di tab lain/)).toBeVisible();
   await page.getByRole("button", { name: "Reset simpanan 4.0", exact: true }).click();
@@ -333,7 +333,7 @@ for (const failure of ["read", "write"] as const) test(`${failure} storage failu
     if (mode === "read") Storage.prototype.getItem = () => { throw Error("SecurityError"); };
     else Storage.prototype.setItem = () => { throw Error("QuotaExceededError"); };
   }, failure);
-  await page.goto(demo + "/briefing"); await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+  await page.goto(smart + "/briefing"); await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
   await expect(page.getByText(/Penyimpanan tidak tersedia/)).toBeVisible();
   await page.locator(".smart-part-list button").first().click();
   await expect(page.getByText("1/10 komponen dipelajari", { exact: true })).toBeVisible();
@@ -344,7 +344,7 @@ test("forged flags and result cannot bypass prerequisites after explicit repair"
   await seed(page, "explore");
   const forgedReflection = smartFixture("completed").reflection;
   await page.evaluate(({ key, reflection }) => { const data = JSON.parse(localStorage.getItem(key)!); data.levelComplete = true; data.stage = "completed"; data.score = 999; data.reflection = reflection; localStorage.setItem(key, JSON.stringify(data)); }, { key: SMART_PROGRESS_KEY, reflection: forgedReflection });
-  await page.goto(demo + "/completed"); await page.getByRole("button", { name: "Setujui pemulihan", exact: true }).click();
+  await page.goto(smart + "/completed"); await page.getByRole("button", { name: "Setujui pemulihan", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya", exact: true })).toBeVisible();
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).reflection.result, SMART_PROGRESS_KEY)).toBeNull();
 });
@@ -354,7 +354,7 @@ test("WebGL fallback retains meaningful exploration and progress", async ({ page
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...args: unknown[]) { return ["webgl", "webgl2", "experimental-webgl"].includes(kind) ? null : Reflect.apply(original, this, [kind, ...args]); } as typeof original;
   });
-  await seed(page, "explore"); await page.goto(demo + "/explore");
+  await seed(page, "explore"); await page.goto(smart + "/explore");
   await expect(page.getByText(/3D tidak tersedia/)).toBeVisible();
   for (const part of PARTS) await page.locator(".smart-part-list").getByRole("button", { name: new RegExp(part.name) }).click();
   await expect(page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true })).toBeVisible();
@@ -364,7 +364,7 @@ test("WebGL fallback retains meaningful exploration and progress", async ({ page
 
 test("keyboard focus, information Escape, camera and reset dialog work at320", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto(demo + "/briefing");
+  await page.goto(smart + "/briefing");
   await expect(page.getByRole("link", { name: "Menu Utama", exact: true })).toBeVisible();
   // Navigation puts focus on the page heading. Tab backwards through the header to the skip link.
   await expect(page.getByRole("heading", { name: "Smart Factory: Mesin & Data", exact: true })).toBeFocused();
@@ -373,7 +373,7 @@ test("keyboard focus, information Escape, camera and reset dialog work at320", a
   await page.keyboard.press("Enter");
   await expect(page.locator("#smart-controls")).toBeFocused();
 
-  await seed(page, "explore"); await page.goto(demo + "/explore");
+  await seed(page, "explore"); await page.goto(smart + "/explore");
   const first = page.locator(".smart-part-list button").first(); await first.focus(); await page.keyboard.press("Enter");
   await expect(page.getByRole("article", { name: "Informasi komponen" })).toBeFocused();
   await expect(page.getByRole("heading", { name: PARTS[0].name, exact: true })).toBeInViewport();
@@ -386,7 +386,7 @@ test("keyboard focus, information Escape, camera and reset dialog work at320", a
 });
 
 test("pause and hidden intervals do not advance the trial or earn an observation", async ({ page }) => {
-  await seed(page, "experiment"); await page.goto(demo + "/experiment");
+  await seed(page, "experiment"); await page.goto(smart + "/experiment");
   await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
   await expect(page.locator(".smart-run-state")).toContainText("Simulasi berjalan");
   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
@@ -408,7 +408,7 @@ test("a real trial reaches the same terminal telemetry with 4 FPS scheduling", a
     window.cancelAnimationFrame = window.clearTimeout.bind(window);
   });
   await seed(page, "experiment");
-  await page.goto(demo + "/experiment");
+  await page.goto(smart + "/experiment");
   await expect(page.locator(".smart-canvas canvas")).toBeVisible();
   const frameDelay = await page.evaluate(() => new Promise<number>(resolve => {
     const start = performance.now();
@@ -448,13 +448,13 @@ test("leaving and reentering the simulation releases timers and visibility liste
   };
 
   await seed(page, "experiment");
-  await page.goto(demo + "/experiment");
+  await page.goto(smart + "/experiment");
   await expect(page.locator(".smart-canvas canvas")).toBeVisible();
   await openMenu();
   const baseline = await resources();
   for (let index = 0; index < 3; index++) {
     await page.goBack();
-    await expect(page).toHaveURL(demo + "/experiment");
+    await expect(page).toHaveURL(smart + "/experiment");
     await expect(page.locator(".smart-canvas canvas")).toBeVisible();
     await expect(page.locator(".smart-run-state")).toContainText("0.00 s");
     await page.getByRole("button", { name: "Jalankan simulasi", exact: true }).click();
@@ -466,10 +466,21 @@ test("leaving and reentering the simulation releases timers and visibility liste
   expect(errors).toEqual([]);
 });
 
-test("production Industry4 stays locked while the independent demo is available", async ({ page, request }) => {
+test("official Industry 4.0 entry and legacy bookmarks share the canonical learning gates", async ({ page, request }) => {
   await page.goto("/revo-lab");
   const fourth = page.getByRole("article", { name: "Industri 4.0", exact: true });
-  await expect(fourth).toHaveAttribute("data-playable", "false"); await expect(fourth.getByRole("link")).toHaveCount(0);
-  const unavailable = await request.get("/revo-lab/industry-4"); expect(unavailable.status()).toBe(404);
-  await page.goto(demo + "/briefing"); await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
+  await expect(fourth).toHaveAttribute("data-playable", "true");
+  await fourth.getByRole("link", { name: "Jelajahi Industri 4.0" }).click();
+  await expect(page).toHaveURL(smart + "/briefing");
+  await expect(page.getByRole("link", { name: "Mulai Eksplorasi", exact: true })).toBeVisible();
+  await expect(page.getByText(/Demo mandiri|Demo terisolasi/i)).toHaveCount(0);
+  for (const stage of ["briefing", "explore", "assembly", "experiment", "reflection", "completed"]) {
+    const response = await request.get("/revo-lab/industry-4-demo/" + stage, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe(smart + "/" + stage);
+  }
+  await page.goto("/revo-lab/industry-4-demo/completed");
+  await expect(page).toHaveURL(smart + "/completed");
+  await expect(page.getByRole("heading", { name: "Selesaikan tahap sebelumnya" })).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), SMART_PROGRESS_KEY)).toBeNull();
 });

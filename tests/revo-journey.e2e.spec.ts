@@ -66,26 +66,22 @@ test("main menu → era selection → briefing → existing factory, with both b
   await expect(page).toHaveURL(/\/revo-lab$/);
 });
 
-test("unfinished eras explain their disabled state and have no playable route", async ({ page, request }) => {
+test("all four briefings are available and unpublished era paths still fail safely", async ({ page, request }) => {
   await page.goto("/revo-lab/eras");
   await expect(page).toHaveURL(/\/revo-lab$/);
   await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true })).toHaveCount(1);
   await expect(page.getByRole("article", { name: "Industri 2.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
   await expect(page.getByRole("article", { name: "Industri 3.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 3.0" })).toHaveAttribute("href", "/revo-lab/industry-3/briefing");
-  for (const [id, title] of [["industry-4", "Industri 4.0"]]) {
-    const card = page.getByRole("article", { name: title, exact: true });
-    await expect(card).toHaveAttribute("data-playable", "false");
-    await expect(card.getByText("Belum tersedia", { exact: true })).toBeVisible();
-    await expect(card.getByText("Pratinjau konsep", { exact: true })).toBeVisible();
-    await expect(card.getByRole("button")).toHaveCount(0);
-    await expect(card.getByRole("link")).toHaveCount(0);
-    for (const suffix of ["", "/briefing"]) {
-      const response = await request.get(`/revo-lab/${id}${suffix}`);
-      expect(response.status()).toBe(404);
-      const html = await response.text();
-      expect(html).toContain("Era ini belum tersedia.");
-      expect(html).not.toContain("Nyalakan mesin");
-    }
+  const smartCard = page.getByRole("article", { name: "Industri 4.0", exact: true });
+  await expect(smartCard).toHaveAttribute("data-playable", "true");
+  await expect(smartCard.getByText("Tersedia", { exact: true })).toBeVisible();
+  await expect(smartCard.getByRole("link", { name: "Jelajahi Industri 4.0" })).toHaveAttribute("href", "/revo-lab/industry-4/briefing");
+  for (const route of ["/revo-lab/industry-5", "/revo-lab/industry-5/briefing"]) {
+    const response = await request.get(route);
+    expect(response.status()).toBe(404);
+    const html = await response.text();
+    expect(html).toContain("Era ini belum tersedia.");
+    expect(html).not.toContain("Nyalakan mesin");
   }
 });
 

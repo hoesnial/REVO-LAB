@@ -18,6 +18,12 @@ export const REVO_ROUTES = {
   automationExperiment: "/revo-lab/industry-3/experiment",
   automationReflection: "/revo-lab/industry-3/reflection",
   automationCompleted: "/revo-lab/industry-3/completed",
+  smartBriefing: "/revo-lab/industry-4/briefing",
+  smartExplore: "/revo-lab/industry-4/explore",
+  smartAssembly: "/revo-lab/industry-4/assembly",
+  smartExperiment: "/revo-lab/industry-4/experiment",
+  smartReflection: "/revo-lab/industry-4/reflection",
+  smartCompleted: "/revo-lab/industry-4/completed",
 } as const;
 
 export function automationRoute(stage: Stage) {
@@ -45,7 +51,7 @@ export const LEARNING_STAGES = [
   { id: "reflection", number: "04", label: "Refleksi" },
 ] as const;
 
-export type RevoScreen = "main-menu" | "level-briefing" | "gameplay" | "electric-briefing" | "electric-explore" | "electric-assembly" | "electric-experiment" | "electric-reflection" | "electric-completed" | "automation-briefing" | "automation-explore" | "automation-assembly" | "automation-experiment" | "automation-reflection" | "automation-completed";
+export type RevoScreen = "main-menu" | "level-briefing" | "gameplay" | "electric-briefing" | "electric-explore" | "electric-assembly" | "electric-experiment" | "electric-reflection" | "electric-completed" | "automation-briefing" | "automation-explore" | "automation-assembly" | "automation-experiment" | "automation-reflection" | "automation-completed" | "smart-briefing" | "smart-explore" | "smart-assembly" | "smart-experiment" | "smart-reflection" | "smart-completed";
 
 export function getRevoScreen(pathname: string): RevoScreen | undefined {
   switch (pathname) {
@@ -64,5 +70,11 @@ export function getRevoScreen(pathname: string): RevoScreen | undefined {
     case REVO_ROUTES.automationExperiment: return "automation-experiment";
     case REVO_ROUTES.automationReflection: return "automation-reflection";
     case REVO_ROUTES.automationCompleted: return "automation-completed";
+    case REVO_ROUTES.smartBriefing: return "smart-briefing";
+    case REVO_ROUTES.smartExplore: return "smart-explore";
+    case REVO_ROUTES.smartAssembly: return "smart-assembly";
+    case REVO_ROUTES.smartExperiment: return "smart-experiment";
+    case REVO_ROUTES.smartReflection: return "smart-reflection";
+    case REVO_ROUTES.smartCompleted: return "smart-completed";
   }
 }

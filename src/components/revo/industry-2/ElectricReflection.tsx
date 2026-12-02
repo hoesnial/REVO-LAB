@@ -19,7 +19,7 @@ export default function ElectricReflection() {
   useEffect(() => {
     if (progress?.experimentComplete && !progress.reflection.active && !progress.reflection.result) dispatch({ type: "enter-reflection" });
   }, [progress, dispatch]);
-  if (!progress?.experimentComplete) return <ElectricAssessmentGate progress={progress} unlock="reflection" />;
+  if (!progress?.experimentComplete) return <ElectricAssessmentGate progress={progress} />;
   if (!progress.reflection.active && !progress.reflection.result) return <ElectricAssessmentGate progress={progress} loading />;
   return <ReflectionWorkspace progress={progress} />;
 }

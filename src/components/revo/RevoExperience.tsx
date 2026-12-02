@@ -7,6 +7,7 @@ import { getRevoScreen } from "@/lib/revo/routes";
 import { RevoProgressProvider } from "./RevoProgressProvider";
 import { ElectricProgressProvider } from "./industry-2/ElectricProgressProvider";
 import { AutomationProgressProvider } from "./industry-3/AutomationProgressProvider";
+import { SmartProgressProvider } from "./industry-4/SmartProgressProvider";
 
 const RevoLab = dynamic(() => import("./RevoLab"));
 
@@ -17,7 +18,9 @@ export function useRevoInterfaceMotion() {
 }
 
 export default function RevoExperience({ children }: { children: React.ReactNode }) {
-  return <RevoProgressProvider><ElectricProgressProvider><AutomationProgressProvider><ExperienceSession>{children}</ExperienceSession></AutomationProgressProvider></ElectricProgressProvider></RevoProgressProvider>;
+  return <RevoProgressProvider><ElectricProgressProvider><AutomationProgressProvider>
+    <SmartProgressProvider><ExperienceSession>{children}</ExperienceSession></SmartProgressProvider>
+  </AutomationProgressProvider></ElectricProgressProvider></RevoProgressProvider>;
 }
 
 function ExperienceSession({ children }: { children: React.ReactNode }) {
@@ -39,9 +42,10 @@ function ExperienceSession({ children }: { children: React.ReactNode }) {
         .find(element => element.getClientRects().length > 0);
       const target = main?.querySelector<HTMLElement>("h1") ?? main;
       if (!target || !target.getClientRects().length) return;
+      observer.disconnect();
+      if (main?.contains(document.activeElement)) return;
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
-      observer.disconnect();
     };
     const observer = new MutationObserver(focusCurrentScreen);
     observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy", "hidden"] });

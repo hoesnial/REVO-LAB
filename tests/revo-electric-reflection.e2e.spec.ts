@@ -326,14 +326,25 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 72
   });
 }
 
-test("an unseeded journey completes actual exploration, assembly, observations and reflection", async ({ page }) => {
-  await page.goto(era + "/briefing"); await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
+test("an unseeded journey completes actual exploration, assembly, observations and reflection", async ({ page }, testInfo) => {
+  const capture = async (name: string) => { await testInfo.attach(name, { body: await page.screenshot(), contentType: "image/png" }); };
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/revo-lab");
+  await page.getByRole("link", { name: "Jelajahi Industri 2.0", exact: true }).click();
+  const start = page.getByRole("link", { name: "Mulai Eksplorasi", exact: true });
+  await expect(start).toBeVisible();
+  await capture("2-briefing");
+  await start.click();
   for (const part of PARTS) await page.locator(".electric-parts").getByRole("button", { name: new RegExp("^" + part.name) }).click();
+  await capture("2-explore");
   await page.getByRole("link", { name: "Lanjut ke Perakitan", exact: true }).click();
   for (const link of CONNECTIONS) {
     await page.getByRole("combobox", { name: "Sumber" }).selectOption(link.from); await page.getByRole("combobox", { name: "Tujuan" }).selectOption(link.to); await page.getByRole("button", { name: "Hubungkan", exact: true }).click();
   }
+  await capture("2-assembly");
   await page.getByRole("button", { name: "Mulai Cek Konsep" }).click();
+  await expect(page.getByRole("radio").first()).toBeVisible();
+  await capture("2-concept");
   for (const [index, concept] of CONCEPTS.entries()) {
     await page.getByRole("radio", { name: concept.options.find(option => option.id === concept.correct)!.text, exact: true }).check();
     await page.getByRole("button", { name: "Periksa jawaban" }).click();
@@ -341,10 +352,14 @@ test("an unseeded journey completes actual exploration, assembly, observations a
   }
   await page.getByRole("link", { name: "Uji Penggerak" }).click(); await page.getByRole("button", { name: "Mulai", exact: true }).click();
   const note = page.getByRole("button", { name: "Catat observasi", exact: true });
-  await note.click(); await page.getByRole("switch", { name: "Listrik", exact: true }).click(); await note.click();
+  await note.click(); await capture("2-experiment"); await page.getByRole("switch", { name: "Listrik", exact: true }).click(); await note.click();
   await page.getByRole("switch", { name: "Listrik", exact: true }).click(); await page.getByRole("switch", { name: "Transmisi", exact: true }).click(); await note.click();
   await page.getByRole("switch", { name: "Transmisi", exact: true }).click(); await page.getByRole("switch", { name: "Penghalang", exact: true }).click(); await note.click();
-  await page.getByRole("link", { name: "Lanjutkan ke Refleksi", exact: true }).click(); await answerAll(page, 4);
+  await page.getByRole("link", { name: "Lanjutkan ke Refleksi", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Periksa jawaban" })).toBeVisible();
+  await capture("2-reflection");
+  await answerAll(page, 4);
   expect((await saved(page)).reflection.result.answers).toEqual(Object.fromEntries(REFLECTION_QUESTIONS.map(question => [question.id, question.correct])));
   await expect(page.locator(".electric-completed-metrics dd")).toHaveText(["7/7", "5/5", "4/4", "4/4"]);
+  await capture("2-completed");
 });

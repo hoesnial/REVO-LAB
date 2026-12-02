@@ -358,7 +358,8 @@
   .revo-menu-era-intro { padding-block: var(--revo-space-3); }
   .revo-menu-era-intro h1::before, .revo-menu-era-intro h1::after { display: none; }
   .revo-menu-era-grid { flex: 0 1 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
-  .revo-menu-era-grid[data-page="0"] > [data-playable="false"], .revo-menu-era-grid[data-page="1"] > :nth-child(-n+2) { display: none; }
+  .revo-menu-era-grid[data-page="0"] > [data-card-page="1"],
+  .revo-menu-era-grid[data-page="1"] > [data-card-page="0"] { display: none; }
   .revo-menu-era-card { gap: var(--revo-space-1); border-radius: var(--revo-radius-panel); }
   .revo-menu-era-status { padding-inline: var(--revo-space-2); }
   .revo-menu-era-art { height: clamp(116px, min(48vw, 24vh), 224px); margin-inline: calc(-1 * var(--revo-space-1)); }

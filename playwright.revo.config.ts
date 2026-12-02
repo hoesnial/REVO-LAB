@@ -2,6 +2,8 @@ import { defineConfig } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
+process.env.REVO_SMART_INVOCATION_ID ??= Date.now().toString();
+
 // An explicit executable also supports managed browser installations. Otherwise
 // prefer a local Chromium browser before falling back to Playwright's download.
 const localBrowser = process.env.REVO_BROWSER_EXECUTABLE ?? [
@@ -17,7 +19,7 @@ const localBrowser = process.env.REVO_BROWSER_EXECUTABLE ?? [
 // Reuse an already-running REVO server; browser tests need no database.
 export default defineConfig({
   testDir: "./tests",
-  testMatch: ["revo-exploration.e2e.spec.ts", "revo-briefing.e2e.spec.ts", "revo-menu-routing.e2e.spec.ts", "revo.e2e.spec.ts", "revo-menu.e2e.spec.ts", "revo-journey.e2e.spec.ts", "revo-assembly.e2e.spec.ts", "revo-filling.e2e.spec.ts", "revo-progress.e2e.spec.ts", "revo-polish.e2e.spec.ts", "revo-learning.e2e.spec.ts", "revo-ui.e2e.spec.ts", "revo-industry-2.e2e.spec.ts", "revo-cross-era.e2e.spec.ts", "revo-electric-experiment.e2e.spec.ts", "revo-design.e2e.spec.ts", "revo-electric-reflection.e2e.spec.ts", "revo-automation.e2e.spec.ts"],
+  testMatch: /revo(?:-[\w-]+)?\.e2e\.spec\.ts$/,
   fullyParallel: false,
   workers: 1,
   timeout: 180_000,

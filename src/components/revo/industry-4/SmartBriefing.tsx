@@ -64,7 +64,7 @@ export default function SmartBriefing() {
       </figure>
     </div>
     <footer className="smart-actions" id="smart-controls" tabIndex={-1}>
-      <span>Demo mandiri · progres tersimpan di perangkat ini</span>
+      <span>Progres tersimpan di perangkat ini</span>
       {progress && <Link className="smart-primary" href={progress.started ? smartProgressRoute(progress) : SMART_ROUTES.smartExplore}
         onNavigate={() => dispatch({ type: "start" })}>{action} <ArrowRight size={18} aria-hidden="true" /></Link>}
     </footer>

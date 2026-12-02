@@ -1,5 +1,5 @@
 import { openEraSelection } from "./helpers/revo-menu";
-import { assemblyParts, finishAssembly } from "./helpers/revo-assembly";
+import { assemblyParts, correctAssemblyAnswers, finishAssembly, placeAssemblyPart } from "./helpers/revo-assembly";
 import { expect, test as base, type Page } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -230,8 +230,17 @@ test("manual pause, guidance and stage changes freeze the machine until Experime
 });
 
 test("desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz", async ({ page }) => {
-  await openLab(page);
   await mkdir(screenshots, { recursive: true });
+  await page.goto("/revo-lab");
+  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+  const start = page.getByRole("link", { name: "Mulai Eksplorasi", exact: true });
+  await expect(start).toBeVisible();
+  await page.screenshot({ path: path.join(screenshots, "industry-1-briefing.png") });
+  await start.click();
+  await expect(page.getByRole("heading", { name: "Kenali Mesin Uap", exact: true })).toBeVisible();
+  await expect(page.locator(".revo-scene canvas")).toBeVisible();
+  await expect(page.getByText("Tampilan 3D belum tersedia")).not.toBeVisible();
+  await expect(page.getByTestId("production")).toBeHidden();
   await page.screenshot({ path: path.join(screenshots, "desktop-initial.png"), fullPage: true });
   await expect(page.getByRole("tab", { name: /Refleksi/ })).toBeDisabled();
 
@@ -249,7 +258,16 @@ test("desktop: explore five components, control the camera, observe a real safe 
       await expect(page.locator(".revo-component-role")).toContainText("PERAN DALAM MESIN");
     }
     await expect(page.getByText("Eksplorasi selesai · 5/5 komponen", { exact: true })).toBeVisible();
-    await finishAssembly(page);
+    await page.getByRole("button", { name: "Lanjut ke Perakitan", exact: true }).click();
+    await expect(page.getByRole("tab", { name: /Perakitan/ })).toHaveAttribute("aria-selected", "true");
+    await page.screenshot({ path: path.join(screenshots, "industry-1-assembly.png") });
+    for (const [id, name] of assemblyParts) await placeAssemblyPart(page, id, name);
+    await expect(page.getByRole("button", { name: correctAssemblyAnswers[0], exact: true })).toBeVisible();
+    await page.screenshot({ path: path.join(screenshots, "industry-1-concept.png") });
+    for (const answer of correctAssemblyAnswers) await page.getByRole("button", { name: answer, exact: true }).click();
+    await expect(page.getByRole("heading", { name: "PERAKITAN SELESAI", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "UJI MESIN", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeEnabled();
     await expect(page.getByRole("tab", { name: /Eksperimen/ })).toHaveAttribute("aria-selected", "true");
   });
 
@@ -352,6 +370,8 @@ test("desktop: explore five components, control the camera, observe a real safe 
     await expect(dialog.locator(".revo-quiz-score")).toHaveText("3 / 3");
     await page.screenshot({ path: path.join(screenshots, "quiz-complete.png") });
     await dialog.getByRole("button", { name: "Kembali ke laboratorium", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "PEMBELAJARAN SELESAI", exact: true })).toBeVisible();
+    await page.screenshot({ path: path.join(screenshots, "industry-1-completed.png") });
     await resetLab(page);
     await expect(page.getByText("0/5 komponen dijelajahi", { exact: true })).toBeVisible();
   });

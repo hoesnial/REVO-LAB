@@ -49,7 +49,7 @@ export default function SmartLevelCompleted() {
       </section>
     </div>
     <footer className="smart-actions" id="smart-controls" tabIndex={-1}>
-      <Link className="smart-secondary" href={SMART_ROUTES.smartBriefing}>Kembali ke Demo 4.0</Link>
+      <Link className="smart-secondary" href={SMART_ROUTES.menu}>Kembali ke Menu</Link>
       <div className="smart-action-group">
         <Link className="smart-secondary" href={SMART_ROUTES.smartReflection}>Tinjau Refleksi</Link>
         <button className="smart-primary" onClick={() => { dispatch({ type: "retry-reflection" }); router.push(SMART_ROUTES.smartReflection); }}>Ulangi Refleksi</button>
