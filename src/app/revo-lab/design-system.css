@@ -388,6 +388,9 @@
   .revo-menu-era-art { height: 106px; }
   .revo-menu-era-footer .revo-menu-resume { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--revo-space-1); }
   .revo-menu-resume-label { grid-column: 1 / -1; }
+  .revo-menu-eras:has(.revo-menu-resume-link:nth-of-type(3)) .revo-menu-era-art {
+    height: clamp(60px, calc(100dvh - 508px), 96px);
+  }
 }
 @media (max-height: 460px) and (min-width: 701px) {
   .revo-menu-era-intro { padding-block: var(--revo-space-1); }
