@@ -6,11 +6,9 @@ import { useEffect, useMemo, useRef } from "react";
 import { MathUtils, OrthographicCamera, Vector3 } from "three";
 import type { OrbitControls as Orbit } from "three-stdlib";
 import type { PartId } from "@/lib/revo/industry-4/content";
-import { FACTORY_OUTLINE, MARKERS, type Point } from "./smart-scene-layout";
+import { FACTORY_OUTLINE, MARKERS, SMART_VIEWS, type Point, type SmartView } from "./smart-scene-layout";
 
-export type SmartCameraCommand = { kind: "left" | "right" | "zoom-in" | "zoom-out" | "reset"; serial: number };
-export const FACTORY_CAMERA_POSITION: Point = [9.5, 8.1, 14];
-const INITIAL_TARGET: Point = [0, 1.05, 0];
+export type SmartCameraCommand = { kind: "left" | "right" | "zoom-in" | "zoom-out" | "reset" | SmartView; serial: number };
 const VERTICAL_AXIS = new Vector3(0, 1, 0);
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
@@ -31,7 +29,7 @@ export default function SmartCamera({ command, selected, showMarkers }: {
 }) {
   const { camera, size, invalidate } = useThree();
   const controls = useRef<Orbit>(null);
-  const state = useRef({ command: -1, selected, focus: selected, scale: 1, fit: 0, zoom: 0 });
+  const state = useRef({ command: -1, selected, focus: selected, view: "overview" as SmartView, scale: 1, fit: 0, zoom: 0 });
   const vectors = useMemo(() => ({ right: new Vector3(), up: new Vector3(), shift: new Vector3(), part: new Vector3() }), []);
   const reduced = useRef(false);
 
@@ -60,12 +58,15 @@ export default function SmartCamera({ command, selected, showMarkers }: {
 
     let reset = false;
     if (current.command !== command.serial) {
-      reset = command.kind === "reset";
+      const preset = command.kind === "reset" ? "overview" : command.kind;
+      reset = preset === "overview" || preset === "production" || preset === "monitoring";
       if (reset) {
+        current.view = preset as SmartView;
         current.focus = current.command === -1 ? selected : null;
         current.scale = 1;
-        orbit.target.set(...INITIAL_TARGET);
-        view.position.set(...FACTORY_CAMERA_POSITION);
+        const { target, position } = SMART_VIEWS[current.view];
+        orbit.target.set(...target);
+        view.position.set(...position);
         orbit.update();
       } else if (command.kind === "zoom-in" || command.kind === "zoom-out") {
         current.scale = MathUtils.clamp(current.scale * (command.kind === "zoom-in" ? 1.15 : 1 / 1.15), .65, 1.75);
@@ -79,8 +80,9 @@ export default function SmartCamera({ command, selected, showMarkers }: {
     const { right, up, shift, part } = vectors;
     right.set(1, 0, 0).applyQuaternion(view.quaternion);
     up.set(0, 1, 0).applyQuaternion(view.quaternion);
-    const horizontal = range(FACTORY_OUTLINE, right);
-    const vertical = range(FACTORY_OUTLINE, up);
+    const bounds = showMarkers ? FACTORY_OUTLINE : SMART_VIEWS[current.view].bounds;
+    const horizontal = range(bounds, right);
+    const vertical = range(bounds, up);
     const padding = showMarkers ? 44 : 12;
     const fit = Math.min(
       Math.min(size.width * .83, size.width - padding) / horizontal.span,
@@ -116,6 +118,6 @@ export default function SmartCamera({ command, selected, showMarkers }: {
     }
   });
 
-  return <OrbitControls ref={controls} target={INITIAL_TARGET} enablePan={false} enableDamping={false}
+  return <OrbitControls ref={controls} target={SMART_VIEWS.overview.target} enablePan={false} enableDamping={false}
     minPolarAngle={.53} maxPolarAngle={1.31} onChange={() => invalidate()} />;
 }

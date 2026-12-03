@@ -11,6 +11,7 @@ import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoScreenHeader from "../RevoScreenHeader";
 import RevoAnswerFace from "../RevoAnswerFace";
 import RevoDialog from "../RevoDialog";
+import RevoGameplayWorkspace from "../RevoGameplayWorkspace";
 import ElectricDiagram from "./ElectricDiagram";
 import ElectricCameraControls from "./ElectricCameraControls";
 import ElectricHud from "./ElectricHud";
@@ -52,7 +53,7 @@ function AssemblyWorkspace({ progress }: { progress: ElectricProgress }) {
   const [from, setFrom] = useState<ElectricPartId | null>(null);
   const [to, setTo] = useState<ElectricPartId | null>(null);
   const [focus, setFocus] = useState<ElectricPartId | null>(null);
-  const [reset, setReset] = useState(0);
+  const [camera, setCamera] = useState({ kind: "reset", serial: 0 });
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [questionIndex, setQuestionIndex] = useState<number | null>(null);
   const [answer, setAnswer] = useState<ConceptAnswerId | null>(null);
@@ -128,29 +129,18 @@ function AssemblyWorkspace({ progress }: { progress: ElectricProgress }) {
     <p role="status">3D tidak tersedia. Gunakan kontrol sambungan.</p>
   </div>;
 
-  return <main className="electric-shell electric-assembly" data-mobile-task-view={mobileTaskView} lang="id">
+  return <main className="electric-shell electric-assembly revo-gameplay" data-mobile-task-view={mobileTaskView} lang="id">
     <ElectricHud stage="assembly" progress={progress} />
-    <div className="electric-mobile-view-switch" role="group" aria-label="Tampilan laboratorium">
-      <button type="button" aria-pressed={!mobileTaskView} onClick={() => { setMobileTaskView(false); requestAnimationFrame(() => document.getElementById("electric-model")?.focus()); }}>Fokus model</button>
-      <button type="button" aria-pressed={mobileTaskView} onClick={() => { setMobileTaskView(true); requestAnimationFrame(() => panel.current?.focus()); }}>Baca tugas</button>
-    </div>
-    <div className="electric-workspace">
-      <section id="electric-model" tabIndex={-1} className="electric-stage" aria-label="Diorama perakitan">
-        <div className="electric-stage-title">
-          <p className="electric-kicker">LABORATORIUM INTERAKTIF / 02</p>
-          <h1>Rakit penggerak konveyor</h1>
-          <p className="electric-flow-caption">Model edukatif · Sambungan fungsional</p>
-        </div>
-        <div className="electric-canvas">
-          <ElectricScene focus={focus} selected={from} target={to} path={null} connections={progress.connections} inspect={inspect} fallback={fallback} reset={reset} />
-        </div>
-        <div className="electric-scene-tools electric-assembly-tools">
-          <p className="electric-legend"><span><i aria-hidden="true" /> Listrik</span><span><i aria-hidden="true" /> Mekanis</span></p>
-          <ElectricCameraControls focus={focus} onFocus={setFocus} onReset={() => { setFocus(null); setReset(old => old + 1); }} />
-        </div>
-      </section>
-      <section className="electric-assembly-panel" aria-labelledby="electric-assembly-title">
-        <div className="electric-assembly-meter">
+    <RevoGameplayWorkspace stage="assembly" title="Rakit penggerak konveyor" intro="Model edukatif · Sambungan fungsional" sceneLabel="Diorama perakitan"
+      taskView={mobileTaskView} onTaskView={setMobileTaskView}
+      panelRef={panel} panelLabel="Tugas perakitan"
+      componentFocus={from ? { active: focus === from, onToggle: () => setFocus(focus === from ? null : from) } : undefined}
+      scene={<ElectricScene explorationCamera={camera} focus={focus} selected={from} target={to} path={null} connections={progress.connections} inspect={inspect} fallback={fallback} />}
+      camera={<ElectricCameraControls focus={focus} onFocus={setFocus} onCommand={kind => {
+        if (kind === "reset") setFocus(null);
+        setCamera(old => ({ kind, serial: old.serial + 1 }));
+      }} />} legend={<p className="electric-legend"><span><i aria-hidden="true" /> Listrik</span><span><i aria-hidden="true" /> Mekanis</span></p>}
+      panelHeader={<>
           <p className="electric-kicker">PERAKITAN MESIN</p>
           {!progress.assemblyComplete && <>
             <h2 ref={!concept ? title : undefined} tabIndex={-1} id={!concept ? "electric-assembly-title" : undefined}>Susun sambungan</h2>
@@ -163,8 +153,23 @@ function AssemblyWorkspace({ progress }: { progress: ElectricProgress }) {
             <button type="button" onClick={() => { if (ledger.current) { ledger.current.open = true; ledger.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }}>02 <span>Alur</span></button>
             <button type="button" aria-current={concept ? "step" : undefined} disabled={count < CONNECTIONS.length} onClick={() => openQuestion(CONCEPTS.findIndex(check => !progress.conceptAnswers[check.id]))}>03 <span>Cek konsep</span></button>
           </div>}
-        </div>
-        <div ref={panel} id="electric-controls" className="electric-assembly-body" tabIndex={0} aria-label="Panel perakitan yang dapat digulir">
+      </>}
+      panelActions={<>
+          {progress.assemblyComplete ? <>
+            <Link className="electric-secondary" href={REVO_ROUTES.electricExplore}>Lihat Eksplorasi</Link>
+            <Link className="electric-primary" href={REVO_ROUTES.electricExperiment}>Uji Penggerak <ArrowRight size={16} aria-hidden="true" /></Link>
+          </>
+            : concept ? <>
+              <button className="electric-secondary" onClick={() => openQuestion(null)}>Sambungan</button>
+              {confirmedAnswer ? <button className="electric-primary" onClick={() => openQuestion(CONCEPTS.findIndex(check => !progress.conceptAnswers[check.id]))}>Cek berikutnya <ArrowRight size={16} aria-hidden="true" /></button>
+                : <button className="electric-primary" disabled={!answer || answer === wrongAnswer} onClick={checkAnswer}>Periksa jawaban</button>}
+            </> : <>
+              <button className={count === CONNECTIONS.length ? "electric-secondary" : "electric-primary electric-learning-action"} disabled={!from || !to} onClick={connect}><Link2 size={17} aria-hidden="true" /> Hubungkan</button>
+              {count === CONNECTIONS.length && <button className="electric-primary" onClick={() => openQuestion(CONCEPTS.findIndex(check => !progress.conceptAnswers[check.id]))}>
+                {checked ? "Lanjutkan Cek Konsep" : "Mulai Cek Konsep"} <ArrowRight size={16} aria-hidden="true" />
+              </button>}
+            </>}
+      </>}>
           {progress.assemblyComplete ? <div className="electric-assembly-summary" role="status">
             <p className="electric-kicker"><Check size={15} aria-hidden="true" /> 5 sambungan · 3 cek benar</p>
             <h2 ref={title} tabIndex={-1} id="electric-assembly-title">Perakitan selesai</h2>
@@ -225,25 +230,7 @@ function AssemblyWorkspace({ progress }: { progress: ElectricProgress }) {
           </details>
           {count > 0 && <button className="electric-secondary electric-retry" onClick={() => setRetry(true)}>Ulangi Perakitan</button>}
           {status === "unavailable" && <p role="status" className="electric-material-note">Penyimpanan tidak tersedia. Progres bertahan selama sesi REVO ini.</p>}
-        </div>
-        <div className="electric-assembly-actions">
-          {progress.assemblyComplete ? <>
-            <Link className="electric-secondary" href={REVO_ROUTES.electricExplore}>Lihat Eksplorasi</Link>
-            <Link className="electric-primary" href={REVO_ROUTES.electricExperiment}>Uji Penggerak <ArrowRight size={16} aria-hidden="true" /></Link>
-          </>
-            : concept ? <>
-              <button className="electric-secondary" onClick={() => openQuestion(null)}>Sambungan</button>
-              {confirmedAnswer ? <button className="electric-primary" onClick={() => openQuestion(CONCEPTS.findIndex(check => !progress.conceptAnswers[check.id]))}>Cek berikutnya <ArrowRight size={16} aria-hidden="true" /></button>
-                : <button className="electric-primary" disabled={!answer || answer === wrongAnswer} onClick={checkAnswer}>Periksa jawaban</button>}
-            </> : <>
-              <button className={count === CONNECTIONS.length ? "electric-secondary" : "electric-primary electric-learning-action"} disabled={!from || !to} onClick={connect}><Link2 size={17} aria-hidden="true" /> Hubungkan</button>
-              {count === CONNECTIONS.length && <button className="electric-primary" onClick={() => openQuestion(CONCEPTS.findIndex(check => !progress.conceptAnswers[check.id]))}>
-                {checked ? "Lanjutkan Cek Konsep" : "Mulai Cek Konsep"} <ArrowRight size={16} aria-hidden="true" />
-              </button>}
-            </>}
-        </div>
-      </section>
-    </div>
+    </RevoGameplayWorkspace>
     {retry && <RevoDialog title="Ulangi Perakitan" onClose={() => setRetry(false)}>
       <span className="revo-kicker">RESET TAHAP</span><h2>Rakit kembali dari awal?</h2>
       <p>Sambungan dan jawaban cek konsep Industri 2.0 akan dihapus. Eksplorasi 7/7 dan progres Industri 1.0 tetap tersimpan.</p>

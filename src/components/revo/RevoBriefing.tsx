@@ -15,7 +15,7 @@ interface BriefingProps {
   title: string;
   intro: string;
   theme: string;
-  caption: string;
+  caption: ReactNode;
   summaries: readonly string[];
   objectives?: readonly (readonly [string, string])[];
   context: ReactNode;
@@ -23,15 +23,17 @@ interface BriefingProps {
   action?: string;
   onEnter?: () => void;
   saveMessage?: string;
+  footerId?: string;
 }
 
 export default function RevoBriefing({ era, period, title, intro, theme, caption, summaries, objectives, context, href,
-  action = "Mulai Eksplorasi", onEnter, saveMessage }: BriefingProps) {
+  action = "Mulai Eksplorasi", onEnter, saveMessage, footerId }: BriefingProps) {
   const [objectivesOpen, setObjectivesOpen] = useState(false);
-  const number = era === "industry-1" ? 1 : era === "industry-2" ? 2 : 3;
+  const number = era.slice("industry-".length);
 
   return <main className="revo-briefing" lang="id" aria-label={`Briefing Revolusi Industri ${number}.0`}>
     <div className="revo-menu-skyline" aria-hidden="true" />
+    {footerId && <a className="revo-skip" href={`#${footerId}`}>Langsung ke tindakan belajar</a>}
     <RevoScreenHeader step={`Industri ${number}.0 / Briefing`} back={{ href: REVO_ROUTES.menu, label: "Kembali ke Menu Utama" }} />
     <div className="revo-briefing-content revo-flow-entrance" role="region" aria-label="Ringkasan level dan tujuan pembelajaran" tabIndex={0}>
       <section className="revo-briefing-lead">
@@ -48,7 +50,7 @@ export default function RevoBriefing({ era, period, title, intro, theme, caption
         </button>
       </section>
     </div>
-    <footer className="revo-briefing-footer-bar">
+    <footer className="revo-briefing-footer-bar" id={footerId} tabIndex={footerId ? -1 : undefined}>
       <p role="status"><Save size={23} aria-hidden="true" /><span>{saveMessage ?? "Progres belajar tersimpan di perangkat ini."}</span></p>
       {href ? <Link className="revo-primary-button" href={href} prefetch={false} onNavigate={onEnter}>{action}<ArrowRight size={22} aria-hidden="true" /></Link>
         : <button className="revo-primary-button" disabled>Memuat progres…</button>}

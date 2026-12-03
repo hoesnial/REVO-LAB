@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, Check, CircleHelp, Cog,
 import { useSteamSimulation } from "@/hooks/useSteamSimulation";
 import { useRevoAudio } from "@/hooks/useRevoAudio";
 import ExplorationSheetToggle from "./ExplorationSheetToggle";
+import ExplorationFocusButton from "./ExplorationFocusButton";
 import RevoComponentInfo from "./RevoComponentInfo";
 import RevoExplorationComplete from "./RevoExplorationComplete";
 import { components, narrationText, quizQuestions } from "@/lib/revo/content";
@@ -56,6 +57,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   const audio = useRevoAudio();
   const [soundPreference, setSoundPreference] = useState(false);
   const [selected, setSelected] = useState<ComponentId | null>(null);
+  const [focused, setFocused] = useState(false);
   const selectResource = useCallback((kind: ResourceKind | null) => { setResourceSelected(kind); setSelected(null); }, []);
   const [exploration, setExploration] = useState(initialExploration);
   const visited = exploration.visited;
@@ -183,6 +185,8 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
   }
   function closeInspector() {
     setSelected(null);
+    if (focused) setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 }));
+    setFocused(false);
     if (inspectorDock.current) inspectorDock.current.scrollTop = 0;
     inspectorTrigger.current?.focus({ preventScroll: true });
   }
@@ -207,6 +211,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
     audio.stopNarration();
   }
   function resetLevel() {
+    setFocused(false);
     dispatch({ type: "reset" }); updateAssembly({ type: "reset" }); setExploration(initialExploration); setSelected(null); setStage(0); setReflection(initialReflectionProgress()); setModal(null); setPaused(false);
     setExperimentComplete(false); setObservations(initialObservations()); audio.stopNarration(); setResourceSelected(null);
     setSoundPreference(false);
@@ -273,6 +278,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
       setStage(4); setResourceSelected(null); setModal(null); return;
     }
     if (!canEnterStage(next, visited.length, assembly, readyForReflection)) return;
+    setFocused(false);
     if (next === 3) { openQuiz(); return; }
     if (next === 1 && stage !== 1) dispatch({ type: "stop" });
     setStage(next as LearningCheckpoint);
@@ -366,11 +372,17 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
           <button type="button" aria-pressed={!mobileTaskView} onClick={() => { setMobileTaskView(false); requestAnimationFrame(() => document.getElementById("revo-model")?.focus()); }}>Fokus model</button>
           <button type="button" aria-pressed={mobileTaskView} onClick={() => { setMobileTaskView(true); requestAnimationFrame(() => (stage === 1 ? document.getElementById("revo-controls") : document.querySelector<HTMLElement>(".revo-start"))?.focus()); }}>Baca tugas</button>
         </div>}
-        <div className={`revo-lab-grid ${stage === 1 ? "revo-assembly-grid" : ""} ${expanded ? "revo-lab-expanded" : ""}`} id="revo-learning-panel" role="tabpanel" aria-labelledby={`revo-stage-${stage}`}>
+        <div className={`revo-lab-grid ${stage === 1 ? "revo-assembly-grid" : stage === 2 ? "revo-experiment-grid" : ""} ${expanded ? "revo-lab-expanded" : ""}`} id="revo-learning-panel" role="tabpanel" aria-labelledby={`revo-stage-${stage}`}>
           <div id="revo-model" tabIndex={-1} className={`revo-exhibit ${expanded ? "revo-exhibit-expanded" : ""}`}>
             <div className="revo-exhibit-title"><div><span className="revo-kicker">{stage === 0 ? "KENALI SETIAP BAGIANNYA" : stage === 1 ? "PERAKITAN MESIN" : "ENERGI MENJADI GERAK"}</span><ExhibitHeading ref={stage === 0 ? gameplayHeading : undefined} tabIndex={-1}>{stage === 1 ? assembled ? "Sistem siap diuji" : "Hubungkan sistem penggerak" : stage === 0 ? "Kenali Mesin Uap" : "Bengkel yang mengubah dunia"}</ExhibitHeading>{stage === 0 && <p>Pilih titik pada model untuk mempelajari komponen dan fungsinya.</p>}</div>{(stage !== 0 || !explorationComplete) && <span className="revo-location">{stage === 0 ? `${visited.length}/5 komponen dijelajahi` : "INGGRIS, MODEL ±1800"}</span>}</div>
-            <div className="revo-scene" aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">{active && <FactoryScene exploration={stage === 0} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: selectResource, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}</div>
-            <div className="revo-scene-bottom"><div className="revo-orbit-hint"><MousePointer2 size={13} /><span>Geser untuk memutar<i />Gulir untuk mendekat</span></div><div className="revo-camera-tools"><button aria-label="Perkecil tampilan" title="Perkecil" onClick={() => setCameraCommand(old => ({ kind: "zoom-out", serial: old.serial + 1 }))}><Minus size={16} /></button><button aria-label="Perbesar tampilan" title="Perbesar" onClick={() => setCameraCommand(old => ({ kind: "zoom-in", serial: old.serial + 1 }))}><Plus size={16} /></button><i /><button aria-label="Reset kamera" title="Reset kamera" onClick={() => { setSelected(null); setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 })); }}><RotateCcw size={15} /></button><button aria-label={expanded ? "Kecilkan diorama" : "Perluas diorama"} title="Perluas diorama" aria-pressed={expanded} onClick={() => setExpanded(value => !value)}><Maximize2 size={15} /></button></div></div>
+            <div className="revo-scene" data-camera-focus={stage === 0 && focused && Boolean(selected)} aria-label="Diorama pabrik mesin uap 3D. Gunakan tombol komponen untuk menjelajah dengan keyboard.">
+              {active && <FactoryScene exploration={stage === 0} focusComponent={focused} speed={state.speed} heat={state.heat} pressure={state.pressure} water={state.water} running={state.running} animationActive={clockActive} safety={state.safety} selected={stage === 1 ? null : selected} onSelect={inspectComponent} onTransmissionInfo={inspectTransmission} assembly={stage === 1 ? { state: assembly, enabled: assemblyActive, onAction: assemblyAction } : undefined} resources={stage === 2 ? { filling, enabled: clockActive && !experimentComplete, selected: resourceSelected, onSelect: selectResource, onFill: kind => action({ type: kind === "coal" ? "add-fuel" : "add-water" }) } : undefined} cameraCommand={cameraCommand} reducedMotion={reducedMotion} />}
+              {stage === 0 && selected && <ExplorationFocusButton active={focused} onToggle={() => {
+                if (focused) setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 }));
+                setFocused(!focused);
+              }} />}
+            </div>
+            <div className="revo-scene-bottom"><div className="revo-orbit-hint"><MousePointer2 size={13} /><span>Geser untuk memutar<i />Gulir untuk mendekat</span></div><div className="revo-camera-tools"><button aria-label="Perkecil tampilan" title="Perkecil" onClick={() => setCameraCommand(old => ({ kind: "zoom-out", serial: old.serial + 1 }))}><Minus size={16} /></button><button aria-label="Perbesar tampilan" title="Perbesar" onClick={() => setCameraCommand(old => ({ kind: "zoom-in", serial: old.serial + 1 }))}><Plus size={16} /></button><i /><button aria-label="Reset kamera" title="Reset kamera" onClick={() => { setSelected(null); setFocused(false); setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 })); }}><RotateCcw size={15} /></button><button aria-label={expanded ? "Kecilkan diorama" : "Perluas diorama"} title="Perluas diorama" aria-pressed={expanded} onClick={() => setExpanded(value => !value)}><Maximize2 size={15} /></button></div></div>
             {stage === 1 ? <><div className="revo-assembly-flow" aria-label="Aliran energi"><strong>{assembled ? "ALIRAN ENERGI" : "BAKI KOMPONEN · SERET KE SAMBUNGAN"}</strong>{assembled && ASSEMBLY_PARTS.map((part, index) => <span key={part.id}>{index > 0 && <ArrowRight size={11} />}{part.name}</span>)}</div><p className="revo-assembly-caption">Model hubungan sederhana; engkol, poros, dan sabuk ditampilkan sebagai skema.</p>{paused && <div className="revo-assembly-paused"><strong>PERAKITAN DIJEDA</strong><button onClick={() => setPaused(false)}>Lanjutkan perakitan</button></div>}</> : <div id="revo-explore-parts" tabIndex={-1} className="revo-component-list" aria-label="Pilih komponen mesin">{components.map(component => <button key={component.id} ref={button => { componentButtons.current[component.id] = button; }} onClick={() => inspectComponent(component.id)} aria-pressed={selected === component.id} aria-controls={selected === component.id ? "revo-component-inspector" : undefined}><span>{visited.includes(component.id) ? <Check size={11} /> : component.number}</span>{{ boiler: "Ketel uap", flywheel: "Roda gila", piston: "Piston", pipe: "Pipa uap", textile: "Mesin tekstil" }[component.id]}<ArrowUpRight size={12} /></button>)}</div>}
           </div>
           {stage === 1 ? <AssemblyPanel state={assembly} enabled={assemblyActive} onAction={assemblyAction} onExperiment={enterExperiment} onReset={retryAssembly} /> : <div className="revo-hud-dock" ref={inspectorDock}>
@@ -381,7 +393,7 @@ export default function RevoLab({ active = true }: { active?: boolean }) {
                 actions={<><button onClick={closeInspector} aria-label="Tutup informasi komponen"><span aria-hidden="true">×</span></button><button onClick={inspectNextComponent} aria-label="Jelajahi komponen berikutnya"><ArrowRight size={19} aria-hidden="true" /></button></>} />
             </section>}
             <div className="revo-hud-sidebar" hidden={stage === 0}>
-            <div id="revo-controls" className="revo-hud-controls"><MachineControlPanel state={state} filling={filling} onAction={action} lockedReason={!explorationComplete ? "Jelajahi 5 komponen dahulu" : !assembled ? "Selesaikan Perakitan dahulu" : stage !== 2 ? "Pilih tahap Eksperimen" : experimentComplete ? "Pengamatan tersimpan — ulangi eksperimen untuk mencoba lagi" : !interactionActive ? "Simulasi dijeda" : null} /><details className="revo-hud-history"><summary><BookOpen size={17} />Konteks sejarah<ArrowRight size={15} /></summary><HistoricalInfoPanel onHistory={() => setModal("history")} /></details></div>
+            <div id="revo-controls" className="revo-hud-controls" role="region" aria-label="Kendali dan konteks mesin" tabIndex={0}><MachineControlPanel state={state} filling={filling} onAction={action} lockedReason={!explorationComplete ? "Jelajahi 5 komponen dahulu" : !assembled ? "Selesaikan Perakitan dahulu" : stage !== 2 ? "Pilih tahap Eksperimen" : experimentComplete ? "Pengamatan tersimpan — ulangi eksperimen untuk mencoba lagi" : !interactionActive ? "Simulasi dijeda" : null} /><details className="revo-hud-history"><summary><BookOpen size={17} />Konteks sejarah<ArrowRight size={15} /></summary><HistoricalInfoPanel onHistory={() => setModal("history")} /></details></div>
             <LearningProgressPanel state={state} observations={observed} onTransmission={inspectTransmission} enabled={interactionActive} visited={visited.length} stage={stage} canAssemble={explorationComplete} assembled={assembled} onAssembly={() => enterStage(1)} onQuiz={openQuiz} onReset={retryExperiment} />
             </div>
           </div>}

@@ -1,6 +1,5 @@
 import type { Progress, Stage } from "./progress";
-const root = "/revo-lab/industry-4-demo";
-// Dedicated demo routes. Production era availability stays owned by integration.
+const root = "/revo-lab/industry-4";
 export const SMART_ROUTES = {
   menu: "/revo-lab",
   smartBriefing: root + "/briefing",

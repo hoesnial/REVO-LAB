@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>REVO · Poster Industri 2.0</title>
+<style>
+  :root{
+    --ink:#f7f2e4;
+    --muted:#b9c9bd;
+    --brass:#e2b867;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%}
+  body{
+    position:relative;width:1600px;height:1200px;overflow:hidden;
+    font-family:"Manrope","Segoe UI",system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(226,184,103,.16), transparent 60%),
+      radial-gradient(900px 620px at -5% 108%, rgba(20,59,50,.9), transparent 60%),
+      linear-gradient(160deg,#0d241f 0%,#143a32 46%,#1d4a3d 100%);
+  }
+  body::before{content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 80px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 80px);
+    pointer-events:none;}
+  .glow{position:absolute;left:50%;top:640px;width:1100px;height:560px;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side, rgba(124,166,148,.22), transparent 72%);
+    filter:blur(6px);pointer-events:none;}
+
+  .frame{position:absolute;inset:0;padding:68px 84px 56px;display:flex;flex-direction:column}
+
+  header{display:flex;align-items:flex-start;justify-content:space-between}
+  .kicker{font-size:21px;font-weight:800;letter-spacing:.34em;color:var(--brass);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:74px;line-height:1.04;font-weight:800;margin:0;letter-spacing:-.02em}
+  .sub{margin-top:18px;font-size:26px;color:var(--muted);font-weight:500;letter-spacing:.01em}
+  .sub b{color:var(--ink);font-weight:700}
+  .era-tag{flex:0 0 auto;margin-top:6px;font-size:20px;font-weight:700;color:var(--ink);
+    border:1px solid rgba(226,184,103,.55);border-radius:999px;padding:10px 22px;letter-spacing:.08em}
+  .era-tag span{color:var(--brass)}
+
+  .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;margin:8px 0 4px}
+  #root{position:absolute;width:1080px;height:850px}
+  #root canvas{filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto}
+  .step{display:flex;gap:18px;align-items:center;background:rgba(9,29,24,.55);
+    border:1px solid rgba(247,242,228,.1);border-radius:20px;padding:18px 20px}
+  .num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--brass);color:#213a33;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+  .step h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.01em}
+  .step p{margin:2px 0 0;font-size:16.5px;color:var(--muted);line-height:1.35}
+
+  footer{margin-top:26px;display:flex;justify-content:space-between;font-size:15px;color:rgba(185,201,189,.75);letter-spacing:.06em}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="frame">
+    <header>
+      <div>
+        <p class="kicker">Revo · Jelajah Revolusi Industri</p>
+        <h1>Revolusi Industri 2.0</h1>
+        <p class="sub"><b>Elektrifikasi</b> pabrik — motor listrik, transmisi, dan lini perakitan.</p>
+      </div>
+      <div class="era-tag"><span>ERA</span> 02</div>
+    </header>
+    <section class="stage" aria-label="Diorama pabrik elektrifikasi">
+      <div id="root"></div>
+    </section>
+    <nav class="steps" aria-label="Tahapan belajar">
+      <div class="step"><span class="num">01</span><div><h2>Eksplorasi</h2><p>Kenali 7 komponen pabrik listrik</p></div></div>
+      <div class="step"><span class="num">02</span><div><h2>Perakitan</h2><p>Susun sambungan fungsional mesin</p></div></div>
+      <div class="step"><span class="num">03</span><div><h2>Eksperimen</h2><p>Uji penggerak konveyor elektrik</p></div></div>
+      <div class="step"><span class="num">04</span><div><h2>Refleksi</h2><p>Renungkan dampak industrialisasi</p></div></div>
+    </nav>
+    <footer><span>REVO LAB · Model edukatif interaktif</span><span>INDUSTRI 2.0 · 1870–1914</span></footer>
+  </div>
+<script type="module" src="./render.tsx"></script>
+</body>
+</html>

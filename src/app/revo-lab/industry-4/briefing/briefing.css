@@ -1,0 +1,33 @@
+.revo-briefing .smart-briefing-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--revo-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(11px, 1.15vw, 16px);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.revo-briefing .smart-briefing-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--revo-space-1);
+}
+
+.smart-briefing-flow svg { flex: none; }
+.smart-briefing-reset summary { cursor: pointer; font-weight: 700; }
+
+@media (max-width: 420px) {
+  .revo-briefing figcaption:has(.smart-briefing-flow)::before,
+  .revo-briefing figcaption:has(.smart-briefing-flow)::after { display: none; }
+  .smart-briefing-flow svg { width: 10px; }
+}
+
+@media (max-width: 360px) {
+  .revo-briefing :is(.smart-briefing-flow, .smart-briefing-flow li) { gap: 2px; }
+  .smart-briefing-flow svg { width: 8px; }
+}

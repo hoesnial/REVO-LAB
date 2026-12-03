@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import { Component, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { CanvasTexture, Quaternion, SRGBColorSpace, Vector3 } from "three";
@@ -8,12 +8,38 @@ import { CONNECTIONS, PARTS, type PartId } from "@/lib/revo/industry-3/content";
 import { AUTOMATION_ANCHORS, AutomationDioramaCore, AutomationLighting, type AutomationVisualState } from "./AutomationDiorama";
 import { AUTOMATION_MATERIAL_PATHS } from "./AutomationConveyorModel";
 import ExplorationCamera from "../ExplorationCamera";
+import RevoModelHotspots, { RevoHotspotProjector, type HotspotElements } from "../RevoModelHotspots";
+import { createHotspotLayout } from "../revo-hotspot-layout";
+import { frameBox, type ExplorationView } from "../exploration-framing";
 type Vec = [number, number, number];
 type Command = { kind: string; serial: number };
 const hotspotOffsets: Record<PartId, Vec> = {
   supply: [-0.08, 0.35, 0.12], plc: [0, 0.48, 0.1], sensor: [0, 0.71, 0.03],
   motor: [-0.32, 0.70, -0.12], driver: [0, 0.45, 0.12], conveyor: [0, -0.26, 0.43],
   actuator: [0.14, 0.39, 0.06], panel: [0, 0.35, 0], product: [-0.05, 0.17, 0.21],
+};
+const automationMarkers = Object.fromEntries(PARTS.map(({ id }) => {
+  const [x, y, z] = AUTOMATION_ANCHORS[id];
+  const [dx, dy, dz] = hotspotOffsets[id];
+  return [id, [x + dx, y + dy, z + dz]];
+})) as Record<PartId, Vec>;
+const markerPosition = createHotspotLayout(automationMarkers);
+const automationOverview: ExplorationView = { points: [
+  ...frameBox([0, -.17, 0], [11.82, .45, 6.7]),
+  ...frameBox([0, 1.54, -3.0], [11.75, 3.25, .51]),
+  ...Object.values(AUTOMATION_ANCHORS),
+] };
+const automationFocus: Record<PartId, ExplorationView> = {
+  supply: { points: frameBox(AUTOMATION_ANCHORS.supply, [1.65, 1.6, 1.5]), offset: [1, 5, 15] },
+  plc: { points: frameBox(AUTOMATION_ANCHORS.plc, [2.0, 1.75, 1.4]), offset: [1, 5, 15] },
+  sensor: { points: frameBox([-.6, 1.18, 2.1], [1.7, 1.75, 2.25]), offset: [8, 13, 10] },
+  // The motor is on the far side of the belt from the overview camera.
+  motor: { points: frameBox([-2.35, .69, 1.075], [1.6, 1.28, 1.66]), offset: [-13, 8, -5] },
+  driver: { points: frameBox(AUTOMATION_ANCHORS.driver, [1.65, 1.75, 1.4]), offset: [1, 5, 15] },
+  conveyor: { points: frameBox(AUTOMATION_ANCHORS.conveyor, [7.5, 1.8, 2.4]), offset: [2, 7, 15] },
+  actuator: { points: frameBox(AUTOMATION_ANCHORS.actuator, [2.4, 1.85, 2.45]), offset: [3, 8, 15] },
+  panel: { points: frameBox(AUTOMATION_ANCHORS.panel, [2, 2.4, 1.7]), offset: [1, 6, 15] },
+  product: { points: frameBox(AUTOMATION_ANCHORS.product, [1.5, 1.45, 1.55]), offset: [6, 13, 10] },
 };
 
 type Connection = typeof CONNECTIONS[number];
@@ -55,28 +81,6 @@ const installedPaths: Partial<Record<PortId, Vec[][]>> = {
   "feedback-i1": [feedbackSignal],
 };
 
-function Marker({ id, selected, learned, inspect }: { id: PartId; selected: boolean; learned: boolean; inspect: (id: PartId) => void }) {
-  const texture = useMemo(() => {
-    const surface = document.createElement("canvas"); surface.width = surface.height = 112;
-    const context = surface.getContext("2d")!;
-    context.beginPath(); context.arc(56, 56, 48, 0, Math.PI * 2);
-    context.fillStyle = learned ? "#d6ecd9" : selected ? "#f0d169" : "#fff9dc"; context.fill();
-    context.lineWidth = 6; context.strokeStyle = learned ? "#2f6b45" : "#315848"; context.stroke();
-    context.fillStyle = learned ? "#2f6b45" : "#293d31";
-    context.font = "bold 40px sans-serif"; context.textAlign = "center"; context.textBaseline = "middle";
-    context.fillText(learned ? "✓" : String(PARTS.findIndex(part => part.id === id) + 1), 56, 58);
-    const next = new CanvasTexture(surface); next.colorSpace = SRGBColorSpace; return next;
-  }, [id, selected, learned]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  const scale = selected ? 0.76 : 0.63;
-  const [x, y, z] = AUTOMATION_ANCHORS[id];
-  const [dx, dy, dz] = hotspotOffsets[id];
-  return <sprite position={[x + dx, y + dy, z + dz]} scale={[scale, scale, scale]} renderOrder={4}
-    onClick={event => { event.stopPropagation(); if (event.delta <= 5) inspect(id); }}>
-    <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
-  </sprite>;
-}
-
 function Target({ id, inspect }: { id: PartId; inspect: (id: PartId) => void }) {
   const radius = id === "conveyor" ? 0.68 : id === "motor" || id === "panel" ? 0.43 : 0.29;
   return <mesh position={AUTOMATION_ANCHORS[id]} onClick={event => { if (event.delta <= 5) { event.stopPropagation(); inspect(id); } }}>
@@ -113,18 +117,6 @@ function PortMarker({ id, selected, inspect }: { id: PortId; selected: boolean; 
       <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
     </sprite>
   </group>;
-}
-
-function CameraRotation({ command }: { command: Command }) {
-  const { camera, invalidate } = useThree();
-  const { kind, serial } = command;
-  useEffect(() => {
-    if (kind !== "left" && kind !== "right") return;
-    const target = new Vector3(0, 2, 0);
-    camera.position.sub(target).applyAxisAngle(new Vector3(0, 1, 0), kind === "left" ? -.22 : .22).add(target);
-    camera.lookAt(target); invalidate();
-  }, [kind, serial, camera, invalidate]);
-  return null;
 }
 
 function DirectionalTrace({ points, color, showThrough = false }: { points: Vec[]; color: string; showThrough?: boolean }) {
@@ -224,13 +216,14 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function AutomationScene({ selected = null, inspect, port, inspectPort, connections = 0, command, learned = [], path, installed, sim }: {
+export default function AutomationScene({ selected = null, inspect, port, inspectPort, connections = 0, command, learned = [], path, installed, sim, exploreFocus, assemblyFocus }: {
   selected?: PartId | null; inspect?: (id: PartId) => void; port?: string | null; inspectPort?: (id: PortId) => void;
   connections?: number; command: Command; learned?: readonly PartId[]; path?: FlowKind | null;
-  installed?: readonly Connection[]; sim?: AutomationVisualState;
+  installed?: readonly Connection[]; sim?: AutomationVisualState; exploreFocus?: PartId | null; assemblyFocus?: PartId | null;
 }) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
+  const markers: HotspotElements<PartId> = useRef({});
   useEffect(() => {
     try { const probe = document.createElement("canvas").getContext("webgl2"); setAvailable(Boolean(probe)); probe?.getExtension("WEBGL_lose_context")?.loseContext(); } catch { setAvailable(false); }
     return () => cleanup.current?.();
@@ -238,19 +231,22 @@ export default function AutomationScene({ selected = null, inspect, port, inspec
   const fallback = <AutomationDiagram path={path ?? undefined} />;
   if (available === null) return <p role="status">Memuat diorama otomasi…</p>;
   if (!available) return fallback;
-  return <SceneBoundary fallback={fallback}><Canvas shadows orthographic camera={{ position: [11, 11, 14], near: .1, far: 80 }} dpr={[.8, 1.25]} frameloop="demand" gl={{ antialias: true, alpha: true }} fallback={fallback} onCreated={({ gl }) => {
+  return <SceneBoundary fallback={fallback}><RevoModelHotspots elements={markers} items={PARTS} selected={selected} learned={learned}
+    onSelect={exploreFocus ? undefined : inspect}><Canvas shadows orthographic camera={{ position: [11, 11, 14], near: .1, far: 80 }} dpr={[.8, 1.25]} frameloop="demand" gl={{ antialias: true, alpha: true }} fallback={fallback} onCreated={({ gl }) => {
     const lost = (event: Event) => { event.preventDefault(); setAvailable(false); };
     gl.domElement.addEventListener("webglcontextlost", lost);
     cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
     const context = gl.getContext(), debug = context.getExtension("WEBGL_debug_renderer_info");
     if (debug && /swiftshader|llvmpipe|softpipe/i.test(String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)))) gl.setPixelRatio(.8);
-  }}><ExplorationCamera command={command} /><CameraRotation command={command} />
+  }}><ExplorationCamera command={command} overview={automationOverview}
+      focus={exploreFocus ? automationFocus[exploreFocus] : assemblyFocus ? automationFocus[assemblyFocus] : undefined} />
     <AutomationLighting />
     <AutomationDioramaCore sim={sim} />
     {sim ? <LiveSignals sim={sim} /> : <ConnectionOverlay installed={installed ?? CONNECTIONS.slice(0, connections)} />}
     <FlowOverlay path={path} />
-    {inspect && <group>{PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}{PARTS.map(item => <Marker key={item.id} id={item.id} selected={selected === item.id} learned={learned.includes(item.id)} inspect={inspect} />)}</group>}
+    {inspect && PARTS.map(item => <Target key={item.id} id={item.id} inspect={inspect} />)}
+    {inspect && !exploreFocus && <RevoHotspotProjector elements={markers} layout={markerPosition} />}
     {inspectPort && <group>{CONNECTIONS.map(link => <PortMarker key={link.id} id={link.port} selected={port === link.port} inspect={inspectPort} />)}</group>}
     {selected && <mesh position={[AUTOMATION_ANCHORS[selected][0], 0.08, AUTOMATION_ANCHORS[selected][2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.85, 40]} /><meshBasicMaterial color="#d6a844" toneMapped={false} /></mesh>}
-  </Canvas></SceneBoundary>;
+  </Canvas></RevoModelHotspots></SceneBoundary>;
 }

@@ -1,5 +1,6 @@
 import type { ElectricProgress, ElectricStage } from "./industry-2/progress-v4";
 import type { Stage, Progress } from "./industry-3/progress";
+import { SMART_ROUTES } from "./industry-4/routes";
 
 // The URL is the screen's source of truth; session state lives in the layout.
 export const REVO_ROUTES = {
@@ -45,7 +46,7 @@ export const LEARNING_STAGES = [
   { id: "reflection", number: "04", label: "Refleksi" },
 ] as const;
 
-export type RevoScreen = "main-menu" | "level-briefing" | "gameplay" | "electric-briefing" | "electric-explore" | "electric-assembly" | "electric-experiment" | "electric-reflection" | "electric-completed" | "automation-briefing" | "automation-explore" | "automation-assembly" | "automation-experiment" | "automation-reflection" | "automation-completed";
+export type RevoScreen = "main-menu" | "level-briefing" | "gameplay" | "electric-briefing" | "electric-explore" | "electric-assembly" | "electric-experiment" | "electric-reflection" | "electric-completed" | "automation-briefing" | "automation-explore" | "automation-assembly" | "automation-experiment" | "automation-reflection" | "automation-completed" | `smart-${Stage}`;
 
 export function getRevoScreen(pathname: string): RevoScreen | undefined {
   switch (pathname) {
@@ -64,5 +65,11 @@ export function getRevoScreen(pathname: string): RevoScreen | undefined {
     case REVO_ROUTES.automationExperiment: return "automation-experiment";
     case REVO_ROUTES.automationReflection: return "automation-reflection";
     case REVO_ROUTES.automationCompleted: return "automation-completed";
+    case SMART_ROUTES.smartBriefing: return "smart-briefing";
+    case SMART_ROUTES.smartExplore: return "smart-explore";
+    case SMART_ROUTES.smartAssembly: return "smart-assembly";
+    case SMART_ROUTES.smartExperiment: return "smart-experiment";
+    case SMART_ROUTES.smartReflection: return "smart-reflection";
+    case SMART_ROUTES.smartCompleted: return "smart-completed";
   }
 }

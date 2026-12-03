@@ -9,15 +9,16 @@ import { startSimulationClock } from "@/lib/simulation/clock";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import AutomationHud from "./AutomationHud";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
-import { AutomationCameraControls, AutomationMobileViewSwitch, type AutomationCameraAction } from "./AutomationSceneControls";
+import RevoCameraToolbar, { type RevoCameraAction } from "../RevoCameraToolbar";
 import RevoDialog from "../RevoDialog";
+import RevoGameplayWorkspace from "../RevoGameplayWorkspace";
 import { useAutomationProgress } from "./AutomationProgressProvider";
 
 const AutomationScene = dynamic(() => import("./AutomationScene"), {
   ssr: false, loading: () => <p className="automation-scene-status" role="status">Memuat diorama otomasi…</p>,
 });
 
-type CameraCommand = { kind: AutomationCameraAction; serial: number };
+type CameraCommand = { kind: RevoCameraAction; serial: number };
 const signalValue = (on: boolean) => on ? "ON" : "OFF";
 const signalState = (on: boolean) => on ? "on" : "off";
 
@@ -90,38 +91,39 @@ export default function AutomationExperiment() {
     setRunning(true);
   };
 
-  return <main className="electric-shell electric-experiment automation-experiment-shell" data-mobile-task-view={taskView} lang="id">
+  return <main className="electric-shell electric-experiment revo-gameplay automation-experiment-shell" data-mobile-task-view={taskView} lang="id">
     <AutomationHud stage="experiment" progress={progress} onDialogOpen={pause} />
-    <AutomationMobileViewSwitch taskView={taskView} onChange={setTaskView} />
-    <div className="electric-workspace">
-      <section id="electric-model" tabIndex={-1} className="electric-stage electric-experiment-stage" aria-label="Diorama percobaan otomasi">
-        <div className="electric-stage-title">
-          <p className="electric-kicker">LABORATORIUM INTERAKTIF / 03</p>
-          <h1>Uji Logika Otomasi</h1>
-          <p className="electric-flow-caption">Masukan sensor → Program PLC → Keluaran → Umpan balik posisi</p>
-        </div>
-        <div className="electric-canvas automation-canvas">
-          <AutomationScene connections={8} command={camera} sim={{
+    <RevoGameplayWorkspace stage="experiment" title="Uji Logika Otomasi" intro="Masukan sensor → Program PLC → Keluaran → Umpan balik posisi" sceneLabel="Diorama percobaan otomasi"
+      taskView={taskView} onTaskView={setTaskView}
+      panelRef={panel} panelLabel="Kendali dan catatan eksperimen" sceneClass="automation-canvas"
+      scene={<AutomationScene connections={8} command={camera} sim={{
             input: trial.input, markInput: trial.markInput, sensorEnabled: trial.config.sensor, controllerEnabled: trial.config.controller,
             logic: trial.latched, output: trial.command, actuator: trial.actual, feedback: trial.feedback,
             motor: trial.motor, running, position: trial.x, marked: trial.config.marked, sorted: trial.sorted,
-          }} />
-        </div>
-        <div className="electric-experiment-scene-footer">
-          <dl className="electric-run-status" aria-label="Status sistem" aria-live="polite" aria-atomic="true">
+          }} />}
+      camera={<RevoCameraToolbar onCommand={kind => setCamera(old => ({ kind, serial: old.serial + 1 }))} />} sceneStatus={<dl className="electric-run-status" aria-label="Status sistem" aria-live="polite" aria-atomic="true">
             {statuses.map(({ label, value, icon: Icon, signal }) => <div key={label} data-signal={signal}>
               <dt><Icon size={14} aria-hidden="true" />{label}</dt><dd>{value}</dd>
             </div>)}
-          </dl>
-          <AutomationCameraControls onCommand={kind => setCamera(old => ({ kind, serial: old.serial + 1 }))} />
-        </div>
-      </section>
-      <section className="electric-experiment-panel" aria-label="Kendali dan catatan eksperimen">
-        <div className="electric-assembly-meter electric-experiment-meter">
+          </dl>}
+      panelHeader={<>
           <div><strong role="status">{progress.experimentComplete ? "Eksperimen selesai · " : ""}{count}/{SCENARIOS.length} observasi</strong><span>Gulir panel ↓</span></div>
           <progress className="electric-progress" max={SCENARIOS.length} value={count} aria-label="Progres observasi" />
-        </div>
-        <div className="electric-experiment-body" ref={panel} id="electric-controls" tabIndex={0} aria-label="Panel eksperimen yang dapat digulir">
+      </>}
+      panelActions={<>
+          <p className="automation-run-state" role="status">{trial.done ? "Percobaan selesai" : running ? "Simulasi berjalan" : "Simulasi dijeda"} · {(trial.ticks * STEP_SECONDS).toFixed(2)} s</p>
+          <button type="button" className="electric-secondary" onClick={toggleRun}>
+            {running ? <CircleStop size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            {runLabel}
+          </button>
+          <button type="button" className="electric-primary electric-learning-action" disabled={!observation || recorded} onClick={record}>
+            {recorded ? "Kondisi sudah dicatat" : "Catat observasi"}
+          </button>
+          <button type="button" className="electric-secondary electric-experiment-reset" aria-label="Reset Eksperimen" title="Reset Eksperimen" onClick={() => { pause(); setReset(true); }}>
+            <RotateCcw size={17} aria-hidden="true" />
+          </button>
+        <p className="revo-sr-only" role="status">{message}</p>
+      </>}>
           <h2>Kendali sistem otomasi</h2>
           <div className="electric-run-settings" role="group" aria-label="Pengaturan simulasi">
             <label className="electric-field">Kondisi percobaan
@@ -177,23 +179,7 @@ export default function AutomationExperiment() {
           </div>
           <p className="electric-material-note">Percobaan memakai satu benda kerja, laju konveyor tetap, dan siklus pembacaan yang disederhanakan untuk pembelajaran.</p>
           {progress.experimentComplete && <Link className="electric-primary" href={REVO_ROUTES.automationReflection} onNavigate={pause}>Lanjut ke Refleksi <ArrowRight size={16} aria-hidden="true" /></Link>}
-        </div>
-        <div className="electric-experiment-actions">
-          <p className="automation-run-state" role="status">{trial.done ? "Percobaan selesai" : running ? "Simulasi berjalan" : "Simulasi dijeda"} · {(trial.ticks * STEP_SECONDS).toFixed(2)} s</p>
-          <button type="button" className="electric-secondary" onClick={toggleRun}>
-            {running ? <CircleStop size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {runLabel}
-          </button>
-          <button type="button" className="electric-primary electric-learning-action" disabled={!observation || recorded} onClick={record}>
-            {recorded ? "Kondisi sudah dicatat" : "Catat observasi"}
-          </button>
-          <button type="button" className="electric-secondary electric-experiment-reset" aria-label="Reset Eksperimen" title="Reset Eksperimen" onClick={() => { pause(); setReset(true); }}>
-            <RotateCcw size={17} aria-hidden="true" />
-          </button>
-        </div>
-        <p className="revo-sr-only" role="status">{message}</p>
-      </section>
-    </div>
+    </RevoGameplayWorkspace>
     {reset && <RevoDialog title="Reset Eksperimen 3.0" onClose={() => setReset(false)}>
       <span className="revo-kicker">RESET TAHAP</span>
       <h2>Ulangi eksperimen?</h2>

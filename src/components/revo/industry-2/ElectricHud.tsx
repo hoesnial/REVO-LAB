@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, CircleHelp, House, LockKeyhole, RotateCw } from "lucide-react";
 import { useState } from "react";
-import { electricResumeRoute, LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
+import { LEARNING_STAGES, REVO_ROUTES } from "@/lib/revo/routes";
 import { ELECTRIC_OBJECTIVES } from "@/lib/revo/industry-2/content";
 import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import RevoDialog from "../RevoDialog";
 import RevoLearningObjectives from "../RevoLearningObjectives";
-import RevoScreenHeader from "../RevoScreenHeader";
-import RevoStageBadge from "../RevoStageBadge";
+import RevoGameplayNav from "../RevoGameplayNav";
 import { useElectricProgress } from "./ElectricProgressProvider";
 
 export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: "explore" | "assembly" | "experiment" | "reflection"; progress: ElectricProgress; onDialogOpen?: () => void }) {
@@ -22,29 +20,16 @@ export default function ElectricHud({ stage, progress, onDialogOpen }: { stage: 
   const open = (kind: "objectives" | "reset" | "help") => { onDialogOpen?.(); setDialog(kind); };
   const step = LEARNING_STAGES.find(item => item.id === stage)!;
   return <>
-    <a className="revo-skip" href="#electric-controls" onClick={event => {
-      const controls = document.getElementById("electric-controls");
-      if (controls) { event.preventDefault(); controls.focus(); }
-    }}>{stage === "explore" ? "Langsung ke daftar komponen" : "Langsung ke kendali"}</a>
-    <RevoScreenHeader gameplay step={stage === "explore" ? "INDUSTRI 2.0 / EKSPLORASI" : `02 / ${step.label.toUpperCase()}`} back={stage === "explore" ? { href: REVO_ROUTES.menu, label: "Pilih Era" } : undefined} actions={<>
-      <Link className="revo-game-action" href={REVO_ROUTES.menu} aria-label="Kembali ke Menu" title="Kembali ke Menu"><House size={17} aria-hidden="true" /><span>Menu Utama</span></Link>
-      <button className="revo-game-action" onClick={() => open("objectives")} aria-label="Tujuan Pembelajaran" title="Tujuan Pembelajaran"><BookOpen size={17} aria-hidden="true" /><span>Tujuan Pembelajaran</span></button>
-      {stage === "explore" && <button className="revo-game-action" aria-label="Panduan belajar" onClick={() => open("help")}><CircleHelp size={17} /><span>Panduan belajar</span></button>}
-      <button className="revo-game-action" onClick={() => open("reset")} aria-label={resetLabel} title="Ulangi seluruh Industry 2.0"><RotateCw size={17} aria-hidden="true" /><span>Reset</span></button>
-    </>} />
-    <nav className="revo-stage-track" aria-label="Tahap belajar">
-      {LEARNING_STAGES.map(item => {
-        const current = item.id === stage;
-        const done = item.id === "explore" ? progress.exploreComplete : item.id === "assembly" ? progress.assemblyComplete : item.id === "experiment" ? progress.experimentComplete : progress.reflectionComplete;
-        const locked = (item.id === "reflection" && !progress.experimentComplete) || (item.id === "assembly" && !progress.exploreComplete) || (item.id === "experiment" && !progress.assemblyComplete);
-        const content = <><RevoStageBadge number={item.number} done={done} /><span>{item.label}</span>{locked && <LockKeyhole size={12} aria-hidden="true" />}</>;
-        if (current) return <span key={item.id} className="revo-stage-entry" aria-current="step" data-complete={done || undefined}>{content}{done && <span className="revo-sr-only">Selesai</span>}</span>;
-        if (locked) return <button type="button" key={item.id} className="revo-stage-entry" disabled title={item.id === "reflection" ? "Catat keempat kondisi eksperimen" : item.id === "experiment" ? "Selesaikan perakitan dan cek konsep" : "Buka 7 komponen untuk merakit"} aria-label={`${item.label} terkunci`}>{content}</button>;
-        return <Link key={item.id} className="revo-stage-entry" data-complete={done || undefined} href={electricResumeRoute(item.id)}
-          aria-label={item.id === "assembly" ? progress.stage === "explore" ? "Mulai Perakitan" : "Lanjutkan Perakitan" : item.label} aria-description={done ? "Selesai" : undefined}
-          onNavigate={() => { if (item.id === "assembly") dispatch({ type: "enter-assembly" }); }}>{content}</Link>;
-      })}
-    </nav>
+    <RevoGameplayNav step={`02 / INDUSTRI 2.0 · ${step.label.toUpperCase()}`} stage={stage} menu={REVO_ROUTES.menu}
+      controls="electric-controls" resetLabel={resetLabel} onObjectives={() => open("objectives")} onHelp={() => open("help")} onReset={() => open("reset")}
+      stages={{
+        explore: { href: REVO_ROUTES.electricExplore, complete: progress.exploreComplete },
+        assembly: { href: REVO_ROUTES.electricAssembly, complete: progress.assemblyComplete, locked: !progress.exploreComplete,
+          label: progress.stage === "explore" ? "Mulai Perakitan" : "Lanjutkan Perakitan",
+          hint: "Buka 7 komponen untuk merakit", onNavigate: () => { dispatch({ type: "enter-assembly" }); } },
+        experiment: { href: REVO_ROUTES.electricExperiment, complete: progress.experimentComplete, locked: !progress.assemblyComplete, hint: "Selesaikan perakitan dan cek konsep" },
+        reflection: { href: REVO_ROUTES.electricReflection, complete: progress.reflectionComplete, locked: !progress.experimentComplete, hint: "Catat keempat kondisi eksperimen" },
+      }} />
     {dialog === "objectives" && <RevoDialog title="Tujuan Pembelajaran" onClose={close} wide>
       <RevoLearningObjectives objectives={ELECTRIC_OBJECTIVES} />
       <div className="revo-dialog-actions">

@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
+import { OrthographicCamera, Vector3 } from "three";
+import { ELECTRIC_CAMERA_OFFSET, ELECTRIC_EXPLORATION_VIEW } from "../src/components/revo/industry-2/electric-camera-frame";
+import { explorationFit, projectFrame } from "../src/components/revo/exploration-framing";
 
 async function enter(page: Page, era: number) {
   await page.goto(`/revo-lab/industry-${era}/briefing`);
@@ -17,6 +20,81 @@ async function completeExploration(page: Page, era: number) {
 async function fits(page: Page) {
   expect(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])).toEqual([0, 0]);
 }
+
+async function tapElectricSupply(page: Page) {
+  const box = (await canvas(page).boundingBox())!;
+  const camera = new OrthographicCamera(-box.width / 2, box.width / 2, box.height / 2, -box.height / 2, .1, 70);
+  camera.position.set(...ELECTRIC_CAMERA_OFFSET);
+  camera.lookAt(0, 0, 0);
+  const getAxis = (axis: Vector3) => axis.applyQuaternion(camera.quaternion);
+  const right = getAxis(new Vector3(1, 0, 0));
+  const up = getAxis(new Vector3(0, 1, 0));
+  const depth = getAxis(new Vector3(0, 0, 1));
+  const { points } = ELECTRIC_EXPLORATION_VIEW;
+  const horizontal = projectFrame(points, right);
+  const vertical = projectFrame(points, up);
+  camera.position.addScaledVector(right, horizontal.center).addScaledVector(up, vertical.center)
+    .addScaledVector(depth, projectFrame(points, depth).center);
+  camera.zoom = explorationFit(box.width, box.height, horizontal.span, vertical.span, false);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  const point = new Vector3(-4.15, .96, -1.08).project(camera);
+  await page.touchscreen.tap(box.x + (point.x + 1) * box.width / 2, box.y + (1 - point.y) * box.height / 2);
+}
+
+for (const [era, partIndex] of [[1, 0], [2, 2], [3, 1], [4, 8]]) {
+  test(`era ${era}: component close-up, zoom, and overview on desktop and phone`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await enter(page, era);
+    await expect(canvas(page)).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("overview-1280.png") });
+    await parts(page, era).nth(partIndex).click();
+
+    const inspector = factory(page).locator(".revo-component-info, .electric-detail");
+    const focus = page.getByRole("button", { name: "Fokus ke komponen", exact: true });
+    const overview = page.getByRole("button", { name: "Seluruh diorama", exact: true });
+    const readFrame = async () => sharp(await canvas(page).screenshot()).resize(160, 100).removeAlpha().raw().toBuffer();
+    const difference = async (reference: Buffer) => (await readFrame())
+      .reduce((sum, channel, index) => sum + Math.abs(channel - reference[index]), 0) / reference.length;
+
+    await expect(focus).toBeInViewport({ ratio: 1 });
+    const selectedOverview = await readFrame();
+    await focus.press("Enter");
+    await expect(overview).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => difference(selectedOverview)).toBeGreaterThan(5);
+    await page.screenshot({ path: testInfo.outputPath("closeup-1280.png") });
+    const closeup = await readFrame();
+    await page.getByRole("button", { name: /Perbesar (tampilan|kamera)/ }).click();
+    await expect.poll(() => difference(closeup)).toBeGreaterThan(1);
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(inspector.getByRole("heading")).toBeInViewport();
+    await expect(overview).toBeInViewport({ ratio: 1 });
+    const scene = (await canvas(page).boundingBox())!;
+    const details = (await inspector.boundingBox())!;
+    expect(scene.y + scene.height).toBeLessThanOrEqual(details.y + 1);
+    await page.screenshot({ path: testInfo.outputPath("closeup-320.png") });
+    await fits(page);
+
+    await page.getByRole("button", { name: "Jelajahi komponen berikutnya" }).click();
+    await expect(overview).toHaveAttribute("aria-pressed", "true");
+    await expect(parts(page, era).nth(partIndex + 1)).toHaveAttribute("aria-pressed", "true");
+    await overview.click();
+    await expect(focus).toHaveAttribute("aria-pressed", "false");
+    await expect(inspector).toBeVisible();
+
+    if (process.env.REVO_CAPTURE_COMPONENTS) {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await focus.click();
+      for (const [index, part] of (await parts(page, era).all()).entries()) {
+        await part.click();
+        await expect(part).toHaveAttribute("aria-pressed", "true");
+        await page.screenshot({ path: testInfo.outputPath(`part-${String(index + 1).padStart(2, "0")}.png`) });
+      }
+    }
+  });
+}
+
 async function separated(page: Page, mobile: boolean) {
   await expect(async () => {
     const scene = (await canvas(page).boundingBox())!;
@@ -211,19 +289,8 @@ test.describe("real touch picking", () => {
  test("listrik: geometry can be selected directly on the touch canvas", async ({ page }) => {
    await enter(page,2);
    await expect(canvas(page)).toBeVisible();
-   const { OrthographicCamera, Vector3 } = await import("three");
    await expect(async () => {
-     const box = (await canvas(page).boundingBox())!;
-     const view = new OrthographicCamera(-box.width/2,box.width/2,box.height/2,-box.height/2,.1,70);
-     view.position.set(11,11,14); view.lookAt(0,2,0);
-     view.updateMatrixWorld();
-     const right = new Vector3(1,0,0).applyQuaternion(view.quaternion);
-     const up = new Vector3(0,1,0).applyQuaternion(view.quaternion);
-     const span = (v: InstanceType<typeof Vector3>) => Math.abs(v.x)*6+Math.abs(v.y)*2.8+Math.abs(v.z)*3.65;
-     view.zoom = Math.min(box.width/(2*span(right)),box.height/(2*span(up)))*.92*.94;
-     view.updateProjectionMatrix();
-     const point = new Vector3(-4.15,.96,-1.08).project(view);
-     await page.touchscreen.tap(box.x+(point.x+1)*box.width/2,box.y+(1-point.y)*box.height/2);
+     await tapElectricSupply(page);
      await expect(card(page).getByRole("heading",{name:"Pasokan listrik"})).toBeVisible({timeout:700});
    }).toPass();
  });
@@ -233,20 +300,11 @@ test.describe("compact touch picking", () => {
  test("listrik: narrow-screen camera framing keeps the supply directly tappable", async ({ page }) => {
    await enter(page,2);
    await expect(canvas(page)).toBeVisible();
-   const { OrthographicCamera, Vector3 } = await import("three");
    await expect(async () => {
      const box = (await canvas(page).boundingBox())!;
      const surface = (await page.locator(".electric-canvas").boundingBox())!;
      expect(Math.abs(surface.width-box.width)+Math.abs(surface.height-box.height)).toBeLessThan(2);
-     const view = new OrthographicCamera(-box.width/2,box.width/2,box.height/2,-box.height/2,.1,70);
-     view.position.set(11,11,14); view.lookAt(0,2,0); view.updateMatrixWorld();
-     const right = new Vector3(1,0,0).applyQuaternion(view.quaternion);
-     const up = new Vector3(0,1,0).applyQuaternion(view.quaternion);
-     const span = (v: InstanceType<typeof Vector3>) => Math.abs(v.x)*6+Math.abs(v.y)*2.8+Math.abs(v.z)*3.65;
-     view.zoom = Math.min(box.width/(2*span(right)),box.height/(2*span(up)))*.92*.94*1.25;
-     view.updateProjectionMatrix();
-     const point = new Vector3(-4.15,.82,-1.55).project(view);
-     await page.touchscreen.tap(box.x+(point.x+1)*box.width/2,box.y+(1-point.y)*box.height/2);
+     await tapElectricSupply(page);
      await expect(card(page).getByRole("heading",{name:"Pasokan listrik"})).toBeVisible({timeout:700});
    }).toPass({timeout:10_000});
  });

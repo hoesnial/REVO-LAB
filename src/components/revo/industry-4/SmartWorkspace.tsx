@@ -2,56 +2,79 @@
 
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Minus, Plus, RotateCcw } from "lucide-react";
-import type { ConnectionId, PartId } from "@/lib/revo/industry-4/content";
-import type { Progress, Stage } from "@/lib/revo/industry-4/progress";
-import type { SmartTrial as Trial } from "@/lib/revo/industry-4/simulation";
+import { Focus } from "lucide-react";
+import { CONNECTIONS, type ConnectionId, type PartId } from "@/lib/revo/industry-4/content";
+import type { Progress } from "@/lib/revo/industry-4/progress";
+import type { SmartTrial } from "@/lib/revo/industry-4/simulation";
+import RevoCameraToolbar from "../RevoCameraToolbar";
+import RevoGameplayWorkspace from "../RevoGameplayWorkspace";
 import type { SmartCameraCommand } from "./SmartCamera";
-import { PATH_STYLE } from "./smart-scene-layout";
+import { SMART_VIEWS, type SmartView } from "./smart-scene-layout";
 import SmartHud from "./SmartHud";
 
-const Scene = dynamic(() => import("./SmartScene"), { ssr: false, loading: () => <p role="status">Memuat diorama otomasi…</p> });
-const CAMERA_ACTIONS = [
-  { kind: "left", label: "Putar kamera ke kiri", Icon: ArrowLeft },
-  { kind: "right", label: "Putar kamera ke kanan", Icon: ArrowRight },
-  { kind: "zoom-in", label: "Perbesar kamera", Icon: Plus },
-  { kind: "zoom-out", label: "Perkecil kamera", Icon: Minus },
-  { kind: "reset", label: "Reset kamera", Icon: RotateCcw },
-] as const;
+export const SmartGameplayScene = dynamic(() => import("./SmartScene"), {
+  ssr: false, loading: () => <p className="automation-scene-status" role="status">Memuat Smart Factory…</p>,
+});
+
+export function SmartCameraTools({ command, onCommand }: {
+  command: SmartCameraCommand; onCommand: (kind: SmartCameraCommand["kind"]) => void;
+}) {
+  const [view, setView] = useState<SmartView>("overview");
+  const preset = command.kind === "reset" ? "overview" : view;
+  return <div className="smart-view-tools">
+    <RevoCameraToolbar onCommand={kind => { if (kind === "reset") setView("overview"); onCommand(kind); }} />
+    <label className="electric-camera-button smart-camera-preset" title="Sudut pandang">
+      <Focus size={18} aria-hidden="true" />
+      <select aria-label="Sudut pandang" value={preset} onChange={event => {
+        const next = event.currentTarget.value as SmartView;
+        setView(next);
+        onCommand(next);
+      }}>
+        {Object.entries(SMART_VIEWS).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
+      </select>
+    </label>
+  </div>;
+}
 
 type WorkspaceProps = {
-  stage: Stage; progress: Progress; title: string; intro: string; children: ReactNode;
-  selected?: PartId | null; inspect?: (id: PartId) => void; trial?: Trial; footer?: ReactNode; onPause?: () => void;
-  target?: PartId; previewConnection?: ConnectionId;
+  stage: "assembly" | "experiment"; progress: Progress; title: string; intro: string; children: ReactNode;
+  selected?: PartId | null; inspect?: (id: PartId) => void; trial?: SmartTrial; onPause?: () => void;
+  target?: PartId; previewConnection?: ConnectionId; panelHeader: ReactNode; panelActions: ReactNode;
+  sceneStatus?: ReactNode; panelRef?: React.Ref<HTMLDivElement>;
 };
 
-export default function SmartWorkspace({ stage, progress, title, intro, children, selected, inspect, trial, footer, onPause, target, previewConnection }: WorkspaceProps) {
+export default function SmartWorkspace({
+  stage, progress, title, intro, children, selected, inspect, trial, onPause, target, previewConnection, panelHeader, panelActions, sceneStatus, panelRef,
+}: WorkspaceProps) {
   const [command, setCommand] = useState<SmartCameraCommand>({ kind: "reset", serial: 0 });
-  const [showDataPaths, setShowDataPaths] = useState(true);
-  return <main className={`smart-shell smart-${stage}`} lang="id">
+  const [paths, setPaths] = useState(true);
+  const [taskView, setTaskView] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const assembly = stage === "assembly";
+  const camera = <SmartCameraTools command={command} onCommand={kind => {
+    if (kind === "reset" || kind === "overview" || kind === "production" || kind === "monitoring") setFocused(false);
+    setCommand(old => ({ kind, serial: old.serial + 1 }));
+  }} />;
+  const pathToggle = <button type="button" className="electric-path electric-path-signal smart-path-switch" aria-pressed={paths}
+    onClick={() => setPaths(old => !old)}>Sorot jalur</button>;
+  return <main className={`electric-shell electric-${stage} revo-gameplay automation-${stage}-shell smart-gameplay`} data-mobile-task-view={taskView} lang="id">
     <SmartHud stage={stage} progress={progress} onDialogOpen={onPause} />
-    <div className="smart-workspace">
-      <section className="smart-stage" aria-label="Diorama Smart Factory">
-        <header className="smart-stage-title"><h1>{title}</h1><p>{intro}</p></header>
-        <div className="smart-canvas">
-          <Scene selected={selected} inspect={inspect} trial={trial} connections={stage === "assembly" ? progress.connections.length : 8}
-            command={command} showDataPaths={showDataPaths} target={target} previewConnection={previewConnection} />
-        </div>
-        <div className="smart-scene-toolbar">
-          <div className="smart-camera" role="group" aria-label="Kontrol kamera">
-            {CAMERA_ACTIONS.map(({ kind, label, Icon }) => <button key={kind} className="smart-secondary" aria-label={label} title={label}
-              onClick={() => setCommand(old => ({ kind, serial: old.serial + 1 }))}><Icon size={18} /></button>)}
-          </div>
-          <button className="smart-secondary smart-path-toggle" aria-pressed={showDataPaths} onClick={() => setShowDataPaths(value => !value)}>Jalur data</button>
-        </div>
-        {showDataPaths && <ul className="smart-path-key" aria-label="Legenda jalur">
-          {Object.entries(PATH_STYLE).map(([kind, { name }]) => <li key={kind}><i aria-hidden="true" data-kind={kind} />{name}</li>)}
-          {trial && !trial.network.connected && <li><i aria-hidden="true" data-kind="interrupted" />Data terputus</li>}
-          {trial?.dashboard.quality === "invalid" && <li><i aria-hidden="true" data-kind="interrupted" />Sampel ditolak</li>}
-        </ul>}
-      </section>
-      <section className="smart-panel" id="smart-controls" tabIndex={-1} aria-label="Kendali pembelajaran">{children}</section>
-    </div>
-    {footer && <footer className="smart-actions">{footer}</footer>}
+    <RevoGameplayWorkspace stage={stage} title={title} intro={intro} sceneLabel="Diorama Smart Factory"
+      sceneClass="automation-canvas smart-canvas" taskView={taskView} onTaskView={setTaskView}
+      componentFocus={assembly && selected ? { active: focused, onToggle: () => {
+        if (focused) setCommand(old => ({ kind: "reset", serial: old.serial + 1 }));
+        setFocused(!focused);
+      } } : undefined}
+      scene={<SmartGameplayScene selected={selected} inspect={inspect} trial={trial} connections={assembly ? progress.connections.length : CONNECTIONS.length}
+        command={command} pathSelection={paths ? "all" : null} target={target} previewConnection={previewConnection} assemblyFocus={focused ? selected : null} />}
+      camera={<div className="smart-experiment-camera">{pathToggle}{camera}</div>}
+      legend={assembly && <p className="electric-legend automation-connection-legend" aria-label="Legenda jalur">
+        <span><i data-kind="power" aria-hidden="true" /> Daya</span>
+        <span><i data-kind="mechanical" aria-hidden="true" /> Mekanis</span>
+        <span><i data-kind="control" aria-hidden="true" /> Kendali</span>
+        <span><i data-kind="signal" aria-hidden="true" /> Data</span>
+      </p>}
+      sceneStatus={sceneStatus} panelLabel={assembly ? "Tugas perakitan Smart Factory" : "Kendali dan catatan eksperimen"}
+      panelRef={panelRef} panelHeader={panelHeader} panelActions={panelActions}>{children}</RevoGameplayWorkspace>
   </main>;
 }

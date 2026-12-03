@@ -115,14 +115,12 @@
 .automation-briefing-diagram { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 24px; }
 .automation-briefing-diagram span { padding: 25px 15px; background: #315848; color: #fffdf2; border-radius: 8px; font-size: 14px; font-weight: 800; }
 .automation-briefing-diagram p { flex-basis: 100%; font-size: 12px; letter-spacing: .05em; }
-.automation-completed-body { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 40px 6vw; }
 .automation-score { display: block; font: 800 72px Manrope, sans-serif; color: #315848; }
 .automation-score small { display: block; font: 500 15px "DM Sans", sans-serif; }
 .automation-fallback { height: 100%; display: grid; align-content: center; padding: 20px; text-align: center; }
 .automation-fallback svg { width: 100%; max-height: 70%; }
 .automation-shell progress { width: 100%; accent-color: #315848; }
 .automation-storage-frame > .automation-storage-warning { position: static; }
-.automation-completed-body { align-self: center; }
 @media (min-width: 1000px) { .automation-explore .automation-workspace { grid-template-columns: minmax(0, 1fr) 350px; } }
 @media (max-width: 760px) {
   .automation-shell .revo-game-header { min-height: 58px; padding: 8px 12px; flex-shrink: 0; }
@@ -150,7 +148,7 @@
   .automation-pickers { grid-template-columns: 1fr; }
   .automation-chain { grid-template-columns: 1fr 1fr; }
   .automation-assembly-steps { gap: 6px; }
-  .automation-briefing-body, .automation-completed-body { display: block; padding: 24px 20px; }
+  .automation-briefing-body { display: block; padding: 24px 20px; }
   .automation-briefing-art { height: 260px; }
   .automation-briefing-body figure { margin: 24px 0; }
   .automation-briefing .automation-actions > span { max-width: 120px; }

@@ -8,14 +8,14 @@ import { join } from "node:path";
 
 const path = value => fileURLToPath(new URL(value, import.meta.url));
 const eraSelection = process.argv.find(argument => argument.startsWith("--era="))?.slice(6);
-const eras = eraSelection ? [Number(eraSelection)] : [1, 2, 3];
-if (eras.some(era => ![1, 2, 3].includes(era))) throw new Error("Use --era=1, --era=2, or --era=3.");
+const eras = eraSelection ? [Number(eraSelection)] : [1, 2, 3, 4];
+if (eras.some(era => ![1, 2, 3, 4].includes(era))) throw new Error("Use --era=1, --era=2, --era=3, or --era=4.");
 const server = await createServer({
   root: path("../../"),
   configFile: false,
   esbuild: { jsx: "automatic" },
   resolve: { alias: { "@": path("../../src") } },
-  server: { host: "127.0.0.1", port: 4193, strictPort: true },
+  server: { host: "127.0.0.1", port: 4193, strictPort: true, ...(eraSelection === "4" ? { watch: null } : {}) },
 });
 const chrome = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -44,7 +44,7 @@ try {
     if (left < 8 || top < 8 || left + trimmed.info.width > 1112 || top + trimmed.info.height > 842) {
       throw new Error(`Model ${era} reaches the capture edge; reduce shared camera zoom.`);
     }
-    const file = path(`../../public/revo/industry-${era}-preview.webp`);
+    const file = path(era === 4 ? "../../public/revo/industry-4/menu-card.webp" : `../../public/revo/industry-${era}-preview.webp`);
     // Equal projected scale, canvas and baseline. Transparent margins keep the platform intact.
     const { width, height } = trimmed.info;
     const artWidth = 1024;
@@ -56,6 +56,17 @@ try {
     }).png().toBuffer();
     const image = await sharp(framed).resize({ width: 896 }).webp({ quality: 83, alphaQuality: 94 }).toFile(file);
     console.log(`${file}: ${image.width}×${image.height}, ${image.size} bytes`);
+    if (era === 4) {
+      await sharp(trimmed.data).resize({ width: 1120, withoutEnlargement: true }).webp({ quality: 91 }).toFile(path("../../public/revo/industry-4/smart-factory.webp"));
+      const folder = path("../../test-results/industry-4/diorama");
+      await mkdir(folder, { recursive: true });
+      for (const angle of ["iso", "front", "left", "right", "top"]) {
+        await page.goto(`http://127.0.0.1:4193/scripts/revo-preview/index.html?era=4&angle=${angle}`);
+        await page.locator('body[data-ready="true"]').waitFor();
+        const encoded = await page.locator("canvas").evaluate(canvas => canvas.toDataURL().split(",")[1]);
+        await writeFile(join(folder, angle + ".png"), Buffer.from(encoded, "base64"));
+      }
+    }
     if (era === 3) {
       const out = path("../../test-results/industry-3/diorama-angles");
       await mkdir(out, { recursive: true });

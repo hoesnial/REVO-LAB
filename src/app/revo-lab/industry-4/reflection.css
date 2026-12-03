@@ -1,0 +1,6 @@
+.smart-storage-frame { height: 100dvh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.smart-storage-warning { margin: 0; padding: 7px 12px; background: #ece4cc; color: #514322; font-size: 13px; line-height: 1.4; }
+.smart-storage-content { min-height: 0; overflow: hidden; }
+.smart-storage-content > :is(.smart-shell, .revo-briefing) { height: 100%; min-height: 0; }
+.smart-gate-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.smart-gate > section { max-height: 100%; overflow: auto; }

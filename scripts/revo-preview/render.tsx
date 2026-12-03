@@ -4,7 +4,10 @@ import { useRef } from "react";
 import { Box3, Group, Mesh, MeshBasicMaterial, type Material, type Object3D } from "three";
 import { SteamPreviewModel } from "../../src/components/revo/FactoryScene";
 import { ElectricPreviewModel } from "../../src/components/revo/industry-2/ElectricScene";
+import { ElectricLighting } from "../../src/components/revo/industry-2/ElectricWorkshop";
 import { AutomationDioramaCore, AutomationLighting } from "../../src/components/revo/industry-3/AutomationDiorama";
+import { SmartFactoryModel } from "../../src/components/revo/industry-4/SmartScene";
+import { SMART_VIEWS } from "../../src/components/revo/industry-4/smart-scene-layout";
 
 function CaptureFrame() {
   const frames = useRef(0);
@@ -27,7 +30,9 @@ const ANGLES: Record<string, { position: [number, number, number]; target: [numb
   right: { position: [24, 6, 0], target: [0, 1.2, 0] },
   top: { position: [0, 26, 0.01], target: [0, 1, 0] },
 };
-const chosen = ANGLES[angle] ?? ANGLES.iso;
+const chosen: typeof ANGLES.iso = era === "4" && angle === "iso"
+  ? SMART_VIEWS.overview
+  : ANGLES[angle] ?? ANGLES.iso;
 
 const ID_COLORS: Record<string, string> = {
   floor: "#101010", wall: "#202020", supply: "#ff0000",
@@ -43,9 +48,9 @@ function groupName(object: Object3D, recognizedOnly = false) {
   return "";
 }
 
-const model = era === "2" ? <ElectricPreviewModel /> : era === "3" ? <AutomationDioramaCore /> : <SteamPreviewModel />;
+const model = era === "4" ? <SmartFactoryModel /> : era === "3" ? <AutomationDioramaCore /> : era === "2" ? <ElectricPreviewModel /> : <SteamPreviewModel />;
 createRoot(document.getElementById("root")!).render(
-  <Canvas shadows orthographic dpr={1} frameloop="demand" camera={{ position: chosen.position, zoom: 68, near: .1, far: 100 }}
+  <Canvas shadows orthographic dpr={1} frameloop="demand" camera={{ position: chosen.position, zoom: era === "4" ? 65 : 68, near: .1, far: 100 }}
     gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}
     onCreated={({ camera, gl, scene }) => {
       camera.lookAt(...chosen.target);
@@ -90,7 +95,7 @@ createRoot(document.getElementById("root")!).render(
         return data;
       } });
     }}>
-    {era === "3" ? <AutomationLighting shadowSize={2048} /> : <>
+    {era === "4" ? null : era === "3" ? <AutomationLighting shadowSize={2048} /> : era === "2" ? <ElectricLighting shadowSize={2048} /> : <>
       <ambientLight intensity={1.35} color="#fff8ed" />
       <hemisphereLight args={["#eef5ff", "#b0a088", 1.0]} />
       <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow

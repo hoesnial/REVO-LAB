@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net" agent="REVO Lab" version="24.7.17">
+  <diagram id="revo-target-architecture" name="Arsitektur Target REVO">
+    <mxGraphModel dx="1422" dy="864" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Arsitektur Target REVO Lab (Opsional) — Layanan API dan Basis Data" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="720" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legendExisting" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="800" y="24" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legendExistingLabel" value="Eksisting (klien)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="824" y="20" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legendTarget" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="24" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legendTargetLabel" value="Target (API + DB)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="974" y="20" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cntA" value="KLIEN (PERAMBAN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1160" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="main1" value="REVO App&lt;br&gt;Next.js 16 (App Router + React 19)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="130" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec1" value="UI Fullscreen &amp; HUD&lt;br&gt;(menu, assembly, experiment)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="215" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main2" value="Simulasi &amp; 3D&lt;br&gt;Three.js + @react-three/fiber" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="130" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec2" value="Audio &amp; Aksesibilitas&lt;br&gt;(Web Audio, SpeechSynthesis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="215" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main3" value="Progress Lokal (localStorage)&lt;br&gt;skema v1, validasi data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="130" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec3" value="Ekspor &amp; Laporan (DOCX)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="215" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main4" value="SDK / Klien API&lt;br&gt;offline-first + resume" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="130" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sec4" value="Sesi Auth (JWT / cookie)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="215" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cntB" value="JARINGAN / EDGE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="1160" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="CDN / Edge&lt;br&gt;aset statis, font, ikon, preview" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="70" y="425" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="HTTPS + WAF + Rate Limiting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="430" y="425" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="Load Balancer / Reverse Proxy&lt;br&gt;(opsional, skala naik)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="750" y="425" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cntC" value="LAYANAN API — TARGET OPSIONAL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="1160" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="API Gateway&lt;br&gt;Next.js Route Handlers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="615" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Service Auth&lt;br&gt;SSO / JWT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="285" y="615" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Progress Sync&lt;br&gt;eksplorasi, assembly, skor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="615" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Leaderboard&lt;br&gt;&amp; Skor Kuis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="715" y="615" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="Analitik &amp; Konten&lt;br&gt;event belajar, konten" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="615" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="Validasi &amp; Normalisasi Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="725" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="Observability (log, metrik, tracing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="450" y="725" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="Backup &amp; Recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="725" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cntD" value="BASIS DATA &amp; PENYIMPANAN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="910" width="1160" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="PostgreSQL&lt;br&gt;users, progress, quiz_result, leaderboard, content" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="960" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Redis Cache&lt;br&gt;sesi, caching skor, rate-limit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="960" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="Object Storage (S3-compatible)&lt;br&gt;aset 3D/statis, laporan DOCX" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="960" width="330" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dnote" value="Catatan: enkripsi data saat diam, audit log, dan pencadangan terjadwal." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cccccc;dashed=1;align=left;spacingLeft=6;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1060" width="500" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="HTTPS + JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="main4" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="aset statis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#82b366;" edge="1" parent="1" source="main1" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="s1" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="s1" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="s1" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeColor=#9673a6;" edge="1" parent="1" source="s2" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#9673a6;" edge="1" parent="1" source="s3" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#9673a6;" edge="1" parent="1" source="s4" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeColor=#9673a6;" edge="1" parent="1" source="s5" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

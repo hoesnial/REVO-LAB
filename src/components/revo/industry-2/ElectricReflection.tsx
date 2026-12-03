@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, Circle, CircleDot, X } from "lucide-react";
 import { REFLECTION_DRAFT_LABEL, REFLECTION_QUESTIONS } from "@/lib/revo/industry-2/reflection-questions";
 import { questionIndex, readyToSubmit, reflectionScore } from "@/lib/revo/industry-2/reflection";
 import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoDialog from "../RevoDialog";
+import RevoReflectionCard, { RevoReflectionChoice, RevoReflectionProgress } from "../RevoReflectionCard";
 import ElectricAssessmentGate from "./ElectricAssessmentGate";
 import ElectricEvidence from "./ElectricEvidence";
 import ElectricHud from "./ElectricHud";
@@ -52,40 +52,34 @@ function ReflectionWorkspace({ progress }: { progress: ElectricProgress }) {
     const next = dispatch({ type: "submit-reflection" });
     if (next?.levelComplete && !next.reflection.active) router.push(REVO_ROUTES.electricCompleted);
   };
-  return <main className="electric-shell electric-assessment" lang="id">
+  return <main className="electric-shell electric-assessment revo-gameplay revo-reflection-gameplay" lang="id">
     <ElectricHud stage="reflection" progress={progress} />
-    <p className="electric-draft-note">{REFLECTION_DRAFT_LABEL} · Latihan formatif</p>
-    <div className="electric-assessment-body">
-      <aside className="electric-assessment-evidence" aria-label="Bukti empat kondisi"><h2>Catatan pembanding</h2><ElectricEvidence progress={progress} />
+    <RevoReflectionCard title="Refleksi Industri 2.0" draft={REFLECTION_DRAFT_LABEL + " · Latihan formatif"}
+      experimentHref={REVO_ROUTES.electricExperiment} controlsId="electric-controls" controlLabel={active ? "Pertanyaan refleksi" : "Tinjauan refleksi"}
+      panelClass="electric-assessment-panel" evidenceLabel="Lihat catatan empat kondisi" evidence={<><h2>Catatan pembanding</h2><ElectricEvidence progress={progress} />
         <p>Model kualitatif tanpa pengukuran panas atau proteksi motor nyata.</p>
-        <Link className="electric-secondary" href={REVO_ROUTES.electricExperiment}>Tinjau eksperimen</Link></aside>
-      <section id="electric-controls" tabIndex={0} className="electric-assessment-panel" aria-label={active ? "Pertanyaan refleksi" : "Tinjauan refleksi"}>
-        <h1>Refleksi Industri 2.0</h1>
-        <details className="electric-evidence-mobile"><summary>Lihat catatan empat kondisi</summary><ElectricEvidence progress={progress} /></details>
+        <Link className="electric-secondary" href={REVO_ROUTES.electricExperiment}>Tinjau eksperimen</Link></>}
+      actions={<>
+      {active ? <>
+        <button type="button" className="revo-button revo-button-secondary" disabled={index === 0} onClick={() => dispatch({ type: "move-reflection", direction: -1 })}>Sebelumnya</button>
+        {!checked ? <button form={formId} type="submit" className="revo-button revo-button-primary" disabled={!response?.selectedOptionId}>Periksa jawaban</button>
+          : index < REFLECTION_QUESTIONS.length - 1 ? <button className="revo-button revo-button-primary" onClick={() => dispatch({ type: "move-reflection", direction: 1 })}>Pertanyaan berikutnya</button>
+            : <button className="revo-button revo-button-primary" disabled={!readyToSubmit(active)} onClick={submit}>Kirim refleksi dan lihat hasil</button>}
+      </> : <><button className="revo-button revo-button-secondary" onClick={() => dispatch({ type: "retry-reflection" })}>Ulangi Refleksi</button>
+        <Link className="revo-button revo-button-primary" href={REVO_ROUTES.electricCompleted}>Lihat Hasil</Link></>}
+          </>}>
         {active ? <form id={formId} onSubmit={event => { event.preventDefault(); dispatch({ type: "check-reflection" }); }}>
           {result && <p className="electric-assessment-info">Percobaan ulang {active.attemptNumber}. Hasil sebelumnya {score!.correct}/{score!.total} tetap tersedia sampai refleksi baru dikirim.</p>}
-          <div className="electric-reflection-progress"><p>Pertanyaan {index + 1} dari {REFLECTION_QUESTIONS.length} · {checkedCount}/{REFLECTION_QUESTIONS.length} diperiksa</p>
-            <progress className="electric-progress" max={REFLECTION_QUESTIONS.length} value={checkedCount} aria-label="Jawaban refleksi diperiksa" /></div>
+          <RevoReflectionProgress index={index} total={REFLECTION_QUESTIONS.length} checked={checkedCount} />
           <h2 ref={heading} tabIndex={-1}>Hubungkan pengamatanmu</h2>
-          <fieldset className="electric-reflection-options" disabled={checked}>
+          <fieldset className="revo-quiz-options electric-reflection-options" disabled={checked}>
             <legend>{question.prompt}</legend>
-            {question.options.map((option, optionIndex) => {
-              const chosen = response?.selectedOptionId === option.id;
-              const correct = checked && option.id === question.correct;
-              const wrong = checked && chosen && !correct;
-              const state = correct ? "Jawaban benar" : wrong ? "Jawabanmu · belum tepat" : chosen ? "Dipilih · belum diperiksa" : "";
-              const label = checked && chosen && correct ? "Jawabanmu · benar" : state;
-              const Icon = correct ? Check : wrong ? X : chosen ? CircleDot : Circle;
-              return <label key={option.id} className={`revo-answer-card electric-reflection-option ${correct ? "is-correct" : wrong ? "is-incorrect" : chosen ? "is-selected" : ""}`}>
-                <input type="radio" name={formId + "-answer"} value={option.id} aria-label={option.text} aria-describedby={formId + "-" + option.id} checked={chosen}
-                  onChange={() => dispatch({ type: "select-reflection", question: question.id, option: option.id })} />
-                <span className="revo-answer-letter" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
-                <span className="revo-answer-copy">{option.text}<span className="revo-answer-state" id={formId + "-" + option.id}>{label}</span></span>
-                <Icon aria-hidden="true" size={20} />
-              </label>;
-            })}
+            {question.options.map((option, optionIndex) => <RevoReflectionChoice key={option.id} id={option.id}
+              group={formId + "-answer"} text={option.text} index={optionIndex} chosen={response?.selectedOptionId === option.id}
+              checked={checked} correct={option.id === question.correct} className="electric-reflection-option"
+              onSelect={() => dispatch({ type: "select-reflection", question: question.id, option: option.id })} />)}
           </fieldset>
-          <div className="electric-reflection-feedback" ref={feedback} aria-live="polite" aria-atomic="true">
+          <div className={`revo-quiz-feedback electric-reflection-feedback ${checked && selected ? selected.id === question.correct ? "is-correct" : "is-incorrect" : ""}`} ref={feedback} aria-live="polite" aria-atomic="true">
             {checked && selected && <><strong>{selected.id === question.correct ? "Tepat!" : "Belum tepat. Mari kita pelajari."}</strong>
               <p>{selected.feedback}</p></>}
           </div>
@@ -103,17 +97,7 @@ function ReflectionWorkspace({ progress }: { progress: ElectricProgress }) {
           <button className="electric-secondary" onClick={() => setDialog("reset")}>Hapus hasil refleksi</button>
         </>}
         <p className="electric-assessment-save">{status === "available" ? "Progres tersimpan di perangkat ini." : "Progres sesi belum dijamin tersimpan. Perhatikan pesan penyimpanan."}</p>
-      </section>
-    </div>
-    <footer className="electric-assessment-actions">
-      {active ? <>
-        <button type="button" className="electric-secondary" disabled={index === 0} onClick={() => dispatch({ type: "move-reflection", direction: -1 })}>Sebelumnya</button>
-        {!checked ? <button form={formId} type="submit" className="electric-primary" disabled={!response?.selectedOptionId}>Periksa jawaban</button>
-          : index < REFLECTION_QUESTIONS.length - 1 ? <button className="electric-primary" onClick={() => dispatch({ type: "move-reflection", direction: 1 })}>Pertanyaan berikutnya</button>
-            : <button className="electric-primary" disabled={!readyToSubmit(active)} onClick={submit}>Kirim refleksi dan lihat hasil</button>}
-      </> : <><button className="electric-secondary" onClick={() => dispatch({ type: "retry-reflection" })}>Ulangi Refleksi</button>
-        <Link className="electric-primary" href={REVO_ROUTES.electricCompleted}>Lihat Hasil</Link></>}
-    </footer>
+          </RevoReflectionCard>
     {dialog && <RevoDialog title={dialog === "reset" ? "Hapus hasil refleksi" : "Batalkan percobaan ulang"} onClose={() => setDialog(null)}>
       <h2>{dialog === "reset" ? "Hapus jawaban dan hasil refleksi?" : "Buang draft percobaan ulang?"}</h2>
       <p>{dialog === "reset" ? "Hasil refleksi dicabut. Eksplorasi, perakitan dan empat observasi tetap tersimpan. Kamu dapat mengerjakan refleksi lagi."

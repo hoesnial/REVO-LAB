@@ -1,0 +1,124 @@
+.smart-shell {
+  --smart-ink: #23392f;
+  --smart-muted: #4c6054;
+  --smart-green: #285746;
+  --smart-border: #c4cec0;
+  --smart-surface: #fbfaf2;
+  --smart-wash: #ecf0e5;
+  --smart-amber: #765017;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--revo-background, #f6f6f0);
+  color: var(--smart-ink);
+  font-family: "DM Sans", sans-serif;
+}
+.smart-shell *, .smart-shell *::before, .smart-shell *::after { box-sizing: border-box; }
+.smart-shell h1, .smart-shell h2, .smart-shell h3 { font-family: Manrope, sans-serif; line-height: 1.2; }
+.smart-shell h1 { font-size: clamp(23px, 2.45vw, 36px); letter-spacing: -.045em; margin: 0 0 6px; width: fit-content; max-width: 100%; }
+.smart-shell h2 { font-size: 21px; margin: 0 0 9px; }
+.smart-shell h3 { font-size: 17px; margin: 0 0 8px; }
+.smart-shell p, .smart-shell li { font-size: 15px; line-height: 1.5; }
+.smart-shell p { margin: 0 0 12px; }
+.smart-shell :focus-visible { outline: 3px solid #9a611b; outline-offset: 2px; }
+.smart-shell progress { width: 100%; accent-color: var(--smart-green); }
+.smart-shell button:disabled { cursor: default; opacity: .55; }
+.smart-kicker { margin: 0 0 9px; color: var(--smart-muted); font-size: 12px !important; font-weight: 800; letter-spacing: .095em; text-transform: uppercase; }
+.smart-primary, .smart-secondary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font: 750 14px "DM Sans", sans-serif;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.smart-primary { background: var(--smart-green); color: #fffdf2; }
+.smart-primary:hover:not(:disabled) { background: #1c4435; }
+.smart-secondary { background: #f1f4eb; color: var(--smart-ink); border-color: #a7b5a6; }
+.smart-secondary:hover:not(:disabled) { background: #e3ebde; }
+
+
+.smart-dashboard {
+  --smart-ink: var(--revo-text-ink, #23392f);
+  --smart-muted: var(--revo-text-secondary, #4c6054);
+  --smart-green: #285746;
+  --smart-wash: #ecf0e5;
+}
+
+.smart-dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.smart-dashboard-header h2 { margin: 0; font-size: clamp(17px, 1.65vw, 22px); }
+.smart-chip { font-size: 12px; line-height: 1.35; border-radius: 5px; padding: 5px 7px; }
+.smart-chip[data-tone="ok"], .smart-data-status[data-tone="ok"] { background: #dcecdf; color: #20533b; }
+.smart-chip[data-tone="alert"], .smart-data-status[data-tone="alert"] { background: #f5e8d0; color: #744615; }
+.smart-data-status[data-tone="muted"] { background: #e8eee7; color: #43584b; }
+.smart-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+.smart-comparison > section { min-width: 0; border-radius: 8px; padding: 9px; border: 1px solid #b7c8b7; color: var(--smart-ink); }
+.smart-comparison h3 { font-size: clamp(13px, 1.35vw, 17px); margin: 0 0 6px; }
+.smart-physical { background: #edf3e9; border-top: 3px solid #547e62 !important; }
+.smart-digital { background: #edf3f5; border-top: 3px solid #457490 !important; }
+.smart-dashboard[data-stale="true"] .smart-digital { background: #f5efe1; border-top-color: #a8752e !important; }
+.smart-data-status { padding: 5px 6px; font-weight: 800; font-size: 12px !important; line-height: 1.35 !important; border-radius: 4px; margin: 0 0 6px !important; }
+.smart-readings { margin: 0; }
+.smart-readings > div { display: flex; justify-content: space-between; gap: 5px; padding: 3px 0; border-bottom: 1px solid #cbd8cc; align-items: baseline; }
+.smart-readings > div:last-child { border-bottom: 0; }
+.smart-readings dt { font-size: 12px; line-height: 1.3; min-width: 0; }
+.smart-readings dd { font-size: 12px; font-weight: 850; margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.smart-telemetry-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 8px 0 0;
+  border: 1px solid #bccbbf;
+  border-radius: 7px;
+  background: #edf1e8;
+  color: var(--smart-ink);
+}
+.smart-telemetry-summary > div { display: grid; gap: 3px; padding: 6px; min-width: 0; }
+.smart-telemetry-summary > div + div { border-left: 1px solid #c8d5c9; }
+.smart-telemetry-summary dt { font-size: 11px; line-height: 1.15; order: 2; }
+.smart-telemetry-summary dd { margin: 0; font-size: 16px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.smart-telemetry-details { border-bottom: 1px solid #cbd7cb; }
+.smart-telemetry-details p { font-size: 13px; margin-top: 8px; }
+.smart-dashboard .smart-recovery-state, .smart-dashboard .smart-system-alert {
+  margin: 8px 0 0; padding: 8px; border-radius: 4px; font-size: 13px;
+  background: #f6ebd6; color: #71491b; border-left: 3px solid #aa7937;
+}
+.smart-dashboard .smart-recovery-state[data-recovery="received"] { background: #e4eee1; color: #244e35; border-color: #538260; }
+.smart-dashboard .smart-system-alert { display: flex; align-items: flex-start; gap: 7px; }
+.smart-system-alert svg { flex: 0 0 auto; margin-top: 2px; }
+.smart-dashboard .smart-system-alert[data-condition="temperature"] { background: #f6e3d9; color: #713720; border-color: #a34a2a; }
+.smart-dashboard .smart-data-note { margin: 6px 0; font-size: 12px; color: var(--smart-muted); }
+.smart-dashboard > .smart-system-alert, .smart-condition-alerts { margin-bottom: 8px; }
+.smart-operator-decision { margin: 10px 0; padding: 10px; border: 1px solid #b8c8b8; border-left: 3px solid var(--smart-green); border-radius: 6px; background: var(--smart-wash); color: var(--smart-ink); }
+.smart-operator-decision p { margin: 0 0 6px; font-size: 13px; }
+.smart-operator-decision > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.smart-operator-decision button { flex: 1 1 150px; }
+
+.smart-gate section { max-width: 650px; margin: auto; padding: 24px; overflow: auto; }
+.smart-gate section > button { margin: 6px; }
+
+@media (max-width: 760px) {
+  .smart-shell .revo-game-header { min-height: 58px; padding: 8px 12px; flex-shrink: 0; }
+  .smart-shell .revo-game-header .revo-game-action span { display: none; }
+  .smart-shell .revo-game-header .revo-flow-step { font-size: 9px; }
+  .smart-shell .revo-stage-track { flex-shrink: 0; }
+}
+
+@media (max-width: 360px) {
+  .smart-comparison { gap: 5px; }
+  .smart-comparison > section { padding: 6px; }
+  .smart-dashboard .smart-readings dd { font-size: 11px; }
+}

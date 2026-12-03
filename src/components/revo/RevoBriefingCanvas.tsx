@@ -7,15 +7,18 @@ import { Box3, MathUtils, Spherical, Vector3, type Group, type OrthographicCamer
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { SteamPreviewModel } from "./FactoryScene";
 import { ElectricPreviewModel } from "./industry-2/ElectricScene";
+import { ElectricLighting } from "./industry-2/ElectricWorkshop";
 import { AutomationDioramaCore, AutomationLighting } from "./industry-3/AutomationDiorama";
-import type { BriefingEra, PreviewCameraCommand } from "./RevoBriefingPreview";
+import type { BriefingCanvasProps, BriefingEra, PreviewCameraCommand } from "./RevoBriefingPreview";
+
+type SharedCameraEra = Exclude<BriefingEra, "industry-4">;
 
 const minPolar = .9;
 const maxPolar = 1.36;
 const overview = new Vector3(12, 9.6, 16).normalize().multiplyScalar(25);
 const cameraOptions = { position: [12, 9.6, 16] as [number, number, number], near: .1, far: 90 };
 
-function CameraRig({ era, command, visible }: { era: BriefingEra; command: PreviewCameraCommand; visible: boolean }) {
+function CameraRig({ era, command, visible }: { era: SharedCameraEra; command: PreviewCameraCommand; visible: boolean }) {
   const model = useRef<Group>(null);
   const controls = useRef<OrbitControlsImpl>(null);
   const framing = useRef({ fit: 0, overviewZoom: 1 });
@@ -77,9 +80,7 @@ function CameraRig({ era, command, visible }: { era: BriefingEra; command: Previ
   </>;
 }
 
-export default function RevoBriefingCanvas({ era, command, onReady, onFailure }: {
-  era: BriefingEra; command: PreviewCameraCommand; onReady: () => void; onFailure: () => void;
-}) {
+export default function RevoBriefingCanvas({ era, command, onReady, onFailure }: BriefingCanvasProps & { era: SharedCameraEra }) {
   const [visible, setVisible] = useState(() => !document.hidden);
   const cleanup = useRef<(() => void) | null>(null);
   useEffect(() => {
@@ -96,7 +97,7 @@ export default function RevoBriefingCanvas({ era, command, onReady, onFailure }:
       cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
       onReady();
     }}>
-    {era === "industry-3" ? <AutomationLighting /> : <>
+    {era === "industry-3" ? <AutomationLighting /> : era === "industry-2" ? <ElectricLighting /> : <>
       <ambientLight intensity={1.35} color="#fff8ed" />
       <hemisphereLight args={["#eef5ff", "#b0a088", 1]} />
       <directionalLight position={[-4, 9, 6]} intensity={3} color="#fff4dc" castShadow shadow-mapSize={[1024, 1024]}
