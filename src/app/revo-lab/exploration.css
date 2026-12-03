@@ -1,6 +1,7 @@
 /* Exploration only: shared editorial workspace, floating inspector, no operation UI. */
 .revo-experience .revo-exploration {
   --explore-inset: clamp(12px, 2.6vw, 40px);
+  --explore-panel: clamp(280px, 29vw, 390px);
   background: var(--revo-editorial-ivory); color: var(--revo-text-ink);
 }
 .revo-experience .revo-exploration .revo-game-header { background: transparent; padding-inline: var(--explore-inset); }
@@ -26,11 +27,11 @@
   font-size: var(--revo-type-label); color: var(--revo-text-ink); white-space: nowrap;
 }
 .revo-experience .revo-exploration .revo-scene { position: relative; inset: auto; min-height: 0; height: auto; border: 0; background: transparent; }
-.revo-experience .revo-exploration[data-inspector-open="true"] .revo-scene { margin-right: min(36%, 460px); }
+.revo-experience .revo-exploration[data-inspector-open="true"] .revo-scene { margin-right: calc(var(--explore-panel) + 12px); }
 .revo-experience .revo-exploration .revo-scene-bottom { position: static; padding: 0; background: transparent; }
 .revo-exploration .revo-orbit-hint { color: var(--revo-text-muted); }
 .revo-experience .revo-exploration .revo-camera-tools { position: static; display: flex; gap: 8px; margin-left: auto; background: transparent; }
-.revo-experience .revo-exploration[data-inspector-open="true"] .revo-camera-tools { margin-right: min(36%, 460px); }
+.revo-experience .revo-exploration[data-inspector-open="true"] .revo-camera-tools { margin-right: calc(var(--explore-panel) + 12px); }
 .revo-experience .revo-exploration .revo-camera-tools button { width: 44px; height: 44px; background: var(--revo-surface-paper); color: var(--revo-text-ink); border: 1px solid var(--revo-border-default); border-radius: var(--revo-control-radius); }
 .revo-experience .revo-exploration .revo-component-list {
   display: flex; height: 58px; min-height: 0; flex: none; overflow-x: auto; gap: 8px; border: 1px solid var(--revo-border-default);
@@ -41,7 +42,7 @@
 .revo-experience .revo-exploration .revo-hud-sidebar { display: none; }
 .revo-experience .revo-exploration :is(.revo-component-info,.electric-detail) {
   position: absolute; inset: auto var(--explore-inset) auto auto; top: 48%; transform: translateY(-50%);
-  width: min(33%,420px); max-height: calc(100% - 150px); overflow-y: auto; margin: 0;
+  width: var(--explore-panel); max-height: calc(100% - 150px); overflow-y: auto; margin: 0;
   display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px;
   padding: var(--revo-panel-padding); background: var(--revo-surface-paper); color: var(--revo-text-ink);
   border: 1px solid var(--revo-border-default); border-radius: var(--revo-radius-panel);
@@ -83,16 +84,24 @@
 .revo-exploration .electric-stage-title .electric-kicker { display: none; }
 .revo-exploration .revo-explore-subtitle { margin-top: 4px; color: var(--revo-text-ink); font-size: var(--revo-type-body); line-height: 1.4; }
 .revo-explore-count { position: absolute; top: 20px; right: var(--explore-inset); }
-.revo-experience .electric-explore.revo-exploration .electric-canvas { min-height: 0; }
-.revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-canvas { margin-right: min(36%,460px); }
+.revo-experience .electric-explore.revo-exploration .electric-canvas { min-height: 0; margin: 0 var(--explore-inset); }
+.revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-canvas {
+  margin-right: calc(var(--explore-inset) + var(--explore-panel) + 12px);
+}
 .revo-experience .electric-explore.revo-exploration .electric-scene-tools { padding: 4px var(--explore-inset); gap: 8px; }
-.revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-camera-controls { margin-right: min(36%, 460px); }
+@media (min-width: 721px) {
+  .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-scene-tools {
+    padding-inline-end: calc(var(--explore-inset) + var(--explore-panel) + 12px);
+  }
+  .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .automation-flow-explanation {
+    margin-inline-end: calc(var(--explore-inset) + var(--explore-panel) + 12px);
+  }
+}
 .revo-experience .electric-explore.revo-exploration .electric-inspector { display: contents; }
 .revo-exploration .electric-inspector > :not(.electric-parts,.electric-detail,.electric-swipe-hint) { display: none; }
 .revo-exploration .electric-parts { position: absolute; bottom: 8px; left: var(--explore-inset); right: var(--explore-inset); display: flex; overflow-x: auto; padding: 4px; height: 52px; border: 1px solid var(--revo-border-default); border-radius: var(--revo-radius-panel); }
 .revo-exploration .electric-parts li { flex: 1 0 auto; }
 .revo-exploration .electric-parts button { white-space: nowrap; }
-.revo-exploration .electric-detail .electric-secondary { display: none; }
 @media (max-width: 720px) {
   .revo-experience .electric-explore.revo-exploration .electric-swipe-hint {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
@@ -132,7 +141,7 @@
   .revo-experience .electric-explore.revo-exploration .electric-stage-title h1 { font-size: 22px; }
   .revo-exploration .revo-explore-subtitle { display: block; font-size: 12px; line-height: 1.35; }
   .revo-exploration .electric-flow-caption { display: none; }
-  .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-canvas { margin-right: 0; }
+  .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-canvas { margin-right: var(--explore-inset); }
   .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"] .electric-workspace { padding-bottom: 230px; }
   .revo-experience .electric-explore.revo-exploration[data-inspector-open="true"][data-sheet-expanded="true"] .electric-workspace { padding-bottom: calc(var(--sheet-space) + 64px); }
   .revo-exploration[data-inspector-open="true"] .electric-parts { bottom: 174px; }
@@ -200,6 +209,72 @@
  }
 }
 .revo-experience .electric-explore.revo-exploration .electric-canvas { width: auto; }
+.revo-experience .revo-exploration :is(.revo-scene, .electric-canvas) {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--revo-radius-panel);
+  background: radial-gradient(ellipse at 50% 35%, #faf7ec 8%, #e9ebdf 100%);
+  box-shadow: inset 0 0 0 1px var(--revo-line-subtle);
+}
+.revo-explore-focus {
+  position: absolute;
+  z-index: 12;
+  inset: 10px auto auto 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--revo-border-default);
+  border-radius: var(--revo-control-radius);
+  background: var(--revo-surface-paper);
+  color: var(--revo-text-ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+.revo-explore-focus:hover { background: var(--revo-surface-subtle); }
+.revo-explore-focus[aria-pressed="true"] { background: var(--revo-action-learning); color: var(--revo-text-primary); }
+.revo-exploration :is(.revo-scene, .electric-canvas):not(:has(canvas)) .revo-explore-focus { display: none; }
+.revo-exploration [data-camera-focus="true"] .revo-scene-hotspot { display: none !important; }
+.revo-exploration .electric-parts { overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.revo-experience .revo-exploration .revo-component-list { scrollbar-width: thin; }
+@media (min-width: 721px) and (max-height: 800px) {
+  .revo-experience .revo-exploration .revo-exhibit-title,
+  .revo-experience .electric-explore.revo-exploration .electric-stage-title { padding-top: 12px; }
+  .revo-explore-count { top: 12px; }
+}
+@media (max-width: 720px) {
+  .revo-explore-focus { inset: 4px auto auto 4px; font-size: 12px; padding-inline: 7px; }
+  .revo-experience .revo-exploration .revo-hud-workspace { grid-template-rows: 52px minmax(0,1fr) auto; }
+  .revo-experience .revo-exploration .electric-detail:has(.revo-explore-sheet-toggle) > .revo-component-description { grid-row: 3; }
+}
+@media (max-width: 360px) and (max-height: 620px) {
+  .revo-experience .revo-exploration :is(#revo-workspace, .electric-workspace) .revo-explore-sheet-toggle {
+    min-height: 24px;
+    height: 24px;
+  }
+  .revo-experience .revo-exploration :is(#revo-workspace, .electric-workspace) :is(.revo-component-info, .electric-detail) {
+    padding-block: 4px;
+    row-gap: 3px;
+  }
+  .revo-experience .revo-exploration .revo-component-identification :is(h2, h3) {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .revo-exploration .electric-camera-tools {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .revo-exploration .electric-camera-button {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    min-height: 36px;
+    padding: 0;
+  }
+}
 .revo-experience .revo-exploration .revo-exhibit-title h1 {
  font-size: var(--revo-type-title); color: var(--revo-text-ink); letter-spacing: -.045em; font-weight: 800; line-height:1.2;
 }

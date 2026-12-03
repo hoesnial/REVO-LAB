@@ -9,8 +9,9 @@ import { REVO_ROUTES } from "@/lib/revo/routes";
 import AutomationHud from "./AutomationHud";
 import AutomationAssessmentGate from "./AutomationAssessmentGate";
 import RevoDialog from "../RevoDialog";
+import RevoGameplayWorkspace from "../RevoGameplayWorkspace";
 import { useAutomationProgress } from "./AutomationProgressProvider";
-import { AutomationCameraControls, AutomationMobileViewSwitch, type AutomationCameraAction } from "./AutomationSceneControls";
+import RevoCameraToolbar, { type RevoCameraAction } from "../RevoCameraToolbar";
 import RevoAnswerFace from "../RevoAnswerFace";
 
 const AutomationScene = dynamic(() => import("./AutomationScene"), {
@@ -24,7 +25,8 @@ export default function AutomationAssembly() {
   const [part, setPart] = useState<PartId | "">(""), [port, setPort] = useState(""), [message, setMessage] = useState("");
   const [outcome, setOutcome] = useState<"ok" | "bad" | "">("");
   const [answer, setAnswer] = useState<number | null>(null), [reset, setReset] = useState(false);
-  const [cameraCommand, setCameraCommand] = useState<{ kind: AutomationCameraAction; serial: number }>({ kind: "reset", serial: 0 });
+  const [cameraCommand, setCameraCommand] = useState<{ kind: RevoCameraAction; serial: number }>({ kind: "reset", serial: 0 });
+  const [focused, setFocused] = useState(false);
   const [taskView, setTaskView] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const ledger = useRef<HTMLDetailsElement>(null);
@@ -59,27 +61,22 @@ export default function AutomationAssembly() {
     requestAnimationFrame(() => conceptTitle.current?.focus());
   }
 
-  return <main className="electric-shell electric-assembly automation-assembly-shell" data-mobile-task-view={taskView} lang="id">
+  return <main className="electric-shell electric-assembly revo-gameplay automation-assembly-shell" data-mobile-task-view={taskView} lang="id">
     <AutomationHud stage="assembly" progress={progress} />
-    <AutomationMobileViewSwitch taskView={taskView} onChange={setTaskView} />
-    <div className="electric-workspace">
-      <section id="electric-model" tabIndex={-1} className="electric-stage" aria-label="Diorama perakitan otomasi">
-        <div className="electric-stage-title">
-          <p className="electric-kicker">LABORATORIUM INTERAKTIF / 03</p>
-          <h1>Rakit Rantai Kendali</h1>
-          <p className="electric-flow-caption">Model edukatif · Sambungan konseptual</p>
-        </div>
-        <div className="electric-canvas automation-canvas">
-          <AutomationScene selected={part || null} inspect={step ? choosePart : undefined} port={port || null}
-            inspectPort={step && part ? choosePort : undefined} connections={0} command={cameraCommand} installed={installed} />
-        </div>
-        <div className="electric-scene-tools electric-assembly-tools">
-          <p className="electric-legend automation-connection-legend"><span><i data-kind="power" aria-hidden="true" /> Daya</span><span><i data-kind="signal" aria-hidden="true" /> Sinyal</span><span><i data-kind="mechanical" aria-hidden="true" /> Mekanis</span></p>
-          <AutomationCameraControls onCommand={kind => setCameraCommand(old => ({ kind, serial: old.serial + 1 }))} />
-        </div>
-      </section>
-      <section className="electric-assembly-panel" aria-label="Tugas perakitan otomasi">
-        <div className="electric-assembly-meter">
+    <RevoGameplayWorkspace stage="assembly" title="Rakit Rantai Kendali" intro="Model edukatif · Sambungan konseptual" sceneLabel="Diorama perakitan otomasi"
+      taskView={taskView} onTaskView={setTaskView}
+      panelRef={panel} panelLabel="Tugas perakitan otomasi" sceneClass="automation-canvas"
+      componentFocus={part ? { active: focused, onToggle: () => {
+        if (focused) setCameraCommand(old => ({ kind: "reset", serial: old.serial + 1 }));
+        setFocused(!focused);
+      } } : undefined}
+      scene={<AutomationScene selected={part || null} assemblyFocus={focused ? part || null : null} inspect={step ? choosePart : undefined} port={port || null}
+            inspectPort={step && part ? choosePort : undefined} connections={0} command={cameraCommand} installed={installed} />}
+      camera={<RevoCameraToolbar onCommand={kind => {
+        if (kind === "reset") setFocused(false);
+        setCameraCommand(old => ({ kind, serial: old.serial + 1 }));
+      }} />} legend={<p className="electric-legend automation-connection-legend"><span><i data-kind="power" aria-hidden="true" /> Daya</span><span><i data-kind="signal" aria-hidden="true" /> Sinyal</span><span><i data-kind="mechanical" aria-hidden="true" /> Mekanis</span></p>}
+      panelHeader={<>
           <p className="electric-kicker">PERAKITAN OTOMASI</p>
           {step && <>
             <h2 id="electric-assembly-title" tabIndex={-1}>Susun sambungan</h2>
@@ -92,8 +89,14 @@ export default function AutomationAssembly() {
             <button type="button" onClick={() => { if (ledger.current) { ledger.current.open = true; ledger.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }}>02 <span>Alur</span></button>
             <button type="button" aria-current={concept ? "step" : undefined} disabled={!concept} onClick={() => conceptTitle.current?.focus()}>03 <span>Cek konsep</span></button>
           </div>}
-        </div>
-        <div ref={panel} id="electric-controls" className="electric-assembly-body" tabIndex={0} aria-label="Panel perakitan yang dapat digulir">
+      </>}
+      panelActions={<>
+          {progress.assemblyComplete ? <>
+            <Link className="electric-secondary" href={REVO_ROUTES.automationExplore}>Lihat Eksplorasi</Link>
+            <Link className="electric-primary" href={REVO_ROUTES.automationExperiment}>Mulai Eksperimen <ArrowRight size={16} aria-hidden="true" /></Link>
+          </> : step ? <button className="electric-primary" disabled={!part || !port} onClick={connect}><Link2 size={17} aria-hidden="true" /> Pasang sambungan</button>
+            : <button className="electric-primary" disabled={answer === null} onClick={checkConcept}>Periksa konsep</button>}
+      </>}>
           {step ? <>
             <p className="electric-kicker">Langkah {progress.connections.length + 1} dari {CONNECTIONS.length}</p>
             <p>Tujuan: <strong>{step.target}</strong></p>
@@ -131,16 +134,7 @@ export default function AutomationAssembly() {
             {installed.length > 0 ? <ul>{installed.map(link => <li key={link.id}><strong>{link.name}</strong><span>{partName(link.part)} · {link.target}</span></li>)}</ul> : <p>Belum ada sambungan.</p>}
           </details>
           {progress.connections.length > 0 && <button className="electric-secondary electric-retry" onClick={() => setReset(true)}>Ulangi Perakitan</button>}
-        </div>
-        <div className="electric-assembly-actions">
-          {progress.assemblyComplete ? <>
-            <Link className="electric-secondary" href={REVO_ROUTES.automationExplore}>Lihat Eksplorasi</Link>
-            <Link className="electric-primary" href={REVO_ROUTES.automationExperiment}>Mulai Eksperimen <ArrowRight size={16} aria-hidden="true" /></Link>
-          </> : step ? <button className="electric-primary" disabled={!part || !port} onClick={connect}><Link2 size={17} aria-hidden="true" /> Pasang sambungan</button>
-            : <button className="electric-primary" disabled={answer === null} onClick={checkConcept}>Periksa konsep</button>}
-        </div>
-      </section>
-    </div>
+    </RevoGameplayWorkspace>
     {reset && <RevoDialog title="Ulangi Perakitan 3.0" onClose={() => setReset(false)}><p>Sambungan, cek konsep, eksperimen dan hasil refleksi 3.0 dicabut. Eksplorasi tetap tersimpan.</p><div className="revo-dialog-actions"><button className="revo-secondary-button" onClick={() => setReset(false)}>Batal</button><button className="revo-primary-button" onClick={() => { dispatch({ type: "reset-assembly" }); setPart(""); setPort(""); setAnswer(null); setMessage(""); setOutcome(""); setReset(false); }}>Reset perakitan 3.0</button></div></RevoDialog>}
   </main>;
 }

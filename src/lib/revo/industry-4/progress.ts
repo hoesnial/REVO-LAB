@@ -41,7 +41,10 @@ export function normalizeProgress(raw: unknown): Progress | null {
   if (concepts.length === CONCEPTS.length) for (const candidate of raw.observations) {
     if (!isRecord(candidate)) continue;
     const id = observationFor(candidate as Trial);
-    if (id && !observations.some(trial => observationFor(trial) === id)) observations.push(simulateSmartScenario(id, typeof candidate.recoveredAtTick === "number" ? candidate.recoveredAtTick : 100));
+    if (id && !observations.some(trial => observationFor(trial) === id)) {
+      const valid = candidate as Trial;
+      observations.push(simulateSmartScenario(id, valid.recoveredAtTick ?? 100, valid.operatorDecision));
+    }
   }
   return snapshot({ version: 4, started: raw.started, explored, connections, concepts, observations, evidenceRevision: raw.evidenceRevision,
     reflection: normalizeReflection(raw.reflection, raw.evidenceRevision, concepts.length === CONCEPTS.length && observations.length === SCENARIOS.length) });
@@ -64,7 +67,7 @@ export function reducer(state: Progress, action: Action): Progress {
     }
     case "record": {
       const id = observationFor(action.trial);
-      return !state.assemblyComplete || !id || state.observations.some(trial => observationFor(trial) === id) ? state : snapshot({ ...state, observations: [...state.observations, simulateSmartScenario(id, action.trial.recoveredAtTick ?? 100)] });
+      return !state.assemblyComplete || !id || state.observations.some(trial => observationFor(trial) === id) ? state : snapshot({ ...state, observations: [...state.observations, simulateSmartScenario(id, action.trial.recoveredAtTick ?? 100, action.trial.operatorDecision)] });
     }
     case "reset": return initialProgress();
     case "reset-assembly": return snapshot({ ...state, connections: [], concepts: [], observations: [], reflection: initialReflection(), evidenceRevision: nextRevision(state.evidenceRevision) });

@@ -1,72 +1,56 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import dynamic from "next/dynamic";
-import { useState } from "react";
-import { ArrowRight, Box, CircuitBoard, Gauge, Monitor, Radio } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { DRAFT_LABEL } from "@/lib/revo/industry-4/content";
 import { SMART_ROUTES, smartProgressRoute } from "@/lib/revo/industry-4/routes";
-import SmartHud from "./SmartHud";
+import RevoBriefing from "../RevoBriefing";
 import { useSmartProgress } from "./SmartProgressProvider";
 
-const Scene = dynamic(() => import("./SmartScene"), { ssr: false });
-const DATA_FLOW = [
-  { label: "Mesin", Icon: Box }, { label: "Sensor", Icon: Gauge },
-  { label: "Pengendali", Icon: CircuitBoard }, { label: "Gateway", Icon: Radio },
-  { label: "Dashboard", Icon: Monitor },
-];
+const flow = ["Mesin", "Sensor", "Pengendali", "Gateway", "Dashboard"] as const;
+
+const summaries = [
+  "Kenali lini sortir terhubung",
+  "Rakit hubungan perangkat dan alur data",
+  "Bandingkan kondisi mesin dengan dashboard",
+  "Uji gangguan dan pemulihan pemantauan",
+  "Putuskan tindakan dari peringatan mesin",
+] as const;
+
+const objectives = [
+  ["Mengidentifikasi", " fungsi mesin, sensor, pengendali, gateway, dan dashboard pada lini sortir."],
+  ["Merakit", " hubungan perangkat dan menelusuri alur data dari kondisi fisik menuju dashboard."],
+  ["Membandingkan", " kondisi mesin dengan rekaman terakhir menggunakan jumlah produksi, suhu, getaran, status jaringan, dan usia data."],
+  ["Menguji", " dampak gangguan mesin, putus jaringan, data sensor tidak valid, serta pemulihan koneksi dan data."],
+  ["Menjelaskan", " peringatan berbasis ambang dan memilih tindakan operator berdasarkan data yang sah."],
+] as const;
 
 export default function SmartBriefing() {
-  const { progress, dispatch } = useSmartProgress();
-  const [preview, setPreview] = useState(false);
+  const { progress, status, dispatch } = useSmartProgress();
   const action = progress?.reflection.active ? "Lanjutkan Refleksi" : progress?.levelComplete ? "Lihat Hasil 4.0"
     : progress?.started ? "Lanjutkan Belajar 4.0" : "Mulai Eksplorasi";
+  const href = progress ? progress.started ? smartProgressRoute(progress) : SMART_ROUTES.smartExplore : undefined;
 
-  return <main className="smart-shell smart-briefing" lang="id">
-    <SmartHud stage="briefing" progress={progress ?? undefined} />
-    <div className="smart-briefing-body">
-      <section className="smart-briefing-copy">
-        <p className="smart-kicker">Laboratorium Industri 4.0</p>
-        <h1>Smart Factory: Mesin &amp; Data</h1>
-        <p className="smart-lead">Apa yang diketahui dashboard saat mesin tetap bekerja?</p>
-        <p>Di lab ini, pengendali lokal mengatur gerak mesin. Sensor, gateway dan dashboard membantu kita mengetahui kondisinya.</p>
-        <h2>Misi pembelajaran</h2>
-        <ol className="smart-objectives">
-          <li>Kenali sepuluh komponen dan rakit jalur produksinya.</li>
-          <li>Bandingkan kondisi fisik dengan rekaman data terakhir.</li>
-          <li>Amati jaringan putus, sensor invalid, gangguan, peringatan dan pemulihan.</li>
-          <li>Bedakan aturan pemeliharaan dari prediksi AI. Refleksikan keamanan data dan batas sistem terhubung.</li>
-        </ol>
-        <p className="smart-draft-note">{DRAFT_LABEL}</p>
-        <p className="smart-demo-scope">Seluruh data dan perangkat di halaman ini adalah simulasi lokal.</p>
-      </section>
-      <figure className="smart-briefing-figure">
-        <div className="smart-briefing-art">
-          {preview ? <Scene command={{ kind: "reset", serial: 0 }} showDataPaths />
-            : <Image src="/revo/industry-4/smart-factory.webp" alt="Miniatur Smart Factory dengan konveyor, kabinet kendali, gateway dan monitor"
-              fill unoptimized sizes="(max-width: 760px) 100vw, 52vw" priority />}
-        </div>
-        <figcaption>
-          <div className="smart-briefing-flow-header"><h2>Dari mesin menuju dashboard</h2>
-            <button className="smart-secondary" onClick={() => setPreview(value => !value)} aria-pressed={preview}>
-              {preview ? "Tutup pratinjau 3D" : "Aktifkan pratinjau 3D"}
-            </button>
-          </div>
-          <ol className="smart-flow" aria-label="Mesin, sensor, controller, gateway, lalu dashboard">
-            {DATA_FLOW.map(({ label, Icon }, index) => <li key={label} data-physical={index === 0}>
-              <Icon size={18} aria-hidden="true" /><span>{label}</span>
-              {index < DATA_FLOW.length - 1 && <ArrowRight aria-hidden="true" className="smart-flow-arrow" size={14} />}
-            </li>)}
-          </ol>
-          <p className="smart-demo-scope">Gerak mesin adalah kondisi fisik. Sensor memulai alur data menuju dashboard.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <footer className="smart-actions" id="smart-controls" tabIndex={-1}>
-      <span>Progres tersimpan di perangkat ini</span>
-      {progress && <Link className="smart-primary" href={progress.started ? smartProgressRoute(progress) : SMART_ROUTES.smartExplore}
-        onNavigate={() => dispatch({ type: "start" })}>{action} <ArrowRight size={18} aria-hidden="true" /></Link>}
-    </footer>
-  </main>;
+  return <RevoBriefing era="industry-4" period="Sistem Cerdas" title="Pabrik Cerdas: Lini Sortir Terhubung"
+    intro="Lihat bagaimana sensor, jaringan, dan dashboard membantu operator memantau lini sortir otomatis."
+    theme="Pabrik Cerdas" caption={<ol className="smart-briefing-flow" aria-label="Alur pemantauan dari mesin menuju dashboard">
+      {flow.map((label, index) => <li key={label}>
+        {label}{index < flow.length - 1 && <ArrowRight size={14} aria-hidden="true" />}
+      </li>)}
+    </ol>}
+    summaries={summaries} objectives={objectives} href={href} action={action} footerId="smart-controls"
+    onEnter={() => dispatch({ type: "start" })}
+    saveMessage={status === "unavailable" ? "Progres bertahan selama sesi ini." : undefined}
+    context={<>
+      <p><strong>{DRAFT_LABEL}</strong></p>
+      <p>PLC meneruskan penyortiran Industri 3.0. Di Industri 4.0, sensor kondisi, gateway, dan jaringan juga mengirim suhu, getaran motor, dan hasil produksi ke dashboard.</p>
+      <p>Gerak mesin adalah kondisi fisik. Sensor memulai alur data menuju dashboard. Jalur kendali lokal dapat tetap bekerja saat jaringan pemantauan terputus. Periksa usia dan validitas data sebelum mengambil keputusan.</p>
+      <p>Eksperimen mensimulasikan lini sortir dan pemantauan ruang kontrol. CNC, robot, AMR, dan gudang menggambarkan lingkungan produksi pabrik. Refleksi meninjau validasi, keamanan, dan batas sistem terhubung.</p>
+      {progress?.started && <details className="smart-briefing-reset">
+        <summary>Reset progres 4.0</summary>
+        <p>Eksplorasi, perakitan, catatan, dan refleksi 4.0 di perangkat ini akan dihapus.</p>
+        <button type="button" className="revo-primary-button revo-action-danger" onClick={() => dispatch({ type: "reset" })}>
+          Hapus progres 4.0
+        </button>
+      </details>}
+    </>} />;
 }

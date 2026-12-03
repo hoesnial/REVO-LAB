@@ -13,6 +13,8 @@ import "./design-system.css";
 import "./briefing.css";
 import "./exploration.css";
 import "./gameplay-hud.css";
+import "./assessment.css";
+import "./gameplay.css";
 
 export default function RevoLayout({ children }: { children: React.ReactNode }) {
   return <RevoExperience>{children}</RevoExperience>;

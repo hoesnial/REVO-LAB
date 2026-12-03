@@ -21,10 +21,10 @@ export const REFLECTION_QUESTIONS = [
     { id: "all-stops-network", text: "Setiap mesin berhenti pasti berarti jaringan putus.", feedback: "Kondisi fisik dan komunikasi berbeda. Dalam percobaan ini jaringan tetap terhubung." },
     { id: "screen-causes-fault", text: "Dashboard menggambar status sehingga motor fisik menjadi rusak.", feedback: "Dashboard memantau state model; status pada layar bukan penyebab gangguan mesin yang dipilih." },
   ], correct: "physical-valid-data" },
-  { id: "R4-Q05", observations: ["maintenance"], prompt: "Apa makna peringatan perawatan pada percobaan pemantauan kondisi?", options: [
+  { id: "R4-Q05", observations: ["maintenance"], prompt: "Saat dashboard menampilkan peringatan suhu atau getaran, apa dasar operator untuk memutuskan tindakan?", options: [
     { id: "ai-prediction", text: "AI telah memprediksi tanggal kerusakan mesin dengan tepat.", feedback: "Model ini tidak menggunakan AI atau memprediksi waktu kerusakan." },
-    { id: "transparent-rule", text: "Data suhu atau getaran tervalidasi melewati ambang edukatif yang telah ditentukan.", feedback: "Tepat. Ini peringatan berbasis aturan sederhana. Ambang model bukan rekomendasi batas keselamatan mesin nyata." },
-    { id: "machine-must-break", text: "Setiap peringatan membuktikan mesin langsung rusak total.", feedback: "Dalam percobaan mesin masih berjalan. Peringatan kondisi berbeda dari gangguan fisik yang sudah terjadi." },
+    { id: "transparent-rule", text: "Periksa usia data dan bandingkan suhu atau getaran valid dengan ambang sebelum memilih tindakan.", feedback: "Tepat. Peringatan menunjukkan ambang simulasi terlampaui. Operator memutuskan apakah akan menjadwalkan pemeriksaan atau menghentikan lini untuk diperiksa." },
+    { id: "machine-must-break", text: "Anggap setiap peringatan berarti mesin sudah rusak total.", feedback: "Peringatan muncul saat lini masih bergerak. Bandingkan status aktual dengan peringatan dan catatan keputusan operator." },
   ], correct: "transparent-rule" },
   { id: "R4-Q06", observations: ["network-off", "recovery"], prompt: "Setelah tombol pemulihan jaringan ditekan, bukti apa yang diperlukan sebelum menyebut dashboard mutakhir?", options: [
     { id: "button-is-proof", text: "Tombol sudah ditekan, sehingga semua angka lama pasti menjadi data baru.", feedback: "Tombol hanya mengubah koneksi. Snapshot lama tetap lama sampai paket sah baru diterima." },

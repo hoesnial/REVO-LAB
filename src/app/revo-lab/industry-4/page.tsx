@@ -1,3 +1,4 @@
 import { redirect } from "next/navigation";
-import { REVO_ROUTES } from "@/lib/revo/routes";
-export default function Page() { redirect(REVO_ROUTES.smartBriefing); }
+import { SMART_ROUTES } from "@/lib/revo/industry-4/routes";
+
+export default function Page() { redirect(SMART_ROUTES.smartBriefing); }

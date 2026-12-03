@@ -352,3 +352,19 @@
   .smart-assembly-task .smart-assembly-guide, .smart-assembly .smart-feedback:not(:empty) { animation: smart-reveal .18s ease-out; }
   @keyframes smart-reveal { from { opacity: .35; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+
+.smart-dashboard .smart-system-alert { display: flex; align-items: flex-start; gap: 7px; }
+.smart-system-alert svg { flex: 0 0 auto; margin-top: 2px; }
+.smart-dashboard .smart-system-alert[data-condition="temperature"] { background: #f6e3d9; color: #713720; border-color: #a34a2a; }
+.smart-dashboard .smart-data-note { margin: 6px 0; font-size: 12px; color: var(--smart-muted); }
+.smart-dashboard > .smart-system-alert, .smart-condition-alerts { margin-bottom: 8px; }
+.smart-operator-decision { margin: 10px 0; padding: 10px; border: 1px solid #b8c8b8; border-left: 3px solid var(--smart-green); border-radius: 6px; background: var(--smart-wash); color: var(--smart-ink); }
+.smart-operator-decision p { margin: 0 0 6px; font-size: 13px; }
+.smart-operator-decision > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.smart-operator-decision button { flex: 1 1 150px; }
+@media (max-width: 360px) {
+  .smart-comparison { gap: 5px; }
+  .smart-comparison > section { padding: 6px; }
+  .smart-dashboard .smart-readings dd { font-size: 11px; }
+}

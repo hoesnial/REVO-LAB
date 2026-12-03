@@ -2,6 +2,7 @@ import { openEraSelection } from "./helpers/revo-menu";
 import { expect, test as base, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { OrthographicCamera, Vector3 } from "three";
+import { ELECTRIC_CAMERA_OFFSET, electricOverview } from "../src/components/revo/industry-2/electric-camera-frame";
 import { PARTS } from "../src/lib/revo/industry-2/content";
 import { CONCEPTS, CONNECTIONS, partName, targetName } from "../src/lib/revo/industry-2/assembly";
 import { ELECTRIC_LEGACY_KEY as electricKey, ELECTRIC_PROGRESS_KEY as activeElectricKey } from "../src/lib/revo/industry-2/progress-v4";
@@ -46,19 +47,10 @@ async function pickSupplyInScene(page: Page, touch = false, inAssembly = false) 
     // R3F's canvas initially has the browser's default dimensions before resize.
     expect(Math.abs(surface.width - box.width) + Math.abs(surface.height - box.height)).toBeLessThan(2);
     const camera = new OrthographicCamera(-box.width / 2, box.width / 2, box.height / 2, -box.height / 2, .1, 70);
-    if (inAssembly) {
-      camera.position.set(7.2, 7.52, 14);
-      camera.lookAt(0, 1.02, 0);
-      camera.zoom = Math.min(box.width / 14, box.height / 6.6);
-    } else {
-      camera.position.set(11, 11, 14);
-      camera.lookAt(0, 2, 0);
-      camera.updateMatrixWorld();
-      const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
-      const up = new Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
-      const span = (axis: Vector3) => Math.abs(axis.x) * 6 + Math.abs(axis.y) * 2.8 + Math.abs(axis.z) * 3.65;
-      camera.zoom = Math.min(box.width / (2 * span(right)), box.height / (2 * span(up))) * .92 * .94 * (box.width <= 360 ? 1.25 : 1);
-    }
+    const overview = electricOverview(box.width, box.height);
+    camera.position.set(...overview.target).add(new Vector3(...ELECTRIC_CAMERA_OFFSET));
+    camera.lookAt(...overview.target);
+    camera.zoom = overview.zoom;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     // Click geometry on the WebGL canvas, not the parallel DOM control.

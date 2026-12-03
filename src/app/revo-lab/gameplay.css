@@ -1,0 +1,167 @@
+/* Route-based gameplay uses the steam lab's stage rail, exhibit and quiz surfaces. */
+.revo-experience .revo-gameplay {
+  --revo-workspace-inset: clamp(14px, 2vw, 26px);
+  --revo-workspace-dock: clamp(440px, 35vw, 510px);
+}
+.revo-experience .revo-gameplay .revo-game-header {
+  min-height: 64px;
+  padding-inline: var(--revo-workspace-inset);
+  justify-content: start;
+}
+.revo-experience .revo-gameplay .revo-game-header nav { margin-inline-start: auto; }
+.revo-experience .revo-gameplay:not(.revo-exploration) { grid-template-rows: auto 64px minmax(0, 1fr); }
+.revo-experience .revo-gameplay.revo-exploration { grid-template-rows: auto 52px minmax(0, 1fr); }
+.revo-experience .revo-gameplay.revo-exploration[data-exploration-complete="true"] { grid-template-rows: auto 52px minmax(0, 1fr) auto; }
+.revo-experience .revo-gameplay .revo-stage-track { padding-inline: var(--revo-workspace-inset); }
+.revo-model-with-hotspots { position: relative; width: 100%; height: 100%; min-height: 0; }
+.revo-model-hotspots { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.revo-experience .revo-model-hotspot {
+  position: absolute; inset: 0 auto auto 0; visibility: hidden; pointer-events: auto;
+  display: grid; place-items: center; width: 33px; height: 33px;
+  border: 1px solid #333b2e66; border-radius: 50%;
+  background: #f8f4dc; color: var(--revo-text-ink);
+  box-shadow: 0 3px 10px #30281126, 0 0 0 4px #fff7d536;
+  font: 700 12px var(--revo-font-body);
+  cursor: pointer; touch-action: manipulation; transition: background .15s;
+}
+.revo-experience .revo-model-hotspot[data-learned="true"] { background: #e2eddf; }
+.revo-experience .revo-model-hotspot[data-target="true"] { border: 2px dashed #81601b; }
+.revo-experience .revo-model-hotspot:is(:hover, [aria-pressed="true"]) { background: var(--revo-action-primary); }
+.revo-experience .revo-model-hotspot[aria-pressed="true"] { border: 2px solid var(--revo-text-ink); }
+
+.revo-experience .revo-gameplay .revo-gameplay-exhibit {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+  background: #e9e8e1;
+}
+.revo-experience .revo-gameplay .revo-gameplay-exhibit-title { padding: 14px var(--revo-workspace-inset) 0; }
+.revo-experience .revo-gameplay .revo-gameplay-exhibit-title h1 { font-size: clamp(19px, 2vw, 30px); margin: 3px 0 0; }
+.revo-experience .revo-gameplay .revo-gameplay-exhibit .electric-canvas { min-width: 0; min-height: 0; overflow: hidden; }
+.revo-gameplay .electric-canvas:not(:has(canvas)) .revo-explore-focus { display: none; }
+.revo-experience .revo-gameplay .revo-gameplay-camera-row {
+  position: static; inset: auto; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between;
+  padding: 4px var(--revo-workspace-inset);
+}
+.revo-gameplay .revo-gameplay-camera-row .revo-orbit-hint { font-size: 12px; color: var(--revo-text-muted); }
+.revo-experience .revo-gameplay .revo-gameplay-scene-footer {
+  display: grid; gap: 3px; min-width: 0; padding: 4px var(--revo-workspace-inset);
+  background: var(--revo-surface-paper); border-top: 1px solid var(--revo-line-subtle);
+}
+.revo-experience .revo-gameplay .revo-gameplay-scene-footer .electric-flow-caption {
+  display: block; margin: 0; font-size: var(--revo-type-caption); color: var(--revo-text-muted);
+}
+.revo-gameplay .revo-gameplay-scene-footer .electric-legend { margin: 0; }
+.revo-experience .revo-gameplay .revo-gameplay-scene-footer .electric-run-status { padding: 0; background: transparent; }
+.revo-experience .revo-gameplay .revo-gameplay-scene-footer .electric-run-status > div { padding: 4px 5px; }
+.revo-experience .revo-gameplay .revo-gameplay-task { border-inline-start: 1px solid var(--revo-border-default); }
+.revo-experience .revo-gameplay .revo-gameplay-task :is(.electric-assembly-meter, .electric-experiment-actions, .electric-assembly-actions) {
+  padding-inline: clamp(12px, 1.4vw, 22px);
+}
+.revo-experience .revo-gameplay .revo-gameplay-task .electric-assembly-meter { padding-block: 8px; }
+.revo-experience .revo-gameplay .revo-gameplay-task .electric-assembly-meter h2 { font-size: 20px; }
+.revo-experience .revo-gameplay .revo-gameplay-task .electric-assembly-steps { margin-top: 8px; }
+.revo-experience .revo-gameplay .revo-gameplay-task .electric-assembly-steps button { min-height: 44px; }
+.revo-experience .revo-gameplay .revo-gameplay-task .electric-progress { accent-color: var(--revo-action-primary); }
+
+.revo-gameplay :is(.electric-camera-tools, .electric-camera-controls, .smart-view-tools, .smart-experiment-camera) {
+  display: flex; gap: 4px; align-items: center;
+}
+.revo-gameplay .revo-gameplay-camera-row :is(.electric-camera-tools, .electric-camera-controls, .smart-experiment-camera) { margin-inline-start: auto; }
+.revo-experience .revo-gameplay :is(.electric-camera-tools, .electric-camera-controls, .smart-camera-preset) .electric-camera-button,
+.revo-experience .revo-gameplay :is(.electric-camera-controls > button, .smart-camera-preset) {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0;
+  color: var(--revo-text-ink); background: var(--revo-surface-paper);
+  border: 1px solid var(--revo-border-default); border-radius: var(--revo-control-radius);
+}
+.revo-experience .revo-gameplay :is(.revo-gameplay-camera-row, .electric-scene-tools) :is(.electric-camera-button, .electric-camera-controls > button):hover {
+  background: var(--revo-surface-subtle);
+}
+.revo-experience .revo-gameplay .revo-gameplay-exhibit .electric-camera-controls,
+.revo-experience .revo-gameplay .revo-gameplay-exhibit .electric-camera-reset { position: relative; inset: auto; }
+
+.revo-experience .revo-gameplay.revo-exploration .electric-parts {
+  background: transparent;
+  overscroll-behavior-inline: contain;
+}
+.revo-experience .revo-gameplay.revo-exploration .electric-inspector > .revo-explore-detail-host { display: contents; }
+.revo-experience .revo-gameplay.revo-exploration .electric-parts button:not([aria-pressed="true"]) {
+  background: transparent; border-color: transparent; color: var(--revo-text-ink);
+}
+.revo-experience .revo-gameplay.revo-exploration .electric-parts button:hover:not([aria-pressed="true"]) {
+  background: var(--revo-surface-subtle);
+}
+
+.revo-reflection-stage {
+  display: grid; grid-template-rows: minmax(0, 1fr); place-items: safe center; min-height: 0; overflow: hidden; padding: 12px;
+  background: radial-gradient(ellipse, #bfc5b7, #a2ab9f);
+}
+.revo-experience .revo-reflection-stage .revo-reflection-card {
+  position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(720px, 100%); max-height: 100%; padding: 0; overflow: hidden;
+}
+.revo-reflection-card .revo-quiz-heading { position: relative; padding: 15px 65px 8px 24px; }
+.revo-experience .revo-reflection-card .revo-quiz-heading h1 { font-size: clamp(24px, 2.3vw, 32px); margin: 3px 0; }
+.revo-experience .revo-gameplay .revo-reflection-card .revo-reflection-draft { font-size: 12px; margin: 0; color: var(--revo-text-muted); }
+.revo-experience .revo-reflection-card .revo-reflection-questions { padding: 2px 24px 10px; outline-offset: -3px; scrollbar-width: thin; }
+.revo-reflection-card .revo-quiz-progress { gap: 8px; margin: 0 0 12px; }
+.revo-reflection-card .revo-quiz-progress i { width: clamp(9px, 1.8vw, 24px); }
+.revo-experience .revo-reflection-card .revo-quiz-options legend {
+  font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; padding-bottom: 0; margin-bottom: 6px;
+}
+.revo-experience .revo-gameplay .revo-reflection-card .revo-reflection-questions form > h2 { font-size: 18px; margin: 0 0 5px; }
+.revo-experience .revo-gameplay .revo-reflection-card :is(.electric-assessment-save, .automation-assessment-save) { margin-block: 8px 4px; font-size: 13px; }
+.revo-experience .revo-reflection-card .revo-quiz-option { min-height: 44px; margin: 6px 0; padding: 8px 10px; }
+.revo-experience .revo-gameplay .revo-reflection-card .revo-answer-card .revo-answer-letter { color: inherit; }
+.revo-experience .revo-reflection-card .revo-answer-state { color: inherit; }
+.revo-experience .revo-gameplay .revo-reflection-card .automation-question-evidence { margin-bottom: 6px; }
+.revo-experience .revo-gameplay .revo-reflection-card .revo-eyebrow { margin: 0; line-height: 1.3; }
+.revo-experience .revo-reflection-card .revo-reflection-actions { margin: 0; padding: 8px 24px; border-top: 1px solid var(--revo-line-subtle); }
+.revo-reflection-actions > * { flex: 0 1 auto; text-align: center; }
+.revo-reflection-actions .revo-reflection-notes { margin-inline-end: auto; }
+.revo-reflection-actions .revo-button-primary { text-decoration: none; }
+
+@media (min-width: 1200px) {
+  .revo-experience .revo-gameplay .revo-gameplay-workspace {
+    grid-template-columns: minmax(0, 1fr) var(--revo-workspace-dock);
+  }
+}
+@media (min-width: 960px) {
+  .revo-experience .revo-gameplay.revo-exploration .electric-parts {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr);
+    height: 58px;
+  }
+  .revo-experience .revo-gameplay.revo-exploration .electric-parts button {
+    height: 100%; min-width: 0; white-space: normal; font-size: 13px; line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .revo-experience .revo-gameplay.revo-exploration .electric-parts .electric-part-number { flex: 0 0 24px; height: 24px; }
+}
+@media (max-width: 760px) {
+  .revo-experience .revo-model-hotspot { width: 30px; height: 30px; }
+  .revo-experience .revo-gameplay .revo-game-header { min-height: 50px; padding-inline: 8px; }
+  .revo-experience .revo-gameplay:not(.revo-exploration),
+  .revo-experience .revo-gameplay.revo-exploration { grid-template-rows: auto 44px minmax(0, 1fr); }
+  .revo-experience .revo-gameplay.revo-exploration[data-exploration-complete="true"] { grid-template-rows: auto 44px minmax(0, 1fr) auto; }
+  .revo-experience .revo-gameplay .revo-stage-track { min-height: 44px; padding-inline: 8px; }
+  .revo-experience .revo-gameplay .revo-gameplay-exhibit-title { padding: 7px 10px 0; }
+  .revo-gameplay .revo-gameplay-camera-row .revo-orbit-hint { display: none; }
+  .revo-experience .revo-gameplay .revo-gameplay-camera-row,
+  .revo-experience .revo-gameplay .revo-gameplay-scene-footer { padding-inline: 8px; }
+  .revo-experience .revo-gameplay .revo-gameplay-task { border-inline-start: 0; }
+  .revo-experience .revo-gameplay .revo-gameplay-scene-footer .electric-run-status dd { font-size: 11px; }
+  .revo-reflection-stage { padding: 6px; }
+  .revo-reflection-card .revo-quiz-heading { padding: 8px 54px 6px 12px; }
+  .revo-reflection-card .revo-dialog-close { top: 8px; right: 8px; }
+  .revo-experience .revo-reflection-card :is(.revo-reflection-questions, .revo-reflection-actions) { padding-inline: 12px; }
+  .revo-reflection-actions .revo-reflection-notes { flex-basis: 100%; margin-inline-end: 0; }
+}
+@media (max-width: 360px) and (max-height: 650px) {
+  .revo-experience .revo-gameplay:is(.electric-assembly, .electric-experiment) { grid-template-rows: auto 44px auto minmax(0, 1fr); }
+  .revo-experience .revo-gameplay :is(.electric-camera-tools, .electric-camera-controls, .smart-view-tools, .smart-experiment-camera) { gap: 2px; }
+  .revo-experience .revo-gameplay :is(.electric-camera-tools .electric-camera-button, .electric-camera-controls > button, .smart-camera-preset) {
+    width: 32px; min-width: 32px; min-height: 36px;
+  }
+  .revo-experience .revo-gameplay .revo-gameplay-scene-footer .electric-run-status dt { font-size: 10px; }
+  .revo-experience .revo-gameplay.revo-exploration .electric-scene-tools { flex-wrap: wrap; }
+}

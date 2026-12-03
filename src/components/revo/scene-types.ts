@@ -7,6 +7,7 @@ export type SceneVector = [number, number, number];
 
 export interface FactorySceneProps {
   exploration?: boolean;
+  focusComponent?: boolean;
   speed: number;
   heat: number;
   pressure: number;

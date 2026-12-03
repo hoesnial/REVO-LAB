@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/revo-lab/industry-4-demo/:path*", destination: "/revo-lab/industry-4/:path*", permanent: true }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: [
       {key: "X-Content-Type-Options", value: "nosniff"},

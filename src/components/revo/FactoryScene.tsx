@@ -3,6 +3,7 @@
 import { Component, memo, useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import ExplorationCamera from "./ExplorationCamera";
+import { frameBox, type ExplorationView } from "./exploration-framing";
 import { OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
@@ -37,6 +38,20 @@ const HOTSPOTS: { id: ComponentId; position: SceneVector }[] = [
   { id: "pipe", position: [-1.85, 3.15, -0.55] },
   { id: "textile", position: [3.29, 2.28, 0.18] },
 ];
+
+const steamOverview: ExplorationView = { points: [
+  ...frameBox([0, -.17, 0], [11.8, .53, 7.26]),
+  ...frameBox([0, 1.84, -2.45], [10, 3.88, .46]),
+  ...frameBox([-2.9, 2, -1.9], [1.5, 4.3, 1.5]),
+  ...HOTSPOTS.map(hotspot => hotspot.position),
+] };
+const steamFocus: Record<ComponentId, ExplorationView> = {
+  boiler: { points: frameBox(COMPONENT_POSITIONS.boiler, [2.8, 2.75, 3.6]) },
+  flywheel: { points: frameBox(COMPONENT_POSITIONS.flywheel, [2.4, 2.7, 2.4]) },
+  piston: { points: frameBox(COMPONENT_POSITIONS.piston, [2.8, 1.9, 1.9]), offset: [5, 6, 15] },
+  pipe: { points: frameBox(COMPONENT_POSITIONS.pipe, [2.1, 2.15, 1.6]), offset: [3, 7, 15] },
+  textile: { points: frameBox(COMPONENT_POSITIONS.textile, [4, 2.5, 2.7]) },
+};
 
 type HotspotElements = RefObject<Record<ComponentId, HTMLButtonElement | null>>;
 
@@ -269,7 +284,8 @@ function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; 
       <AssemblyConnections state={props.assembly.state} animate={props.assembly.enabled && !props.reducedMotion} />
       <AssemblyProjector elements={props.assemblyElements} state={props.assembly.state} />
     </> : <><Steam heat={props.heat} pressure={props.pressure} reducedMotion={props.reducedMotion} animationActive={props.animationActive} /><HotspotProjector elements={props.hotspotElements} exploration={props.exploration} /><TransmissionHotspotProjector element={props.transmissionElement} /></>)}
-    {!props.preview && props.exploration && <ExplorationCamera command={props.cameraCommand} />}
+    {!props.preview && props.exploration && <ExplorationCamera command={props.cameraCommand} overview={steamOverview}
+      focus={props.focusComponent && props.selected ? steamFocus[props.selected] : undefined} />}
     {!props.preview && !props.exploration && <CameraController selected={props.selected} cameraCommand={props.cameraCommand} reducedMotion={props.reducedMotion} assembly={props.assembly} />}
   </>;
 }

@@ -1,0 +1,72 @@
+@import "../industry-3/automation.css";
+@import "../industry-3/reflection.css";
+@import "../industry-2/electric.css";
+@import "../industry-2/gameplay.css";
+@import "../industry-2/consistency.css";
+@import "../exploration.css";
+
+/* Controls and signals specific to the Smart Factory use the shared gameplay surface. */
+.smart-gameplay .smart-view-tools,
+.smart-gameplay .smart-experiment-camera { display: flex; align-items: center; gap: var(--revo-space-1); }
+.smart-gameplay .smart-camera-preset { position: relative; display: grid; place-items: center; }
+.smart-gameplay .smart-camera-preset select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.smart-gameplay .smart-camera-preset:focus-within { outline: 3px solid #795500; outline-offset: 2px; }
+.smart-gameplay .smart-path-switch { white-space: nowrap; }
+.smart-gameplay .electric-assembly-tools .smart-path-switch { margin-inline-start: auto; }
+.smart-gameplay .automation-connection-legend i[data-kind="mechanical"] { border-color: #566b61; }
+.smart-gameplay .automation-connection-legend i[data-kind="control"] { border-top: 3px dashed #377755; }
+.smart-gameplay .automation-connection-legend i[data-kind="signal"] { border-top: 3px dotted #277c8b; }
+.revo-experience .smart-gameplay .electric-run-status {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto;
+}
+.revo-experience .smart-gameplay .electric-experiment-scene-footer { flex-flow: column; }
+.revo-experience .smart-gameplay .electric-experiment-scene-footer .electric-run-status { flex: none; }
+.smart-gameplay .smart-experiment-camera { justify-content: space-between; }
+.smart-gameplay .smart-scenario-actions { display: flex; flex-wrap: wrap; gap: var(--revo-space-2); }
+.smart-gameplay .smart-learning-evidence { color: var(--revo-text-ink); }
+.smart-learning-evidence small { display: block; }
+.smart-storage-content > :is(.smart-gameplay, .smart-assessment-gameplay) { height: 100%; min-height: 0; }
+
+@media (min-width: 1100px) and (max-height: 940px) {
+  .smart-gameplay .electric-experiment-cause {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 8px;
+  }
+  .smart-gameplay .electric-experiment-cause > :is(.electric-kicker, h3) { grid-column: 1; }
+  .revo-experience .smart-gameplay .electric-experiment-cause > p:not(.electric-kicker) {
+    grid-column: 1 / -1;
+    line-height: 1.45;
+  }
+  .smart-gameplay .smart-scenario-actions { grid-column: 2; grid-row: 1 / span 2; justify-content: end; }
+  .smart-gameplay .smart-scenario-actions button { padding-inline: 9px; }
+  .smart-gameplay .smart-readings > div { padding-block: 2px; }
+}
+
+@media (max-width: 720px) {
+  .smart-gameplay .smart-view-tools { gap: 2px; }
+  .revo-experience .smart-gameplay.electric-explore .electric-scene-tools { flex-wrap: wrap; justify-content: space-between; }
+  .smart-gameplay.electric-explore .electric-paths { flex: 1 0 auto; flex-wrap: nowrap; }
+  .smart-gameplay.electric-explore .smart-view-tools { margin-left: auto; }
+  .revo-experience .smart-gameplay.electric-explore .electric-detail {
+    grid-template-rows: auto auto; align-content: start;
+  }
+  .smart-gameplay .electric-detail .revo-explore-sheet-toggle {
+    display: flex; grid-column: 1 / -1; grid-row: 1; justify-content: center; align-items: center;
+    min-height: 28px; padding: 3px 0; background: transparent; border: 0;
+  }
+  .revo-experience .smart-gameplay .electric-detail > :is(.revo-component-info-number, .revo-component-identification, .revo-component-actions) {
+    grid-row: 2;
+  }
+  .revo-experience .smart-gameplay.electric-explore .electric-detail > .revo-component-description { grid-row: 3; }
+}
+@media (max-width: 360px) and (max-height: 650px) {
+  .smart-gameplay.electric-explore[data-sheet-expanded="false"] .electric-detail { row-gap: 4px; }
+  .smart-gameplay.electric-explore[data-inspector-open="true"] .revo-explore-subtitle { display: none; }
+  .smart-gameplay.electric-assembly .electric-flow-caption { display: none; }
+  .smart-gameplay[data-mobile-task-view="true"] .smart-experiment-camera { display: none; }
+}

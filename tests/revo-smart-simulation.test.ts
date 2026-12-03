@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { advanceSmartTrial, canRecoverSmartTrial, initialSmartTrial, MAINTENANCE_LIMITS, MAX_RECOVERY_TICK, observationForSmartTrial, recoverSmartTrial,
   SAMPLE_EVERY_TICKS, SCENARIOS, simulateSmartScenario, smartOutcome, STALE_AFTER_TICKS, STEP_SECONDS, validateTelemetryPacket, type TelemetryPacket } from "@/lib/revo/industry-4/simulation";
 import { startSimulationClock } from "@/lib/simulation/clock";
+import { canDecideSmartTrial, decideSmartTrial, getConditionWarnings } from "@/lib/revo/industry-4/simulation";
+import { productionBreakdown, sortingLine } from "@/lib/revo/industry-4/production";
 const packet: TelemetryPacket = { sequence: 1, sampledAtTick: 20, machineRunning: true, produced: 1, temperature: 36, vibration: 1.3 };
 
 describe("Smart Factory physical/data separation", () => {
@@ -44,6 +46,43 @@ describe("Smart Factory physical/data separation", () => {
     expect(trial.dashboard.snapshot!.temperature).toBeGreaterThanOrEqual(MAINTENANCE_LIMITS.temperature);
     expect(trial.dashboard.snapshot!.vibration).toBeGreaterThanOrEqual(MAINTENANCE_LIMITS.vibration); expect(trial.stats.sawMaintenance).toBe(true);
     expect(simulateSmartScenario("normal").dashboard.maintenance).toBe(false); expect(trial.dashboard.warning).toContain("bukan AI");
+  });
+  it("evaluates temperature and vibration independently", () => {
+    expect(getConditionWarnings({ ...packet, temperature: MAINTENANCE_LIMITS.temperature })).toEqual({ overheating: true, vibration: false });
+    expect(getConditionWarnings({ ...packet, vibration: MAINTENANCE_LIMITS.vibration })).toEqual({ overheating: false, vibration: true });
+    expect(getConditionWarnings(null)).toEqual({ overheating: false, vibration: false });
+  });
+  it("requires fresh warning evidence and replays a real operator stop", () => {
+    const start = initialSmartTrial("maintenance");
+    expect(decideSmartTrial(start, "hold-line")).toBe(start);
+    const alert = advanceSmartTrial(start, 40);
+    expect(canDecideSmartTrial(alert)).toBe(true);
+    const decided = decideSmartTrial(alert, "hold-line");
+    expect(decided.physical.running).toBe(true);
+    expect(decideSmartTrial(decided, "schedule-inspection")).toBe(decided);
+    const stopped = advanceSmartTrial(decided, 1);
+    expect(stopped.physical).toMatchObject({ running: false, motorFailed: false, produced: alert.physical.produced });
+    expect(stopped.dashboard.snapshot?.machineRunning).toBe(true);
+    const complete = advanceSmartTrial(stopped, 160);
+    expect(complete.dashboard.snapshot?.machineRunning).toBe(false);
+    expect(observationForSmartTrial(complete)).toBe("maintenance");
+    expect(observationForSmartTrial({ ...complete, operatorDecision: { action: "hold-line", tick: 20 } })).toBeNull();
+    const scheduled = simulateSmartScenario("maintenance", 100, { action: "schedule-inspection", tick: 40 });
+    expect(scheduled.physical.produced).toBe(8);
+    expect(scheduled.physical.running).toBe(true);
+    expect(observationForSmartTrial(scheduled)).toBe("maintenance");
+  });
+  it("keeps the PLC pusher driving alternating destinations independent of telemetry", () => {
+    const normal = simulateSmartScenario("normal");
+    const outage = simulateSmartScenario("network-off");
+    expect(sortingLine(normal.stats.movementTicks)).toEqual(sortingLine(outage.stats.movementTicks));
+    expect(productionBreakdown(outage.physical.produced)).toEqual({ sorted: 4, straight: 4 });
+    expect(productionBreakdown(outage.dashboard.snapshot!.produced)).toEqual({ sorted: 1, straight: 0 });
+    const scans = Array.from({ length: 80 }, (_, tick) => sortingLine(tick));
+    expect(scans.some(line => line.input && line.markInput)).toBe(true);
+    expect(scans.some(line => line.input && !line.markInput)).toBe(true);
+    expect(scans.some(line => line.command && line.feedback)).toBe(true);
+    expect(scans.every(line => line.pieces.every(({ state }) => !state.sorted || state.config.marked))).toBe(true);
   });
   it("changing the initial scenario is explicit and does not mutate earlier trials", () => { const old = simulateSmartScenario("normal"), copy = JSON.stringify(old); simulateSmartScenario("network-off"); expect(JSON.stringify(old)).toBe(copy); expect(initialSmartTrial().ticks).toBe(0); });
 });

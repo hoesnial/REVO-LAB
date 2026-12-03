@@ -1,8 +1,13 @@
 import type { Progress } from "@/lib/revo/industry-4/progress";
-import { SCENARIOS, observationForSmartTrial, smartOutcome, STEP_SECONDS } from "@/lib/revo/industry-4/simulation";
-export default function SmartEvidence({ progress }: { progress: Progress }) {
-  return <ol className="smart-evidence">{SCENARIOS.map(scenario => {
-    const trial = progress.observations.find(item => observationForSmartTrial(item) === scenario.id);
-    return <li key={scenario.id}><strong>{scenario.name}</strong>{trial ? <><span>{smartOutcome(trial)}</span><small>Fisik: {trial.physical.running ? "berjalan" : "berhenti"} · data {trial.dashboard.stale ? "stale" : "mutakhir dalam model"} · {trial.stats.validPackets} paket valid / {trial.stats.rejectedPackets} ditolak</small><small>Snapshot {(trial.dashboard.snapshot?.sampledAtTick ?? 0) * STEP_SECONDS} s; observasi {(trial.ticks * STEP_SECONDS).toFixed(2)} s.</small></> : <span>Belum dicatat</span>}</li>;
-  })}</ol>;
+import { OPERATOR_ACTIONS, SCENARIOS, smartOutcome, STEP_SECONDS, type ScenarioId } from "@/lib/revo/industry-4/simulation";
+export default function SmartEvidence({ progress, scenarios }: { progress: Progress; scenarios?: readonly ScenarioId[] }) {
+  return <ul className="automation-evidence-list smart-learning-evidence">{SCENARIOS.filter(item => !scenarios || scenarios.includes(item.id)).map(scenario => {
+    const trial = progress.observations.find(item => item.scenario === scenario.id);
+    return <li key={scenario.id}><strong>{scenario.name}</strong>{trial ? <>
+      <p>{smartOutcome(trial)}</p>
+      <small>Produksi aktual {trial.physical.produced} unit · tercatat {trial.dashboard.snapshot?.produced ?? "—"} unit · data {trial.dashboard.stale ? "tidak mutakhir" : "mutakhir"}</small>
+      <small>{trial.stats.validPackets} paket valid · {trial.stats.rejectedPackets} ditolak · {trial.stats.droppedPackets} tak sampai · usia data {trial.dashboard.dataAge.toFixed(2)} s</small>
+      {trial.operatorDecision && <small>Tindakan: {OPERATOR_ACTIONS[trial.operatorDecision.action].label} pada {(trial.operatorDecision.tick * STEP_SECONDS).toFixed(2)} s.</small>}
+    </> : <p>Belum dicatat</p>}</li>;
+  })}</ul>;
 }

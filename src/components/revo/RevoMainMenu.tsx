@@ -16,14 +16,14 @@ import { useRevoProgress } from "./RevoProgressProvider";
 import { useElectricProgress } from "./industry-2/ElectricProgressProvider";
 import { useAutomationProgress } from "./industry-3/AutomationProgressProvider";
 import { useSmartProgress } from "./industry-4/SmartProgressProvider";
-import { smartProgressRoute } from "@/lib/revo/industry-4/routes";
 import { PARTS as SMART_PARTS } from "@/lib/revo/industry-4/content";
+import { smartProgressRoute } from "@/lib/revo/industry-4/routes";
 
 const menuThemes = {
   "industry-1": "Mesin Uap & Mekanisasi",
   "industry-2": "Listrik & Produksi Massal",
-  "industry-3": "Otomasi Industri",
-  "industry-4": "Smart Factory & Sistem Terhubung",
+  "industry-3": "Otomasi",
+  "industry-4": "Sistem Cerdas",
 } as const;
 
 const instructions = [
@@ -43,14 +43,15 @@ export default function RevoMainMenu() {
   const { progress: electric, status: electricStatus } = useElectricProgress();
   const { progress: automation, status: automationStatus } = useAutomationProgress();
   const { progress: smart, status: smartStatus } = useSmartProgress();
-  const resumeSmart = smart?.started ? smart : null;
   const resumeAutomation = automation?.started ? automation : null;
   const resumeElectric = electric && electric.stage !== "briefing" ? electric : null;
+  const resumeSmart = smart?.started ? smart : null;
   const canResumeSteam = hydrated && hasSavedProgress(progress) ? progress : null;
   const steamStage = canResumeSteam ? (canResumeSteam.checkpoint === 4 ? "Selesai" : LEARNING_STAGES[canResumeSteam.checkpoint].label) : null;
   const electricStage = resumeElectric ? resumeElectric.reflection.active ? "Refleksi" : resumeElectric.levelComplete ? "Selesai"
     : LEARNING_STAGES.find(stage => stage.id === resumeElectric.stage)?.label : null;
-  const smartStage = resumeSmart?.stage === "completed" ? "Selesai" : LEARNING_STAGES.find(stage => stage.id === resumeSmart?.stage)?.label;
+  const smartStage = resumeSmart?.reflection.active ? "Refleksi" : resumeSmart?.levelComplete ? "Selesai"
+    : LEARNING_STAGES.find(stage => stage.id === resumeSmart?.stage)?.label;
   const saveWarning = storageStatus === "unavailable" || electricStatus === "unavailable" || automationStatus === "unavailable" || smartStatus === "unavailable"
     ? "Penyimpanan perangkat tidak tersedia. Progres sesi dapat hilang saat halaman dimuat ulang."
     : electricStatus === "conflict" || electricStatus === "repair-pending" || electricStatus === "unsupported"
@@ -58,7 +59,7 @@ export default function RevoMainMenu() {
     : storageStatus === "malformed" || storageStatus === "unsupported" || electricStatus === "invalid"
       ? "Ada simpanan era yang tidak dapat dibuka. Mulai perjalanan baru di era tersebut."
       : automationStatus !== "available" ? "Progres Industri 3.0 perlu ditinjau. Buka era tersebut untuk memulihkan simpanan dengan aman."
-      : smartStatus !== "available" ? "Progres Industri 4.0 perlu ditinjau. Buka era tersebut untuk memulihkan simpanan dengan aman." : "";
+      : smartStatus !== "available" ? "Progres Industri 4.0 perlu ditinjau. Buka era tersebut untuk meninjau simpanan." : "";
 
   return <main className="revo-menu revo-menu-eras" lang="id" aria-label="Menu utama REVO">
     <div className="revo-menu-skyline" aria-hidden="true" />
@@ -76,7 +77,7 @@ export default function RevoMainMenu() {
     </header>
     <div className="revo-menu-era-deck">
       <section className="revo-menu-era-grid" id="revo-menu-era-cards" aria-label="Empat era revolusi industri" data-page={cardPage} tabIndex={0}>
-        {ERAS.map((era, index) => <article key={era.id} className="revo-menu-era-card" data-era={era.id} data-card-page={Math.floor(index / 2)}
+        {ERAS.map(era => <article key={era.id} className="revo-menu-era-card" data-era={era.id}
           aria-labelledby={`menu-${era.id}-title`} data-playable={Boolean(era.briefingHref)}>
           <div className="revo-menu-era-status">{era.briefingHref ? <CheckCircle2 size={15} aria-hidden="true" /> : <LockKeyhole size={15} aria-hidden="true" />}
             {era.briefingHref ? "Tersedia" : "Belum tersedia"}
@@ -109,9 +110,7 @@ export default function RevoMainMenu() {
           <span>Industry 2.0</span><span aria-hidden="true">{electricStage}</span><ArrowRight size={15} aria-hidden="true" />
         </Link>}
         {resumeAutomation && <Link href={automationProgressRoute(resumeAutomation)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 3.0 ${resumeAutomation.stage === "completed" ? "Lihat Hasil" : "Lanjutkan"}`}><span>Industry 3.0</span><span aria-hidden="true">{resumeAutomation.stage === "completed" ? "Selesai" : LEARNING_STAGES.find(item => item.id === resumeAutomation.stage)?.label}</span><ArrowRight size={15} aria-hidden="true" /></Link>}
-        {resumeSmart && <Link href={smartProgressRoute(resumeSmart)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 4.0 ${resumeSmart.stage === "completed" ? "Lihat Hasil" : "Lanjutkan"}`}>
-          <span>Industry 4.0</span><span aria-hidden="true">{smartStage}</span><ArrowRight size={15} aria-hidden="true" />
-        </Link>}
+        {resumeSmart && <Link href={smartProgressRoute(resumeSmart)} prefetch={false} className="revo-primary-button revo-menu-resume-link" aria-label={`Industry 4.0 ${resumeSmart.stage === "completed" ? "Lihat Hasil" : "Lanjutkan"}`}><span>Industry 4.0</span><span aria-hidden="true">{smartStage}</span><ArrowRight size={15} aria-hidden="true" /></Link>}
       </nav>}
       {saveWarning && <p className="revo-menu-era-note" role="status">{saveWarning}</p>}
       <button className="revo-menu-chrome revo-menu-about" aria-label="Tentang REVO" onClick={() => setDialog("about")}><Info size={21} aria-hidden="true" /></button>
