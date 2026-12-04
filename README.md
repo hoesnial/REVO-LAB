@@ -9,6 +9,8 @@ This repository contains the REVO application only.
 - Node.js 22.12 or newer
 - npm
 
+For the optional UTS 2 security portal, use **Node.js 24** (built-in SQLite), OpenSSL, and the isolated HTTPS lab described below. The public learning game does not require an identity provider or database.
+
 ## Run locally
 
 ```bash
@@ -36,6 +38,17 @@ npm run test:e2e
 ```
 
 Set `REVO_BASE_URL` to use a different running server. Playwright uses an available local Chromium browser (Chrome on macOS, Chrome or Edge on Windows, Chrome or Chromium on Linux), then falls back to Playwright's browser installation. Set `REVO_BROWSER_EXECUTABLE` to select a specific browser executable.
+
+## UTS 2 academic security lab
+
+```bash
+npm run security:setup
+npm run security:lab
+```
+
+Open [Portal Kelas](https://localhost:3001/revo-lab/classroom). Generated dummy credentials and CA stay in ignored `.local/uts2`; configure browser trust for this local CA according to your device policy. No real student data is required. Stop the lab before running the normal HTTP server on the same port. Browser saves are separate per HTTP/HTTPS origin; existing game saves are not migrated or removed.
+
+The portal adds server-enforced student ownership, teacher cohort/industry access, admin assignment, auditor monitoring, OIDC Code+PKCE, encrypted notes and an integrity-checked audit chain. It does not turn client-side game scores into certified grades. See [UTS 2 final report](docs/uts2/UTS2_FINAL_REPORT.md), [setup and identity flow](docs/uts2/OAUTH2_OIDC_IMPLEMENTATION.md), and [test evidence](docs/uts2/SECURITY_TEST_REPORT.md). External peer exercises, video and remote CI are pending until actually performed.
 
 In Windows PowerShell, use `npm.cmd` when forwarding command-line options:
 

@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:82358) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/revo-all-industries.e2e.spec.ts:11:1 › four saves coexist on the 320 px menu and resetting Smart Factory preserves the other eras (10.8s)
+  ✓  2 tests/revo-all-industries.e2e.spec.ts:56:1 › direct production routes offer no shortcut that creates learning progress (2.8s)
+  ✓  3 tests/revo-security.e2e.spec.ts:25:1 › real PKCE/OIDC login, student ownership, safe output, logout and secure cookie (3.4s)
+  ✓  4 tests/revo-security.e2e.spec.ts:49:1 › server enforces ownership, cohort and industry boundaries plus teacher review (10.3s)
+  ✓  5 tests/revo-security.e2e.spec.ts:66:1 › admin access changes revoke existing session; only auditor sees integrity monitoring (6.4s)
+  ✓  6 tests/revo-security.e2e.spec.ts:87:1 › invalid callback state and anonymous API access fail closed with no credential leakage (75ms)
+
+  6 passed (34.7s)

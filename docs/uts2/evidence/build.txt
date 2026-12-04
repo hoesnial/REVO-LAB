@@ -1,0 +1,55 @@
+
+> revo-lab@0.1.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 49ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 936ms
+  Running TypeScript ...
+  Finished TypeScript in 7.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/28) ...
+  Generating static pages using 7 workers (7/28) 
+  Generating static pages using 7 workers (14/28) 
+  Generating static pages using 7 workers (21/28) 
+✓ Generating static pages using 7 workers (28/28) in 1495ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/security/[...path]
+├ ○ /icon.svg
+├ ○ /revo-lab
+├ ƒ /revo-lab/[...unavailable]
+├ ○ /revo-lab/classroom
+├ ○ /revo-lab/eras
+├ ○ /revo-lab/industry-1
+├ ○ /revo-lab/industry-1/briefing
+├ ○ /revo-lab/industry-2
+├ ○ /revo-lab/industry-2/assembly
+├ ○ /revo-lab/industry-2/briefing
+├ ○ /revo-lab/industry-2/completed
+├ ○ /revo-lab/industry-2/experiment
+├ ○ /revo-lab/industry-2/reflection
+├ ○ /revo-lab/industry-3
+├ ○ /revo-lab/industry-3/assembly
+├ ○ /revo-lab/industry-3/briefing
+├ ○ /revo-lab/industry-3/completed
+├ ○ /revo-lab/industry-3/experiment
+├ ○ /revo-lab/industry-3/reflection
+├ ○ /revo-lab/industry-4
+├ ƒ /revo-lab/industry-4-demo/[[...stage]]
+├ ○ /revo-lab/industry-4/assembly
+├ ○ /revo-lab/industry-4/briefing
+├ ○ /revo-lab/industry-4/completed
+├ ○ /revo-lab/industry-4/experiment
+├ ○ /revo-lab/industry-4/explore
+└ ○ /revo-lab/industry-4/reflection
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

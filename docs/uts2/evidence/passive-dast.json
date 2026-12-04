@@ -1,0 +1,76 @@
+{
+  "scope": "isolated HTTPS loopback only; bounded GET and unsupported DELETE; no user data or attack scanner",
+  "checks": [
+    {
+      "name": "TLS certificate chain and hostname",
+      "passed": true,
+      "detail": "HTTP 200; Node TLS validation enabled"
+    },
+    {
+      "name": "x-content-type-options",
+      "passed": true,
+      "detail": "nosniff"
+    },
+    {
+      "name": "x-frame-options",
+      "passed": true,
+      "detail": "DENY"
+    },
+    {
+      "name": "referrer-policy",
+      "passed": true,
+      "detail": "no-referrer"
+    },
+    {
+      "name": "CSP baseline",
+      "passed": true,
+      "detail": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
+    },
+    {
+      "name": "HSTS",
+      "passed": true,
+      "detail": "max-age=86400"
+    },
+    {
+      "name": "anonymous session",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "no-store session",
+      "passed": true,
+      "detail": "no-store"
+    },
+    {
+      "name": "anonymous notes",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "no-store notes",
+      "passed": true,
+      "detail": "no-store"
+    },
+    {
+      "name": "anonymous audit",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "no-store audit",
+      "passed": true,
+      "detail": "no-store"
+    },
+    {
+      "name": "unsupported method",
+      "passed": true,
+      "detail": 405
+    }
+  ]
+}
