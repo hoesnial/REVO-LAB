@@ -80,7 +80,10 @@ describe("session and request lifecycle", () => {
     const idle = createSession(student, Date.now() + 3_600_000);
     expect(readSession(idle.id)?.principal).toEqual(student);
     database().prepare("UPDATE sessions SET touched=0").run(); expect(readSession(idle.id)).toBeUndefined();
-    const expired = createSession(student, Date.now() - 1); expect(readSession(expired.id)).toBeUndefined();
+    const expired = createSession(student, Date.now() - 1);
+    // Extending plaintext index metadata cannot extend the authenticated payload expiry.
+    database().prepare("UPDATE sessions SET expires=?").run(Date.now() + 3_600_000);
+    expect(readSession(expired.id)).toBeUndefined();
     const current = createSession(student, Date.now() + 3_600_000);
     changeAccess(student.sub, { role: "student", cohort: "demo-a", industries: [1], active: true }, actor("admin"), randomUUID());
     expect(readSession(current.id)).toBeUndefined();
@@ -102,6 +105,12 @@ async function api(route: string, principal?: Principal, method = "GET", body?: 
   return (method === "POST" ? POST : method === "PATCH" ? PATCH : GET)(req, { params: Promise.resolve({ path: route.split("/") }) });
 }
 describe("real route handlers with SQLite", () => {
+  it("fails closed when security configuration is missing", async () => {
+    const original = process.env.REVO_ENCRYPTION_KEY;
+    process.env.REVO_ENCRYPTION_KEY = "";
+    try { const response = await api("notes"); expect(response.status).toBe(503); expect((await response.json()).error).toBe("SECURITY_NOT_CONFIGURED"); }
+    finally { process.env.REVO_ENCRYPTION_KEY = original; }
+  });
   it("rejects anonymous, CSRF, cross-origin, role escalation and forged owner input", async () => {
     expect((await api("notes")).status).toBe(401);
     expect((await api("notes", student, "POST", { industry: 1, body: "Synthetic observation" }, { "x-csrf-token": "bad" })).status).toBe(403);

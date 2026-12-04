@@ -1,6 +1,7 @@
 import { test, expect, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { readFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 const credentials: { username: string; password: string }[] = JSON.parse(readFileSync(".local/uts2/credentials.json", "utf8"));
 const evidence = path.resolve("docs/uts2/evidence");
 async function login(page: Page, name: string) {
@@ -35,10 +36,11 @@ test("real PKCE/OIDC login, student ownership, safe output, logout and secure co
   await expect(page.getByRole("heading", { name: "student-a", exact: true })).toBeVisible();
   const cookie = (await context.cookies()).find(item => item.name === "__Host-revo-session")!;
   expect(cookie).toMatchObject({ secure: true, httpOnly: true, sameSite: "Lax", path: "/" });
-  await page.getByLabel("Pengamatan dan penjelasan").fill("Sintetis: <script>window.injected=true</script> energi listrik menjadi gerak.");
+  const submitted = `Sintetis ${randomUUID()}: <script>window.injected=true</script> energi listrik menjadi gerak.`;
+  await page.getByLabel("Pengamatan dan penjelasan").fill(submitted);
   await page.getByRole("button", { name: "Simpan catatan", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("Catatan tersimpan.");
-  await expect(page.locator("article").last()).toContainText("<script>");
+  await expect(page.getByText(submitted, { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { injected?: boolean }).injected)).toBeUndefined();
   expect(await page.evaluate(() => Object.keys(localStorage).some(key => /token|session|oidc/i.test(key)))).toBe(false);
   mkdirSync(evidence, { recursive: true }); await page.screenshot({ path: path.join(evidence, "student-desktop.png"), fullPage: true });
@@ -48,7 +50,7 @@ test("real PKCE/OIDC login, student ownership, safe output, logout and secure co
 });
 test("server enforces ownership, cohort and industry boundaries plus teacher review", async ({ browser }) => {
   const a = await client(browser, "student-a");
-  const created = await mutate(a.context, "notes", { industry: 2, body: "Catatan sintetis untuk tinjauan guru." }); expect(created.status()).toBe(201);
+  const created = await mutate(a.context, "notes", { industry: 2, body: `Catatan sintetis ${randomUUID()} untuk tinjauan guru.` }); expect(created.status()).toBe(201);
   const { note } = await created.json();
   const other = await client(browser, "student-b"); expect((await other.context.request.get(`/api/security/notes/${note.id}`)).status()).toBe(404); await other.context.close();
   const foreign = await client(browser, "teacher-other"); expect((await foreign.context.request.get(`/api/security/notes/${note.id}`)).status()).toBe(404); await foreign.context.close();
@@ -89,4 +91,18 @@ test("invalid callback state and anonymous API access fail closed with no creden
   const denied = await request.get("/api/security/auth/callback?code=invalid-synthetic&state=foreign");
   expect(denied.status()).toBe(401); expect((await denied.json()).error).toBe("LOGIN_FAILED");
   expect((await request.get("/api/security/session")).status()).toBe(401);
+});
+test("incorrect synthetic credentials return a failed login and never create an app session", async ({ page, context, browser }) => {
+  await page.goto("/api/security/auth/login");
+  await page.getByLabel("Username").fill("student-a");
+  await page.getByLabel("Password", { exact: true }).fill("incorrect-synthetic-password");
+  await page.getByRole("button", { name: "Masuk ke REVO" }).click();
+  await expect(page).toHaveURL(/localhost:3001\/api\/security\/auth\/callback/);
+  await expect(page.locator("body")).toContainText("LOGIN_FAILED");
+  const denied = JSON.parse(await page.locator("body").innerText());
+  expect((await context.request.get("/api/security/session")).status()).toBe(401);
+  const auditor = await client(browser, "auditor");
+  const log = await (await auditor.context.request.get("/api/security/audit")).json();
+  expect(log.events.some((item: { action: string; outcome: string; correlationId: string }) => item.action === "auth:login" && item.outcome === "failed" && item.correlationId === denied.correlationId)).toBe(true);
+  await auditor.context.close();
 });

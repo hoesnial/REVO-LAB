@@ -80,6 +80,7 @@ export function readSession(id?: string): Session | undefined {
   if (!row) return;
   if (Number(row.expires) <= Date.now() || Number(row.touched) < Date.now() - 30 * 60_000) { revoke(id); return; }
   const session = unseal<Session>(row.content as string, securityConfig().encryptionKey, `session:${hash}`);
+  if (session.expires <= Date.now()) { revoke(id); return; }
   session.principal = effectivePrincipal(principalSchema.parse(session.principal));
   if (!session.principal.active) { revoke(id); return; }
   database().prepare("UPDATE sessions SET touched=? WHERE id=?").run(Date.now(), hash);

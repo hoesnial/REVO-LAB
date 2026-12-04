@@ -57,7 +57,11 @@ const server = https.createServer({ key: readFileSync(new URL("server.key", root
     if (!form || body.get("csrf") !== form.csrf) { res.writeHead(403); res.end("Permintaan ditolak"); return; }
     const account = lab.accounts.find(item => item.sub === body.get("username"));
     const candidate = scryptSync(body.get("password") || "", account?.salt || "invalid-account", 64, { N: 32768, maxmem: 64 * 1024 * 1024 });
-    if (!account || !timingSafeEqual(candidate, Buffer.from(account.hash, "hex"))) { res.writeHead(401); res.end("Login gagal. Mulai ulang dari portal."); return; }
+    if (!account || !timingSafeEqual(candidate, Buffer.from(account.hash, "hex"))) {
+      // A standard OIDC error return lets the relying party audit failed authentication
+      // without disclosing the attempted username or credential.
+      return provider.interactionFinished(req, res, { error: "access_denied", error_description: "Authentication failed" }, { mergeWithLastSubmission: false });
+    }
     return provider.interactionFinished(req, res, { login: { accountId: account.sub } }, { mergeWithLastSubmission: false });
   } catch { if (!res.headersSent) res.writeHead(400); res.end("Permintaan identitas gagal"); }
 });
