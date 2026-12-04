@@ -1,0 +1,78 @@
+
+Running 7 tests using 1 worker
+
+(node:18652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo.e2e.spec.ts:96:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (1.7m)
+  ok 2 tests\revo.e2e.spec.ts:162:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly (32.4s)
+  ok 3 tests\revo.e2e.spec.ts:199:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes (1.3m)
+  ok 4 tests\revo.e2e.spec.ts:232:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz (1.8m)
+  ok 5 tests\revo.e2e.spec.ts:360:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback (1.9m)
+  ok 6 tests\revo.e2e.spec.ts:463:1 › mobile: the 390px layout, component inspection, and machine controls remain usable (37.2s)
+  x  7 tests\revo.e2e.spec.ts:491:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes (2.3m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo.e2e.spec.ts:491:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('details').filter({ hasText: 'Konteks sejarah' }).locator('summary')
+        - locator resolved to <summary>…</summary>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button class="revo-secondary-button">Pelajari transmisi tenaga (T)</button> from <section class="revo-learning-progress" aria-label="Progres Pembelajaran">…</section> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button class="revo-secondary-button">Pelajari transmisi tenaga (T)</button> from <section class="revo-learning-progress" aria-label="Progres Pembelajaran">…</section> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        7 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button class="revo-secondary-button">Pelajari transmisi tenaga (T)</button> from <section class="revo-learning-progress" aria-label="Progres Pembelajaran">…</section> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      561 |
+      562 |   const history = page.locator("details").filter({ hasText: "Konteks sejarah" });
+    > 563 |   await history.locator("summary").click();
+          |                                    ^
+      564 |   await expect(history).toHaveAttribute("open", "");
+      565 |   await expect(history.getByText("Dari sungai ke pabrik", { exact: true })).toBeVisible();
+      566 |   expect(await page.evaluate(() => window.scrollY), "Exploration and history must remain inside the HUD").toBe(0);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:563:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b04-r09-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b04-r09-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b04-r09-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b04-r09-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests\revo.e2e.spec.ts (10.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\revo.e2e.spec.ts:491:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes 
+  6 passed (10.2m)
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,16 @@
+
+> revo-lab@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.3 /Users/hoesnicodes/Documents/ChatGPT/REVO-LAB
+
+
+ Test Files  16 passed (16)
+      Tests  352 passed (352)
+   Start at  08:13:39
+   Duration  2.55s (tests 65%, import 17%, transform 16%, worker 3%)
+
+    Isolate  16 workers spawned · ~72ms startup each (spawn + environment, per file)
+             at least ~1.08s faster with isolate: false — reuses workers across files instead of one per file
+

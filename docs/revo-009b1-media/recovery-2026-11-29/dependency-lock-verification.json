@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-11-29T22:43:54.095Z",
+  "lockfileVersion": 3,
+  "packages": [
+    {
+      "name": "next",
+      "installed": "16.4.6",
+      "locked": "16.4.6",
+      "matches": true
+    },
+    {
+      "name": "react",
+      "installed": "19.3.0",
+      "locked": "19.3.0",
+      "matches": true
+    },
+    {
+      "name": "react-dom",
+      "installed": "19.3.0",
+      "locked": "19.3.0",
+      "matches": true
+    },
+    {
+      "name": "three",
+      "installed": "0.180.0",
+      "locked": "0.180.0",
+      "matches": true
+    },
+    {
+      "name": "@react-three/fiber",
+      "installed": "9.8.1",
+      "locked": "9.8.1",
+      "matches": true
+    },
+    {
+      "name": "@react-three/drei",
+      "installed": "10.7.9",
+      "locked": "10.7.9",
+      "matches": true
+    },
+    {
+      "name": "@playwright/test",
+      "installed": "1.63.0",
+      "locked": "1.63.0",
+      "matches": true
+    },
+    {
+      "name": "vitest",
+      "installed": "5.0.3",
+      "locked": "5.0.3",
+      "matches": true
+    },
+    {
+      "name": "typescript",
+      "installed": "5.9.3",
+      "locked": "5.9.3",
+      "matches": true
+    }
+  ],
+  "freshInstallPerformed": false
+}

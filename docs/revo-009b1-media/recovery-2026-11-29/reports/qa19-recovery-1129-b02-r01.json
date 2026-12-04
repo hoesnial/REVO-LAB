@@ -1,0 +1,244 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo-journey.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-recovery-1129-b02-r01-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-recovery-1129-b02-r01-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo-journey.e2e.spec.ts",
+      "file": "revo-journey.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "main menu → era selection → briefing → existing factory, with both back routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:19:24.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01579068f62ebcd704e8-01ce82b37d57199b7e9a",
+          "file": "revo-journey.e2e.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "unfinished eras explain their disabled state and have no playable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2305,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:19:36.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01579068f62ebcd704e8-0125b1e2333ab7d6fc76",
+          "file": "revo-journey.e2e.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "keyboard navigation activates each available transition and scrolls the era list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:19:38.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01579068f62ebcd704e8-701570c0f1db5208e50d",
+          "file": "revo-journey.e2e.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "era selection and briefing fit target viewports with accessible internal scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:19:45.129Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01579068f62ebcd704e8-fdcbd76e4c199031a2f1",
+          "file": "revo-journey.e2e.spec.ts",
+          "line": 119,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T05:19:23.387Z",
+    "duration": 69933.506,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

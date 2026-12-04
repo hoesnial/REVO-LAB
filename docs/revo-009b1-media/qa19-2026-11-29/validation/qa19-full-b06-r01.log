@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:7256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-menu.e2e.spec.ts:48:1 › main menu fills desktop, tablet, mobile and short viewports without scrolling (18.4s)
+  ok 2 tests\revo-menu.e2e.spec.ts:63:1 › help supports keyboard opening, focus containment, Escape and focus restoration (14.2s)
+  ok 3 tests\revo-menu.e2e.spec.ts:87:1 › journey navigation pauses the machine and preserves exploration, resources, production and sound preference (2.5m)
+  ok 4 tests\revo-menu.e2e.spec.ts:152:1 › era cards show static scene previews and only available eras can be opened (12.9s)
+  ok 5 tests\revo-menu.e2e.spec.ts:200:1 › menu progress, display setting and about use working accessible dialogs (18.8s)
+
+  5 passed (3.7m)

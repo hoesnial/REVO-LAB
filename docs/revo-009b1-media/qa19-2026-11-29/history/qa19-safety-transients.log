@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+(node:15684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo.e2e.spec.ts:352:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback (4.8m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo.e2e.spec.ts:352:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.revo-live-feedback')
+    Expected substring: "Pengisian tidak aman"
+    Received string:    "Tekanan dan panas sudah turun. Mesin dapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('.revo-live-feedback') with timeout 10000ms
+      - waiting for locator('.revo-live-feedback')
+        9 × locator resolved to <p role="status" aria-live="polite" class="revo-live-feedback">Tekanan dan panas sudah turun. Mesin dapat dinyal…</p>
+          - unexpected value "Tekanan dan panas sudah turun. Mesin dapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman."
+
+
+      389 |   await expect(page.getByText("Batas aman terlewati — ulangi eksperimen")).toBeVisible();
+      390 |   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+    > 391 |   await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
+          |                                                     ^
+      392 |   await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toHaveCount(0);
+      393 |   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+      394 |   await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:391:53
+
+    Error Context: test-results\revo\qa19-safety-transients-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-safety-transients-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-safety-transients-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo.e2e.spec.ts:352:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback 
+  1 error was not a part of any test, see above for details

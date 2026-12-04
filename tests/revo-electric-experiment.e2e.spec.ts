@@ -2,9 +2,10 @@ import { expect, test as base, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { PARTS } from "../src/lib/revo/industry-2/content";
 import { CONCEPTS, CONNECTIONS } from "../src/lib/revo/industry-2/assembly";
-import { ELECTRIC_PROGRESS_KEY as electricKey } from "../src/lib/revo/industry-2/progress";
+import { ELECTRIC_LEGACY_KEY as electricKey, ELECTRIC_PROGRESS_KEY as activeElectricKey } from "../src/lib/revo/industry-2/progress-v4";
 import { ELECTRIC_SCENARIOS } from "../src/lib/revo/industry-2/experiment";
 import { initialObservations } from "../src/lib/revo/experiment";
+import { captureCanvas, captureStableCanvas, waitForCanvasFrames } from "./helpers/revo-canvas";
 
 const test = base.extend<{ errors: string[] }>({
   errors: [async ({ page }, use) => {
@@ -36,11 +37,12 @@ const control = (page: Page, name: string) => page.getByRole("switch", { name, e
 const canvas = (page: Page) => page.locator(".electric-canvas canvas");
 const meter = (page: Page) => page.getByRole("progressbar", { name: "Progres observasi" });
 const key = (page: Page, name: string) => page.evaluate(k => localStorage.getItem(k), name);
-const save = async (page: Page) => JSON.parse((await key(page, electricKey))!);
+const save = async (page: Page) => JSON.parse((await key(page, activeElectricKey))!);
 
 async function seed(page: Page, value: object = ready) {
   await page.goto(menu);
   await page.evaluate(items => {
+    localStorage.removeItem("revo:industry-2:progress:v4");
     for (const [name, contents] of Object.entries(items)) localStorage.setItem(name, JSON.stringify(contents));
   }, { [electricKey]: value, [steamKey]: steam });
 }
@@ -83,8 +85,13 @@ test("direct route rejects missing checks and forged progress; V2 assembly opens
   await expect(page).toHaveURL(route);
   await status(page, standby);
   await expect(meter(page)).toHaveJSProperty("value", 0);
-  expect(await save(page)).toMatchObject({ version: 3, stage: "experiment", conceptAnswers, observations: {}, experimentComplete: false });
-  for (const stage of ["reflection", "completed"]) expect((await request.get(era + "/" + stage)).status()).toBe(404);
+  expect(await save(page)).toMatchObject({ version: 4, stage: "experiment", conceptAnswers, observations: {}, reflection: { result: null, active: null } });
+  for (const stage of ["reflection", "completed"]) {
+    expect((await request.get(era + "/" + stage)).status()).toBe(200);
+    await page.goto(era + "/" + stage);
+    await expect(page.getByRole("heading", { name: stage === "reflection" ? "Refleksi terkunci" : "Hasil belum tersedia" })).toBeVisible();
+    await expect(canvas(page)).toHaveCount(0);
+  }
 });
 
 test("records four exact causal observations, restores them stopped, and resets without touching other learning", async ({ page }) => {
@@ -115,11 +122,11 @@ test("records four exact causal observations, restores them stopped, and resets 
   await status(page, blocked);
   await note(page).click();
   await expect(page.getByText("Eksperimen selesai · 4/4 observasi")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeDisabled();
-  await expect(page.getByRole("link", { name: /Refleksi/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Refleksi", exact: true })).toHaveAttribute("href", era + "/reflection");
+  await expect(page.getByRole("link", { name: "Lanjutkan ke Refleksi" })).toBeVisible();
   const complete = await save(page);
   expect(complete).toMatchObject({
-    stage: "experiment", experimentComplete: true, assemblyComplete: true,
+    version: 4, stage: "experiment", reflection: { result: null, active: null },
     observations: {
       normal: { inputs: { running: true, power: true }, outcome: { motor: "turning", conveyor: "moving", production: "flowing" } },
       "no-power": { inputs: { running: true, power: false }, outcome: { motor: "off", conveyor: "stopped", production: "interrupted" } },
@@ -146,38 +153,54 @@ test("records four exact causal observations, restores them stopped, and resets 
   await dialog.getByRole("button", { name: "Hapus catatan eksperimen" }).click();
   await expect(meter(page)).toHaveJSProperty("value", 0);
   await status(page, standby);
-  expect(await save(page)).toEqual({ ...complete, experimentComplete: false, observations: {} });
+  expect(await save(page)).toEqual({ ...complete, observations: {}, evidenceRevision: complete.evidenceRevision + 1 });
+  await expect(page.getByRole("button", { name: "Refleksi terkunci" })).toBeDisabled();
   expect(await key(page, steamKey)).toBe(originalSteam);
   await page.getByRole("button", { name: "Reset progres 2.0" }).click();
   await page.getByRole("button", { name: "Hapus progres 2.0" }).click();
   await expect(page).toHaveURL(era + "/briefing");
   expect(await key(page, electricKey)).toBeNull();
+  expect(JSON.parse((await key(page, activeElectricKey))!).stage).toBe("briefing");
   expect(await key(page, steamKey)).toBe(originalSteam);
 });
 
-test("real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes", async ({ page }) => {
+test("real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await directReady(page);
   await expect(canvas(page)).toBeVisible();
   await start(page).press("Enter");
   await status(page, normal);
   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "active");
-  const pixel = () => canvas(page).screenshot();
+  const pixel = () => captureCanvas(page, canvas(page));
+  const expectFrozenFrame = async (label: string, frame: Buffer) => {
+    const later = await pixel();
+    if (!later.equals(frame)) {
+      await testInfo.attach(label + "-reference", { body: frame, contentType: "image/png" });
+      await testInfo.attach(label + "-actual", { body: later, contentType: "image/png" });
+    }
+    expect(later.equals(frame), label + " must keep the 3D frame frozen").toBe(true);
+  };
+  await waitForCanvasFrames(page);
   const moving = await pixel();
-  await expect.poll(async () => (await pixel()).equals(moving)).toBe(false);
+  await waitForCanvasFrames(page);
+  expect((await pixel()).equals(moving)).toBe(false);
   await control(page, "Listrik").press("Space");
   await status(page, noPower);
   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "still");
-  const stopped = await pixel();
-  expect((await pixel()).equals(stopped)).toBe(true);
+  await waitForCanvasFrames(page);
+  const stopped = await captureStableCanvas(page, canvas(page));
+  await page.waitForTimeout(900);
+  await expectFrozenFrame("power-off", stopped);
   await control(page, "Listrik").press("Space");
   await status(page, normal);
   // Wait for the restored motion frame so "still" cannot match the preceding outage.
   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "active");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".electric-canvas")).toHaveAttribute("data-motion", "still");
-  const reduced = await pixel();
-  expect((await pixel()).equals(reduced)).toBe(true);
+  await waitForCanvasFrames(page);
+  const reduced = await captureStableCanvas(page, canvas(page));
+  await page.waitForTimeout(900);
+  await expectFrozenFrame("reduced-motion", reduced);
   await page.getByRole("button", { name: "Tujuan Pembelajaran" }).press("Enter");
   await expect(page.getByRole("dialog", { name: "Tujuan Pembelajaran" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -225,7 +248,7 @@ test.describe("experiment touch fallback", () => {
     await status(page, blocked);
     await note(page).tap();
     await expect(page.getByText("Eksperimen selesai · 4/4 observasi")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeDisabled();
+    await expect(page.getByRole("link", { name: "Refleksi", exact: true })).toHaveAttribute("href", era + "/reflection");
     await expectFullscreen(page);
     await shot(page, "320-fallback");
   });
@@ -263,7 +286,7 @@ test("captures all four conditions and completion at six full-screen viewports",
         const box = (await target.boundingBox())!;
         expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
       }
-      await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole("button", { name: "Refleksi terkunci" })).toBeInViewport({ ratio: 1 });
       const clipped = await page.locator(".electric-run-status dd").evaluateAll(nodes => nodes.filter(el => el.scrollWidth > el.clientWidth).map(el => el.textContent));
       expect(clipped, `${width} × ${height} — ${name}`).toEqual([]);
       const cameraOverlap = await page.locator(".electric-run-status dd").evaluateAll(labels => {
@@ -292,7 +315,7 @@ test("captures all four conditions and completion at six full-screen viewports",
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await expectFullscreen(page);
-    await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Refleksi", exact: true })).toBeInViewport({ ratio: 1 });
     await page.getByRole("heading", { name: "Catatan pengamatan" }).evaluate(el => el.scrollIntoView({ block: "start" }));
     await shot(page, `${width}-complete`);
   }

@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:2436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages (52.4s)
+  ok 2 tests\revo-design.e2e.spec.ts:75:1 › camera focus is keyboard accessible, reversible, and never changes learning evidence (10.7s)
+  ok 3 tests\revo-design.e2e.spec.ts:97:3 › compact component inspectors › touch and keyboard can read, navigate and close the inspector without covering the scene (6.2s)
+  ok 4 tests\revo-design.e2e.spec.ts:150:3 › compact component inspectors › electrical inspector returns focus to the part list and keeps the inspection saved (2.9s)
+
+  4 passed (1.3m)

@@ -66,7 +66,7 @@ export function labSimulationReducer(state: LabSimulationState, action: LabSimul
         }
       }
     }
-    next = { steam, filling };
+    if (steam !== next.steam || filling !== next.filling) next = { steam, filling };
   }
   return next;
 }

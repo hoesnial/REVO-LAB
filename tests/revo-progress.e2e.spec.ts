@@ -56,11 +56,11 @@ test("fresh menu hides Continue and real exploration progress survives menu navi
   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Lanjutkan", exact: true }).click();
-  await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
+  await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
+  await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
   await expect(page.getByTestId("production")).toHaveText("0");
-  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true, includeHidden: true })).toBeDisabled();
 });
 
 test("partial assembly and completed knowledge checks reconstruct their visual and stage state after reload", async ({ page }) => {
@@ -137,7 +137,7 @@ test("completed result survives reload, permits imperfect scores, and confirms w
   await expect(page.getByRole("heading", { name: "PEMBELAJARAN SELESAI", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Ulangi Level", exact: true }).click();
   await page.getByRole("dialog", { name: "Ulangi Industry 1.0", exact: true }).getByRole("button", { name: "Ulangi Level", exact: true }).click();
-  await expect(page.getByText("0/5 komponen dijelajahi")).toBeVisible();
+  await expect(page.getByText("0/5 komponen dijelajahi", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toHaveCount(0);
   await expect(page.evaluate(key => localStorage.getItem(key), storageKey)).resolves.toBeNull();

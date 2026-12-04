@@ -1,0 +1,75 @@
+.automation-shell.automation-assessment {
+  display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  color: var(--revo-text-ink); background: var(--revo-background); overflow: hidden;
+}
+.automation-draft-note { margin: 0; padding: 6px 16px; background: #f1ead2; color: #514322; font-size: 12px; line-height: 1.35; border-bottom: 1px solid #b3a781; }
+.automation-assessment-body { min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(240px, 30%) minmax(0, 1fr); }
+.automation-assessment-evidence, .automation-assessment-panel, .automation-completed-body { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(14px, 2.5vw, 30px); scrollbar-width: thin; }
+.automation-assessment-evidence { background: #e9ede2; border-right: 1px solid #a4b3a0; }
+.automation-assessment :is(h1, h2, h3) { line-height: 1.25; }
+.automation-assessment h1 { font-size: clamp(24px, 3vw, 36px); margin: 0 0 16px; letter-spacing: -.035em; }
+.automation-assessment h2 { font-size: 21px; margin: 14px 0; }
+.automation-assessment h3 { font-size: 16px; margin: 0 0 8px; }
+.automation-assessment p { font-size: 16px; line-height: 1.55; }
+.automation-assessment .automation-draft-note { font-size: 12px; line-height: 1.35; }
+.automation-evidence-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.automation-evidence-list li { border: 1px solid #a1b39e; background: #fffdf2; border-radius: 8px; padding: 12px; }
+.automation-evidence-list p { margin: 5px 0; font-size: 15px; }
+.automation-assessment .automation-question-evidence { margin: 0 0 14px; padding: 0 10px; border: 1px solid #a4b3a0; border-radius: 6px; }
+.automation-assessment .automation-question-evidence[open] { padding-bottom: 10px; }
+.automation-assessment-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 16px; border-top: 1px solid #a4b3a0; background: #f6f6f0; }
+.automation-assessment-actions > * { flex: 1 1 140px; white-space: normal; text-align: center; line-height: 1.35; }
+.automation-assessment .automation-primary, .automation-assessment .automation-secondary { font-size: 15px; font-weight: 700; }
+.automation-assessment button:disabled { cursor: default; }
+.automation-reflection-options { border: 0; padding: 0; margin: 0; min-width: 0; }
+.automation-reflection-options legend { padding: 0 0 12px; font-size: 18px; line-height: 1.5; font-weight: 750; }
+.automation-reflection-option { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px; min-height: 54px; border: 1px solid #879e86; background: #fffdf2; color: #29372c; border-radius: 7px; margin-block: 10px; cursor: pointer; }
+.automation-reflection-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.automation-reflection-option:focus-within { outline: 3px solid #795500; outline-offset: 2px; }
+.automation-reflection-option.is-selected { background: #dfe9d9; border-color: #4b6b50; }
+.automation-reflection-option.is-correct { background: #e1eddc; border: 2px solid #426647; }
+.automation-reflection-option.is-incorrect { background: #f6e7dc; border: 2px solid #97563f; }
+.automation-reflection-option .revo-answer-copy { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; color: inherit; }
+.automation-reflection-option .revo-answer-state { display: block; color: #43553d; font-size: 13px; line-height: 1.4; }
+.automation-reflection-option svg { flex: none; }
+.revo-experience .automation-assessment .automation-reflection-option .revo-answer-letter { color: #43553d; opacity: 1; }
+.automation-reflection-options:disabled { opacity: 1; }
+.automation-reflection-options:disabled .automation-reflection-option { cursor: default; }
+.automation-reflection-feedback:not(:empty) { background: #e9ede2; border-left: 4px solid #597253; padding: 14px; margin: 16px 0; }
+.automation-reflection-feedback p { margin: 6px 0; }
+.automation-assessment-info { padding: 12px; background: #ece4cc; border: 1px solid #a99c77; }
+.automation-assessment .automation-assessment-save { color: #4b5945; font-size: 13px; margin-top: 16px; }
+.automation-reflection-score { font-size: 34px !important; font-weight: 800; }
+.automation-reflection-score small { font-size: 15px; font-weight: 500; }
+.automation-reflection-review { padding-left: 24px; }
+.automation-reflection-review li { padding: 14px 0; border-bottom: 1px solid #a4b3a0; }
+.automation-evidence-mobile { display: none; }
+.automation-completed-body { max-width: 1080px; width: 100%; justify-self: center; }
+.automation-completed-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.automation-completed-metrics > div { background: #e9ede2; border: 1px solid #a1b39e; border-radius: 8px; padding: 14px; }
+.automation-completed-metrics dt { font-size: 14px; }
+.automation-completed-metrics dd { margin: 8px 0; font-size: 30px; font-weight: 800; }
+.automation-completed-metrics small { font-size: 13px; line-height: 1.4; }
+.automation-storage-frame { height: 100dvh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.automation-storage-warning { margin: 0; padding: 7px 12px; background: #ece4cc; color: #514322; font-size: 13px; line-height: 1.4; }
+.automation-storage-content { min-height: 0; overflow: hidden; }
+.automation-storage-content > :is(.automation-shell, .electric-shell, .revo-briefing) { height: 100%; min-height: 0; }
+.automation-gate-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.automation-gate > section { max-height: 100%; overflow: auto; }
+@media (max-width: 720px) {
+  .automation-assessment-body { grid-template-columns: minmax(0, 1fr); }
+  .automation-assessment-evidence { display: none; }
+  .automation-evidence-mobile { display: block; border: 1px solid #a4b3a0; padding: 0 10px; border-radius: 6px; margin: 10px 0; }
+  .automation-evidence-mobile summary { min-height: 44px; padding: 11px 0; cursor: pointer; font-size: 15px; }
+  .automation-evidence-mobile[open] { padding-bottom: 10px; }
+  .automation-assessment-panel, .automation-completed-body { padding: 12px; }
+  .automation-assessment p, .automation-reflection-option .revo-answer-copy { font-size: 15px; }
+  .automation-reflection-options legend { font-size: 16px; }
+  .automation-reflection-option { gap: 7px; padding: 10px; }
+  .automation-assessment-actions { gap: 8px; padding: 8px; }
+  .automation-assessment-actions > * { flex-basis: 110px; }
+  .automation-completed-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .automation-completed-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .automation-completed-metrics > div { padding: 10px; }
+  .automation-draft-note { padding: 5px 8px; }
+}

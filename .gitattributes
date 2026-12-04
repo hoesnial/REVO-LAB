@@ -1,0 +1,9 @@
+# Preserve generated audit evidence whitespace.
+# Log output, patch context and diagnostic excerpts are retained verbatim.
+# Source code and authored documentation keep normal whitespace checks.
+docs/revo-009b1-media/**/*.log -whitespace
+docs/revo-009b1-media/**/*.patch -whitespace
+docs/revo-009b1-media/**/error-context.md -whitespace
+docs/revo-009b1-media/**/source-excerpts.md -whitespace
+docs/revo-009b4bc-media/**/*.log -whitespace
+docs/revo-009b4bc-media/**/error-context.md -whitespace

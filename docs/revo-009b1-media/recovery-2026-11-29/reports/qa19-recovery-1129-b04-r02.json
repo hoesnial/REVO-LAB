@@ -1,0 +1,354 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-recovery-1129-b04-r02-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-recovery-1129-b04-r02-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo.e2e.spec.ts",
+      "file": "revo.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 173558,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T23:12:37.344Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-58a771cb25f70f83d1d3",
+          "file": "revo.e2e.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T23:15:31.630Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-45c3b509cf6400baf000",
+          "file": "revo.e2e.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 105362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T23:16:14.884Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-e44ea56223872caaffd7",
+          "file": "revo.e2e.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 191002,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "all five 3D hotspots open their learning content",
+                      "duration": 33363
+                    },
+                    {
+                      "title": "zoom and pointer orbit visibly change the rendered diorama",
+                      "duration": 17045
+                    },
+                    {
+                      "title": "audio can be enabled and muted by the learner",
+                      "duration": 3597
+                    },
+                    {
+                      "title": "a real running engine changes geometry and unlocks Reflection with observations",
+                      "duration": 75429
+                    },
+                    {
+                      "title": "submit all three conceptual answers and display the score",
+                      "duration": 53414
+                    }
+                  ],
+                  "startTime": "2026-11-29T23:18:00.482Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-recovery-1129-b04-r02-artifacts\\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-recovery-1129-b04-r02-artifacts\\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-recovery-1129-b04-r02-artifacts\\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-9789201a29db494e16ee",
+          "file": "revo.e2e.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-c543039d0b4dfcfbec3a",
+          "file": "revo.e2e.spec.ts",
+          "line": 360,
+          "column": 1
+        },
+        {
+          "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-053050a2631c0b050063",
+          "file": "revo.e2e.spec.ts",
+          "line": 463,
+          "column": 1
+        },
+        {
+          "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-6cfe0ba6e342612ea587",
+          "file": "revo.e2e.spec.ts",
+          "line": 491,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-29T23:12:31.909Z",
+    "duration": 595152.426,
+    "expected": 3,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,3 @@
+{"event":"begin","tests":1,"time":"2026-11-29T22:53:56.398Z","inventory":[{"file":"revo-electric-experiment.e2e.spec.ts","title":"real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes"}]}
+{"event":"test","id":"18442fc2af07590fb47c-c2f8afa5127672e4f8d8","file":"revo-electric-experiment.e2e.spec.ts","line":159,"title":"real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes","status":"passed","duration":107808,"errors":[],"errorDetails":[],"attachments":[]}
+{"event":"end","status":"passed","time":"2026-11-29T22:55:49.762Z"}

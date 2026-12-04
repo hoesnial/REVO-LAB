@@ -6,9 +6,10 @@ import { ArrowRight, Check, Circle, CircleStop, Cog, Link2, Play, RotateCcw, Zap
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ELECTRIC_SCENARIOS, evaluateElectricRun, initialElectricRun, matchElectricScenario, type ElectricRun, type ElectricSettings } from "@/lib/revo/industry-2/experiment";
 import type { ElectricPartId } from "@/lib/revo/industry-2/content";
-import type { ElectricProgress } from "@/lib/revo/industry-2/progress";
+import type { ElectricProgress } from "@/lib/revo/industry-2/progress-v4";
 import { REVO_ROUTES } from "@/lib/revo/routes";
 import RevoDialog from "../RevoDialog";
+import RevoGameplayWorkspace from "../RevoGameplayWorkspace";
 import RevoScreenHeader from "../RevoScreenHeader";
 import ElectricDiagram from "./ElectricDiagram";
 import ElectricCameraControls from "./ElectricCameraControls";
@@ -29,7 +30,7 @@ export default function ElectricExperiment() {
     if (progress?.stage === "assembly" && progress.assemblyComplete) dispatch({ type: "enter-experiment" });
   }, [dispatch, progress]);
 
-  if (progress?.stage === "experiment" && progress.assemblyComplete) return <ExperimentWorkspace progress={progress} />;
+  if (progress?.assemblyComplete && ["experiment", "reflection", "completed"].includes(progress.stage)) return <ExperimentWorkspace progress={progress} />;
   const loading = !progress || progress.assemblyComplete;
   const next = progress?.stage === "briefing" ? [REVO_ROUTES.electricBriefing, "Buka Briefing"] : progress?.exploreComplete
     ? [REVO_ROUTES.electricAssembly, "Buka Perakitan"] : [REVO_ROUTES.electricExplore, "Kembali ke Eksplorasi"];
@@ -52,7 +53,7 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
   const [retry, setRetry] = useState(false);
   const [mobileTaskView, setMobileTaskView] = useState(false);
   const [focus, setFocus] = useState<ElectricPartId | null>(null);
-  const [camera, setCamera] = useState(0);
+  const [camera, setCamera] = useState({ kind: "reset", serial: 0 });
   const [motion, setMotion] = useState(false);
   const [message, setMessage] = useState("");
   const panel = useRef<HTMLDivElement>(null);
@@ -101,37 +102,36 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
     <p role="status">Skema 2D · WebGL tidak tersedia</p>
   </div>;
 
-  return <main className="electric-shell electric-experiment" data-mobile-task-view={mobileTaskView} lang="id">
+  return <main className="electric-shell electric-experiment revo-gameplay" data-mobile-task-view={mobileTaskView} lang="id">
     <ElectricHud stage="experiment" progress={progress} onDialogOpen={stop} />
-    <div className="electric-mobile-view-switch" role="group" aria-label="Tampilan laboratorium">
-      <button type="button" aria-pressed={!mobileTaskView} onClick={() => { setMobileTaskView(false); requestAnimationFrame(() => document.getElementById("electric-model")?.focus()); }}>Fokus model</button>
-      <button type="button" aria-pressed={mobileTaskView} onClick={() => { setMobileTaskView(true); requestAnimationFrame(() => panel.current?.focus()); }}>Baca tugas</button>
-    </div>
-    <div className="electric-workspace">
-      <section id="electric-model" tabIndex={-1} className="electric-stage electric-experiment-stage" aria-label="Diorama percobaan listrik">
-        <div className="electric-stage-title">
-          <p className="electric-kicker">LABORATORIUM INTERAKTIF / 02</p>
-          <h1>Uji penggerak konveyor</h1>
-          <p className="electric-flow-caption">Listrik → Motor → Transmisi → Konveyor → Produksi</p>
-        </div>
-        <div className="electric-canvas">
-          <ElectricScene focus={focus} selected={null} path={null} inspect={noInspect} fallback={fallback} reset={camera} experiment={{ run, outcome, motion }} />
-        </div>
-        <div className="electric-experiment-scene-footer">
-          <dl className="electric-run-status" aria-label="Status mesin" aria-live="polite" aria-atomic="true">
+    <RevoGameplayWorkspace stage="experiment" title="Uji penggerak konveyor" intro="Listrik → Motor → Transmisi → Konveyor → Produksi" sceneLabel="Diorama percobaan listrik"
+      taskView={mobileTaskView} onTaskView={setMobileTaskView}
+      panelRef={panel} panelLabel="Kendali dan catatan eksperimen"
+      scene={<ElectricScene explorationCamera={camera} focus={focus} selected={null} path={null} inspect={noInspect} fallback={fallback} experiment={{ run, outcome, motion }} />}
+      camera={<ElectricCameraControls focus={focus} onFocus={setFocus} onCommand={kind => {
+        if (kind === "reset") setFocus(null);
+        setCamera(old => ({ kind, serial: old.serial + 1 }));
+      }} />} sceneStatus={<dl className="electric-run-status" aria-label="Status mesin" aria-live="polite" aria-atomic="true">
             {statuses.map(({ label, value, icon: Icon, signal }) => <div key={label} data-signal={signal}>
               <dt><Icon size={14} aria-hidden="true" />{label}</dt><dd>{value}</dd>
             </div>)}
-          </dl>
-          <ElectricCameraControls focus={focus} onFocus={setFocus} onReset={() => { setFocus(null); setCamera(old => old + 1); }} />
-        </div>
-      </section>
-      <section className="electric-experiment-panel" aria-label="Kendali dan catatan eksperimen">
-        <div className="electric-assembly-meter electric-experiment-meter">
+          </dl>}
+      panelHeader={<>
           <div><strong role="status">{progress.experimentComplete ? "Eksperimen selesai · " : ""}{count}/4 observasi</strong><span>Gulir panel ↓</span></div>
           <progress className="electric-progress" max={4} value={count} aria-label="Progres observasi" />
-        </div>
-        <div className="electric-experiment-body" ref={panel} id="electric-controls" tabIndex={0} aria-label="Panel eksperimen yang dapat digulir">
+      </>}
+      panelActions={<>
+          <button type="button" className="electric-secondary" onClick={() => {
+            setRun(current => ({ ...current, running: !current.running })); setMessage("");
+          }}>{run.running ? <CircleStop size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{run.running ? "Henti" : "Mulai"}</button>
+          <button type="button" className="electric-primary electric-learning-action" disabled={!run.running || !scenario || recorded} onClick={record}>
+            {recorded ? "Sudah dicatat" : "Catat observasi"}
+          </button>
+          <button type="button" className="electric-secondary electric-experiment-reset" aria-label="Reset Eksperimen" title="Reset Eksperimen" onClick={() => { stop(); setRetry(true); }}>
+            <RotateCcw size={17} aria-hidden="true" />
+          </button>
+        <p className="revo-sr-only" role="status">{message}</p>
+      </>}>
           <h2>Kendali mesin</h2>
           <div className="electric-run-settings" role="group" aria-label="Kondisi percobaan">
             {([
@@ -153,7 +153,7 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
           </article>
           <div className="electric-observation-log">
             <h3>Catatan pengamatan</h3>
-            <p>{progress.experimentComplete ? "Keempat kondisi sudah dibandingkan. Produksi memerlukan listrik, transmisi yang tersambung, dan jalur konveyor yang bebas. Refleksi belum tersedia."
+            <p>{progress.experimentComplete ? "Keempat kondisi sudah dibandingkan. Produksi memerlukan listrik, transmisi yang tersambung, dan jalur konveyor yang bebas. Lanjutkan ke Refleksi untuk menjelaskan catatanmu."
               : `Coba kondisi ${nextScenario?.letter}: ${nextScenario?.title}. ${nextScenario?.change}`}</p>
             <ul>{ELECTRIC_SCENARIOS.map(item => {
               const evidence = progress.observations[item.id];
@@ -164,25 +164,12 @@ function ExperimentWorkspace({ progress }: { progress: ElectricProgress }) {
             })}</ul>
           </div>
           <p className="electric-material-note">Model kualitatif: aliran benda kerja menunjukkan produksi. Tidak ada angka laju historis atau target unit.</p>
+          {progress.experimentComplete && <Link className="electric-primary" href={REVO_ROUTES.electricReflection} onNavigate={stop}>Lanjutkan ke Refleksi <ArrowRight size={16} aria-hidden="true" /></Link>}
           {status === "unavailable" && <p className="electric-material-note" role="status">Penyimpanan tidak tersedia. Catatan bertahan selama sesi REVO ini.</p>}
-        </div>
-        <div className="electric-experiment-actions">
-          <button type="button" className="electric-secondary" onClick={() => {
-            setRun(current => ({ ...current, running: !current.running })); setMessage("");
-          }}>{run.running ? <CircleStop size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{run.running ? "Henti" : "Mulai"}</button>
-          <button type="button" className="electric-primary electric-learning-action" disabled={!run.running || !scenario || recorded} onClick={record}>
-            {recorded ? "Sudah dicatat" : "Catat observasi"}
-          </button>
-          <button type="button" className="electric-secondary electric-experiment-reset" aria-label="Reset Eksperimen" title="Reset Eksperimen" onClick={() => { stop(); setRetry(true); }}>
-            <RotateCcw size={17} aria-hidden="true" />
-          </button>
-        </div>
-        <p className="revo-sr-only" role="status">{message}</p>
-      </section>
-    </div>
+    </RevoGameplayWorkspace>
     {retry && <RevoDialog title="Reset Eksperimen" onClose={() => setRetry(false)}>
       <span className="revo-kicker">RESET TAHAP</span><h2>Ulangi eksperimen?</h2>
-      <p>Catatan observasi dihapus dan pengaturan kembali ke awal. Eksplorasi, perakitan, dan cek konsep tetap tersimpan.</p>
+      <p>Catatan observasi, jawaban refleksi dan hasil dihapus; pengaturan kembali ke awal. Eksplorasi, perakitan, dan cek konsep tetap tersimpan.</p>
       <div className="revo-dialog-actions">
         <button className="revo-secondary-button" onClick={() => setRetry(false)}>Batal</button>
         <button className="revo-primary-button revo-action-danger" onClick={() => {

@@ -1,0 +1,53 @@
+
+Running 16 tests using 1 worker
+
+(node:5288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-exploration.e2e.spec.ts:34:3 › era 1: floating card, responsive sheet, progress, resize and keyboard (22.5s)
+  ok  2 tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition (12.9s)
+  ok  3 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1440×900 (7.8s)
+  ok  4 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1280×720 (7.8s)
+  ok  5 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 390×844 (4.0s)
+  ok  6 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 320×568 (8.4s)
+  x   7 tests\revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard (26.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: undefined
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+       95 |     else await expect(page.getByRole("link", { name: "Mulai Perakitan" })).toBeVisible();
+       96 |     const key = `revo:industry-${era}:progress`;
+    >  97 |     await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "{}").explored?.length, key)).toBe(era === 1 ? 5 : 7);
+          |                                                                                                                        ^
+       98 |     await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+       99 |     await expect(page).toHaveURL("/revo-lab");
+      100 |     expect(errors).toEqual([]);
+        at D:\.codex\2026-11-25\g\work\revo-009b4bc-candidate\tests\revo-exploration.e2e.spec.ts:97:120
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\b4bc-full-b10-r01-artifacts\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\b4bc-full-b10-r01-artifacts\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\b4bc-full-b10-r01-artifacts\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\b4bc-full-b10-r01-artifacts\revo-exploration.e2e-era-2-6ff3a-rogress-resize-and-keyboard\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard 
+  9 did not run
+  6 passed (1.6m)
+  1 error was not a part of any test, see above for details

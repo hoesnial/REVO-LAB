@@ -1,0 +1,54 @@
+
+Running 6 tests using 1 worker
+
+(node:5620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-filling.e2e.spec.ts:45:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry (2.6m)
+  x  2 tests\revo-filling.e2e.spec.ts:71:1 › coal pile mesh, shovel, firebox and water pump share exactly-once resource actions (49.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-filling.e2e.spec.ts:71:1 › coal pile mesh, shovel, firebox and water pump share exactly-once resource actions 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('meter', { name: 'Bahan bakar', exact: true })
+    Expected: "35"
+    Received: "50"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('meter', { name: 'Bahan bakar', exact: true }) with timeout 10000ms
+      - waiting for getByRole('meter', { name: 'Bahan bakar', exact: true })
+        21 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="50" aria-valuemax="100" class="revo-meter-track" aria-label="Bahan bakar">…</div>
+           - unexpected value "50"
+
+
+      80 |   await expect(page.getByRole("region", { name: "Pengisian batu bara", exact: true })).toBeVisible();
+      81 |   await page.getByRole("button", { name: "Masukkan Batu Bara", exact: true }).click();
+    > 82 |   await expect(fuel(page)).toHaveAttribute("aria-valuenow", "35");
+         |                            ^
+      83 |   await page.waitForFunction(() => Number(document.querySelector('[role="progressbar"][aria-label="Pengisian bahan bakar"]')?.getAttribute("aria-valuenow")) >= 40);
+      84 |   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+      85 |   await page.screenshot({ path: `${shots}/coal-filling.png` });
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-filling.e2e.spec.ts:82:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b01-r04-artifacts\revo-filling.e2e-coal-pile-80b4e-actly-once-resource-actions\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-full-b01-r04-artifacts\revo-filling.e2e-coal-pile-80b4e-actly-once-resource-actions\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-full-b01-r04-artifacts\revo-filling.e2e-coal-pile-80b4e-actly-once-resource-actions\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-full-b01-r04-artifacts\revo-filling.e2e-coal-pile-80b4e-actly-once-resource-actions\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-filling.e2e.spec.ts:71:1 › coal pile mesh, shovel, firebox and water pump share exactly-once resource actions 
+  4 did not run
+  1 passed (3.7m)
+  1 error was not a part of any test, see above for details

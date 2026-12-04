@@ -1,0 +1,49 @@
+
+Running 4 tests using 1 worker
+
+(node:7308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (22.3s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Jelajahi Ketel uap', exact: true })
+        - locator resolved to <button type="button" title="Ketel uap" aria-pressed="false" class="revo-scene-hotspot" aria-label="Jelajahi Ketel uap">01</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      68 |   await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: storageKey, value: progress({ stage: 2 }) });
+      69 |   await page.goto("/revo-lab/industry-1");
+    > 70 |   await page.getByRole("button", { name: "Jelajahi Ketel uap", exact: true }).click();
+         |                                                                               ^
+      71 |   await page.getByRole("button", { name: "Tutup informasi komponen", exact: true }).click();
+      72 |   await expect(page.getByRole("button", { name: "Aktifkan suara", exact: true })).toHaveAttribute("aria-pressed", "false");
+      73 |   expect(await page.evaluate(() => (window as Window & { __revoAudioContexts?: number }).__revoAudioContexts)).toBe(0);
+        at D:\.codex\2026-11-25\g\work\revo-009b4bc-candidate\tests\revo-polish.e2e.spec.ts:70:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\b4bc-full-b15-r01-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\b4bc-full-b15-r01-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\b4bc-full-b15-r01-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\b4bc-full-b15-r01-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference 
+  3 did not run
+  1 error was not a part of any test, see above for details

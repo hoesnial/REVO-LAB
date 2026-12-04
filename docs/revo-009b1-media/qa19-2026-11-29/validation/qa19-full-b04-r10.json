@@ -1,0 +1,392 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-full-b04-r10-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-full-b04-r10-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo.e2e.spec.ts",
+      "file": "revo.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 76839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T12:11:14.838Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-58a771cb25f70f83d1d3",
+          "file": "revo.e2e.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17790,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T12:12:31.880Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-45c3b509cf6400baf000",
+          "file": "revo.e2e.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 51799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T12:12:49.721Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-e44ea56223872caaffd7",
+          "file": "revo.e2e.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 65339,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "all five 3D hotspots open their learning content",
+                      "duration": 13495
+                    },
+                    {
+                      "title": "zoom and pointer orbit visibly change the rendered diorama",
+                      "duration": 4047
+                    },
+                    {
+                      "title": "audio can be enabled and muted by the learner",
+                      "duration": 1897
+                    },
+                    {
+                      "title": "a real running engine changes geometry and unlocks Reflection with observations",
+                      "duration": 25055
+                    },
+                    {
+                      "title": "submit all three conceptual answers and display the score",
+                      "duration": 18084
+                    }
+                  ],
+                  "startTime": "2026-11-28T12:13:41.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-9789201a29db494e16ee",
+          "file": "revo.e2e.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 110168,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T12:14:46.906Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "safety-transitions",
+                      "contentType": "application/json",
+                      "body": "ewogICJtZXNzYWdlcyI6IFsKICAgICJCYWhhbiBiYWthciBkaXRhbWJhaGthbi4gQmF0dSBiYXJhIG1lbWFuYXNrYW4gYWlyIHVudHVrIG1lbmdoYXNpbGthbiB1YXAgc2FhdCBwZW1iYWthcmFuIGFrdGlmOyBhd2FzaSB0ZWthbmFuLiIsCiAgICAiQmFndXMhIE1lc2luIGRpbnlhbGFrYW4uIFBhbmFzIG1lbWJlbnR1ayB1YXA7IHRla2FuYW4gYWthbiBtZW5nZ2VyYWtrYW4gcm9kYSBkYW4gbWVuaW5na2F0a2FuIHByb2R1a3NpLiIsCiAgICAiVGVrYW5hbiBtZWxld2F0aSBiYXRhcyBhbWFuIDc1LiBLdXJhbmdpIGJhaGFuIGJha2FyIGRhbiBsZXBhc2thbiB1YXAuIFJlc2V0IGRpcGVybHVrYW4gdW50dWsgbWVuZ3VsYW5nIHBlbmdhbWF0YW4gYW1hbi4iLAogICAgIlBlbmdpc2lhbiB0aWRhayBhbWFuIHNhYXQgdGVrYW5hbiB0aW5nZ2kgYXRhdSBwZW5nYW1hbiBha3RpZi4gSGVudGlrYW4gbWVzaW4sIGxlcGFza2FuIHRla2FuYW4sIGRhbiB0dW5nZ3UgcGVuZ2FtYW4gcHVsaWguIiwKICAgICJNZXNpbiBiZXJoZW50aSBkYXJ1cmF0IGthcmVuYSB0ZWthbmFuIG1lbmNhcGFpIDkwLiBMZXBhc2thbiB1YXAgZGFuIHR1bmdndSBrZXRlbCBtZW5kaW5naW4gc2ViZWx1bSBtZW55YWxha2FuIGtlbWJhbGkuIiwKICAgICJQZW5nYW1hbiBha3RpZi4gTGVwYXNrYW4gdWFwIGhpbmdnYSB0ZWthbmFuIOKJpDYwIGRhbiB0dW5nZ3UgcGFuYXMg4omkNjUuIiwKICAgICJVYXAgZGlsZXBhc2thbi4gUGVuZ2FtYW4gbWFzaWggYWt0aWY7IGxhbmp1dGthbiBwZW5kaW5naW5hbiBoaW5nZ2EgdGVrYW5hbiDiiaQ2MCBkYW4gcGFuYXMg4omkNjUuIiwKICAgICJXYWt0dSwgcGVyc2VkaWFhbiwgZGFuIHByb2R1a3NpIGJlcmhlbnRpIHNlbGFtYSBqZWRhLiIKICBdLAogICJwZWFrIjogOTEsCiAgInNhbXBsZXMiOiB7CiAgICAiaGlnaCI6IHsKICAgICAgIm1lc3NhZ2UiOiAiVGVrYW5hbiBtZWxld2F0aSBiYXRhcyBhbWFuIDc1LiBLdXJhbmdpIGJhaGFuIGJha2FyIGRhbiBsZXBhc2thbiB1YXAuIFJlc2V0IGRpcGVybHVrYW4gdW50dWsgbWVuZ3VsYW5nIHBlbmdhbWF0YW4gYW1hbi4iLAogICAgICAicHJlc3N1cmUiOiA3NiwKICAgICAgInN0YXR1cyI6ICJUZWthbmFuIHRpbmdnaU1FU0lOIDAxIiwKICAgICAgImNvYWxQcm9ncmVzcyI6IGZhbHNlLAogICAgICAid2F0ZXJQcm9ncmVzcyI6IGZhbHNlCiAgICB9LAogICAgIndhdGVyQmxvY2tlZCI6IHsKICAgICAgIm1lc3NhZ2UiOiAiUGVuZ2lzaWFuIHRpZGFrIGFtYW4gc2FhdCB0ZWthbmFuIHRpbmdnaSBhdGF1IHBlbmdhbWFuIGFrdGlmLiBIZW50aWthbiBtZXNpbiwgbGVwYXNrYW4gdGVrYW5hbiwgZGFuIHR1bmdndSBwZW5nYW1hbiBwdWxpaC4iLAogICAgICAicHJlc3N1cmUiOiA3NiwKICAgICAgInN0YXR1cyI6ICJUZWthbmFuIHRpbmdnaU1FU0lOIDAxIiwKICAgICAgImNvYWxQcm9ncmVzcyI6IGZhbHNlLAogICAgICAid2F0ZXJQcm9ncmVzcyI6IGZhbHNlCiAgICB9LAogICAgImNvYWxCbG9ja2VkIjogewogICAgICAibWVzc2FnZSI6ICJQZW5naXNpYW4gdGlkYWsgYW1hbiBzYWF0IHRla2FuYW4gdGluZ2dpIGF0YXUgcGVuZ2FtYW4gYWt0aWYuIEhlbnRpa2FuIG1lc2luLCBsZXBhc2thbiB0ZWthbmFuLCBkYW4gdHVuZ2d1IHBlbmdhbWFuIHB1bGloLiIsCiAgICAgICJwcmVzc3VyZSI6IDc3LAogICAgICAic3RhdHVzIjogIlRla2FuYW4gdGluZ2dpTUVTSU4gMDEiLAogICAgICAiY29hbFByb2dyZXNzIjogZmFsc2UsCiAgICAgICJ3YXRlclByb2dyZXNzIjogZmFsc2UKICAgIH0sCiAgICAiZW1lcmdlbmN5IjogewogICAgICAibWVzc2FnZSI6ICJNZXNpbiBiZXJoZW50aSBkYXJ1cmF0IGthcmVuYSB0ZWthbmFuIG1lbmNhcGFpIDkwLiBMZXBhc2thbiB1YXAgZGFuIHR1bmdndSBrZXRlbCBtZW5kaW5naW4gc2ViZWx1bSBtZW55YWxha2FuIGtlbWJhbGkuIiwKICAgICAgInByZXNzdXJlIjogOTAsCiAgICAgICJzdGF0dXMiOiAiQmVyaGVudGkgZGFydXJhdE1FU0lOIDAxIiwKICAgICAgImNvYWxQcm9ncmVzcyI6IGZhbHNlLAogICAgICAid2F0ZXJQcm9ncmVzcyI6IGZhbHNlCiAgICB9LAogICAgInN0YXJ0QmxvY2tlZCI6IHsKICAgICAgIm1lc3NhZ2UiOiAiUGVuZ2FtYW4gYWt0aWYuIExlcGFza2FuIHVhcCBoaW5nZ2EgdGVrYW5hbiDiiaQ2MCBkYW4gdHVuZ2d1IHBhbmFzIOKJpDY1LiIsCiAgICAgICJwcmVzc3VyZSI6IDkxLAogICAgICAic3RhdHVzIjogIkJlcmhlbnRpIGRhcnVyYXRNRVNJTiAwMSIsCiAgICAgICJjb2FsUHJvZ3Jlc3MiOiBmYWxzZSwKICAgICAgIndhdGVyUHJvZ3Jlc3MiOiBmYWxzZQogICAgfSwKICAgICJ2ZW50ZWQiOiB7CiAgICAgICJtZXNzYWdlIjogIlVhcCBkaWxlcGFza2FuLiBQZW5nYW1hbiBtYXNpaCBha3RpZjsgbGFuanV0a2FuIHBlbmRpbmdpbmFuIGhpbmdnYSB0ZWthbmFuIOKJpDYwIGRhbiBwYW5hcyDiiaQ2NS4iLAogICAgICAicHJlc3N1cmUiOiA2NywKICAgICAgInN0YXR1cyI6ICJCZXJoZW50aSBkYXJ1cmF0TUVTSU4gMDEiLAogICAgICAiY29hbFByb2dyZXNzIjogZmFsc2UsCiAgICAgICJ3YXRlclByb2dyZXNzIjogZmFsc2UKICAgIH0KICB9Cn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-c543039d0b4dfcfbec3a",
+          "file": "revo.e2e.spec.ts",
+          "line": 360,
+          "column": 1
+        },
+        {
+          "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T12:16:37.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-053050a2631c0b050063",
+          "file": "revo.e2e.spec.ts",
+          "line": 463,
+          "column": 1
+        },
+        {
+          "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 100052,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "desktop",
+                      "duration": 12926
+                    },
+                    {
+                      "title": "tablet",
+                      "duration": 11090
+                    },
+                    {
+                      "title": "mobile",
+                      "duration": 15823
+                    },
+                    {
+                      "title": "short landscape",
+                      "duration": 6615
+                    }
+                  ],
+                  "startTime": "2026-11-28T12:17:00.540Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-6cfe0ba6e342612ea587",
+          "file": "revo.e2e.spec.ts",
+          "line": 491,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T12:11:13.576Z",
+    "duration": 450453.483,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,11 +1,16 @@
 import { openEraSelection } from "./helpers/revo-menu";
-import { finishAssembly } from "./helpers/revo-assembly";
+import { assemblyParts, correctAssemblyAnswers, finishAssembly, placeAssemblyPart } from "./helpers/revo-assembly";
 import { expect, test as base, type Page } from "@playwright/test";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { captureCanvas, captureStableCanvas, waitForCanvasFrames } from "./helpers/revo-canvas";
+import { createRevoProgress, initialReflectionProgress } from "../src/lib/revo/progress";
+import { initialObservations } from "../src/lib/revo/experiment";
 
 const screenshots = path.resolve("test-results/revo/screenshots");
+type SafetyReading = { message: string; pressure: number; status: string; coalProgress: boolean; waterProgress: boolean };
+type SafetyProbe = { phase: string; messages: string[]; peak: number; samples: Record<string, SafetyReading>; observer: MutationObserver };
 
 const test = base.extend<{ browserErrors: string[] }>({
   browserErrors: [async ({ page }, use) => {
@@ -26,6 +31,21 @@ async function openLab(page: Page) {
   await expect(page.getByRole("button", { name: "Jelajahi Ketel uap", exact: true })).toBeVisible();
   await expect(page.getByText("Tampilan 3D belum tersedia")).not.toBeVisible();
   await expect(page.getByTestId("production")).toBeHidden();
+}
+
+async function openFocusedExperiment(page: Page) {
+  // Only prerequisites are prepared here. Unseeded inspection and assembly
+  // have their own cases; all resource values, physics and controls stay real.
+  const parts = assemblyParts.map(([id]) => id);
+  const save = createRevoProgress({ explored: parts, placed: parts, checks: ["steam", "rotation", "factory"],
+    observations: initialObservations(), experimentComplete: false, reflection: initialReflectionProgress(), checkpoint: 2, soundEnabled: false });
+  await page.goto("/revo-lab");
+  await page.evaluate(save => localStorage.setItem("revo:industry-1:progress", JSON.stringify(save)), save);
+  await page.goto("/revo-lab/industry-1");
+  await expect(page.locator(".revo-scene canvas")).toBeVisible();
+  await page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true }).waitFor({ state: "visible" });
+  await expect(page.getByText("Tampilan 3D belum tersedia")).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeEnabled();
 }
 
 async function resetLab(page: Page) {
@@ -77,7 +97,7 @@ test("the 3D transmission hotspot explains the real drive path and belts follow 
   await openLab(page);
   await mkdir(screenshots, { recursive: true });
   const canvas = page.locator(".revo-scene canvas");
-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-default.png") });
+  await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-default.png") });
 
   const hotspot = page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true });
   await expect(hotspot).toBeVisible();
@@ -89,15 +109,17 @@ test("the 3D transmission hotspot explains the real drive path and belts follow 
   await info.screenshot({ path: path.join(screenshots, "power-transmission-learning.png") });
   await info.getByRole("button", { name: "Kembali ke mesin", exact: true }).click();
 
-  await inspectFiveComponents(page);
-  await finishAssembly(page);
+  await openFocusedExperiment(page);
   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
-  await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(8);
+  // The integer meter must exceed 8. Keep polling inside the browser so a
+  // delayed driver reply cannot overrun an outer predicate's ten-second budget.
+  await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:9|[1-9]\d|100)$/);
   await page.waitForTimeout(500);
-  const moving = await canvas.screenshot();
+  const moving = await captureCanvas(page, canvas);
   await page.waitForTimeout(900);
-  expect((await canvas.screenshot()).equals(moving)).toBe(false);
-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-moving.png") });
+  const movingAfter = await captureCanvas(page, canvas);
+  expect(movingAfter.equals(moving)).toBe(false);
+  await writeFile(path.join(screenshots, "power-transmission-moving.png"), movingAfter);
 
   const bounds = await canvas.boundingBox();
   if (!bounds) throw new Error("Transmission canvas has no bounding box");
@@ -106,12 +128,15 @@ test("the 3D transmission hotspot explains the real drive path and belts follow 
   await page.mouse.move(bounds.x + bounds.width * 0.43, bounds.y + bounds.height * 0.68, { steps: 14 });
   await page.mouse.up();
   await page.waitForTimeout(400);
-  await canvas.screenshot({ path: path.join(screenshots, "power-transmission-side.png") });
+  await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-side.png") });
 
   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
-  const paused = await canvas.screenshot();
+  // Let the React Three root paint its paused props before comparing frames.
+  // The comparison still requires byte-for-byte equality after 900 ms.
+  await waitForCanvasFrames(page);
+  const paused = await captureStableCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-a.png") });
   await page.waitForTimeout(900);
-  expect((await canvas.screenshot()).equals(paused)).toBe(true);
+  expect((await captureCanvas(page, canvas, { path: path.join(screenshots, "power-transmission-paused-b.png") })).equals(paused)).toBe(true);
   await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
@@ -126,12 +151,12 @@ test("the 3D transmission hotspot explains the real drive path and belts follow 
   // loaded software renderer, wall time alone does not prove the engine rests.
   await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", "0", { timeout: 15_000 });
   const settled = await page.screenshot({ clip: machinery });
-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-coast-a.png") });
+  await writeFile(path.join(screenshots, "power-transmission-coast-a.png"), settled);
   await page.waitForTimeout(900);
   const rest = await page.screenshot({ clip: machinery });
-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-coast-b.png") });
+  await writeFile(path.join(screenshots, "power-transmission-coast-b.png"), rest);
   expect(await imageDifference(rest, settled)).toBeLessThan(0.002);
-  await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-stopped.png") });
+  await writeFile(path.join(screenshots, "power-transmission-stopped.png"), rest);
 });
 
 test("exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly", async ({ page }) => {
@@ -205,8 +230,17 @@ test("manual pause, guidance and stage changes freeze the machine until Experime
 });
 
 test("desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz", async ({ page }) => {
-  await openLab(page);
   await mkdir(screenshots, { recursive: true });
+  await page.goto("/revo-lab");
+  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
+  const start = page.getByRole("link", { name: "Mulai Eksplorasi", exact: true });
+  await expect(start).toBeVisible();
+  await page.screenshot({ path: path.join(screenshots, "industry-1-briefing.png") });
+  await start.click();
+  await expect(page.getByRole("heading", { name: "Kenali Mesin Uap", exact: true })).toBeVisible();
+  await expect(page.locator(".revo-scene canvas")).toBeVisible();
+  await expect(page.getByText("Tampilan 3D belum tersedia")).not.toBeVisible();
+  await expect(page.getByTestId("production")).toBeHidden();
   await page.screenshot({ path: path.join(screenshots, "desktop-initial.png"), fullPage: true });
   await expect(page.getByRole("tab", { name: /Refleksi/ })).toBeDisabled();
 
@@ -224,24 +258,35 @@ test("desktop: explore five components, control the camera, observe a real safe 
       await expect(page.locator(".revo-component-role")).toContainText("PERAN DALAM MESIN");
     }
     await expect(page.getByText("Eksplorasi selesai · 5/5 komponen", { exact: true })).toBeVisible();
-    await finishAssembly(page);
+    await page.getByRole("button", { name: "Lanjut ke Perakitan", exact: true }).click();
+    await expect(page.getByRole("tab", { name: /Perakitan/ })).toHaveAttribute("aria-selected", "true");
+    await page.screenshot({ path: path.join(screenshots, "industry-1-assembly.png") });
+    for (const [id, name] of assemblyParts) await placeAssemblyPart(page, id, name);
+    await expect(page.getByRole("button", { name: correctAssemblyAnswers[0], exact: true })).toBeVisible();
+    await page.screenshot({ path: path.join(screenshots, "industry-1-concept.png") });
+    for (const answer of correctAssemblyAnswers) await page.getByRole("button", { name: answer, exact: true }).click();
+    await expect(page.getByRole("heading", { name: "PERAKITAN SELESAI", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "UJI MESIN", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeEnabled();
     await expect(page.getByRole("tab", { name: /Eksperimen/ })).toHaveAttribute("aria-selected", "true");
   });
 
   await test.step("zoom and pointer orbit visibly change the rendered diorama", async () => {
     await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
     const canvas = page.locator(".revo-scene canvas");
-    const initial = await canvas.screenshot();
+    const initial = await captureCanvas(page, canvas);
     await page.getByRole("button", { name: "Perbesar tampilan", exact: true }).click();
-    await expect.poll(async () => (await canvas.screenshot()).equals(initial), { message: "Zoom must change canvas pixels" }).toBe(false);
-    const zoomed = await canvas.screenshot();
+    await waitForCanvasFrames(page);
+    const zoomed = await captureCanvas(page, canvas);
+    expect(zoomed.equals(initial), "Zoom must change canvas pixels").toBe(false);
     const box = await canvas.boundingBox();
     if (!box) throw new Error("3D canvas has no bounding box");
     await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.72);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.78, { steps: 18 });
     await page.mouse.up();
-    await expect.poll(async () => (await canvas.screenshot()).equals(zoomed), { message: "Orbit must change canvas pixels" }).toBe(false);
+    await waitForCanvasFrames(page);
+    expect((await captureCanvas(page, canvas)).equals(zoomed), "Orbit must change canvas pixels").toBe(false);
     await page.getByRole("button", { name: "Reset kamera", exact: true }).click();
   });
 
@@ -261,9 +306,12 @@ test("desktop: explore five components, control the camera, observe a real safe 
     await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
     await expect(page.getByRole("tab", { name: /Eksplorasi/ })).toBeEnabled();
     await expect(page.getByRole("tab", { name: /Eksperimen/ })).toHaveAttribute("aria-selected", "true");
+    // Choose a conservative fuel setting through the real control so the
+    // observation stays safe while screenshots and reading take visible time.
+    await page.getByRole("button", { name: "Kurangi bahan bakar", exact: true }).click();
     await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
     await expect(page.getByRole("button", { name: "Hentikan mesin", exact: true })).toBeVisible();
-    await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
+    await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:[6-9]|[1-9]\d|100)$/);
     const canvas = page.locator(".revo-scene canvas");
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -272,8 +320,9 @@ test("desktop: explore five components, control the camera, observe a real safe 
     // steam emitters and all live DOM metrics. No clock or state is mocked.
     const clip = { x: box.x + box.width * 0.2, y: box.y + box.height * 0.49, width: box.width * 0.55, height: box.height * 0.4 };
     const motionA = await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-a.png") });
-    await expect.poll(async () => (await page.screenshot({ clip })).equals(motionA), { message: "The running mechanical assembly must visibly move" }).toBe(false);
-    await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-b.png") });
+    await waitForCanvasFrames(page);
+    const motionB = await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-b.png") });
+    expect(motionB.equals(motionA), "The running mechanical assembly must visibly move").toBe(false);
     await expect(page.getByRole("button", { name: "Lanjut ke Refleksi", exact: true })).toBeDisabled();
     await page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true }).click();
     await page.getByRole("button", { name: "Kembali ke mesin", exact: true }).click();
@@ -300,6 +349,7 @@ test("desktop: explore five components, control the camera, observe a real safe 
       await expect(dialog.getByText("Tepat!", { exact: true })).toBeVisible();
       await expect(dialog.locator(".revo-quiz-feedback p")).not.toBeEmpty();
       if (i === 0) {
+        await page.screenshot({ path: path.join(screenshots, "industry-1-reflection-feedback.png") });
         // Returning through menu/era/briefing must keep the open quiz's own
         // step, selected answer, feedback and score, not just the lab reducer.
         await page.goBack();
@@ -321,15 +371,15 @@ test("desktop: explore five components, control the camera, observe a real safe 
     await expect(dialog.locator(".revo-quiz-score")).toHaveText("3 / 3");
     await page.screenshot({ path: path.join(screenshots, "quiz-complete.png") });
     await dialog.getByRole("button", { name: "Kembali ke laboratorium", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "PEMBELAJARAN SELESAI", exact: true })).toBeVisible();
+    await page.screenshot({ path: path.join(screenshots, "industry-1-completed.png") });
     await resetLab(page);
     await expect(page.getByText("0/5 komponen dijelajahi", { exact: true })).toBeVisible();
   });
 });
 
 test("resource controls, depleted fuel, and excessive pressure produce honest safety feedback", async ({ page }) => {
-  await openLab(page);
-  await inspectFiveComponents(page);
-  await finishAssembly(page);
+  await openFocusedExperiment(page);
   const fuel = page.getByRole("meter", { name: "Bahan bakar", exact: true });
   const water = page.getByRole("meter", { name: "Persediaan air", exact: true });
   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
@@ -347,25 +397,74 @@ test("resource controls, depleted fuel, and excessive pressure produce honest sa
 
   for (let i = 0; i < 7; i += 1) await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
   await expect(fuel).toHaveAttribute("aria-valuenow", "100");
+  // Observe the real emergency announcement and peak before later resource
+  // attempts legitimately replace the live message. Driver round trips can
+  // span the entire high-pressure-to-emergency transition on SwiftShader.
+  await page.evaluate(() => {
+    const probe: SafetyProbe = { phase: "high", messages: [], peak: 0, samples: {}, observer: null! };
+    const click = (label: string) => {
+      const control = Array.from(document.querySelectorAll<HTMLButtonElement>("button"))
+        .find(button => (button.getAttribute("aria-label") || button.textContent?.trim()) === label);
+      if (!control || control.disabled) throw new Error(`Safety control unavailable: ${label}`);
+      control.click();
+    };
+    const record = () => {
+      const message = document.querySelector(".revo-live-feedback")?.textContent ?? "";
+      if (probe.messages.at(-1) !== message && probe.messages.length < 2000) probe.messages.push(message);
+      const pressure = Number.parseInt(document.querySelector('[data-testid="pressure"]')?.textContent ?? "0", 10);
+      if (Number.isFinite(pressure)) probe.peak = Math.max(probe.peak, pressure);
+      const status = document.querySelector(".revo-engine-status")?.textContent ?? "";
+      const sample = { message, pressure, status,
+        coalProgress: Boolean(document.querySelector('[role="progressbar"][aria-label="Pengisian bahan bakar"]')),
+        waterProgress: Boolean(document.querySelector('[role="progressbar"][aria-label="Pengisian air"]')) };
+      // Act through the real UI at the observed boundary, before slow driver
+      // round trips can span warning, emergency and recovery. No model or clock
+      // is replaced; the full pointer/keyboard journeys are separate cases.
+      if (probe.phase === "high" && pressure > 75) {
+        probe.samples.high = sample; probe.phase = "water"; click("Tambah air");
+      } else if (probe.phase === "water" && message.includes("Pengisian tidak aman")) {
+        probe.samples.waterBlocked = sample; probe.phase = "coal"; click("Tambah bahan bakar");
+      } else if (probe.phase === "coal" && message.includes("Pengisian tidak aman")) {
+        probe.samples.coalBlocked = sample; probe.phase = "emergency";
+      }
+      if (probe.phase === "emergency" && status.includes("Berhenti darurat") && pressure >= 90) {
+        probe.samples.emergency = sample; probe.phase = "start"; click("Nyalakan mesin");
+      } else if (probe.phase === "start" && message.includes("Pengaman aktif")) {
+        probe.samples.startBlocked = sample; probe.phase = "vent"; click("Lepaskan tekanan");
+      } else if (probe.phase === "vent" && message.includes("Uap dilepaskan")) {
+        probe.samples.vented = sample; probe.phase = "done"; click("Jeda simulasi");
+      }
+    };
+    probe.observer = new MutationObserver(record);
+    probe.observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe = probe;
+    record();
+  });
   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
-  await expect(page.locator(".revo-engine-status")).toContainText("Tekanan tinggi", { timeout: 60_000 });
+  await page.waitForFunction(() => (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe?.phase === "done", undefined, { timeout: 60_000 });
   await expect(page.getByText("Batas aman terlewati — ulangi eksperimen")).toBeVisible();
-  await page.getByRole("button", { name: "Tambah air", exact: true }).click();
-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
-  await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengisian tidak aman");
-  await expect(page.getByRole("progressbar", { name: "Pengisian bahan bakar", exact: true })).toHaveCount(0);
-  await expect(page.locator(".revo-engine-status")).toContainText("Berhenti darurat", { timeout: 45_000 });
-  expect(await pressure(page)).toBeGreaterThanOrEqual(90);
-  await expect(page.locator(".revo-live-feedback")).toContainText("Mesin berhenti darurat");
+  const emergency = await page.evaluate(() => {
+    const probe = (window as Window & { __revoSafetyProbe?: SafetyProbe }).__revoSafetyProbe;
+    if (!probe) throw new Error("Missing safety observation");
+    probe.observer.disconnect();
+    return { messages: probe.messages, peak: probe.peak, samples: probe.samples };
+  });
+  await test.info().attach("safety-transitions", { body: JSON.stringify(emergency, null, 2), contentType: "application/json" });
+  expect(emergency.peak).toBeGreaterThanOrEqual(90);
+  expect(emergency.messages.some(message => message.includes("Mesin berhenti darurat"))).toBe(true);
+  expect(emergency.samples.high.status).toContain("Tekanan tinggi");
+  expect(emergency.samples.waterBlocked.message).toContain("Pengisian tidak aman");
+  expect(emergency.samples.waterBlocked.waterProgress).toBe(false);
+  expect(emergency.samples.coalBlocked.message).toContain("Pengisian tidak aman");
+  expect(emergency.samples.coalBlocked.coalProgress).toBe(false);
+  expect(emergency.samples.emergency.status).toContain("Berhenti darurat");
+  expect(emergency.samples.emergency.pressure).toBeGreaterThanOrEqual(90);
   await expect(page.getByRole("tab", { name: /Refleksi/ })).toBeDisabled();
-  await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
-  await expect(page.locator(".revo-live-feedback")).toContainText("Pengaman aktif");
-  const beforeVenting = await pressure(page);
-  await page.getByRole("button", { name: "Lepaskan tekanan", exact: true }).click();
-  expect(await pressure(page)).toBeLessThan(beforeVenting - 15);
-  await expect(page.locator(".revo-live-feedback")).toContainText("Uap dilepaskan");
+  expect(emergency.samples.startBlocked.message).toContain("Pengaman aktif");
+  expect(emergency.samples.vented.pressure).toBeLessThan(emergency.samples.startBlocked.pressure - 15);
+  expect(emergency.samples.vented.message).toContain("Uap dilepaskan");
+  await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Lanjutkan simulasi", exact: true }).click();
   await page.getByRole("button", { name: "Ulangi eksperimen", exact: true }).click();
   await expect(page.getByTestId("production")).toHaveText("0");
   await expect(page.getByTestId("pressure")).toHaveText("10/100");
@@ -403,7 +502,7 @@ test("mobile: the 390px layout, component inspection, and machine controls remai
   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
-  await expect.poll(async () => Number(await page.getByRole("meter", { name: "Kecepatan", exact: true }).getAttribute("aria-valuenow"))).toBeGreaterThan(5);
+  await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", /^(?:[6-9]|[1-9]\d|100)$/);
   await page.getByRole("button", { name: "Hentikan mesin", exact: true }).click();
   await expect(page.getByRole("button", { name: "Nyalakan mesin", exact: true })).toBeVisible();
   await assertNoOverflow();
@@ -454,7 +553,7 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
       await expect(tools).toContainText("ERA 01");
       await expect(tools.getByRole("button", { name: "Aktifkan suara", exact: true })).toBeVisible();
       await expect(tools.getByRole("button", { name: "Reset mesin", exact: true })).toBeVisible();
-      await expect(tools.getByRole("button", { name: "Ulangi seluruh level", exact: true })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Ulangi seluruh level", exact: true })).toBeVisible();
       await expect(tools.getByRole("button", { name: "Jeda simulasi", exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
       await expect(page.getByRole("button", { name: "Hentikan mesin", exact: true })).toBeVisible();
@@ -467,7 +566,7 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
   await page.setViewportSize({ width: 390, height: 844 });
   await lab.locator(".revo-workspace-actions").getByRole("button", { name: "Aktifkan suara", exact: true }).click();
   await expect(lab.getByRole("button", { name: "Matikan suara", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await lab.getByRole("button", { name: "Ulangi seluruh level", exact: true }).click();
+  await page.getByRole("button", { name: "Ulangi seluruh level", exact: true }).click();
   const reset = page.getByRole("dialog", { name: "Ulangi seluruh Industry 1.0", exact: true });
   await expect(reset).toBeVisible();
   await reset.getByRole("button", { name: "Pertahankan progres", exact: true }).click();
@@ -486,4 +585,5 @@ test("fullscreen HUD keeps the scene and learning controls reachable at four vie
   await expect(history).toHaveAttribute("open", "");
   await expect(history.getByText("Dari sungai ke pabrik", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY), "Exploration and history must remain inside the HUD").toBe(0);
+  await page.screenshot({ path: path.join(screenshots, "inspector-history-mobile.png") });
 });

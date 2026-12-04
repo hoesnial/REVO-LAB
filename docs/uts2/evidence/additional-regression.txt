@@ -1,0 +1,52 @@
+
+Running 5 tests using 1 worker
+
+(node:83627) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/revo-assembly.e2e.spec.ts:91:1 › all knowledge checks require understanding; retries unlock a stopped existing simulator (14.0s)
+  ✓  2 tests/revo-electric-reflection.e2e.spec.ts:140:3 › submitted 0/4 restores the actual result without a mastery threshold (3.2s)
+  ✓  3 tests/revo-electric-reflection.e2e.spec.ts:140:3 › submitted 4/4 restores the actual result without a mastery threshold (6.6s)
+  ✓  4 tests/revo-electric-reflection.e2e.spec.ts:294:1 › keyboard, focus and reduced-motion flow need no WebGL canvas (3.6s)
+  ✘  5 tests/revo-learning.e2e.spec.ts:53:1 › real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score (24.3m)
+
+
+  1) tests/revo-learning.e2e.spec.ts:53:1 › real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score 
+
+    Test timeout of 180000ms exceeded.
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Nyalakan mesin', exact: true })
+        - locator resolved to <button class="revo-start ">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      56 |   const next=page.getByRole("button",{name:"Lanjut ke Refleksi",exact:true}); await expect(next).toBeDisabled();
+      57 |   await expect(page.locator('.revo-mission')).toHaveCount(0);
+    > 58 |   await page.getByRole("button",{name:"Nyalakan mesin",exact:true}).click();
+         |                                                                     ^
+      59 |   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('revo:industry-1:progress')!).observations.production)).toBeGreaterThan(0);
+      60 |   await expect(next).toBeDisabled();
+      61 |   await page.getByRole("button",{name:"Informasi Transmisi Tenaga",exact:true}).focus(); await page.keyboard.press("Enter");
+        at /Users/hoesnicodes/Documents/ChatGPT/REVO-LAB/tests/revo-learning.e2e.spec.ts:58:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/security/artifacts/revo-learning.e2e-real-out-72eb7-d-evidence-and-actual-score/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/security/artifacts/revo-learning.e2e-real-out-72eb7-d-evidence-and-actual-score/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/security/artifacts/revo-learning.e2e-real-out-72eb7-d-evidence-and-actual-score/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/security/artifacts/revo-learning.e2e-real-out-72eb7-d-evidence-and-actual-score/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests/revo-learning.e2e.spec.ts (24.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests/revo-learning.e2e.spec.ts:53:1 › real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score 
+  4 passed (25.0m)

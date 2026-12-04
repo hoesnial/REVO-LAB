@@ -1,0 +1,18 @@
+
+Running 9 tests using 1 worker
+
+(node:15932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling (16.7s)
+  ok 2 tests\revo-ui.e2e.spec.ts:107:1 › reflection distinguishes selection from evaluation, retains contrast and preserves scoring (19.3s)
+  ok 3 tests\revo-ui.e2e.spec.ts:137:1 › assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success (3.5s)
+  ok 4 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1920x1080 (1.1m)
+  ok 5 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1440x900 (1.1m)
+  ok 6 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1366x768 (54.7s)
+  ok 7 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1280x720 (59.8s)
+  ok 8 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 390x844 (38.3s)
+  ok 9 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 320x568 (32.1s)
+
+  Slow test file: tests\revo-ui.e2e.spec.ts (5.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  9 passed (6.2m)

@@ -1,0 +1,7 @@
+{
+  "stage": "Before candidate-r03 checks",
+  "outcome": "Source guard rejected launch before any gate child started",
+  "reason": "QA preparation was still running; tests had changed but source proof was not refreshed yet",
+  "correction": "Awaited native preparation53253 exit0 before relaunching checks",
+  "applicationFailure": false
+}

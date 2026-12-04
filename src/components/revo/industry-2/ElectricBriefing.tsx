@@ -1,8 +1,8 @@
 "use client";
 
-import { electricResumeRoute } from "@/lib/revo/routes";
+import { electricProgressRoute, electricResumeRoute } from "@/lib/revo/routes";
 import { ELECTRIC_OBJECTIVES } from "@/lib/revo/industry-2/content";
-import { electricResumeLabel } from "@/lib/revo/industry-2/progress";
+import { electricResumeLabel } from "@/lib/revo/industry-2/progress-v4";
 import RevoBriefing from "../RevoBriefing";
 import { useElectricProgress } from "./ElectricProgressProvider";
 
@@ -25,7 +25,7 @@ export default function ElectricBriefing() {
     intro="Lihat bagaimana listrik, motor, dan konveyor mengubah cara barang diproduksi."
     theme="Listrik & Produksi Massal" caption="Dari listrik menjadi produksi"
     summaries={summaries} objectives={ELECTRIC_OBJECTIVES} saveMessage={saveMessage}
-    href={progress ? electricResumeRoute(progress.stage === "briefing" ? "explore" : progress.stage) : undefined}
+    href={progress ? progress.stage === "briefing" ? electricResumeRoute("explore") : electricProgressRoute(progress) : undefined}
     action={progress ? electricResumeLabel(progress) : undefined} onEnter={() => dispatch({ type: "start" })}
     context={<>
       <p>Di awal abad ke-20, motor listrik memungkinkan sebagian pabrik menata ulang mesin sesuai urutan kerja. Di Highland Park, percobaan lini perakitan bergerak pada 1913 menggabungkan perpindahan benda kerja, pembagian tugas, dan komponen yang dapat dipertukarkan.</p>

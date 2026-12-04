@@ -1,0 +1,183 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo.e2e.spec.ts",
+      "--grep",
+      "resource controls",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-safety-transients-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-safety-transients-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo.e2e.spec.ts",
+      "file": "revo.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 289784,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"\u001b[7mPengi\u001b[27msi\u001b[7ma\u001b[27mn \u001b[7mtidak aman\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mTekanan dan panas sudah turun. Me\u001b[27msin \u001b[7mdapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    9 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Tekanan dan panas sudah turun. Mesin dapat dinyal…</p>\u001b[22m\n\u001b[2m      - unexpected value \"Tekanan dan panas sudah turun. Mesin dapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"\u001b[7mPengi\u001b[27msi\u001b[7ma\u001b[27mn \u001b[7mtidak aman\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mTekanan dan panas sudah turun. Me\u001b[27msin \u001b[7mdapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    9 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Tekanan dan panas sudah turun. Mesin dapat dinyal…</p>\u001b[22m\n\u001b[2m      - unexpected value \"Tekanan dan panas sudah turun. Mesin dapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:391:53",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                      "column": 53,
+                      "line": 391
+                    },
+                    "snippet": "  389 |   await expect(page.getByText(\"Batas aman terlewati — ulangi eksperimen\")).toBeVisible();\n  390 |   await page.getByRole(\"button\", { name: \"Tambah air\", exact: true }).click();\n> 391 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengisian tidak aman\");\n      |                                                     ^\n  392 |   await expect(page.getByRole(\"progressbar\", { name: \"Pengisian air\", exact: true })).toHaveCount(0);\n  393 |   await page.getByRole(\"button\", { name: \"Tambah bahan bakar\", exact: true }).click();\n  394 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengisian tidak aman\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                        "column": 53,
+                        "line": 391
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"\u001b[7mPengi\u001b[27msi\u001b[7ma\u001b[27mn \u001b[7mtidak aman\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mTekanan dan panas sudah turun. Me\u001b[27msin \u001b[7mdapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    9 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Tekanan dan panas sudah turun. Mesin dapat dinyal…</p>\u001b[22m\n\u001b[2m      - unexpected value \"Tekanan dan panas sudah turun. Mesin dapat dinyalakan kembali; reset untuk mencoba ulang pengamatan aman.\"\u001b[22m\n\n\n  389 |   await expect(page.getByText(\"Batas aman terlewati — ulangi eksperimen\")).toBeVisible();\n  390 |   await page.getByRole(\"button\", { name: \"Tambah air\", exact: true }).click();\n> 391 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengisian tidak aman\");\n      |                                                     ^\n  392 |   await expect(page.getByRole(\"progressbar\", { name: \"Pengisian air\", exact: true })).toHaveCount(0);\n  393 |   await page.getByRole(\"button\", { name: \"Tambah bahan bakar\", exact: true }).click();\n  394 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengisian tidak aman\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:391:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T10:28:15.352Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-safety-transients-artifacts\\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-safety-transients-artifacts\\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                    "column": 53,
+                    "line": 391
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-c543039d0b4dfcfbec3a",
+          "file": "revo.e2e.spec.ts",
+          "line": 352,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-28T10:28:08.401Z",
+    "duration": 312614.81999999995,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

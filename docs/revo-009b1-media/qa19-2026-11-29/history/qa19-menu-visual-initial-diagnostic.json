@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\screenshots\\menu-1366x768-qa19.png",
+      "width": 1366,
+      "height": 768,
+      "sw": 1366,
+      "sh": 768,
+      "gridOverflow": 0,
+      "gridOverflowY": "auto",
+      "cards": [
+        {
+          "x": 35.78125,
+          "y": 220.3125,
+          "right": 347.09375,
+          "bottom": 692
+        },
+        {
+          "x": 363.484375,
+          "y": 220.3125,
+          "right": 674.796875,
+          "bottom": 692
+        },
+        {
+          "x": 691.1875,
+          "y": 220.3125,
+          "right": 1002.5,
+          "bottom": 692
+        },
+        {
+          "x": 1018.890625,
+          "y": 220.3125,
+          "right": 1330.21875,
+          "bottom": 692
+        }
+      ]
+    },
+    {
+      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\screenshots\\menu-844x390-qa19.png",
+      "width": 844,
+      "height": 390,
+      "sw": 844,
+      "sh": 390,
+      "gridOverflow": 19,
+      "gridOverflowY": "auto",
+      "cards": [
+        {
+          "x": 23.25,
+          "y": 126.265625,
+          "right": 215.03125,
+          "bottom": 337.03125
+        },
+        {
+          "x": 225.15625,
+          "y": 126.265625,
+          "right": 416.9375,
+          "bottom": 337.03125
+        },
+        {
+          "x": 427.0625,
+          "y": 126.265625,
+          "right": 618.84375,
+          "bottom": 337.03125
+        },
+        {
+          "x": 628.96875,
+          "y": 126.265625,
+          "right": 820.75,
+          "bottom": 337.03125
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

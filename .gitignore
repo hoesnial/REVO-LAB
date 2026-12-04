@@ -6,4 +6,18 @@ node_modules/
 test-results/
 playwright-report/
 coverage/
+.local/
 .DS_Store
+
+# Trace dan video audit disimpan lokal
+docs/revo-009b1-media/**/*.zip
+docs/revo-009b1-media/**/*.webm
+docs/revo-009b1-media/**/*.mp4
+docs/revo-009b4bc-media/**/*.zip
+docs/revo-009b4bc-media/**/*.webm
+docs/revo-009b4bc-media/**/*.mp4
+
+# Raw trace/video 3.0 disimpan sebagai artefak lokal berhash.
+docs/revo-009c-media/**/*.zip
+docs/revo-009c-media/**/*.webm
+docs/revo-009c-media/**/*.mp4

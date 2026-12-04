@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:10980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (17.8s)
+  ok 2 tests\revo-polish.e2e.spec.ts:110:1 › engine sound follows simulation pause and stops on menu navigation (27.9s)
+  ok 3 tests\revo-polish.e2e.spec.ts:233:1 › screen transitions move keyboard focus and reduced motion removes entrance animations (9.2s)
+(node:16304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\revo-polish.e2e.spec.ts:149:1 › captures REVO-007 screens and a short interactive demo recording (24.3s)
+
+  4 passed (1.5m)

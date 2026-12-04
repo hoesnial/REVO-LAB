@@ -1,0 +1,36 @@
+Lanjutkan REVO-LAB dalam bahasa Indonesia dengan bukti aktual.
+
+WORKSPACE DAN MANDAT
+Workspace baru D:\.codex\2026-11-25\g\REVO-LAB-industry-3, branch feat/revo-industry-3. Repository https://github.com/hoesnial/REVO-LAB. Baseline e89edf1c70148f228da8ff5cbcfad9d037d5f682 dari branch feat/revo-industry-2-complete, bukan main. Commit audit 40ec5d5 dan implementasi 8504825 tersedia lokal. Periksa git log/status untuk HEAD dokumentasi terbaru. Branch 3.0 BELUM DIPUSH; jangan menganggap clone GitHub sudah memuat 3.0.
+
+Pengguna mengizinkan pengembangan Industri 3.0 penuh untuk prototipe internal dan commit lokal setelah verifikasi. Mandat ini memperbarui batas audit-only pada handoff 2.0. Tidak ada izin push/merge/deploy; jangan memulai Industri 4.0 dalam task ini. Jangan menimpa workspace REVO-LAB lama atau mengubah branch 2.0. Jangan force push/reset --hard/clean atau menghapus bukti.
+
+STATUS SEMENTARA
+Explore 9 komponen, Assembly 8 hubungan +3 cek, Experiment 5 kondisi dengan model PLC/sensor/aktuator, Reflection 5 soal, Progress V4 terpisah dan Completed sudah diimplementasikan. Build/typecheck/lint PASS, 194 unit PASS (155 lama +39), browser 3.0 r04 23 PASS. Regresi seluruh 158 browser baseline masih berjalan; jangan mengklaim seluruh quality gate final sebelum membaca hasil aktual. Lihat docs/REVO-CHECKPOINT.md dan docs/REVO-TEST-RESULTS.md.
+
+RUNNER AKTIF DAN BUKTI
+Progres berada di D:\.codex\2026-11-25\g\outputs\revo-009c-2026-11-30\regression-r01.json. Runner work/revo009c-regression.cjs menjalankan 17 file berurutan, berhenti bila ada failure, dan membandingkan fingerprint source/test/config serta build ID. Periksa proses yang masih berjalan sebelum meluncurkan apa pun agar tidak ada duplikasi. OutputDir berbeda mempertahankan bukti gagal. Server production milik task ini berada di http://127.0.0.1:3013/revo-lab; jangan menghentikan server lama milik pengguna.
+
+LANGKAH BERIKUTNYA
+1. Tunggu/inspeksi regresi yang masih berjalan. Jika ada failure, identifikasi akar masalah, perbaiki tanpa melemahkan assertion, simpan riwayat, lalu ulangi cakupan yang diperlukan pada snapshot final.
+2. Kurasi screenshot aktual dan video walkthrough dari r04. Script work/revo009c-evidence.cjs disiapkan tetapi belum dijalankan; jangan mengklaim hasil tambahannya sebelum membaca media-manifest.json. Bedakan alur tanpa fixture, prasyarat fixture, dan interaksi yang benar-benar dijalankan di browser.
+3. Lengkapi status/checkpoint/next-task/test-results/change-manifest/handoff, form guru kosong, laporan akhir A–R, backup payload + manifest + SHA-256, lalu commit dokumentasi lokal. Tidak push/merge/deploy.
+
+ARSITEKTUR DAN KONTRAK
+Baca AGENTS.md, README.md, docs/REVO-009C-SPECIFICATION.md, REVO-009C-IMPLEMENTATION.md, REVO-009C-USER-GUIDE.md dan REVO-009C-TEACHER-REVIEW.md. Next.js 16.4.6, React19, R3F/Three/Drei; ikuti panduan Next terpasang sebelum edit API. Tidak ada backend/auth/database/PII/telemetri baru.
+
+src/lib/revo/industry-3/{content,simulation,progress,reflection,reflection-questions}.ts memisahkan model murni dari UI. src/components/revo/industry-3 dan src/app/revo-lab/industry-3 berisi halaman/scene/provider. Header/dialog/badge/kamera/primitive/clock proyek dipakai ulang. Menu/eras/routes/RevoExperience mengintegrasikan era baru. Tidak mengubah model/materi/schema internal 1.0 atau 2.0. Dua tes menu/journey hanya memperbarui ketersediaan 3.0 sambil mempertahankan assertion 4.0 terkunci.
+
+Kunci baru revo:industry-3:progress:v4, version4, batas64KiB, normalisasi strict-prerequisite, repair consent, raw invalid/unsupported dipertahankan, konflik tab freeze/reload, compare-before-write/readback bukan CAS. Tidak ada legacy 3.0 yang dimigrasikan dan tidak membaca/menyalin save era lama. Completion/score dihitung ulang; revisi konten dan evidenceRevision mengikat hasil. Reset hulu mencabut turunan, reset 3.0 tidak menyentuh key 1.0/2.0.
+
+Lima trial: normal, sensor-fault, controller-stop, actuator-fault, unmarked. Model step50ms berbasis waktu terlihat terpisah rendering. Pencatatan hanya setelah terminal state dan jejak cocok model. Program sortir-semua adalah eksplorasi bebas, tidak menggantikan lima bukti wajib. Feedback posisi untuk observasi, bukan keselamatan/PID. PLC STOP memakai kebijakan output-off edukatif, bukan semua failure perangkat nyata.
+
+Reflection automation-reflection-draft-1:5 soal, pilih→check terkunci→next→submit, skor0–5 tanpa ambang penguasaan. Retry menyimpan hasil lama sampai submit dan dapat menggantinya dengan skor lebih rendah. Materi DRAFT — PENDING TEACHER VALIDATION. Jangan mengarang hasil guru/siswa/N-gain/p-value/efektivitas.
+
+JALANKAN DAN UJI
+Node 22.12+, npm ci, npm run build dahulu, npm run typecheck, npm run lint, npm test. Development npm.cmd run dev, buka http://127.0.0.1:3000/revo-lab. Production npm.cmd run start -- --port 3013. Browser set REVO_BASE_URL=http://127.0.0.1:3013 lalu npm.cmd run test:e2e. Video memerlukan npm.cmd exec -- playwright install ffmpeg. Jangan build/dev bersamaan pada folder .next milik server production yang aktif.
+
+KNOWN ISSUES DAN BACKUP
+Histori r01/r02/r03 serta dua transien 2.0 dipertahankan. R04 23 PASS tidak menghapus riwayat lama. Perangkat sekolah, Firefox/Safari, screen reader formal, profiling panjang dan penelitian siswa belum dilakukan. localStorage bukan nilai akademik resmi dan model tidak mewakili perangkat PLC nyata secara lengkap.
+
+Backup sementara: outputs/revo-009c-2026-11-30/REVO-LAB-009C-implementation-r01.zip, SHA-256 54b571043691edf3a8ddfc96ae22bf4d1f8bcbb45ba23e96ede641083be15fb5, CRC/1333payload diverifikasi. Folder output berada di luar repo. Backup final dan checksum terbaru harus diperiksa setelah finalisasi. Sisa kuota akun tidak terlihat; jangan mengarang angka atau berpura-pura mengetahui kapan limit akan tercapai.

@@ -1,0 +1,43 @@
+diff --git a/src/components/revo/industry-2/ElectricScene.tsx b/src/components/revo/industry-2/ElectricScene.tsx
+index 6b4d9fe..c36a7f6 100644
+--- a/src/components/revo/industry-2/ElectricScene.tsx
++++ b/src/components/revo/industry-2/ElectricScene.tsx
+@@ -305,6 +305,7 @@ class ElectricSceneBoundary extends Component<{ children: ReactNode; fallback: R
+ 
+ export default function ElectricScene({ fallback, reset, ...view }: SceneProps & { reset: number }) {
+   const [available, setAvailable] = useState<boolean | null>(null);
++  const [softwareRendering, setSoftwareRendering] = useState(false);
+   const removeListener = useRef<(() => void) | null>(null);
+   useEffect(() => {
+     try {
+@@ -317,9 +318,14 @@ export default function ElectricScene({ fallback, reset, ...view }: SceneProps &
+   if (available === null) return <p className="electric-scene-status" role="status">Memuat diorama…</p>;
+   if (!available) return fallback;
+   return <ElectricSceneBoundary fallback={fallback}>
+-    <Canvas shadows orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={[1, 1.45]} frameloop="demand"
++    <Canvas shadows={!softwareRendering} orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={softwareRendering ? 0.8 : [1, 1.45]} frameloop="demand"
+       gl={{ antialias: true, alpha: true }} fallback={fallback} style={{ touchAction: "none" }}
+       onCreated={({ gl }) => {
++        // Match the steam scene's lightweight profile on software rasterizers.
++        const context = gl.getContext();
++        const debug = context.getExtension("WEBGL_debug_renderer_info");
++        const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
++        setSoftwareRendering(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer));
+         const lost = (event: Event) => {
+           event.preventDefault();
+           removeListener.current?.();
+diff --git a/playwright.revo.config.ts b/playwright.revo.config.ts
+index 00612c8..e21b07d 100644
+--- a/playwright.revo.config.ts
++++ b/playwright.revo.config.ts
+@@ -35,7 +35,9 @@ export default defineConfig({
+     },
+     // Keep action/DOM/source diagnostics without continuously reading the
+     // software-rendered framebuffer. Tests still capture their real screenshots.
+-    trace: { mode: "retain-on-failure", screenshots: false, snapshots: { dom: true, aria: true, screen: false }, sources: true },
++    // Per-action ARIA box snapshots add synchronous layout work on slow hosts.
++    // DOM/action/source evidence and all accessibility assertions stay active.
++    trace: { mode: "retain-on-failure", screenshots: false, snapshots: { dom: true, aria: false, screen: false }, sources: true },
+     screenshot: "only-on-failure",
+   },
+ });

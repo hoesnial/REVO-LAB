@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:7404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes (32.7s)
+  ok 2 tests\revo-journey.e2e.spec.ts:69:1 › unfinished eras explain their disabled state and have no playable route (5.7s)
+  ok 3 tests\revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list (15.8s)
+  ok 4 tests\revo-journey.e2e.spec.ts:119:1 › era selection and briefing fit target viewports with accessible internal scrolling (1.6m)
+
+  4 passed (2.6m)

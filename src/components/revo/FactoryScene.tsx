@@ -1,8 +1,9 @@
 "use client";
 
-import { Component, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Component, memo, useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import ExplorationCamera from "./ExplorationCamera";
+import { frameBox, type ExplorationView } from "./exploration-framing";
 import { OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
@@ -15,6 +16,14 @@ import { COMPONENT_POSITIONS, type ComponentId, type FactorySceneProps, type Sce
 import { ASSEMBLY_PARTS } from "@/lib/revo/assembly";
 import { AssemblyConnections, AssemblyPiece, AssemblyProjector, AssemblySockets, type AssemblyMarkers } from "./AssemblyScene";
 import { CoalFeeding, ResourceContext, ResourceProjector, WaterSupply, type ResourceMarkers } from "./ResourceFilling";
+
+// Their animation reads the shared motion ref. Rebuilding this static geometry
+// for every meter/filling update needlessly blocks input on slower devices.
+const EnvironmentModel = memo(FactoryEnvironment);
+const FlywheelModel = memo(Flywheel);
+const PistonModel = memo(PistonMechanism);
+const TextileModel = memo(TextileMachine);
+const TransmissionModel = memo(PowerTransmission);
 
 export type { ComponentId, FactorySceneProps } from "./scene-types";
 
@@ -29,6 +38,20 @@ const HOTSPOTS: { id: ComponentId; position: SceneVector }[] = [
   { id: "pipe", position: [-1.85, 3.15, -0.55] },
   { id: "textile", position: [3.29, 2.28, 0.18] },
 ];
+
+const steamOverview: ExplorationView = { points: [
+  ...frameBox([0, -.17, 0], [11.8, .53, 7.26]),
+  ...frameBox([0, 1.84, -2.45], [10, 3.88, .46]),
+  ...frameBox([-2.9, 2, -1.9], [1.5, 4.3, 1.5]),
+  ...HOTSPOTS.map(hotspot => hotspot.position),
+] };
+const steamFocus: Record<ComponentId, ExplorationView> = {
+  boiler: { points: frameBox(COMPONENT_POSITIONS.boiler, [2.8, 2.75, 3.6]) },
+  flywheel: { points: frameBox(COMPONENT_POSITIONS.flywheel, [2.4, 2.7, 2.4]) },
+  piston: { points: frameBox(COMPONENT_POSITIONS.piston, [2.8, 1.9, 1.9]), offset: [5, 6, 15] },
+  pipe: { points: frameBox(COMPONENT_POSITIONS.pipe, [2.1, 2.15, 1.6]), offset: [3, 7, 15] },
+  textile: { points: frameBox(COMPONENT_POSITIONS.textile, [4, 2.5, 2.7]) },
+};
 
 type HotspotElements = RefObject<Record<ComponentId, HTMLButtonElement | null>>;
 
@@ -80,6 +103,7 @@ function TransmissionHotspotProjector({ element }: { element: RefObject<HTMLButt
 function Inspectable({ id, selected, highlighted, onSelect, children }: {
   id: ComponentId; selected: ComponentId | null; highlighted: ComponentId | null; onSelect: FactorySceneProps["onSelect"]; children: ReactNode;
 }) {
+  const invalidate = useThree(state => state.invalidate);
   const group = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
   const active = selected === id;
@@ -103,7 +127,8 @@ function Inspectable({ id, selected, highlighted, onSelect, children }: {
         }
       });
     });
-  }, [active, highlight]);
+    invalidate();
+  }, [active, highlight, invalidate]);
   return <group ref={group}
       onClick={(event) => { if (event.delta > 4) return; event.stopPropagation(); onSelect(id); }}
       onPointerOver={(event) => { event.stopPropagation(); setHovered(true); }}
@@ -145,7 +170,7 @@ function Steam({ heat, pressure, reducedMotion, animationActive }: Pick<FactoryS
 }
 
 function CameraController({ selected, cameraCommand, reducedMotion, assembly }: Pick<FactorySceneProps, "selected" | "cameraCommand" | "reducedMotion" | "assembly">) {
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
   const controls = useRef<OrbitControlsImpl>(null);
   const target = useRef(new THREE.Vector3(0, 1.12, 0));
   const position = useRef(new THREE.Vector3(10.8, 8.6, 12));
@@ -158,14 +183,16 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }: 
     orbit.zoom = defaultZoom;
     zoom.current = defaultZoom;
     orbit.updateProjectionMatrix();
-  }, [camera, defaultZoom]);
+    invalidate();
+  }, [camera, defaultZoom, invalidate]);
   useEffect(() => {
     if (!selected || assembly) return;
     target.current.set(...COMPONENT_POSITIONS[selected]);
     position.current.copy(target.current).add(new THREE.Vector3(9.4, 7.2, 11.3));
     zoom.current = defaultZoom * 1.33;
     transition.current = true;
-  }, [selected, defaultZoom, assembly]);
+    invalidate();
+  }, [selected, defaultZoom, assembly, invalidate]);
   useEffect(() => {
     if (commandSeen.current === cameraCommand.serial) return;
     commandSeen.current = cameraCommand.serial;
@@ -183,7 +210,8 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }: 
       zoom.current = THREE.MathUtils.clamp(camera.zoom * (cameraCommand.kind === "zoom-in" ? 1.18 : 1 / 1.18), defaultZoom * 0.7, defaultZoom * 2.6);
     }
     transition.current = true;
-  }, [cameraCommand, camera, defaultZoom, selected, assembly]);
+    invalidate();
+  }, [cameraCommand, camera, defaultZoom, selected, assembly, invalidate]);
   useFrame((_, delta) => {
     if (!transition.current || !controls.current) return;
     const orbit = camera as THREE.OrthographicCamera;
@@ -194,19 +222,31 @@ function CameraController({ selected, cameraCommand, reducedMotion, assembly }: 
     orbit.updateProjectionMatrix();
     controls.current.update();
     if (orbit.position.distanceTo(position.current) < 0.008 && Math.abs(orbit.zoom - zoom.current) < 0.03) transition.current = false;
+    else invalidate();
   });
   return <OrbitControls ref={controls} makeDefault target={[0, 1.12, 0]} enablePan={false} minZoom={defaultZoom * 0.7} maxZoom={defaultZoom * 2.6} minPolarAngle={0.35} maxPolarAngle={Math.PI / 2.18} enableDamping={!reducedMotion} dampingFactor={0.09} rotateSpeed={0.6} onStart={() => { transition.current = false; }} />;
 }
 
-function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; transmissionElement: RefObject<HTMLButtonElement | null>; resourceElements: ResourceMarkers; highlighted: ComponentId | null; assemblyElements: AssemblyMarkers; candidate: ComponentId | null; onCandidate: (id: ComponentId | null) => void; onDragging: (dragging: boolean) => void; preview?: boolean }) {
+function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; transmissionElement: RefObject<HTMLButtonElement | null>; resourceElements: ResourceMarkers; highlighted: ComponentId | null; assemblyElements: AssemblyMarkers; candidate: ComponentId | null; onCandidate: (id: ComponentId | null) => void; onDragging: (dragging: boolean) => void; preview?: boolean; softwareRendering?: boolean }) {
   const controls = useThree(state => state.controls) as OrbitControlsImpl | null;
   const motion = useRef<EngineMotion>({ angle: 0, velocity: 0 });
+  const resetMotionDelta = useRef(true);
+  useEffect(() => {
+    const reset = () => { resetMotionDelta.current = true; };
+    reset();
+    document.addEventListener("visibilitychange", reset);
+    return () => document.removeEventListener("visibilitychange", reset);
+  }, [props.animationActive]);
+  const selectResource = props.resources?.onSelect;
+  const selectCoal = useCallback(() => selectResource?.("coal"), [selectResource]);
   useFrame((_, delta) => {
     if (props.assembly) { motion.current.velocity = 0; return; }
-    if (!props.animationActive) return;
-    const safeDelta = Math.min(delta, 0.05);
-    const wanted = props.running && props.safety !== "danger" ? props.speed / 100 * 5 : 0;
-    motion.current.velocity = THREE.MathUtils.damp(motion.current.velocity, wanted, 2.5, safeDelta);
+    if (!props.animationActive || document.hidden) { resetMotionDelta.current = true; return; }
+    const safeDelta = resetMotionDelta.current ? 0 : Math.min(delta, 1);
+    resetMotionDelta.current = false;
+    // The simulation already models coasting. A second frame-based damping
+    // clock would leave belts moving long after the speed meter reaches zero.
+    motion.current.velocity = props.speed / 100 * 5;
     motion.current.angle += motion.current.velocity * safeDelta;
     if (motion.current.angle > Math.PI * 2000) motion.current.angle %= Math.PI * 2;
   });
@@ -224,27 +264,28 @@ function Diorama(props: FactorySceneProps & { hotspotElements: HotspotElements; 
       <color attach="background" args={["#e7e3d8"]} />
       <ambientLight intensity={1.15} color="#fff8e7" />
       <hemisphereLight args={["#eef4ff", "#91856e", 1.15]} />
-      <directionalLight position={[-3, 10, 7]} intensity={3.25} color="#fff5da" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0002} shadow-normalBias={0.035} />
+      <directionalLight position={[-3, 10, 7]} intensity={3.25} color="#fff5da" castShadow={!props.softwareRendering} shadow-mapSize={[2048, 2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0002} shadow-normalBias={0.035} />
       <directionalLight position={[7, 5, -4]} intensity={1.7} color="#e0e8f3" />
       <mesh position={[0, -0.421, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} /><meshStandardMaterial color="#e7e3d8" roughness={1} />
       </mesh>
     </>}
-    <FactoryEnvironment onCoalSelect={props.resources?.enabled ? () => props.resources?.onSelect("coal") : undefined} />
+    <EnvironmentModel onCoalSelect={props.resources?.enabled ? selectCoal : undefined} />
     {!props.assembly && <WaterSupply resources={props.resources} reducedMotion={props.reducedMotion} />}
     {props.resources && <><CoalFeeding filling={props.resources.filling} reducedMotion={props.reducedMotion} /><ResourceProjector elements={props.resourceElements} /></>}
     {piece("boiler", <Boiler heat={props.heat} pressure={props.pressure} water={props.water} safety={props.safety} filling={props.resources?.filling} reducedMotion={props.reducedMotion} />)}
-    {piece("flywheel", <Flywheel motion={motion} />)}
-    {piece("piston", <PistonMechanism motion={motion} />)}
+    {piece("flywheel", <FlywheelModel motion={motion} />)}
+    {piece("piston", <PistonModel motion={motion} />)}
     {piece("pipe", <SteamPipes />)}
-    {piece("textile", <TextileMachine motion={motion} />)}
-    {(!props.assembly || props.assembly.state.placed.includes("flywheel") && props.assembly.state.placed.includes("textile")) && <PowerTransmission motion={motion} active={props.animationActive && !props.assembly} />}
+    {piece("textile", <TextileModel motion={motion} />)}
+    {(!props.assembly || props.assembly.state.placed.includes("flywheel") && props.assembly.state.placed.includes("textile")) && <TransmissionModel motion={motion} active={props.animationActive && !props.assembly} />}
     {!props.preview && (props.assembly ? <>
       <AssemblySockets assembly={props.assembly} candidate={props.candidate} />
       <AssemblyConnections state={props.assembly.state} animate={props.assembly.enabled && !props.reducedMotion} />
       <AssemblyProjector elements={props.assemblyElements} state={props.assembly.state} />
     </> : <><Steam heat={props.heat} pressure={props.pressure} reducedMotion={props.reducedMotion} animationActive={props.animationActive} /><HotspotProjector elements={props.hotspotElements} exploration={props.exploration} /><TransmissionHotspotProjector element={props.transmissionElement} /></>)}
-    {!props.preview && props.exploration && <ExplorationCamera command={props.cameraCommand} />}
+    {!props.preview && props.exploration && <ExplorationCamera command={props.cameraCommand} overview={steamOverview}
+      focus={props.focusComponent && props.selected ? steamFocus[props.selected] : undefined} />}
     {!props.preview && !props.exploration && <CameraController selected={props.selected} cameraCommand={props.cameraCommand} reducedMotion={props.reducedMotion} assembly={props.assembly} />}
   </>;
 }
@@ -281,6 +322,45 @@ function AssemblyControlsGuard({ dragging, enabled, onCancel }: { dragging: bool
   return null;
 }
 
+/** Software WebGL needs backpressure: keep one GPU frame in flight instead of
+ * queuing full-scene draws faster than SwiftShader can finish them. */
+function SoftwareFrameBudget() {
+  const { gl, invalidate } = useThree();
+  const context = gl.getContext();
+  const syncContext = "fenceSync" in context ? context : null;
+  const fence = useRef<WebGLSync | null>(null);
+  const lastDraw = useRef(Number.NEGATIVE_INFINITY);
+  const retry = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (retry.current !== null) window.clearTimeout(retry.current);
+    if (fence.current && syncContext) syncContext.deleteSync(fence.current);
+    retry.current = null; fence.current = null;
+  }, [syncContext]);
+  const requestLater = (milliseconds: number) => {
+    if (retry.current !== null) return;
+    retry.current = window.setTimeout(() => { retry.current = null; invalidate(); }, Math.max(16, milliseconds));
+  };
+  useFrame(({ scene, camera }) => {
+    if (context.isContextLost()) return;
+    if (fence.current && syncContext) {
+      // Zero timeout queries completion without waiting on the GPU/main thread.
+      // https://registry.khronos.org/webgl/specs/latest/2.0/
+      if (syncContext.clientWaitSync(fence.current, 0, 0) === syncContext.TIMEOUT_EXPIRED) {
+        requestLater(16); return;
+      }
+      syncContext.deleteSync(fence.current); fence.current = null;
+    }
+    const remaining = 100 - (performance.now() - lastDraw.current);
+    if (remaining > 0) { requestLater(remaining); return; }
+    if (retry.current !== null) { window.clearTimeout(retry.current); retry.current = null; }
+    gl.render(scene, camera);
+    if (syncContext) fence.current = syncContext.fenceSync(syncContext.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    context.flush();
+    lastDraw.current = performance.now();
+  }, 1);
+  return null;
+}
+
 class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -289,6 +369,7 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
 
 export default function FactoryScene(props: FactorySceneProps) {
   const [contextLost, setContextLost] = useState(false);
+  const [softwareRendering, setSoftwareRendering] = useState(false);
   const [highlighted, setHighlighted] = useState<ComponentId | null>(null);
   const [dragging, setDragging] = useState(false);
   const [candidate, setCandidate] = useState<ComponentId | null>(null);
@@ -299,17 +380,24 @@ export default function FactoryScene(props: FactorySceneProps) {
   const cleanup = useRef<(() => void) | null>(null);
   useEffect(() => () => cleanup.current?.(), []);
   if (contextLost) return <SceneFallback />;
+  const animate = props.assembly ? props.assembly.enabled && !props.reducedMotion
+    : props.animationActive && (props.running || props.speed > 0 || Boolean(props.resources?.filling.kind));
   return <SceneErrorBoundary>
     <div style={{ height: "100%", width: "100%", position: "relative" }}>
-    <Canvas shadows orthographic camera={{ position: [10.8, 8.6, 12], zoom: 45, near: 0.1, far: 100 }} dpr={[1, 1.6]} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} fallback={<SceneFallback />} style={{ touchAction: "none" }}
+    <Canvas shadows={!softwareRendering} frameloop={animate ? "always" : "demand"} orthographic camera={{ position: [10.8, 8.6, 12], zoom: 45, near: 0.1, far: 100 }} dpr={softwareRendering ? 0.8 : [1, 1.6]} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} fallback={<SceneFallback />} style={{ touchAction: "none" }}
       onCreated={({ gl }) => {
         gl.setClearColor("#e7e3d8");
+        const context = gl.getContext();
+        const debug = context.getExtension("WEBGL_debug_renderer_info");
+        const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
+        setSoftwareRendering(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer));
         const handleLoss = (event: Event) => { event.preventDefault(); setContextLost(true); };
         gl.domElement.addEventListener("webglcontextlost", handleLoss);
         cleanup.current = () => gl.domElement.removeEventListener("webglcontextlost", handleLoss);
       }}>
-      <Diorama {...props} hotspotElements={hotspotElements} transmissionElement={transmissionElement} resourceElements={resourceElements} highlighted={highlighted} assemblyElements={assemblyElements} candidate={candidate} onCandidate={setCandidate} onDragging={setDragging} />
+      <Diorama {...props} softwareRendering={softwareRendering} hotspotElements={hotspotElements} transmissionElement={transmissionElement} resourceElements={resourceElements} highlighted={highlighted} assemblyElements={assemblyElements} candidate={candidate} onCandidate={setCandidate} onDragging={setDragging} />
       {props.assembly && <AssemblyControlsGuard dragging={dragging} enabled={props.assembly.enabled} onCancel={setDragging} />}
+      {softwareRendering && <SoftwareFrameBudget />}
     </Canvas>
     {props.assembly ? <div className="revo-assembly-markers" role="group" aria-label="Sambungan perakitan 3D">
       {ASSEMBLY_PARTS.map((part, index) => <span key={part.id}>

@@ -1,0 +1,786 @@
+
+Running 65 tests using 1 worker
+
+(node:10936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-briefing.e2e.spec.ts:26:3 › industry-1 briefing fits four viewports and keeps every original objective readable (18.8s)
+  ok  2 tests\revo-briefing.e2e.spec.ts:62:3 › industry-1 live preview rotates, zooms and resets without writing progress (45.7s)
+  ok  3 tests\revo-briefing.e2e.spec.ts:26:3 › industry-2 briefing fits four viewports and keeps every original objective readable (28.7s)
+  ok  4 tests\revo-briefing.e2e.spec.ts:62:3 › industry-2 live preview rotates, zooms and resets without writing progress (37.9s)
+  ok  5 tests\revo-briefing.e2e.spec.ts:105:1 › briefing fallback preserves the static scene and CTA when WebGL is blocked (14.7s)
+  ok  6 tests\revo-briefing.e2e.spec.ts:125:3 › compact touch preview › touch controls remain reachable and context loss restores the image (7.1s)
+  x   7 tests\revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages (4.7m)
+(node:5436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 tests\revo-design.e2e.spec.ts:75:1 › camera focus is keyboard accessible, reversible, and never changes learning evidence (33.6s)
+  ok  9 tests\revo-design.e2e.spec.ts:97:3 › compact component inspectors › touch and keyboard can read, navigate and close the inspector without covering the scene (2.2m)
+  ok 10 tests\revo-design.e2e.spec.ts:150:3 › compact component inspectors › electrical inspector returns focus to the part list and keeps the inspection saved (12.1s)
+  ok 11 tests\revo-exploration.e2e.spec.ts:34:3 › era 1: floating card, responsive sheet, progress, resize and keyboard (1.6m)
+  x  12 tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition (25.8s)
+(node:9836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1440×900 (27.0s)
+  ok 14 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 1280×720 (26.9s)
+  ok 15 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 390×844 (22.9s)
+  ok 16 tests\revo-exploration.e2e.spec.ts:125:5 › era 1: completion dock and Assembly navigation fit 320×568 (21.3s)
+  ok 17 tests\revo-exploration.e2e.spec.ts:34:3 › era 2: floating card, responsive sheet, progress, resize and keyboard (28.8s)
+  ok 18 tests\revo-exploration.e2e.spec.ts:103:3 › era 2: real orbit, zoom and reset preserve image composition (19.9s)
+  ok 19 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1440×900 (13.8s)
+  ok 20 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 1280×720 (11.6s)
+  ok 21 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 390×844 (8.8s)
+  ok 22 tests\revo-exploration.e2e.spec.ts:125:5 › era 2: completion dock and Assembly navigation fit 320×568 (7.1s)
+  ok 23 tests\revo-exploration.e2e.spec.ts:180:2 › touch and WebGL fallback › both eras retain touch sheet controls and keyboard content without WebGL (4.5s)
+  ok 24 tests\revo-exploration.e2e.spec.ts:201:2 › real touch picking › uap: hotspot tap opens information; hovering alone does not inspect (12.4s)
+  ok 25 tests\revo-exploration.e2e.spec.ts:211:2 › real touch picking › listrik: geometry can be selected directly on the touch canvas (4.7s)
+  ok 26 tests\revo-exploration.e2e.spec.ts:233:2 › compact touch picking › listrik: narrow-screen camera framing keeps the supply directly tappable (3.6s)
+  x  27 tests\revo-filling.e2e.spec.ts:37:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry (3.3m)
+(node:4792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 28 tests\revo-filling.e2e.spec.ts:61:1 › coal pile mesh, shovel, firebox and water pump share exactly-once resource actions (1.8m)
+  x  29 tests\revo-filling.e2e.spec.ts:94:1 › rapid input, capacity limits and keyboard controls remain consistent (1.3m)
+(node:14940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  30 tests\revo-filling.e2e.spec.ts:112:1 › pause and help suspend filling; navigation cancels it without granting resources (2.0m)
+(node:16608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 31 tests\revo-filling.e2e.spec.ts:142:1 › mobile taps and accessible controls fit compact viewports during filling (57.9s)
+  ok 32 tests\revo-filling.e2e.spec.ts:166:1 › accessible filling remains playable on mobile when WebGL is unavailable (16.0s)
+  x  33 tests\revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes (16.2s)
+(node:3000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  34 tests\revo-journey.e2e.spec.ts:71:1 › unfinished eras explain their disabled state and have no playable route (11.1s)
+(node:3668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  35 tests\revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list (23.4s)
+(node:10652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  36 tests\revo-journey.e2e.spec.ts:118:1 › era selection and briefing fit target viewports with accessible internal scrolling (11.1s)
+(node:14108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 37 tests\revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-1 → Back returns to canonical menu (9.8s)
+  ok 38 tests\revo-menu-routing.e2e.spec.ts:4:3 › Main Menu → Briefing industry-2 → Back returns to canonical menu (10.6s)
+  ok 39 tests\revo-menu-routing.e2e.spec.ts:23:1 › legacy era route redirects to Main Menu and stays out of browser history (4.5s)
+  ok 40 tests\revo-menu-routing.e2e.spec.ts:31:1 › mobile Main Menu can enter a briefing and return to Main Menu (3.3s)
+  ok 41 tests\revo-menu.e2e.spec.ts:48:1 › main menu fills desktop, tablet, mobile and short viewports without scrolling (11.6s)
+  ok 42 tests\revo-menu.e2e.spec.ts:63:1 › help supports keyboard opening, focus containment, Escape and focus restoration (10.0s)
+  x  43 tests\revo-menu.e2e.spec.ts:87:1 › journey navigation pauses the machine and preserves exploration, resources, production and sound preference (2.6m)
+(node:14704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 44 tests\revo-menu.e2e.spec.ts:152:1 › era cards show static scene previews and only available eras can be opened (9.9s)
+  ok 45 tests\revo-menu.e2e.spec.ts:200:1 › menu progress, display setting and about use working accessible dialogs (12.7s)
+  x  46 tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference (28.2s)
+(node:4948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 47 tests\revo-polish.e2e.spec.ts:105:1 › engine sound follows simulation pause and stops on menu navigation (33.0s)
+  ok 48 tests\revo-polish.e2e.spec.ts:131:1 › captures REVO-007 screens and a short interactive demo recording (1.8m)
+  x  49 tests\revo-polish.e2e.spec.ts:217:1 › screen transitions move keyboard focus and reduced motion removes entrance animations (20.2s)
+(node:6128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  50 tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling (52.9s)
+(node:15676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 51 tests\revo-ui.e2e.spec.ts:89:1 › reflection distinguishes selection from evaluation, retains contrast and preserves scoring (48.6s)
+  ok 52 tests\revo-ui.e2e.spec.ts:119:1 › assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success (12.8s)
+  x  53 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1920x1080 (3.2m)
+(node:2788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 54 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1440x900 (2.4m)
+  ok 55 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1366x768 (2.4m)
+  ok 56 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1280x720 (2.0m)
+  ok 57 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 390x844 (1.8m)
+  ok 58 tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 320x568 (2.4m)
+  x  59 tests\revo.e2e.spec.ts:76:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (4.0m)
+(node:13348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 60 tests\revo.e2e.spec.ts:137:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly (1.3m)
+  x  61 tests\revo.e2e.spec.ts:174:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes (1.9m)
+(node:10368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  62 tests\revo.e2e.spec.ts:207:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz (3.5m)
+(node:11864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  63 tests\revo.e2e.spec.ts:329:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback (1.6m)
+(node:12940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 64 tests\revo.e2e.spec.ts:385:1 › mobile: the 390px layout, component inspection, and machine controls remain usable (1.5m)
+  x  65 tests\revo.e2e.spec.ts:413:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes (1.6m)
+
+
+  1) tests\revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages 
+
+    Test timeout of 240000ms exceeded.
+
+    Error: page.evaluate: Test timeout of 240000ms exceeded.
+
+      22 |   for (const [width,height] of sizes) {
+      23 |     await page.setViewportSize({width,height});
+    > 24 |     await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+         |                ^
+      25 |     expect(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.documentElement.scrollHeight<=innerHeight,scrollY===0])).toEqual([true,true,true]);
+      26 |     if (name === "explore-2") {
+      27 |       const overlap = await page.locator(".electric-paths button").evaluateAll(buttons => {
+        at shots (D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-design.e2e.spec.ts:24:16)
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-design.e2e.spec.ts:73:171
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-design.e2e-canonical--7b8b6-the-three-laboratory-stages\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-design.e2e-canonical--7b8b6-the-three-laboratory-stages\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-design.e2e-canonical--7b8b6-the-three-laboratory-stages\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition 
+
+    Error: Timeout 10000ms exceeded while waiting on the predicate
+
+      104 |     await enter(page, era); await expect(canvas(page)).toBeVisible();
+      105 |     const image = async () => sharp(await canvas(page).screenshot()).resize(160,100).removeAlpha().raw().toBuffer();
+    > 106 |     await expect.poll(async () => { const stats = await sharp(await canvas(page).screenshot()).stats(); return Math.max(...stats.channels.map(channel => channel.stdev)); }).toBeGreaterThan(15);
+          |                                                                                                                                                                              ^
+      107 |     await page.getByRole("button", { name: era === 1 ? "Reset kamera" : "Atur ulang kamera", exact: true }).click();
+      108 |     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      109 |     const original = await image();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-exploration.e2e.spec.ts:106:174
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-exploration.e2e-era-1-77baf--preserve-image-composition\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-exploration.e2e-era-1-77baf--preserve-image-composition\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-exploration.e2e-era-1-77baf--preserve-image-composition\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-exploration.e2e-era-1-77baf--preserve-image-composition\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\revo-filling.e2e.spec.ts:37:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry 
+
+    Test timeout of 180000ms exceeded.
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-filling.e2e-mechanism-0ae80-use-freezes-actual-geometry\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\revo-filling.e2e.spec.ts:94:1 › rapid input, capacity limits and keyboard controls remain consistent 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true }) with timeout 10000ms
+      - waiting for getByRole('progressbar', { name: 'Pengisian bahan bakar', exact: true })
+        19 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      100 |   const box = await add.boundingBox(); if (!box) throw new Error("Missing fuel control");
+      101 |   for (let i = 0; i < 8; i++) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    > 102 |   await expect(progress(page, "coal")).toHaveCount(0); await expect(fuel(page)).toHaveAttribute("aria-valuenow", "50");
+          |                                        ^
+      103 |   for (let i = 0; i < 4; i++) await fill(page, "coal");
+      104 |   await expect(fuel(page)).toHaveAttribute("aria-valuenow", "100");
+      105 |   await add.click(); await expect(progress(page, "coal")).toHaveCount(0); await expect(page.locator(".revo-live-feedback")).toContainText("penuh");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-filling.e2e.spec.ts:102:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-filling.e2e-rapid-inp-e64c3--controls-remain-consistent\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-filling.e2e-rapid-inp-e64c3--controls-remain-consistent\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-filling.e2e-rapid-inp-e64c3--controls-remain-consistent\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-filling.e2e-rapid-inp-e64c3--controls-remain-consistent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\revo-filling.e2e.spec.ts:112:1 › pause and help suspend filling; navigation cancels it without granting resources 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('progressbar', { name: 'Pengisian air', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('progressbar', { name: 'Pengisian air', exact: true }) with timeout 10000ms
+      - waiting for getByRole('progressbar', { name: 'Pengisian air', exact: true })
+        17 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      127 |   await expect(progress(page, "water")).toHaveAttribute("aria-valuenow", waterFrozen!);
+      128 |   await page.getByRole("dialog", { name: "Panduan belajar", exact: true }).getByRole("button", { name: "Tutup dialog", exact: true }).click();
+    > 129 |   await expect(progress(page, "water")).toHaveCount(0); await expect(water(page)).toHaveAttribute("aria-valuenow", "80");
+          |                                         ^
+      130 |   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+      131 |   await page.getByRole("tab", { name: /Eksplorasi/ }).click();
+      132 |   await page.getByRole("tab", { name: /Eksperimen/ }).click();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-filling.e2e.spec.ts:129:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-filling.e2e-pause-and-bc87f--without-granting-resources\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-filling.e2e-pause-and-bc87f--without-granting-resources\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-filling.e2e-pause-and-bc87f--without-granting-resources\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-filling.e2e-pause-and-bc87f--without-granting-resources\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/revo-lab\/eras$/
+    Received string:  "http://127.0.0.1:3001/revo-lab"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 10000ms
+        23 × locator resolved to <html lang="id">…</html>
+           - unexpected value "http://127.0.0.1:3001/revo-lab"
+
+
+      36 |   await page.goto("/revo-lab");
+      37 |   await openEraSelection(page);
+    > 38 |   await expect(page).toHaveURL(/\/revo-lab\/eras$/);
+         |                      ^
+      39 |   await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeVisible();
+      40 |   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "era-select");
+      41 |   await expect(page.getByRole("article")).toHaveCount(4);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-journey.e2e.spec.ts:38:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-main-menu-7f766-ctory-with-both-back-routes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-journey.e2e-main-menu-7f766-ctory-with-both-back-routes\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-main-menu-7f766-ctory-with-both-back-routes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-journey.e2e-main-menu-7f766-ctory-with-both-back-routes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\revo-journey.e2e.spec.ts:71:1 › unfinished eras explain their disabled state and have no playable route 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('link', { name: 'Jelajahi Era', exact: true })
+    Expected: 1
+    Received: 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('link', { name: 'Jelajahi Era', exact: true }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'Jelajahi Era', exact: true })
+        22 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      71 | test("unfinished eras explain their disabled state and have no playable route", async ({ page, request }) => {
+      72 |   await page.goto("/revo-lab/eras");
+    > 73 |   await expect(page.getByRole("link", { name: "Jelajahi Era", exact: true })).toHaveCount(1);
+         |                                                                               ^
+      74 |   await expect(page.getByRole("article", { name: "THE AGE OF ELECTRICITY", exact: true }).getByRole("link", { name: "Buka Briefing 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
+      75 |   for (const [id, title] of [["industry-3", "THE AGE OF AUTOMATION"], ["industry-4", "THE AGE OF INTELLIGENCE"]]) {
+      76 |     const card = page.getByRole("article", { name: title, exact: true });
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-journey.e2e.spec.ts:73:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-unfinishe-b668d--and-have-no-playable-route\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-journey.e2e-unfinishe-b668d--and-have-no-playable-route\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-unfinishe-b668d--and-have-no-playable-route\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-journey.e2e-unfinishe-b668d--and-have-no-playable-route\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list 
+
+    TimeoutError: locator.focus: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'Jelajahi Era', exact: true })
+
+
+       98 |   await page.keyboard.press("Enter");
+       99 |   const enterEra = page.getByRole("link", { name: "Jelajahi Era", exact: true });
+    > 100 |   await enterEra.focus();
+          |                  ^
+      101 |   await page.keyboard.press("Enter");
+      102 |   await expect(page).toHaveURL(/\/revo-lab\/industry-1\/briefing$/);
+      103 |   await page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }).focus();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-journey.e2e.spec.ts:100:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-keyboard--bb091-on-and-scrolls-the-era-list\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-journey.e2e-keyboard--bb091-on-and-scrolls-the-era-list\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-keyboard--bb091-on-and-scrolls-the-era-list\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-journey.e2e-keyboard--bb091-on-and-scrolls-the-era-list\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests\revo-journey.e2e.spec.ts:118:1 › era selection and briefing fit target viewports with accessible internal scrolling 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.revo-flow-header')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.revo-flow-header') with timeout 10000ms
+      - waiting for locator('.revo-flow-header')
+
+
+      22 |
+      23 | async function assertFitsViewport(page: Page, locator: Locator) {
+    > 24 |   await expect(locator).toBeVisible();
+         |                         ^
+      25 |   const box = await locator.boundingBox();
+      26 |   const viewport = page.viewportSize()!;
+      27 |   expect(box).not.toBeNull();
+        at assertFitsViewport (D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-journey.e2e.spec.ts:24:25)
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-journey.e2e.spec.ts:124:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-era-selec-6a0f6-cessible-internal-scrolling\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-journey.e2e-era-selec-6a0f6-cessible-internal-scrolling\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-journey.e2e-era-selec-6a0f6-cessible-internal-scrolling\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-journey.e2e-era-selec-6a0f6-cessible-internal-scrolling\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests\revo-menu.e2e.spec.ts:87:1 › journey navigation pauses the machine and preserves exploration, resources, production and sound preference 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      102 |   await page.getByRole("button", { name: "Aktifkan suara", exact: true }).click();
+      103 |   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+    > 104 |   await expect.poll(async () => Number(await page.getByTestId("production").textContent()), { timeout: 30_000 }).toBeGreaterThan(1);
+          |                                                                                                                  ^
+      105 |   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+      106 |   await expect(page).toHaveURL(/\/revo-lab$/);
+      107 |   await expect(page.getByRole("button", { name: "Progres Saya", exact: true })).toBeVisible();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-menu.e2e.spec.ts:104:114
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-menu.e2e-journey-navi-ba4c3-uction-and-sound-preference\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-menu.e2e-journey-navi-ba4c3-uction-and-sound-preference\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-menu.e2e-journey-navi-ba4c3-uction-and-sound-preference\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('button', { name: 'Aktifkan suara', exact: true })
+    Expected: "false"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('button', { name: 'Aktifkan suara', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Aktifkan suara', exact: true })
+
+
+      65 |   await page.goto("/revo-lab/industry-1");
+      66 |   await page.getByRole("button", { name: "Jelajahi Ketel uap", exact: true }).click();
+    > 67 |   await expect(page.getByRole("button", { name: "Aktifkan suara", exact: true })).toHaveAttribute("aria-pressed", "false");
+         |                                                                                   ^
+      68 |   expect(await page.evaluate(() => (window as Window & { __revoAudioContexts?: number }).__revoAudioContexts)).toBe(0);
+      69 |
+      70 |   await page.getByRole("button", { name: "Aktifkan suara", exact: true }).click();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts:67:83
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-polish.e2e-audio-is-o-2be36-script-and-saved-preference\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests\revo-polish.e2e.spec.ts:217:1 › screen transitions move keyboard focus and reduced motion removes entrance animations 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' })
+    Expected: focused
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'JELAJAHI EMPAT REVOLUSI INDUSTRI' })
+
+
+      222 |   expect(await page.locator(".revo-menu-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+      223 |   await openEraSelection(page);
+    > 224 |   await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeFocused();
+          |                                                                                         ^
+      225 |   expect(await page.locator(".revo-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+      226 |   await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
+      227 |   await expect(page.getByRole("heading", { name: "Era Mesin Uap", exact: true })).toBeFocused();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-polish.e2e.spec.ts:224:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-polish.e2e-screen-tra-e0fff-removes-entrance-animations\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-polish.e2e-screen-tra-e0fff-removes-entrance-animations\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-polish.e2e-screen-tra-e0fff-removes-entrance-animations\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-polish.e2e-screen-tra-e0fff-removes-entrance-animations\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('meter', { name: 'Persediaan air', exact: true })
+    Expected: "80"
+    Received: "65"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('meter', { name: 'Persediaan air', exact: true }) with timeout 10000ms
+      - waiting for getByRole('meter', { name: 'Persediaan air', exact: true })
+        17 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="65" aria-valuemax="100" class="revo-meter-track" aria-label="Persediaan air">…</div>
+           - unexpected value "65"
+
+
+      79 |   await expect(page.getByRole("progressbar", { name: "Pengisian air", exact: true })).toBeVisible();
+      80 |   await expect(fuel).toBeDisabled(); await readable(fuel);
+    > 81 |   await expect(page.getByRole("meter", { name: "Persediaan air", exact: true })).toHaveAttribute("aria-valuenow", "80");
+         |                                                                                  ^
+      82 |   await expect(water).toBeEnabled();
+      83 |   await expect(page.locator(".revo-control-feedback")).toContainText("Air ditambahkan");
+      84 |   await fuel.click(); await expect(page.getByRole("meter", { name: "Bahan bakar", exact: true })).toHaveAttribute("aria-valuenow", "50");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-ui.e2e.spec.ts:81:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-ui.e2e-resource-color-533fa-adable-through-real-filling\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1920x1080 ──────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: page.screenshot: Test timeout of 180000ms exceeded.
+    Call log:
+      - taking page screenshot
+      - waiting for fonts to load...
+      - fonts loaded
+
+
+      137 |     const folder = `test-results/revo/revo-008r1-1/${width}`; await mkdir(folder, { recursive: true });
+      138 |     const measurements: unknown[] = [];
+    > 139 |     async function shot(name: string) { await fits(page); await page.screenshot({ path: `${folder}/${name}.png` }); }
+          |                                                                      ^
+      140 |     await page.goto('/revo-lab'); await target(page.getByRole('link',{name:'Jelajahi Industri 1.0',exact:true}));
+      141 |     const menuImage = page.locator('[data-era="industry-1"] .revo-menu-era-art img');
+      142 |     await expect(menuImage).toBeVisible();
+        at shot (D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-ui.e2e.spec.ts:139:70)
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-ui.e2e.spec.ts:176:73
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo-ui.e2e-complete-inter-8865d-ains-reachable-at-1920x1080\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo-ui.e2e-complete-inter-8865d-ains-reachable-at-1920x1080\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo-ui.e2e-complete-inter-8865d-ains-reachable-at-1920x1080\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) tests\revo.e2e.spec.ts:76:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('meter', { name: 'Kecepatan', exact: true })
+    Expected: "0"
+    Received: "1"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('meter', { name: 'Kecepatan', exact: true }) with timeout 15000ms
+      - waiting for getByRole('meter', { name: 'Kecepatan', exact: true })
+        3 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="11" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+          - unexpected value "11"
+        2 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="9" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+          - unexpected value "9"
+        - locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="8" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+        - unexpected value "8"
+        - locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="6" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+        - unexpected value "6"
+        2 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="5" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+          - unexpected value "5"
+        - locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="4" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+        - unexpected value "4"
+        2 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="3" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+          - unexpected value "3"
+        3 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="2" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+          - unexpected value "2"
+        - locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="1" aria-valuemax="100" aria-label="Kecepatan" class="revo-meter-track">…</div>
+        - unexpected value "1"
+
+
+      125 |   // Coasting follows the simulation clock, which caps long frames. Under a
+      126 |   // loaded software renderer, wall time alone does not prove the engine rests.
+    > 127 |   await expect(page.getByRole("meter", { name: "Kecepatan", exact: true })).toHaveAttribute("aria-valuenow", "0", { timeout: 15_000 });
+          |                                                                             ^
+      128 |   const settled = await page.screenshot({ clip: machinery });
+      129 |   await page.screenshot({ clip: machinery, path: path.join(screenshots, "power-transmission-coast-a.png") });
+      130 |   await page.waitForTimeout(900);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:127:77
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo.e2e-the-3D-transmissi-8baa3-ts-follow-the-paused-engine\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) tests\revo.e2e.spec.ts:174:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      177 |   await finishAssembly(page);
+      178 |   await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+    > 179 |   await expect.poll(async () => Number(await page.getByTestId("production").textContent()), { timeout: 30_000 }).toBeGreaterThan(1);
+          |                                                                                                                  ^
+      180 |
+      181 |   await page.getByRole("button", { name: "Jeda simulasi", exact: true }).click();
+      182 |   await expect(page.getByRole("button", { name: "Lanjutkan simulasi", exact: true })).toBeVisible();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:179:114
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo.e2e-manual-pause-guid-192ab-ne-until-Experiment-resumes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) tests\revo.e2e.spec.ts:207:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz › a real running engine changes geometry and unlocks Reflection with observations 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Informasi Transmisi Tenaga', exact: true })
+        - locator resolved to <button type="button" title="Transmisi Tenaga" aria-label="Informasi Transmisi Tenaga" class="revo-scene-hotspot revo-transmission-hotspot">T</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      276 |     await page.screenshot({ clip, path: path.join(screenshots, "mechanism-frame-b.png") });
+      277 |     await expect(page.getByRole("button", { name: "Lanjut ke Refleksi", exact: true })).toBeDisabled();
+    > 278 |     await page.getByRole("button", { name: "Informasi Transmisi Tenaga", exact: true }).click();
+          |                                                                                         ^
+      279 |     await page.getByRole("button", { name: "Kembali ke mesin", exact: true }).click();
+      280 |     await expect(page.getByRole("button", { name: "Lanjut ke Refleksi", exact: true })).toBeEnabled();
+      281 |     expect(Number(await page.getByTestId("production").textContent())).toBeLessThan(100);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:278:89
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:255:3
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) tests\revo.e2e.spec.ts:329:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('meter', { name: 'Bahan bakar', exact: true })
+    Expected: "50"
+    Received: "35"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('meter', { name: 'Bahan bakar', exact: true }) with timeout 10000ms
+      - waiting for getByRole('meter', { name: 'Bahan bakar', exact: true })
+        17 × locator resolved to <div role="meter" aria-valuemin="0" aria-valuenow="35" aria-valuemax="100" class="revo-meter-track" aria-label="Bahan bakar">…</div>
+           - unexpected value "35"
+
+
+      334 |   const water = page.getByRole("meter", { name: "Persediaan air", exact: true });
+      335 |   await page.getByRole("button", { name: "Tambah bahan bakar", exact: true }).click();
+    > 336 |   await expect(fuel).toHaveAttribute("aria-valuenow", "50");
+          |                      ^
+      337 |   await page.getByRole("button", { name: "Kurangi bahan bakar", exact: true }).click();
+      338 |   await expect(fuel).toHaveAttribute("aria-valuenow", "40");
+      339 |   await page.getByRole("button", { name: "Tambah air", exact: true }).click();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:336:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) tests\revo.e2e.spec.ts:413:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes › desktop 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Laboratorium interaktif' }).locator('.revo-workspace-actions').getByRole('button', { name: 'Ulangi seluruh level', exact: true })
+
+
+      455 |       await expect(tools.getByRole("button", { name: "Aktifkan suara", exact: true })).toBeVisible();
+      456 |       await expect(tools.getByRole("button", { name: "Reset mesin", exact: true })).toBeVisible();
+    > 457 |       await expect(tools.getByRole("button", { name: "Ulangi seluruh level", exact: true })).toBeVisible();
+          |                                                                                              ^
+      458 |       await expect(tools.getByRole("button", { name: "Jeda simulasi", exact: true })).toBeVisible();
+      459 |       await page.getByRole("button", { name: "Nyalakan mesin", exact: true }).click();
+      460 |       await expect(page.getByRole("button", { name: "Hentikan mesin", exact: true })).toBeVisible();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:457:94
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo.e2e.spec.ts:429:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\remaining-65-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\remaining-65-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\remaining-65-artifacts\revo.e2e-fullscreen-HUD-ke-77133-able-at-four-viewport-sizes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19 failed
+    tests\revo-design.e2e.spec.ts:58:1 › canonical visual reference captures information and the three laboratory stages 
+    tests\revo-exploration.e2e.spec.ts:103:3 › era 1: real orbit, zoom and reset preserve image composition 
+    tests\revo-filling.e2e.spec.ts:37:1 › mechanism and raised gauge render from multiple angles; pause freezes actual geometry 
+    tests\revo-filling.e2e.spec.ts:94:1 › rapid input, capacity limits and keyboard controls remain consistent 
+    tests\revo-filling.e2e.spec.ts:112:1 › pause and help suspend filling; navigation cancels it without granting resources 
+    tests\revo-journey.e2e.spec.ts:35:1 › main menu → era selection → briefing → existing factory, with both back routes 
+    tests\revo-journey.e2e.spec.ts:71:1 › unfinished eras explain their disabled state and have no playable route 
+    tests\revo-journey.e2e.spec.ts:91:1 › keyboard navigation activates each available transition and scrolls the era list 
+    tests\revo-journey.e2e.spec.ts:118:1 › era selection and briefing fit target viewports with accessible internal scrolling 
+    tests\revo-menu.e2e.spec.ts:87:1 › journey navigation pauses the machine and preserves exploration, resources, production and sound preference 
+    tests\revo-polish.e2e.spec.ts:49:1 › audio is opt-in, uses one context, preserves Indonesian transcript and saved preference 
+    tests\revo-polish.e2e.spec.ts:217:1 › screen transitions move keyboard focus and reduced motion removes entrance animations 
+    tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling 
+    tests\revo-ui.e2e.spec.ts:135:3 › complete interface remains reachable at 1920x1080 ────────────
+    tests\revo.e2e.spec.ts:76:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine 
+    tests\revo.e2e.spec.ts:174:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes 
+    tests\revo.e2e.spec.ts:207:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz 
+    tests\revo.e2e.spec.ts:329:1 › resource controls, depleted fuel, and excessive pressure produce honest safety feedback 
+    tests\revo.e2e.spec.ts:413:1 › fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes 
+  46 passed (1.1h)

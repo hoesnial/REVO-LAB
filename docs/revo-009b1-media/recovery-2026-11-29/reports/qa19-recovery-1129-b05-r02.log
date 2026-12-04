@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:12172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-ui.e2e.spec.ts:66:1 › resource colors, focus, disabled states and feedback remain readable through real filling (14.8s)
+  ok 2 tests\revo-ui.e2e.spec.ts:107:1 › reflection distinguishes selection from evaluation, retains contrast and preserves scoring (18.9s)
+  ok 3 tests\revo-ui.e2e.spec.ts:137:1 › assembly immediate checks explain mistakes, keep readable cards and move keyboard focus on success (4.3s)
+  ok 4 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1920x1080 (45.5s)
+  ok 5 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1440x900 (41.3s)
+  ok 6 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1366x768 (38.4s)
+  ok 7 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 1280x720 (35.9s)
+  ok 8 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 390x844 (28.1s)
+  ok 9 tests\revo-ui.e2e.spec.ts:153:3 › complete interface remains reachable at 320x568 (44.8s)
+
+  9 passed (5.2m)

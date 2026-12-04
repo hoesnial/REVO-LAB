@@ -1,0 +1,64 @@
+
+Running 11 tests using 1 worker
+
+(node:74725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 tests/revo-all-industries.e2e.spec.ts:11:1 › four saves coexist on the 320 px menu and resetting Smart Factory preserves the other eras (15.4s)
+(node:75029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 tests/revo-all-industries.e2e.spec.ts:56:1 › direct production routes offer no shortcut that creates learning progress (4.1s)
+  ✓   3 tests/revo-electric-experiment.e2e.spec.ts:97:1 › records four exact causal observations, restores them stopped, and resets without touching other learning (24.7s)
+  ✓   4 tests/revo-progress.e2e.spec.ts:45:1 › fresh menu hides Continue and real exploration progress survives menu navigation and reload (15.7s)
+  ✓   5 tests/revo-progress.e2e.spec.ts:103:1 › completed experiment restores safely and reopens a saved checked reflection answer (6.9s)
+  ✓   6 tests/revo-progress.e2e.spec.ts:118:1 › completed result survives reload, permits imperfect scores, and confirms whole-level replay (5.0s)
+  ✓   7 tests/revo-smart.e2e.spec.ts:181:3 › unseeded Smart Factory journey › desktop runs six real trials and completes with actual feedback (1.6m)
+  ✓   8 tests/revo-smart.e2e.spec.ts:181:3 › unseeded Smart Factory journey › mobile runs six real trials and completes with actual feedback (1.3m)
+  ✓   9 tests/revo-smart.e2e.spec.ts:620:1 › WebGL fallback retains meaningful exploration and progress (3.9s)
+(node:79029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 tests/revo-automation.e2e.spec.ts:19:3 › actual walkthrough › complete unseeded industry 3 journey with actual simulation and feedback (2.0m)
+  ✓  11 tests/revo-automation.e2e.spec.ts:131:1 › WebGL fallback keeps exploration and progress usable (5.2s)
+
+
+  1) tests/revo-all-industries.e2e.spec.ts:11:1 › four saves coexist on the 320 px menu and resetting Smart Factory preserves the other eras 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('link', { name: 'Jelajahi Industri 1.0' })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('link', { name: 'Jelajahi Industri 1.0' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'Jelajahi Industri 1.0' })
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      29 |   for (const link of await resume.getByRole("link").all()) await expect(link).toBeInViewport({ ratio: 1 });
+      30 |   await page.getByRole("button", { name: "Era berikutnya" }).press("Enter");
+    > 31 |   await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0" })).toHaveCount(0);
+         |                                                                           ^
+      32 |   await expect(page.getByRole("link", { name: "Jelajahi Industri 4.0" })).toBeInViewport({ ratio: 1 });
+      33 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      34 |   await testInfo.attach("320-menu-empat-progres-fixture", { body: await page.screenshot(), contentType: "image/png" });
+        at /Users/hoesnicodes/Documents/ChatGPT/REVO-LAB/tests/revo-all-industries.e2e.spec.ts:31:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/security/artifacts/revo-all-industries.e2e-fo-ddb19-ry-preserves-the-other-eras/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/security/artifacts/revo-all-industries.e2e-fo-ddb19-ry-preserves-the-other-eras/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/security/artifacts/revo-all-industries.e2e-fo-ddb19-ry-preserves-the-other-eras/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/security/artifacts/revo-all-industries.e2e-fo-ddb19-ry-preserves-the-other-eras/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/revo-all-industries.e2e.spec.ts:11:1 › four saves coexist on the 320 px menu and resetting Smart Factory preserves the other eras 
+  10 passed (6.4m)

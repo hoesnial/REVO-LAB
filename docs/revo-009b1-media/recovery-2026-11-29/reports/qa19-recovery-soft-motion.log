@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:1616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo-electric-experiment.e2e.spec.ts:159:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes (1.8m)
+
+  1 passed (1.9m)

@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:92222) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/revo-security.e2e.spec.ts:26:1 › real PKCE/OIDC login, student ownership, safe output, logout and secure cookie (4.6s)
+  ✓  2 tests/revo-security.e2e.spec.ts:51:1 › server enforces ownership, cohort and industry boundaries plus teacher review (5.8s)
+  ✓  3 tests/revo-security.e2e.spec.ts:68:1 › admin access changes revoke existing session; only auditor sees integrity monitoring (3.5s)
+  ✓  4 tests/revo-security.e2e.spec.ts:89:1 › invalid callback state and anonymous API access fail closed with no credential leakage (52ms)
+  ✓  5 tests/revo-security.e2e.spec.ts:95:1 › incorrect synthetic credentials return a failed login and never create an app session (1.6s)
+
+  5 passed (16.6s)

@@ -62,8 +62,13 @@ test("audio is opt-in, uses one context, preserves Indonesian transcript and sav
       }),
     });
   });
+  // Audio controls and the history transcript belong to the Experiment HUD.
+  // Seed only the prerequisite learning progress; audio still starts muted.
+  await page.goto("/revo-lab");
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: storageKey, value: progress({ stage: 2 }) });
   await page.goto("/revo-lab/industry-1");
   await page.getByRole("button", { name: "Jelajahi Ketel uap", exact: true }).click();
+  await page.getByRole("button", { name: "Tutup informasi komponen", exact: true }).click();
   await expect(page.getByRole("button", { name: "Aktifkan suara", exact: true })).toHaveAttribute("aria-pressed", "false");
   expect(await page.evaluate(() => (window as Window & { __revoAudioContexts?: number }).__revoAudioContexts)).toBe(0);
 
@@ -128,7 +133,20 @@ test("engine sound follows simulation pause and stops on menu navigation", async
   await expect.poll(() => page.evaluate(() => (window as Window & { __revoGainTargets?: number[] }).__revoGainTargets?.slice(-4))).toEqual([0, 0, 0, 0]);
 });
 
-test("captures REVO-007 screens and a short interactive demo recording", async ({ browser }) => {
+// Record with a dedicated worker and explicit page error checks.
+// Video finalization remains inside the original 120-second case deadline.
+const recordingTest = base.extend({
+  trace: "off",
+  // Recording full-resolution video competes with software WebGL for CPU.
+  // Exercise the real Intel/D3D11 renderer here; other cases retain SwiftShader.
+  launchOptions: async ({ launchOptions }, provide) => {
+    await provide({ ...launchOptions, args: [
+      ...(launchOptions.args ?? []).filter(argument => !argument.startsWith("--use-angle=") && !argument.startsWith("--use-gl=")),
+      "--use-gl=angle", "--use-angle=d3d11",
+    ] });
+  },
+});
+recordingTest("captures REVO-007 screens and a short interactive demo recording", async ({ browser }) => {
   test.setTimeout(120_000);
   await mkdir(screenshots, { recursive: true });
   await mkdir(demoVideos, { recursive: true });
@@ -138,13 +156,11 @@ test("captures REVO-007 screens and a short interactive demo recording", async (
     recordVideo: { dir: demoVideos, size: { width: 1440, height: 900 } },
   });
   const page = await context.newPage();
-  const errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
-  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   const video = page.video();
-  const outputVideo = path.join(demoVideos, "revo-007-interactive-demo.webm");
-
   try {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto(`${baseURL}/revo-lab`);
     await expect(page.getByRole("heading", { name: "REVO — Jelajah Revolusi Industri" })).toBeFocused();
     await page.waitForLoadState("networkidle");
@@ -210,7 +226,7 @@ test("captures REVO-007 screens and a short interactive demo recording", async (
     expect(errors).toEqual([]);
   } finally {
     await context.close();
-    if (video) await video.saveAs(outputVideo);
+    if (video) await video.saveAs(path.join(demoVideos, "revo-007-interactive-demo.webm"));
   }
 });
 
@@ -221,13 +237,13 @@ test("screen transitions move keyboard focus and reduced motion removes entrance
   await expect(menuTitle).toBeFocused();
   expect(await page.locator(".revo-menu-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await openEraSelection(page);
-  await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeFocused();
-  expect(await page.locator(".revo-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Progres Saya", exact: true })).toBeFocused();
+  expect(await page.locator(".revo-menu-era-intro").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Era Mesin Uap", exact: true })).toBeFocused();
   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
   await page.waitForURL(/\/revo-lab\/industry-1$/);
-  await expect(page.locator(".revo-hud-title h1")).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Kenali Mesin Uap", exact: true })).toBeFocused();
   expect(await page.locator(".revo-hud-workspace").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await expectNoDocumentScroll(page);
 });

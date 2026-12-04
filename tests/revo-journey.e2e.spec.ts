@@ -35,12 +35,12 @@ async function assertFitsViewport(page: Page, locator: Locator) {
 test("main menu → era selection → briefing → existing factory, with both back routes", async ({ page }) => {
   await page.goto("/revo-lab");
   await openEraSelection(page);
-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
-  await expect(page.getByRole("heading", { name: "JELAJAHI EMPAT REVOLUSI INDUSTRI" })).toBeVisible();
-  await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "era-select");
+  await expect(page).toHaveURL(/\/revo-lab$/);
+  await expect(page.getByRole("heading", { name: "REVO — Jelajah Revolusi Industri" })).toBeVisible();
+  await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "main-menu");
   await expect(page.getByRole("article")).toHaveCount(4);
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
+  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
   await expect(page).toHaveURL(/\/revo-lab\/industry-1\/briefing$/);
   await expect(page.getByRole("heading", { name: "Era Mesin Uap", exact: true })).toBeVisible();
   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "level-briefing");
@@ -52,12 +52,10 @@ test("main menu → era selection → briefing → existing factory, with both b
   await expect(objectives.getByText("Simulasi edukasi sederhana. Skala 0–100, bukan ukuran termodinamika nyata.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }).click();
-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
-  await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+  await page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }).click();
   await expect(page).toHaveURL(/\/revo-lab$/);
   await openEraSelection(page);
-  await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
+  await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
   await page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }).click();
   await expect(page).toHaveURL(/\/revo-lab\/industry-1$/);
   await expect(page.locator(".revo-experience")).toHaveAttribute("data-revo-screen", "gameplay");
@@ -68,23 +66,22 @@ test("main menu → era selection → briefing → existing factory, with both b
   await expect(page).toHaveURL(/\/revo-lab$/);
 });
 
-test("unfinished eras explain their disabled state and have no playable route", async ({ page, request }) => {
+test("all four briefings are available and unpublished era paths still fail safely", async ({ page, request }) => {
   await page.goto("/revo-lab/eras");
-  await expect(page.getByRole("link", { name: "Jelajahi Era", exact: true })).toHaveCount(1);
-  await expect(page.getByRole("article", { name: "THE AGE OF ELECTRICITY", exact: true }).getByRole("link", { name: "Buka Briefing 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
-  for (const [id, title] of [["industry-3", "THE AGE OF AUTOMATION"], ["industry-4", "THE AGE OF INTELLIGENCE"]]) {
-    const card = page.getByRole("article", { name: title, exact: true });
-    const button = card.getByRole("button", { name: "Dalam Pengembangan", exact: true });
-    await expect(button).toBeDisabled();
-    await expect(button).toHaveAccessibleDescription(/belum dapat dimainkan/);
-    await expect(card.getByRole("link")).toHaveCount(0);
-    for (const suffix of ["", "/briefing"]) {
-      const response = await request.get(`/revo-lab/${id}${suffix}`);
-      expect(response.status()).toBe(404);
-      const html = await response.text();
-      expect(html).toContain("Era ini belum tersedia.");
-      expect(html).not.toContain("Nyalakan mesin");
-    }
+  await expect(page).toHaveURL(/\/revo-lab$/);
+  await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("article", { name: "Industri 2.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 2.0" })).toHaveAttribute("href", "/revo-lab/industry-2/briefing");
+  await expect(page.getByRole("article", { name: "Industri 3.0", exact: true }).getByRole("link", { name: "Jelajahi Industri 3.0" })).toHaveAttribute("href", "/revo-lab/industry-3/briefing");
+  const smartCard = page.getByRole("article", { name: "Industri 4.0", exact: true });
+  await expect(smartCard).toHaveAttribute("data-playable", "true");
+  await expect(smartCard.getByText("Tersedia", { exact: true })).toBeVisible();
+  await expect(smartCard.getByRole("link", { name: "Jelajahi Industri 4.0" })).toHaveAttribute("href", "/revo-lab/industry-4/briefing");
+  for (const route of ["/revo-lab/industry-5", "/revo-lab/industry-5/briefing"]) {
+    const response = await request.get(route);
+    expect(response.status()).toBe(404);
+    const html = await response.text();
+    expect(html).toContain("Era ini belum tersedia.");
+    expect(html).not.toContain("Nyalakan mesin");
   }
 });
 
@@ -96,22 +93,23 @@ test("keyboard navigation activates each available transition and scrolls the er
   const choose = page.getByRole("dialog", { name: "Progres Saya" }).getByRole("link", { name: "Pilih Era" });
   await choose.focus();
   await page.keyboard.press("Enter");
-  const enterEra = page.getByRole("link", { name: "Jelajahi Era", exact: true });
+  await expect(page).toHaveURL(/\/revo-lab$/);
+  await page.getByRole("dialog", { name: "Progres Saya" }).getByRole("button", { name: "Tutup dialog" }).press("Enter");
+  const enterEra = page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true });
   await enterEra.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/revo-lab\/industry-1\/briefing$/);
-  await page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/revo-lab\/eras$/);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("region", { name: "Empat era revolusi industri", exact: true }).focus();
-  await page.keyboard.press("End");
-  await expect(page.getByRole("article", { name: "THE AGE OF INTELLIGENCE", exact: true })).toBeInViewport();
-  await page.keyboard.press("Home");
-  await expect(page.getByRole("article", { name: "THE AGE OF STEAM", exact: true })).toBeInViewport();
-  await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).focus();
+  await page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/revo-lab$/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const eras = page.getByRole("region", { name: "Empat era revolusi industri", exact: true });
+  await page.getByRole("button", { name: "Era berikutnya", exact: true }).press("Enter");
+  await expect(eras).toHaveAttribute("data-page", "1");
+  await expect(page.getByRole("article", { name: "Industri 4.0", exact: true })).toBeInViewport();
+  await page.getByRole("button", { name: "Era sebelumnya", exact: true }).press("Enter");
+  await expect(eras).toHaveAttribute("data-page", "0");
+  await expect(page.getByRole("article", { name: "Industri 1.0", exact: true })).toBeInViewport();
   await assertNoDocumentScroll(page);
 });
 
@@ -121,30 +119,37 @@ test("era selection and briefing fit target viewports with accessible internal s
     await page.setViewportSize({ width, height });
     await page.goto("/revo-lab/eras");
     await assertNoDocumentScroll(page);
-    await assertFitsViewport(page, page.locator(".revo-flow-header"));
-    await assertFitsViewport(page, page.locator(".revo-era-intro"));
-    await assertFitsViewport(page, page.locator(".revo-era-grid"));
+    await expect(page).toHaveURL(/\/revo-lab$/);
+    await assertFitsViewport(page, page.locator(".revo-menu-era-header"));
+    await assertFitsViewport(page, page.locator(".revo-menu-era-intro"));
+    await assertFitsViewport(page, page.locator(".revo-menu-era-grid"));
     // Every card's title, description and action must remain readable when
     // scrolled into the internal list, rather than being clipped by the page.
-    for (const card of await page.getByRole("article").all()) {
-      await card.scrollIntoViewIfNeeded();
-      await assertFitsViewport(page, card);
-      await assertFitsViewport(page, card.getByRole("heading"));
-      await assertFitsViewport(page, card.locator(".revo-era-description"));
-      await assertFitsViewport(page, card.locator(".revo-era-card-bottom"));
+    // Compact menus page the same four cards instead of mounting a separate
+    // era-selection screen. Check both pages, including unavailable eras.
+    for (let cardPage = 0; cardPage < (width <= 700 ? 2 : 1); cardPage++) {
+      if (cardPage === 1) await page.getByRole("button", { name: "Era berikutnya", exact: true }).click();
+      for (const card of await page.locator(".revo-menu-era-card:visible").all()) {
+        await card.scrollIntoViewIfNeeded();
+        await assertFitsViewport(page, card);
+        await assertFitsViewport(page, card.getByRole("heading"));
+        await assertFitsViewport(page, card.locator(".revo-menu-era-copy p"));
+        await assertFitsViewport(page, card.locator(".revo-primary-button,.revo-menu-era-concept"));
+      }
     }
+    if (width <= 700) await page.getByRole("button", { name: "Era sebelumnya", exact: true }).click();
     if (width >= 1280) {
-      const grid = page.locator(".revo-era-grid");
+      const grid = page.locator(".revo-menu-era-grid");
       expect(await grid.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
       const cardTops = await page.getByRole("article").evaluateAll(els => els.map(el => el.getBoundingClientRect().top));
       expect(Math.max(...cardTops) - Math.min(...cardTops)).toBeLessThanOrEqual(1);
     }
-    await page.getByRole("link", { name: "Jelajahi Era", exact: true }).scrollIntoViewIfNeeded();
-    if (width === 1440 || width === 390) await page.screenshot({ path: path.join(screenshots, `era-selection-${width}.png`), style: "nextjs-portal {visibility:hidden}" });
-    await page.getByRole("link", { name: "Jelajahi Era", exact: true }).click();
+    await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).scrollIntoViewIfNeeded();
+    if ([1440, 1366, 1280, 390].includes(width)) await page.screenshot({ path: path.join(screenshots, `era-selection-${width}.png`), style: "nextjs-portal {visibility:hidden}" });
+    await page.getByRole("link", { name: "Jelajahi Industri 1.0", exact: true }).click();
     await assertNoDocumentScroll(page);
     await assertFitsViewport(page, page.getByRole("link", { name: "Mulai Eksplorasi", exact: true }));
-    await assertFitsViewport(page, page.getByRole("link", { name: "Kembali ke Pilih Era", exact: true }));
+    await assertFitsViewport(page, page.getByRole("link", { name: "Kembali ke Menu Utama", exact: true }));
     const reading = page.getByRole("region", { name: "Ringkasan level dan tujuan pembelajaran", exact: true });
     await assertFitsViewport(page, reading);
     await page.getByRole("button", { name: "Lihat tujuan lengkap" }).click();

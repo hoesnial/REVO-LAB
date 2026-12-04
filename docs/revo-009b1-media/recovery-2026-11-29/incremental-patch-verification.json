@@ -1,0 +1,18 @@
+{
+  "file": "D:\\.codex\\2026-11-25\\g\\outputs\\recovery-2026-11-29-01\\REVO-RECOVERY-changes.patch",
+  "files": [
+    {
+      "path": "src/components/revo/industry-2/ElectricScene.tsx",
+      "beforeSha256": "3baabe96fac1dce5353e490f25c68503c89de244adf38c258b20a717ccdd26b4",
+      "afterSha256": "7944b4b782d876bcb9c42944379d99ecbdfbc9b2598a902ebf5bad56fe069292"
+    },
+    {
+      "path": "playwright.revo.config.ts",
+      "beforeSha256": "7e593f2faa6120beadf9fc90e452b13fc88e36e905facaa398776cfcd2cf2122",
+      "afterSha256": "2c3dd7ee3de46996d91855685a0556aca8c66fc3cca15b9410c9616ba0b3b84e"
+    }
+  ],
+  "forwardCheckAgainstVerifiedOriginalBytes": "PASS",
+  "reverseCheckAgainstCurrentWorkspace": "PASS",
+  "applied": false
+}

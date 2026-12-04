@@ -2,14 +2,17 @@
 
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight, Box, Image as ImageIcon, Minus, Plus, RotateCcw } from "lucide-react";
-import { Component, useState, type ReactNode } from "react";
+import { Component, useCallback, useState, type ReactNode } from "react";
+import type { EraId } from "@/lib/revo/eras";
 import RevoEraPreview from "./RevoEraPreview";
 
-export type BriefingEra = "industry-1" | "industry-2";
+export type BriefingEra = EraId;
 export type CameraAction = "left" | "right" | "zoom-in" | "zoom-out" | "reset";
 export type PreviewCameraCommand = { action: CameraAction; id: number };
+export type BriefingCanvasProps = { command: PreviewCameraCommand; onReady: () => void; onFailure: () => void };
 
 const PreviewCanvas = dynamic(() => import("./RevoBriefingCanvas"), { ssr: false });
+const SmartPreviewCanvas = dynamic(() => import("./industry-4/SmartBriefingCanvas"), { ssr: false });
 const actions = [
   { action: "left", label: "Putar kamera ke kiri", Icon: ArrowLeft },
   { action: "right", label: "Putar kamera ke kanan", Icon: ArrowRight },
@@ -25,10 +28,13 @@ class PreviewBoundary extends Component<{ children: ReactNode; onFailure: () => 
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function RevoBriefingPreview({ era, theme, caption }: { era: BriefingEra; theme: string; caption: string }) {
+export default function RevoBriefingPreview({ era, theme, caption }: { era: BriefingEra; theme: string; caption: ReactNode }) {
   const [mode, setMode] = useState<"still" | "loading" | "live" | "unavailable">("still");
   const [command, setCommand] = useState<PreviewCameraCommand>({ action: "reset", id: 0 });
   const active = mode === "live" || mode === "loading";
+  const onReady = useCallback(() => setMode(current => current === "loading" ? "live" : current), []);
+  const onFailure = useCallback(() => setMode(current => current === "still" ? current : "unavailable"), []);
+  const canvas = { command, onReady, onFailure };
 
   function togglePreview() {
     if (active) { setMode("still"); return; }
@@ -44,10 +50,10 @@ export default function RevoBriefingPreview({ era, theme, caption }: { era: Brie
   return <figure className="revo-briefing-preview" aria-label={`Diorama ${theme}`}>
     <p className="revo-briefing-preview-title">{theme}</p>
     <div className="revo-briefing-preview-art" id="revo-briefing-camera-view">
-      {mode !== "live" && <RevoEraPreview era={era} sizes="(max-width: 760px) 92vw, 55vw" />}
+      {mode !== "live" && <RevoEraPreview era={era} variant="briefing" sizes="(max-width: 760px) 92vw, 55vw" />}
       {active && <div className="revo-briefing-canvas" aria-hidden="true">
-        <PreviewBoundary onFailure={() => setMode("unavailable")}>
-          <PreviewCanvas era={era} command={command} onReady={() => setMode("live")} onFailure={() => setMode("unavailable")} />
+        <PreviewBoundary onFailure={onFailure}>
+          {era === "industry-4" ? <SmartPreviewCanvas {...canvas} /> : <PreviewCanvas era={era} {...canvas} />}
         </PreviewBoundary>
       </div>}
     </div>

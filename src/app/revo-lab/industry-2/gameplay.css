@@ -32,6 +32,9 @@
   .electric-experiment .electric-stage { min-height: 0; }
   .electric-assembly-panel,
   .electric-experiment-panel { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .electric-assembly-actions,
+  .electric-experiment-actions { flex: none; }
+  .electric-assembly[data-mobile-task-view="false"] .electric-assembly-meter > :is(.electric-kicker, h2, .electric-assembly-instruction) { display: none; }
   .electric-assembly-body,
   .electric-experiment-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; }
 }

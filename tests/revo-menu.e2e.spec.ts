@@ -157,37 +157,41 @@ test("era cards show static scene previews and only available eras can be opened
       return Reflect.apply(original, this, [type, ...args]);
     } as typeof original;
   });
-  for (const [width, height] of [[1440, 900], [390, 844], [320, 568]]) {
+  for (const [width, height] of [[1920, 1080], [1600, 900], [1440, 900], [390, 844], [320, 568]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/revo-lab");
     const cards = page.locator(".revo-menu-era-card");
     await expect(cards).toHaveCount(4);
     const photos = cards.locator("img");
-    await expect(photos).toHaveCount(2);
-    for (const [index, era] of ["industry-1", "industry-2"].entries()) {
+    await expect(photos).toHaveCount(4);
+    for (const [index, era] of ["industry-1", "industry-2", "industry-3", "industry-4"].entries()) {
       const image = photos.nth(index);
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0 && el.currentSrc.includes(".webp"))).toBe(true);
-      await expect(image).toHaveAttribute("src", new RegExp(`${era}-preview\\.webp`));
+      await expect(image).toHaveAttribute("src", era === "industry-4" ? "/revo/industry-4/menu-card.webp" : `/revo/${era}-preview.webp`);
       await expect(image).toHaveCSS("object-fit", "contain");
-      await expect(cards.nth(index).getByRole("link")).toHaveAttribute("href", `/revo-lab/${era}/briefing`);
-    }
-    for (const index of [2, 3]) {
-      await expect(cards.nth(index).getByText("Pratinjau konsep", { exact: true })).toHaveCount(1);
-      await expect(cards.nth(index).getByRole("img", { name: /Pratinjau konsep/, includeHidden: true })).toHaveCount(1);
-      await expect(cards.nth(index).getByRole("link")).toHaveCount(0);
+      await expect(cards.nth(index).getByRole("link", { includeHidden: true })).toHaveAttribute("href", `/revo-lab/${era}/briefing`);
+      await expect(cards.nth(index).getByText("Tersedia", { exact: true })).toHaveCount(1);
     }
     await expect(page.locator("canvas")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0" })).toBeInViewport();
     await expect(page.getByRole("link", { name: "Jelajahi Industri 2.0" })).toBeInViewport();
     await mkdir("test-results/revo/010a-menu", { recursive: true });
     await page.screenshot({ path: `test-results/revo/010a-menu/${width}.png` });
+    if (width <= 700) {
+      await expect(cards.nth(2)).toBeHidden();
+      await expect(cards.nth(3)).toBeHidden();
+      await page.getByRole("button", { name: "Era berikutnya" }).click();
+      await expect(page.getByRole("link", { name: "Jelajahi Industri 4.0" })).toBeInViewport({ ratio: 1 });
+      await page.screenshot({ path: `test-results/revo/010a-menu/${width}-era-3-4.png` });
+      await page.getByRole("button", { name: "Era sebelumnya" }).click();
+    }
   }
   const next = page.getByRole("button", { name: "Era berikutnya" });
   await next.focus();
   await page.keyboard.press("Enter");
   await expect(next).toBeFocused();
   await expect(page.getByRole("article", { name: "Industri 4.0" })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("article", { name: "Industri 3.0" }).getByText("Pratinjau konsep")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("article", { name: "Industri 3.0" }).getByRole("link", { name: "Jelajahi Industri 3.0" })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("link", { name: "Jelajahi Industri 1.0" })).toHaveCount(0);
   await page.getByRole("button", { name: "Era sebelumnya" }).click();
   await expect(page.getByRole("article", { name: "Industri 2.0" })).toBeInViewport({ ratio: 1 });

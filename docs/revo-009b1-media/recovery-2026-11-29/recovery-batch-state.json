@@ -1,0 +1,260 @@
+{
+  "runs": [
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "recovery-1129-b01-r01",
+      "startedAt": "2026-11-29T05:16:52.857Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T05:19:20.596Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "recovery-1129-b02-r01",
+      "startedAt": "2026-11-29T05:19:20.597Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T05:20:33.406Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "recovery-1129-b03-r01",
+      "startedAt": "2026-11-29T05:20:33.407Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T05:21:57.109Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "recovery-1129-b04-r01",
+      "startedAt": "2026-11-29T05:21:57.110Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T05:30:38.352Z"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "recovery-1129-b05-r01",
+      "startedAt": "2026-11-29T05:30:38.353Z",
+      "status": "interrupted-environment",
+      "finishedAt": "2026-11-29T15:39:34.022Z",
+      "reason": "Native execution session disappeared after environment/tool refresh. CIM inspection confirmed no owned QA browser, runner or server remained. Partial reports preserved; only complete current-source batches are reusable."
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "recovery-1129-b05-r02",
+      "startedAt": "2026-11-29T15:39:34.965Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T15:44:52.948Z"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "label": "recovery-1129-b06-r01",
+      "startedAt": "2026-11-29T15:44:52.950Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T15:47:44.472Z"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "label": "recovery-1129-b07-r01",
+      "startedAt": "2026-11-29T15:47:44.472Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T15:49:25.102Z"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "label": "recovery-1129-b08-r01",
+      "startedAt": "2026-11-29T15:49:25.102Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T15:52:33.909Z"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "label": "recovery-1129-b09-r01",
+      "startedAt": "2026-11-29T15:52:33.910Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T15:54:10.088Z"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "label": "recovery-1129-b10-r01",
+      "startedAt": "2026-11-29T15:54:10.089Z",
+      "status": "interrupted-environment",
+      "finishedAt": "2026-11-29T22:32:14.565Z",
+      "reason": "Native execution session disappeared after environment/tool refresh. CIM inspection confirmed no owned QA browser, runner or server remained. Partial reports preserved; only complete current-source batches are reusable."
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "label": "recovery-1129-b10-r02",
+      "startedAt": "2026-11-29T22:32:59.478Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T22:36:26.300Z"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "label": "recovery-1129-b11-r01",
+      "startedAt": "2026-11-29T22:36:26.301Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T22:40:58.038Z"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "label": "recovery-1129-b12-r01",
+      "startedAt": "2026-11-29T22:40:58.040Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T22:43:56.355Z"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "recovery-1129-b13-r01",
+      "startedAt": "2026-11-29T22:43:56.357Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-29T22:48:35.883Z"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "recovery-1129-b13-r02",
+      "startedAt": "2026-11-29T22:56:07.395Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:00:17.809Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "recovery-1129-b01-r02",
+      "startedAt": "2026-11-29T23:00:17.821Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:05:53.127Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "recovery-1129-b02-r02",
+      "startedAt": "2026-11-29T23:05:53.140Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:08:43.279Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "recovery-1129-b03-r02",
+      "startedAt": "2026-11-29T23:08:43.291Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:12:20.746Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "recovery-1129-b04-r02",
+      "startedAt": "2026-11-29T23:12:20.758Z",
+      "status": "failed-or-interrupted",
+      "finishedAt": "2026-11-29T23:22:27.394Z"
+    },
+    {
+      "file": "revo.e2e.spec.ts",
+      "label": "recovery-1129-b04-r03",
+      "startedAt": "2026-11-29T23:35:43.592Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:44:42.684Z"
+    },
+    {
+      "file": "revo-filling.e2e.spec.ts",
+      "label": "recovery-1129-b01-r03",
+      "startedAt": "2026-11-29T23:44:42.701Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:50:24.172Z"
+    },
+    {
+      "file": "revo-journey.e2e.spec.ts",
+      "label": "recovery-1129-b02-r03",
+      "startedAt": "2026-11-29T23:50:24.192Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:52:56.220Z"
+    },
+    {
+      "file": "revo-polish.e2e.spec.ts",
+      "label": "recovery-1129-b03-r03",
+      "startedAt": "2026-11-29T23:52:56.232Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:54:33.074Z"
+    },
+    {
+      "file": "revo-ui.e2e.spec.ts",
+      "label": "recovery-1129-b05-r03",
+      "startedAt": "2026-11-29T23:54:33.082Z",
+      "status": "passed",
+      "finishedAt": "2026-11-29T23:58:44.664Z"
+    },
+    {
+      "file": "revo-menu.e2e.spec.ts",
+      "label": "recovery-1129-b06-r02",
+      "startedAt": "2026-11-29T23:58:44.668Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:00:07.589Z"
+    },
+    {
+      "file": "revo-design.e2e.spec.ts",
+      "label": "recovery-1129-b07-r02",
+      "startedAt": "2026-11-30T00:00:07.595Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:01:32.533Z"
+    },
+    {
+      "file": "revo-exploration.e2e.spec.ts",
+      "label": "recovery-1129-b08-r02",
+      "startedAt": "2026-11-30T00:01:32.540Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:03:42.388Z"
+    },
+    {
+      "file": "revo-briefing.e2e.spec.ts",
+      "label": "recovery-1129-b09-r02",
+      "startedAt": "2026-11-30T00:03:42.394Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:05:15.905Z"
+    },
+    {
+      "file": "revo-menu-routing.e2e.spec.ts",
+      "label": "recovery-1129-b10-r03",
+      "startedAt": "2026-11-30T00:05:15.916Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:05:43.217Z"
+    },
+    {
+      "file": "revo-assembly.e2e.spec.ts",
+      "label": "recovery-1129-b11-r02",
+      "startedAt": "2026-11-30T00:05:43.224Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:08:13.104Z"
+    },
+    {
+      "file": "revo-cross-era.e2e.spec.ts",
+      "label": "recovery-1129-b12-r02",
+      "startedAt": "2026-11-30T00:08:13.109Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:09:50.439Z"
+    },
+    {
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "label": "recovery-1129-b13-r03",
+      "startedAt": "2026-11-30T00:09:50.449Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:11:36.876Z"
+    },
+    {
+      "file": "revo-industry-2.e2e.spec.ts",
+      "label": "recovery-1129-b14-r01",
+      "startedAt": "2026-11-30T00:11:36.877Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:14:26.377Z"
+    },
+    {
+      "file": "revo-learning.e2e.spec.ts",
+      "label": "recovery-1129-b15-r01",
+      "startedAt": "2026-11-30T00:14:26.378Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:16:20.101Z"
+    },
+    {
+      "file": "revo-progress.e2e.spec.ts",
+      "label": "recovery-1129-b16-r01",
+      "startedAt": "2026-11-30T00:16:20.102Z",
+      "status": "passed",
+      "finishedAt": "2026-11-30T00:17:05.888Z"
+    }
+  ],
+  "complete": true,
+  "completedAt": "2026-11-30T00:17:05.889Z"
+}

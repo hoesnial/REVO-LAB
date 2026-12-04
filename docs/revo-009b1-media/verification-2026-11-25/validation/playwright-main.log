@@ -1,0 +1,388 @@
+
+> revo-lab@0.1.0 test:e2e
+> playwright test --config playwright.revo.config.ts tests/revo-industry-2.e2e.spec.ts tests/revo-cross-era.e2e.spec.ts tests/revo-electric-experiment.e2e.spec.ts tests/revo-assembly.e2e.spec.ts tests/revo-progress.e2e.spec.ts tests/revo-learning.e2e.spec.ts --reporter=list,json
+
+
+Running 54 tests using 1 worker
+
+(node:16696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\revo-assembly.e2e.spec.ts:43:1 › keyboard selection, wrong placement, duplicates and assembly-only reset (25.2s)
+  ok  2 tests\revo-assembly.e2e.spec.ts:67:1 › 3D raycast dragging rejects wrong and missed sockets, snaps, and releases controls (2.6m)
+  ok  3 tests\revo-assembly.e2e.spec.ts:91:1 › all knowledge checks require understanding; retries unlock a stopped existing simulator (1.5m)
+  ok  4 tests\revo-assembly.e2e.spec.ts:124:1 › pause, help dialog, menu and return retain assembly and prevent actions (55.8s)
+  ok  5 tests\revo-assembly.e2e.spec.ts:150:1 › assembly fits desktop, tablet, phone and short landscape without document scrolling (1.4m)
+  ok  6 tests\revo-assembly.e2e.spec.ts:171:3 › touch interaction › tap alternative installs parts and completes checks on a compact screen (1.2m)
+  ok  7 tests\revo-assembly.e2e.spec.ts:186:1 › pausing during a captured drag cancels placement and allows a fresh drag (1.2m)
+  ok  8 tests\revo-assembly.e2e.spec.ts:202:1 › changing stage during a drag restores exploration camera and future assembly dragging (1.2m)
+  ok  9 tests\revo-cross-era.e2e.spec.ts:55:1 › menu resumes each validated era and resets only the explicitly confirmed era (16.9s)
+  ok 10 tests\revo-cross-era.e2e.spec.ts:100:1 › both HUDs expose keyboard objectives, truthful stage status, and safe return navigation (9.8s)
+  x  11 tests\revo-cross-era.e2e.spec.ts:140:1 › visual comparison of both eras at six desktop and mobile viewports (4.4m)
+(node:19320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 tests\revo-electric-experiment.e2e.spec.ts:67:1 › direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence (16.5s)
+  ok 13 tests\revo-electric-experiment.e2e.spec.ts:90:1 › records four exact causal observations, restores them stopped, and resets without touching other learning (49.1s)
+  ok 14 tests\revo-electric-experiment.e2e.spec.ts:158:1 › real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes (49.1s)
+  ok 15 tests\revo-electric-experiment.e2e.spec.ts:202:3 › experiment touch fallback › records all observations on the SVG and status controls without WebGL (8.1s)
+  ok 16 tests\revo-electric-experiment.e2e.spec.ts:249:1 › captures all four conditions and completion at six full-screen viewports (1.0m)
+  ok 17 tests\revo-industry-2.e2e.spec.ts:75:1 › opens briefing from the menu; 3D pick and keyboard unlock Explore only after seven distinct parts (31.4s)
+  ok 18 tests\revo-industry-2.e2e.spec.ts:123:1 › reload, inter-era navigation, one canvas and reset preserve both independent saves (1.5m)
+  ok 19 tests\revo-industry-2.e2e.spec.ts:174:3 › rejects JSON rusak without granting access (10.7s)
+  ok 20 tests\revo-industry-2.e2e.spec.ts:174:3 › rejects versi tidak didukung without granting access (10.6s)
+  ok 21 tests\revo-industry-2.e2e.spec.ts:174:3 › rejects tahap palsu without granting access (8.1s)
+  ok 22 tests\revo-industry-2.e2e.spec.ts:186:1 › repairs fabricated readiness, duplicate and foreign part IDs (7.9s)
+  ok 23 tests\revo-industry-2.e2e.spec.ts:202:1 › persists repairs of current-schema evidence before another interaction or reload (6.8s)
+  x  24 tests\revo-industry-2.e2e.spec.ts:222:1 › unwritable storage keeps actual exploration in the session and reports its reload limit (17.3s)
+(node:9776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  25 tests\revo-industry-2.e2e.spec.ts:241:1 › a failed repair write still revokes invalid prerequisites and preserves the original save (12.0s)
+(node:12064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 26 tests\revo-industry-2.e2e.spec.ts:261:1 › losing a live WebGL context preserves inspected evidence and permits DOM completion (8.0s)
+  ok 27 tests\revo-industry-2.e2e.spec.ts:278:1 › DOM fallback with WebGL blocked still teaches and records all seven parts (9.6s)
+  ok 28 tests\revo-industry-2.e2e.spec.ts:295:3 › touch controls › tap the 3D model and DOM controls and toggle all three path views (6.2s)
+  ok 29 tests\revo-industry-2.e2e.spec.ts:313:3 › Industry 2.0 briefing and exploration fit 1440×900 (14.8s)
+  ok 30 tests\revo-industry-2.e2e.spec.ts:313:3 › Industry 2.0 briefing and exploration fit 1366×768 (14.7s)
+  ok 31 tests\revo-industry-2.e2e.spec.ts:313:3 › Industry 2.0 briefing and exploration fit 1280×720 (11.3s)
+  ok 32 tests\revo-industry-2.e2e.spec.ts:313:3 › Industry 2.0 briefing and exploration fit 390×844 (6.8s)
+  ok 33 tests\revo-industry-2.e2e.spec.ts:313:3 › Industry 2.0 briefing and exploration fit 320×568 (4.4s)
+  ok 34 tests\revo-industry-2.e2e.spec.ts:366:1 › rejects wrong and duplicate pairs; retains links and accepted checks after reload (45.7s)
+  ok 35 tests\revo-industry-2.e2e.spec.ts:439:1 › direct route denies forged V2 exploration; repairs malformed assembly evidence (17.2s)
+  x  36 tests\revo-industry-2.e2e.spec.ts:455:1 › migrates V1 with seven explored IDs and creates no Assembly evidence (20.6s)
+(node:19052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 37 tests\revo-industry-2.e2e.spec.ts:473:1 › keyboard completes Assembly without WebGL and shows the connection diagram with reduced motion (27.5s)
+  ok 38 tests\revo-industry-2.e2e.spec.ts:512:3 › mobile assembly › touch finishes all five connections and checks using the structured list (18.6s)
+  ok 39 tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 1440×900 with reachable controls and visible keyboard focus (25.2s)
+  ok 40 tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 1366×768 with reachable controls and visible keyboard focus (18.1s)
+  ok 41 tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 1280×720 with reachable controls and visible keyboard focus (14.4s)
+  ok 42 tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 390×844 with reachable controls and visible keyboard focus (11.2s)
+  x  43 tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus (15.0s)
+(node:1836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 44 tests\revo-learning.e2e.spec.ts:27:1 › objectives use readable briefing cards and a keyboard accessible pausing dialog (30.4s)
+  ok 45 tests\revo-learning.e2e.spec.ts:53:1 › real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score (1.6m)
+  ok 46 tests\revo-learning.e2e.spec.ts:81:1 › unsafe history survives reload and machine reset; explicit experiment retry keeps exploration and assembly (36.8s)
+  x  47 tests\revo-learning.e2e.spec.ts:94:1 › six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling (4.3m)
+(node:19308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 48 tests\revo-learning.e2e.spec.ts:109:1 › transmission learning remains reachable when WebGL is lost (24.7s)
+  x  49 tests\revo-progress.e2e.spec.ts:45:1 › fresh menu hides Continue and real exploration progress survives menu navigation and reload (1.1m)
+(node:8856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 50 tests\revo-progress.e2e.spec.ts:66:1 › partial assembly and completed knowledge checks reconstruct their visual and stage state after reload (1.2m)
+  ok 51 tests\revo-progress.e2e.spec.ts:84:1 › incomplete experiment reload starts stopped with safe default resources and no unfinished filling (41.9s)
+  ok 52 tests\revo-progress.e2e.spec.ts:103:1 › completed experiment restores safely and reopens a saved checked reflection answer (19.3s)
+  x  53 tests\revo-progress.e2e.spec.ts:118:1 › completed result survives reload, permits imperfect scores, and confirms whole-level replay (31.4s)
+(node:9904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 54 tests\revo-progress.e2e.spec.ts:146:1 › level-completion screen stays fullscreen without document scrolling at compact and wide sizes (7.2s)
+
+
+  1) tests\revo-cross-era.e2e.spec.ts:140:1 › visual comparison of both eras at six desktop and mobile viewports 
+
+    Test timeout of 240000ms exceeded.
+
+    Error: locator.selectOption: Target page, context or browser has been closed
+
+      177 |   await capture(page, "assembly", "electric");
+      178 |   for (const link of CONNECTIONS.slice(2)) {
+    > 179 |     await page.getByRole("combobox", { name: "Sumber" }).selectOption(link.from);
+          |                                                          ^
+      180 |     await page.getByRole("combobox", { name: "Tujuan" }).selectOption(link.to);
+      181 |     await page.getByRole("button", { name: "Hubungkan", exact: true }).click();
+      182 |   }
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-cross-era.e2e.spec.ts:179:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\artifacts\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\revo-industry-2.e2e.spec.ts:222:1 › unwritable storage keeps actual exploration in the session and reports its reload limit 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')
+    Expected: visible
+    Received: hidden
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeVisible" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms
+      - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')
+        22 × locator resolved to <p role="status">Progres bertahan selama sesi ini. Penyimpanan tid…</p>
+           - unexpected value "hidden"
+
+
+      229 |   }, electricKey);
+      230 |   await openExplore(page);
+    > 231 |   await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
+          |                                                                                                 ^
+      232 |   await partButton(page, "Motor listrik").click();
+      233 |   await expect(page.locator("#electric-detail h3")).toHaveText("Motor listrik");
+      234 |   await expect(page.getByText("1/7 dibuka")).toBeVisible();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-industry-2.e2e.spec.ts:231:97
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\artifacts\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\revo-industry-2.e2e.spec.ts:241:1 › a failed repair write still revokes invalid prerequisites and preserves the original save 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')
+    Expected: visible
+    Received: hidden
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeVisible" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms
+      - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')
+        19 × locator resolved to <p role="status">Progres bertahan selama sesi ini. Penyimpanan tid…</p>
+           - unexpected value "hidden"
+
+
+      251 |   await page.goto(explore);
+      252 |   await expect(page.getByText("1/7 dibuka")).toBeVisible();
+    > 253 |   await expect(page.getByText("Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.")).toBeVisible();
+          |                                                                                                 ^
+      254 |   await expect(page.getByRole("button", { name: "Perakitan terkunci" })).toBeDisabled();
+      255 |   await expect(page.locator("#electric-detail")).toHaveCount(0);
+      256 |   expect(await saved(page, electricKey)).toBe(damaged);
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-industry-2.e2e.spec.ts:253:97
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\artifacts\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\revo-industry-2.e2e.spec.ts:455:1 › migrates V1 with seven explored IDs and creates no Assembly evidence 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#electric-detail')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#electric-detail') with timeout 10000ms
+      - waiting for locator('#electric-detail')
+        21 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      458 |   await expect(page.locator(".revo-explore-count")).toHaveCount(0);
+      459 |   await expect(page.getByRole("region", { name: "Eksplorasi selesai · 7/7 komponen" })).toBeVisible();
+    > 460 |   await expect(page.locator("#electric-detail")).toHaveCount(0);
+          |                                                  ^
+      461 |   await expect(partButton(page, "Sabuk transmisi")).toHaveAttribute("aria-pressed", "true");
+      462 |   await partButton(page, "Sabuk transmisi").click();
+      463 |   await expect(page.locator("#electric-detail h3")).toHaveText("Sabuk transmisi");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-industry-2.e2e.spec.ts:460:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\artifacts\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('button', { name: 'Hubungkan', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('button', { name: 'Hubungkan', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Hubungkan', exact: true })
+        22 × locator resolved to <button disabled class="electric-primary electric-learning-action">…</button>
+           - unexpected value "viewport ratio 0"
+
+
+      538 |     await openAssembly(page);
+      539 |     await expect(page.locator(".electric-canvas canvas")).toBeInViewport({ ratio: 1 });
+    > 540 |     await expect(connect(page)).toBeInViewport({ ratio: 1 });
+          |                                 ^
+      541 |     expect((await connect(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      542 |     await source(page).press("Tab");
+      543 |     await expect(destination(page)).toBeFocused();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-industry-2.e2e.spec.ts:540:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\artifacts\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\revo-learning.e2e.spec.ts:94:1 › six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Nyalakan mesin', exact: true })
+        - locator resolved to <button class="revo-start ">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+      102 |     await page.screenshot({path:`${folder}/${width}-lab.png`});
+      103 |     await page.getByRole('button',{name:'Tujuan Pembelajaran',exact:true}).click();await noScroll(page);await page.screenshot({path:`${folder}/${width}-objectives.png`});await page.keyboard.press('Escape');
+    > 104 |     await page.getByRole('button',{name:'Nyalakan mesin',exact:true}).click();await expect(page.getByRole('button',{name:'Hentikan mesin',exact:true})).toBeVisible();await noScroll(page);
+          |                                                                       ^
+      105 |   }
+      106 | });
+      107 |
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-learning.e2e.spec.ts:104:71
+
+    Tearing down "context" exceeded the test timeout of 180000ms.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+    Error Context: test-results\revo\artifacts\revo-learning.e2e-six-lect-4a471-ace-with-internal-scrolling\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-learning.e2e-six-lect-4a471-ace-with-internal-scrolling\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-learning.e2e-six-lect-4a471-ace-with-internal-scrolling\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\revo-progress.e2e.spec.ts:45:1 › fresh menu hides Continue and real exploration progress survives menu navigation and reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('1/5 komponen dijelajahi')
+    Expected: visible
+    Error: strict mode violation: getByText('1/5 komponen dijelajahi') resolved to 2 elements:
+        1) <span class="revo-location">1/5 komponen dijelajahi</span> aka getByText('1/5 komponen dijelajahi', { exact: true })
+        2) <p>1/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('1/5 komponen dijelajahi ·')
+
+    Call log:
+      - Expect "toBeVisible" getByText('1/5 komponen dijelajahi') with timeout 10000ms
+      - waiting for getByText('1/5 komponen dijelajahi')
+
+
+      57 |   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toBeVisible();
+      58 |   await page.getByRole("link", { name: "Lanjutkan", exact: true }).click();
+    > 59 |   await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
+         |                                                           ^
+      60 |   await page.reload();
+      61 |   await expect(page.getByText("1/5 komponen dijelajahi")).toBeVisible();
+      62 |   await expect(page.getByTestId("production")).toHaveText("0");
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-progress.e2e.spec.ts:59:59
+
+    Error Context: test-results\revo\artifacts\revo-progress.e2e-fresh-me-227f9--menu-navigation-and-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-progress.e2e-fresh-me-227f9--menu-navigation-and-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-progress.e2e-fresh-me-227f9--menu-navigation-and-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\revo-progress.e2e.spec.ts:118:1 › completed result survives reload, permits imperfect scores, and confirms whole-level replay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('0/5 komponen dijelajahi')
+    Expected: visible
+    Error: strict mode violation: getByText('0/5 komponen dijelajahi') resolved to 2 elements:
+        1) <span class="revo-location">0/5 komponen dijelajahi</span> aka getByText('0/5 komponen dijelajahi', { exact: true })
+        2) <p>0/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('0/5 komponen dijelajahi ·')
+
+    Call log:
+      - Expect "toBeVisible" getByText('0/5 komponen dijelajahi') with timeout 10000ms
+      - waiting for getByText('0/5 komponen dijelajahi')
+
+
+      138 |   await page.getByRole("button", { name: "Ulangi Level", exact: true }).click();
+      139 |   await page.getByRole("dialog", { name: "Ulangi Industry 1.0", exact: true }).getByRole("button", { name: "Ulangi Level", exact: true }).click();
+    > 140 |   await expect(page.getByText("0/5 komponen dijelajahi")).toBeVisible();
+          |                                                           ^
+      141 |   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
+      142 |   await expect(page.getByRole("link", { name: "Lanjutkan", exact: true })).toHaveCount(0);
+      143 |   await expect(page.evaluate(key => localStorage.getItem(key), storageKey)).resolves.toBeNull();
+        at D:\.codex\2026-11-25\g\REVO-LAB\tests\revo-progress.e2e.spec.ts:140:59
+
+    Error Context: test-results\revo\artifacts\revo-progress.e2e-complete-cb919-confirms-whole-level-replay\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\artifacts\revo-progress.e2e-complete-cb919-confirms-whole-level-replay\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\artifacts\revo-progress.e2e-complete-cb919-confirms-whole-level-replay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests\revo-assembly.e2e.spec.ts (10.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  8 failed
+    tests\revo-cross-era.e2e.spec.ts:140:1 › visual comparison of both eras at six desktop and mobile viewports 
+    tests\revo-industry-2.e2e.spec.ts:222:1 › unwritable storage keeps actual exploration in the session and reports its reload limit 
+    tests\revo-industry-2.e2e.spec.ts:241:1 › a failed repair write still revokes invalid prerequisites and preserves the original save 
+    tests\revo-industry-2.e2e.spec.ts:455:1 › migrates V1 with seven explored IDs and creates no Assembly evidence 
+    tests\revo-industry-2.e2e.spec.ts:536:3 › Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus 
+    tests\revo-learning.e2e.spec.ts:94:1 › six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling 
+    tests\revo-progress.e2e.spec.ts:45:1 › fresh menu hides Continue and real exploration progress survives menu navigation and reload 
+    tests\revo-progress.e2e.spec.ts:118:1 › completed result survives reload, permits imperfect scores, and confirms whole-level replay 
+  46 passed (39.7m)
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

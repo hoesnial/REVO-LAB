@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-11-30T06:29:13.281Z",
+  "run": "full-b15-r01",
+  "sourceDigest": "ea79a676590a839b0ab86a5f7f95fda5a3c9d9c18c078a9851ef867aad5c02d0",
+  "buildId": "sGoVKfbVj3N_l7oq63zvI",
+  "actual": {
+    "passed": 0,
+    "failed": 1,
+    "notRunAfterFailFast": 3
+  },
+  "title": "audio is opt-in, uses one context, preserves Indonesian transcript and saved preference",
+  "observed": "Click of visible/enabled/stable boiler hotspot times out after scroll at15s. Screenshot shows hotspot01 present and no covering modal; trace goto completes then click call20 runs7534.576to22923.057ms. No audio assertion was reached.",
+  "conclusion": "Root cause not established. Slow renderer/input or scheduling is a hypothesis, not a confirmed fix. Application and test source unchanged; no timeout/assertion/force click/retry setting modified.",
+  "action": "One full-file manual rerun with the same frozen source/config. If failure repeats, stop and investigate; do not loop untilPASS. Prior139completePASS retain exact source/build identity."
+}

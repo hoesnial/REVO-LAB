@@ -1,0 +1,37 @@
+[
+  {
+    "route": "/revo-lab",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/revo-lab/industry-1",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/revo-lab/industry-2",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/revo-lab/industry-3",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/revo-lab/industry-4/explore",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/revo-lab/classroom",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "route": "/api/security/session",
+    "status": 503,
+    "expected": 503
+  }
+]

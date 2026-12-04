@@ -1,0 +1,1691 @@
+{
+  "source": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-recovery-1129-b13-r01-artifacts\\revo-electric-experiment.e-d8960-dden-page-and-route-changes\\trace.zip",
+  "analyzedAt": "2026-11-29T22:50:11.9958678Z",
+  "calls": [
+    {
+      "entry": "test.trace",
+      "title": "Create context",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 9.4,
+      "startTime": 57735.776,
+      "endTime": 57745.159
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"context\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 19.8,
+      "startTime": 57734.122,
+      "endTime": 57753.897
+    },
+    {
+      "entry": "test.trace",
+      "title": "Create page",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 174.7,
+      "startTime": 57756.653,
+      "endTime": 57931.309
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"page\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 176.7,
+      "startTime": 57754.803,
+      "endTime": 57931.48
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"errors\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 2.4,
+      "startTime": 57931.656,
+      "endTime": 57934.034
+    },
+    {
+      "entry": "test.trace",
+      "title": "Before Hooks",
+      "method": "hook",
+      "class": "Test",
+      "durationMs": 216.2,
+      "startTime": 57717.936,
+      "endTime": 57934.166
+    },
+    {
+      "entry": "test.trace",
+      "title": "Emulate media",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 74.2,
+      "startTime": 57937.122,
+      "endTime": 58011.305
+    },
+    {
+      "entry": "test.trace",
+      "title": "Navigate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 2118.2,
+      "startTime": 58012.68,
+      "endTime": 60130.857
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 74.2,
+      "startTime": 60136.583,
+      "endTime": 60210.763
+    },
+    {
+      "entry": "test.trace",
+      "title": "Navigate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 1157.2,
+      "startTime": 60211.638,
+      "endTime": 61368.835
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 1027.8,
+      "startTime": 61370.15,
+      "endTime": 62397.958
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 75.2,
+      "startTime": 62400.455,
+      "endTime": 62475.606
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 649.5,
+      "startTime": 62476.81,
+      "endTime": 63126.338
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 82.1,
+      "startTime": 63134.953,
+      "endTime": 63217.073
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Enter\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 470.6,
+      "startTime": 63219.763,
+      "endTime": 63690.41
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 7034.5,
+      "startTime": 63701.295,
+      "endTime": 70735.755
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 6025.6,
+      "startTime": 73733.912,
+      "endTime": 79759.473
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 2238.8,
+      "startTime": 79763.456,
+      "endTime": 82002.29
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 3501.3,
+      "startTime": 86356.164,
+      "endTime": 89857.487
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 9090.7,
+      "startTime": 90106.624,
+      "endTime": 99197.286
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 99354.277,
+      "endTime": 99354.432
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 99355.27,
+      "endTime": 99355.326
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 16935.6,
+      "startTime": 99355.896,
+      "endTime": 116291.487
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 9000.9,
+      "startTime": 116331.646,
+      "endTime": 125332.547
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 4761.2,
+      "startTime": 126474.478,
+      "endTime": 131235.656
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 131486.076,
+      "endTime": 131486.223
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 131486.966,
+      "endTime": 131487.034
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 17373.8,
+      "startTime": 131487.863,
+      "endTime": 148861.628
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBe\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 115.9,
+      "startTime": 149532.204,
+      "endTime": 149648.056
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Space\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 6686.4,
+      "startTime": 149854.216,
+      "endTime": 156540.602
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 2814.5,
+      "startTime": 156922.853,
+      "endTime": 159737.362
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 3954.2,
+      "startTime": 159858.537,
+      "endTime": 163812.738
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 482.9,
+      "startTime": 163816.738,
+      "endTime": 164299.595
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 80.9,
+      "startTime": 164301.125,
+      "endTime": 164381.994
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 64.8,
+      "startTime": 164383.695,
+      "endTime": 164448.539
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.6,
+      "startTime": 164450.387,
+      "endTime": 164450.984
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 164453.711,
+      "endTime": 164453.825
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 532.4,
+      "startTime": 164454.455,
+      "endTime": 164986.834
+    },
+    {
+      "entry": "test.trace",
+      "title": "Wait for timeout",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 961.8,
+      "startTime": 164988.796,
+      "endTime": 165950.549
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 73.2,
+      "startTime": 165952.338,
+      "endTime": 166025.524
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 166027.2,
+      "endTime": 166027.318
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 166028.828,
+      "endTime": 166028.93
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 533.3,
+      "startTime": 166030.258,
+      "endTime": 166563.549
+    },
+    {
+      "entry": "test.trace",
+      "title": "Wait for timeout",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 959.7,
+      "startTime": 166564.845,
+      "endTime": 167524.529
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 83.0,
+      "startTime": 167525.631,
+      "endTime": 167608.672
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 167613.265,
+      "endTime": 167613.344
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 167614.38,
+      "endTime": 167614.585
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 517.8,
+      "startTime": 167617.773,
+      "endTime": 168135.536
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBe\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 168137.33,
+      "endTime": 168137.518
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Space\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 1844.1,
+      "startTime": 168138.976,
+      "endTime": 169983.086
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 30496.2,
+      "startTime": 169985.259,
+      "endTime": 200481.449
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 4782.6,
+      "startTime": 201979.635,
+      "endTime": 206762.263
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 6255.2,
+      "startTime": 208230.08,
+      "endTime": 214485.243
+    },
+    {
+      "entry": "test.trace",
+      "title": "Emulate media",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 8881.7,
+      "startTime": 214486.232,
+      "endTime": 223367.969
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 4363.0,
+      "startTime": 223393.676,
+      "endTime": 227756.711
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 223.8,
+      "startTime": 227791.461,
+      "endTime": 228015.246
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 74.6,
+      "startTime": 228018.238,
+      "endTime": 228092.862
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 228100.722,
+      "endTime": 228100.852
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 228101.479,
+      "endTime": 228101.582
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 598.7,
+      "startTime": 228105.865,
+      "endTime": 228704.602
+    },
+    {
+      "entry": "test.trace",
+      "title": "Wait for timeout",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 942.7,
+      "startTime": 228705.405,
+      "endTime": 229648.061
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 43.3,
+      "startTime": 229648.845,
+      "endTime": 229692.138
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 229692.656,
+      "endTime": 229692.698
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 229694.077,
+      "endTime": 229694.233
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 536.3,
+      "startTime": 229694.8,
+      "endTime": 230231.082
+    },
+    {
+      "entry": "test.trace",
+      "title": "Wait for timeout",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 948.2,
+      "startTime": 230232.149,
+      "endTime": 231180.379
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 78.3,
+      "startTime": 231182.036,
+      "endTime": 231260.299
+    },
+    {
+      "entry": "test.trace",
+      "title": "Canvas capture must be visible",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 231265.425,
+      "endTime": 231265.581
+    },
+    {
+      "entry": "test.trace",
+      "title": "The complete canvas must be inside the viewport and its scroll containers",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 231270.308,
+      "endTime": 231270.517
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 559.6,
+      "startTime": 231272.658,
+      "endTime": 231832.255
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBe\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 231838.465,
+      "endTime": 231838.697
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Enter\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 836.3,
+      "startTime": 231840.114,
+      "endTime": 232676.37
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 138.4,
+      "startTime": 232680.253,
+      "endTime": 232818.604
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Escape\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 116.6,
+      "startTime": 232820.975,
+      "endTime": 232937.566
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 1199.2,
+      "startTime": 232940.176,
+      "endTime": 234139.421
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 565.9,
+      "startTime": 234203.397,
+      "endTime": 234769.274
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Enter\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 367.5,
+      "startTime": 234771.384,
+      "endTime": 235138.872
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 256.9,
+      "startTime": 235198.89,
+      "endTime": 235455.746
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 617.3,
+      "startTime": 235457.663,
+      "endTime": 236075.006
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 56.0,
+      "startTime": 236076.087,
+      "endTime": 236132.069
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 45.5,
+      "startTime": 236133.403,
+      "endTime": 236178.911
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Enter\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 470.9,
+      "startTime": 236181.018,
+      "endTime": 236651.906
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 57.0,
+      "startTime": 236653.543,
+      "endTime": 236710.505
+    },
+    {
+      "entry": "test.trace",
+      "title": "Click",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 146.1,
+      "startTime": 236712.052,
+      "endTime": 236858.16
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveCount\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 463.2,
+      "startTime": 236862.007,
+      "endTime": 237325.24
+    },
+    {
+      "entry": "test.trace",
+      "title": "Click",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 148.7,
+      "startTime": 237328.108,
+      "endTime": 237476.822
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 1705.2,
+      "startTime": 237481.094,
+      "endTime": 239186.301
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toEqual\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 239358.103,
+      "endTime": 239358.234
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"errors\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 10.4,
+      "startTime": 239347.888,
+      "endTime": 239358.316
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"page\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.2,
+      "startTime": 239358.697,
+      "endTime": 239358.889
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 610.5,
+      "startTime": 239191.433,
+      "endTime": 239801.948
+    },
+    {
+      "entry": "test.trace",
+      "title": "Close context",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 35.6,
+      "startTime": 242771.925,
+      "endTime": 242807.479
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"context\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 3448.4,
+      "startTime": 239359.138,
+      "endTime": 242807.552
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"actionTimeout\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 242808.664,
+      "endTime": 242808.683
+    },
+    {
+      "entry": "test.trace",
+      "title": "Attach \"error-context\"",
+      "method": "test.attach",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 242836.729,
+      "endTime": 242836.752
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"baseURL\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 242841.068,
+      "endTime": 242841.096
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"viewport\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 242841.553,
+      "endTime": 242841.575
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"reducedMotion\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 242841.878,
+      "endTime": 242841.894
+    },
+    {
+      "entry": "test.trace",
+      "title": "After Hooks",
+      "method": "hook",
+      "class": "Test",
+      "durationMs": 5093.7,
+      "startTime": 237758.197,
+      "endTime": 242851.927
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"browser\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 31044.2,
+      "startTime": 242856.98,
+      "endTime": 273901.164
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"screenshot\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.1,
+      "startTime": 273904.314,
+      "endTime": 273904.366
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"launchOptions\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 0.0,
+      "startTime": 273905.965,
+      "endTime": 273906.008
+    },
+    {
+      "entry": "test.trace",
+      "title": "Worker Cleanup",
+      "method": "hook",
+      "class": "Test",
+      "durationMs": 31054.2,
+      "startTime": 242852.457,
+      "endTime": 273906.633
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "newPage",
+      "class": "BrowserContext",
+      "durationMs": 172.3,
+      "startTime": 57757.112,
+      "endTime": 57929.413
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "emulateMedia",
+      "class": "Page",
+      "durationMs": 62.7,
+      "startTime": 57939.751,
+      "endTime": 58002.473
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "goto",
+      "class": "Frame",
+      "durationMs": 1363.8,
+      "startTime": 58013.598,
+      "endTime": 59377.414
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 43.9,
+      "startTime": 60145.317,
+      "endTime": 60189.25
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "goto",
+      "class": "Frame",
+      "durationMs": 245.3,
+      "startTime": 60212.327,
+      "endTime": 60457.609
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 857.5,
+      "startTime": 61408.543,
+      "endTime": 62266.018
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 44.6,
+      "startTime": 62404.579,
+      "endTime": 62449.205
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 540.7,
+      "startTime": 62520.834,
+      "endTime": 63061.5
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 36.9,
+      "startTime": 63141.716,
+      "endTime": 63178.62
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 407.0,
+      "startTime": 63225.848,
+      "endTime": 63632.804
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 4499.5,
+      "startTime": 63982.232,
+      "endTime": 68481.774
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 2293.2,
+      "startTime": 75177.349,
+      "endTime": 77470.514
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 1266.4,
+      "startTime": 79787.412,
+      "endTime": 81053.825
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 3007.5,
+      "startTime": 86357.265,
+      "endTime": 89364.727
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 5056.3,
+      "startTime": 90107.193,
+      "endTime": 95163.466
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 14498.9,
+      "startTime": 99735.6,
+      "endTime": 114234.495
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 5930.3,
+      "startTime": 117855.961,
+      "endTime": 123786.299
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 1847.0,
+      "startTime": 126602.827,
+      "endTime": 128449.786
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 14727.3,
+      "startTime": 132277.316,
+      "endTime": 147004.651
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 6010.2,
+      "startTime": 149854.71,
+      "endTime": 155864.938
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 1539.8,
+      "startTime": 157229.029,
+      "endTime": 158768.791
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 2880.4,
+      "startTime": 160103.987,
+      "endTime": 162984.37
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 72.8,
+      "startTime": 164174.566,
+      "endTime": 164247.33
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 58.0,
+      "startTime": 164307.392,
+      "endTime": 164365.411
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 37.1,
+      "startTime": 164384.094,
+      "endTime": 164421.175
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 502.8,
+      "startTime": 164455.152,
+      "endTime": 164957.999
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "waitForTimeout",
+      "class": "Frame",
+      "durationMs": 938.8,
+      "startTime": 164989.697,
+      "endTime": 165928.508
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 38.7,
+      "startTime": 165955.431,
+      "endTime": 165994.162
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 505.5,
+      "startTime": 166030.905,
+      "endTime": 166536.433
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "waitForTimeout",
+      "class": "Frame",
+      "durationMs": 929.8,
+      "startTime": 166565.61,
+      "endTime": 167495.441
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 47.2,
+      "startTime": 167526.361,
+      "endTime": 167573.543
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 493.0,
+      "startTime": 167618.957,
+      "endTime": 168111.996
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 301.5,
+      "startTime": 168140.253,
+      "endTime": 168441.756
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 15070.5,
+      "startTime": 170485.707,
+      "endTime": 185556.229
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 3549.1,
+      "startTime": 201981.762,
+      "endTime": 205530.85
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 4168.6,
+      "startTime": 209105.663,
+      "endTime": 213274.248
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "emulateMedia",
+      "class": "Page",
+      "durationMs": 3872.1,
+      "startTime": 216857.62,
+      "endTime": 220729.723
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 2963.1,
+      "startTime": 223775.489,
+      "endTime": 226738.598
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 187.3,
+      "startTime": 227792.114,
+      "endTime": 227979.367
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 39.9,
+      "startTime": 228019.288,
+      "endTime": 228059.203
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 579.4,
+      "startTime": 228106.816,
+      "endTime": 228686.256
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "waitForTimeout",
+      "class": "Frame",
+      "durationMs": 929.1,
+      "startTime": 228706,
+      "endTime": 229635.075
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 26.4,
+      "startTime": 229649.341,
+      "endTime": 229675.767
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 508.9,
+      "startTime": 229695.659,
+      "endTime": 230204.574
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "waitForTimeout",
+      "class": "Frame",
+      "durationMs": 928.5,
+      "startTime": 230234.866,
+      "endTime": 231163.342
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 26.2,
+      "startTime": 231190.878,
+      "endTime": 231217.062
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 539.0,
+      "startTime": 231275.114,
+      "endTime": 231814.151
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 453.1,
+      "startTime": 231840.875,
+      "endTime": 232294.009
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 95.0,
+      "startTime": 232686.502,
+      "endTime": 232781.521
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "keyboardPress",
+      "class": "Page",
+      "durationMs": 39.8,
+      "startTime": 232823.331,
+      "endTime": 232863.092
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 296.2,
+      "startTime": 232945.116,
+      "endTime": 233241.295
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 442.3,
+      "startTime": 234292.441,
+      "endTime": 234734.714
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 142.4,
+      "startTime": 234771.93,
+      "endTime": 234914.359
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 56.5,
+      "startTime": 235298.818,
+      "endTime": 235355.324
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 595.8,
+      "startTime": 235461.741,
+      "endTime": 236057.496
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 25.7,
+      "startTime": 236079.118,
+      "endTime": 236104.832
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 25.3,
+      "startTime": 236134.072,
+      "endTime": 236159.41
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 199.3,
+      "startTime": 236182.254,
+      "endTime": 236381.598
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toBeVisible\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 31.6,
+      "startTime": 236656.271,
+      "endTime": 236687.869
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "click",
+      "class": "Frame",
+      "durationMs": 108.4,
+      "startTime": 236713.22,
+      "endTime": 236821.612
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveCount\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 431.3,
+      "startTime": 236866.946,
+      "endTime": 237298.228
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "click",
+      "class": "Frame",
+      "durationMs": 101.4,
+      "startTime": 237329.002,
+      "endTime": 237430.394
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 1065.7,
+      "startTime": 237487.894,
+      "endTime": 238553.581
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 518.8,
+      "startTime": 239194.78,
+      "endTime": 239713.578
+    }
+  ],
+  "longest": [
+    {
+      "entry": "test.trace",
+      "title": "Worker Cleanup",
+      "method": "hook",
+      "class": "Test",
+      "durationMs": 31054.2,
+      "startTime": 242852.457,
+      "endTime": 273906.633
+    },
+    {
+      "entry": "test.trace",
+      "title": "Fixture \"browser\"",
+      "method": "fixture",
+      "class": "Test",
+      "durationMs": 31044.2,
+      "startTime": 242856.98,
+      "endTime": 273901.164
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 30496.2,
+      "startTime": 169985.259,
+      "endTime": 200481.449
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 17373.8,
+      "startTime": 131487.863,
+      "endTime": 148861.628
+    },
+    {
+      "entry": "test.trace",
+      "title": "Screenshot",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 16935.6,
+      "startTime": 99355.896,
+      "endTime": 116291.487
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Frame",
+      "durationMs": 15070.5,
+      "startTime": 170485.707,
+      "endTime": 185556.229
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 14727.3,
+      "startTime": 132277.316,
+      "endTime": 147004.651
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "screenshot",
+      "class": "Page",
+      "durationMs": 14498.9,
+      "startTime": 99735.6,
+      "endTime": 114234.495
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 9090.7,
+      "startTime": 90106.624,
+      "endTime": 99197.286
+    },
+    {
+      "entry": "test.trace",
+      "title": "Evaluate",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 9000.9,
+      "startTime": 116331.646,
+      "endTime": 125332.547
+    },
+    {
+      "entry": "test.trace",
+      "title": "Emulate media",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 8881.7,
+      "startTime": 214486.232,
+      "endTime": 223367.969
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 7034.5,
+      "startTime": 63701.295,
+      "endTime": 70735.755
+    },
+    {
+      "entry": "test.trace",
+      "title": "Press \"Space\"",
+      "method": "pw:api",
+      "class": "Test",
+      "durationMs": 6686.4,
+      "startTime": 149854.216,
+      "endTime": 156540.602
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveAttribute\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 6255.2,
+      "startTime": 208230.08,
+      "endTime": 214485.243
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 6025.6,
+      "startTime": 73733.912,
+      "endTime": 79759.473
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "press",
+      "class": "Frame",
+      "durationMs": 6010.2,
+      "startTime": 149854.71,
+      "endTime": 155864.938
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": null,
+      "method": "evaluateExpression",
+      "class": "Frame",
+      "durationMs": 5930.3,
+      "startTime": 117855.961,
+      "endTime": 123786.299
+    },
+    {
+      "entry": "test.trace",
+      "title": "After Hooks",
+      "method": "hook",
+      "class": "Test",
+      "durationMs": 5093.7,
+      "startTime": 237758.197,
+      "endTime": 242851.927
+    },
+    {
+      "entry": "1-trace.trace",
+      "title": "Evaluate",
+      "method": "waitForSelector",
+      "class": "Frame",
+      "durationMs": 5056.3,
+      "startTime": 90107.193,
+      "endTime": 95163.466
+    },
+    {
+      "entry": "test.trace",
+      "title": "Expect \"toHaveText\"",
+      "method": "expect",
+      "class": "Test",
+      "durationMs": 4782.6,
+      "startTime": 201979.635,
+      "endTime": 206762.263
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "label": "before",
+  "samples": [
+    {
+      "wallMs": 6006,
+      "fuel": "35",
+      "fill": "14",
+      "visibility": "visible",
+      "frames": 7
+    },
+    {
+      "wallMs": 8904,
+      "fuel": "35",
+      "fill": "35",
+      "visibility": "visible",
+      "frames": 10
+    },
+    {
+      "wallMs": 11128,
+      "fuel": "35",
+      "fill": "49",
+      "visibility": "visible",
+      "frames": 12
+    },
+    {
+      "wallMs": 12951,
+      "fuel": "35",
+      "fill": "64",
+      "visibility": "visible",
+      "frames": 15
+    },
+    {
+      "wallMs": 15102,
+      "fuel": "35",
+      "fill": "85",
+      "visibility": "visible",
+      "frames": 18
+    },
+    {
+      "wallMs": 18189,
+      "fuel": "35",
+      "fill": "99",
+      "visibility": "visible",
+      "frames": 20
+    },
+    {
+      "wallMs": 22033,
+      "fuel": "50",
+      "visibility": "visible",
+      "frames": 24
+    }
+  ],
+  "frameStats": {
+    "count": 24,
+    "meanMs": 894.8208333333338,
+    "maxMs": 1833.1000000000022,
+    "over250ms": 21
+  }
+}

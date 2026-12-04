@@ -1,0 +1,72 @@
+{
+  "reason": "Intentional QA interruption to remove internal contract/model strings from learner feedback after visual review; preserve all prior results",
+  "rootPid": 17120,
+  "userDevServerStopped": false,
+  "ownedProcesses": [
+    {
+      "ProcessId": 17120,
+      "ParentProcessId": 22240,
+      "Name": "node.exe"
+    },
+    {
+      "ProcessId": 16464,
+      "ParentProcessId": 17120,
+      "Name": "node.exe"
+    },
+    {
+      "ProcessId": 8500,
+      "ParentProcessId": 16464,
+      "Name": "conhost.exe"
+    },
+    {
+      "ProcessId": 19584,
+      "ParentProcessId": 16464,
+      "Name": "node.exe"
+    },
+    {
+      "ProcessId": 17492,
+      "ParentProcessId": 16464,
+      "Name": "node.exe"
+    },
+    {
+      "ProcessId": 8572,
+      "ParentProcessId": 19584,
+      "Name": "conhost.exe"
+    },
+    {
+      "ProcessId": 8152,
+      "ParentProcessId": 17492,
+      "Name": "conhost.exe"
+    },
+    {
+      "ProcessId": 724,
+      "ParentProcessId": 17492,
+      "Name": "node.exe"
+    },
+    {
+      "ProcessId": 22412,
+      "ParentProcessId": 724,
+      "Name": "chrome-headless-shell.exe"
+    },
+    {
+      "ProcessId": 1804,
+      "ParentProcessId": 22412,
+      "Name": "chrome-headless-shell.exe"
+    },
+    {
+      "ProcessId": 23504,
+      "ParentProcessId": 22412,
+      "Name": "chrome-headless-shell.exe"
+    },
+    {
+      "ProcessId": 17644,
+      "ParentProcessId": 22412,
+      "Name": "chrome-headless-shell.exe"
+    },
+    {
+      "ProcessId": 8576,
+      "ParentProcessId": 22412,
+      "Name": "chrome-headless-shell.exe"
+    }
+  ]
+}

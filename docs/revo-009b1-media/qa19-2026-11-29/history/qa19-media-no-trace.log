@@ -1,0 +1,13 @@
+Cannot use({ trace }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at revo-polish.e2e.spec.ts:139
+
+  137 |   // The full-resolution video and eight PNGs already preserve visual evidence.
+  138 |   // Avoid duplicate tracing work while retaining the original 120-second budget.
+> 139 |   test.use({ trace: "off" });
+      |        ^
+  140 |   test("captures REVO-007 screens and a short interactive demo recording", async ({ browser }) => {
+  141 |     test.setTimeout(120_000);
+  142 |     await mkdir(screenshots, { recursive: true });
+

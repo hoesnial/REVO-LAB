@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-11-30T05:42:55.965Z",
+  "failedRun": "full-b10-r01",
+  "actual": {
+    "passed": 6,
+    "failed": 1,
+    "notRunAfterFailFast": 9
+  },
+  "error": "Legacy I2 key read returned undefined while active V4 holds evidence",
+  "changes": [
+    {
+      "file": "tests/revo-exploration.e2e.spec.ts",
+      "before": "0591356b6c8a1e89785c4465e04293d55060cc3ef69eb22f937eeb68bddea97c",
+      "after": "8918933cf7955b38fc300b96defe992ba9f3d5dc2f3eb53d86558ac2f129932f"
+    },
+    {
+      "file": "tests/revo-briefing.e2e.spec.ts",
+      "before": "83fa79b4d69b1791f12d4687064c56d3f47d96ef807f93e2cb6ea913c801781c",
+      "after": "639bcb948e35cdb5d7c37da53190a645bc0a2c0b1f399112af8febb335b6b233"
+    },
+    {
+      "file": "tests/revo-design.e2e.spec.ts",
+      "before": "a5103e0b82bd6ac3cb8a0f262fbfb9738d6c0d4eb0d38231b052542c7b883425",
+      "after": "b3bcbdd33fd002a0752f520ed5bf187cb6aab7c6acb18021d58e11f0fc8f8035"
+    }
+  ],
+  "applicationSourceChanged": false,
+  "assertionsRetainedOrStrengthened": true,
+  "previous99PassedStaleUnderStrictSnapshot": true,
+  "action": "Fresh full checks, build and all158browser on new test snapshot"
+}

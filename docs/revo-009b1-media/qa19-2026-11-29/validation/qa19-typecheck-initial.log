@@ -1,0 +1,17 @@
+src/components/revo/RevoLab.tsx(362,570): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: FactorySceneProps, context?: any): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | ... 4 more ... | undefined', gave the following error.
+    Type '{ filling: FillingState; enabled: boolean; selected: ResourceKind | null; onSelect: (kind: ResourceKind) => void; onFill: (kind: ResourceKind) => void; } | undefined' is not assignable to type 'ResourceSceneProps | undefined'.
+      Type '{ filling: FillingState; enabled: boolean; selected: ResourceKind | null; onSelect: (kind: ResourceKind) => void; onFill: (kind: ResourceKind) => void; }' is not assignable to type 'ResourceSceneProps'.
+        Types of property 'onSelect' are incompatible.
+          Type '(kind: ResourceKind) => void' is not assignable to type '(kind: ResourceKind | null) => void'.
+            Types of parameters 'kind' and 'kind' are incompatible.
+              Type 'ResourceKind | null' is not assignable to type 'ResourceKind'.
+                Type 'null' is not assignable to type 'ResourceKind'.
+  Overload 2 of 2, '(props: FactorySceneProps): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | ... 4 more ... | undefined', gave the following error.
+    Type '{ filling: FillingState; enabled: boolean; selected: ResourceKind | null; onSelect: (kind: ResourceKind) => void; onFill: (kind: ResourceKind) => void; } | undefined' is not assignable to type 'ResourceSceneProps | undefined'.
+      Type '{ filling: FillingState; enabled: boolean; selected: ResourceKind | null; onSelect: (kind: ResourceKind) => void; onFill: (kind: ResourceKind) => void; }' is not assignable to type 'ResourceSceneProps'.
+        Types of property 'onSelect' are incompatible.
+          Type '(kind: ResourceKind) => void' is not assignable to type '(kind: ResourceKind | null) => void'.
+            Types of parameters 'kind' and 'kind' are incompatible.
+              Type 'ResourceKind | null' is not assignable to type 'ResourceKind'.
+                Type 'null' is not assignable to type 'ResourceKind'.

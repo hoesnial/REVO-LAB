@@ -53,6 +53,25 @@ describe("Industry 2.0 progress", () => {
   it("reports blocked storage as unavailable without granting access", () => {
     expect(readElectricProgress({ getItem: () => { throw new Error("blocked"); }, setItem() {}, removeItem() {} })).toEqual({ progress: initialElectricProgress(), status: "unavailable" });
   });
+
+  it("requests a durable repair of current-schema evidence without touching another era", () => {
+    const steamKey = "revo:industry-1:progress";
+    const data = new Map([[steamKey, "steam-session"]]);
+    const store = { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => { data.set(key, value); }, removeItem: (key: string) => { data.delete(key); } };
+    data.set(ELECTRIC_PROGRESS_KEY, JSON.stringify({
+      version: 3, stage: "experiment", explored: ["motor", "motor", "boiler"], selected: "panel",
+      connections: ["E1", "E2", "M1", "M2", "M3"], conceptAnswers: { C1: "rotate", C2: "no-drive", C3: "chain" },
+      observations: {}, exploreComplete: true, assemblyComplete: true, experimentComplete: true,
+    }));
+    const restored = readElectricProgress(store);
+    expect(restored).toMatchObject({ status: "available", repair: true, progress: {
+      stage: "explore", explored: ["motor"], selected: null, connections: [], conceptAnswers: {}, observations: {},
+      exploreComplete: false, assemblyComplete: false, experimentComplete: false,
+    } });
+    saveElectricProgress(store, restored.progress);
+    expect(readElectricProgress(store)).toEqual({ progress: restored.progress, status: "available" });
+    expect(data.get(steamKey)).toBe("steam-session");
+  });
 });
 
 const ids = PARTS.map(part => part.id);

@@ -1,0 +1,2322 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "tests/revo-industry-2.e2e.spec.ts",
+      "tests/revo-cross-era.e2e.spec.ts",
+      "tests/revo-electric-experiment.e2e.spec.ts",
+      "tests/revo-assembly.e2e.spec.ts",
+      "tests/revo-progress.e2e.spec.ts",
+      "tests/revo-learning.e2e.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo-assembly.e2e.spec.ts",
+      "file": "revo-assembly.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard selection, wrong placement, duplicates and assembly-only reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:19:58.641Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-6a3aaa33e6d25c0c4ec3",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "3D raycast dragging rejects wrong and missed sockets, snaps, and releases controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 158270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:20:25.282Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-189dbc213fc708bcad04",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "all knowledge checks require understanding; retries unlock a stopped existing simulator",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 92862,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:23:04.435Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-3e5c044f75dfc08c468f",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "pause, help dialog, menu and return retain assembly and prevent actions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 55825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:24:37.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-106aa5a618be114a79b9",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 124,
+          "column": 1
+        },
+        {
+          "title": "assembly fits desktop, tablet, phone and short landscape without document scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 85629,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:25:33.428Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-63cebf2e63ae59e4b538",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "pausing during a captured drag cancels placement and allows a fresh drag",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 70043,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:28:12.661Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-5d68bd7be35ada30b372",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "changing stage during a drag restores exploration camera and future assembly dragging",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 69971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:29:22.731Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "78c0af4394c34d187b14-14f8ca94a9a8bba0e8f0",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 202,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "touch interaction",
+          "file": "revo-assembly.e2e.spec.ts",
+          "line": 169,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tap alternative installs parts and completes checks on a compact screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73383,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T07:26:59.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "78c0af4394c34d187b14-a10a9cecadbdccddc6ae",
+              "file": "revo-assembly.e2e.spec.ts",
+              "line": 171,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "revo-cross-era.e2e.spec.ts",
+      "file": "revo-cross-era.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "menu resumes each validated era and resets only the explicitly confirmed era",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16850,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:30:33.153Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "792571f8ec4c525968e3-65ddf46ac6eee691d12d",
+          "file": "revo-cross-era.e2e.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "both HUDs expose keyboard objectives, truthful stage status, and safe return navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:30:50.360Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "792571f8ec4c525968e3-fe46ec9fe7604d56176f",
+          "file": "revo-cross-era.e2e.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "visual comparison of both eras at six desktop and mobile viewports",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 262252,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-cross-era.e2e.spec.ts",
+                        "column": 58,
+                        "line": 179
+                      },
+                      "message": "Error: locator.selectOption: Target page, context or browser has been closed\n\n  177 |   await capture(page, \"assembly\", \"electric\");\n  178 |   for (const link of CONNECTIONS.slice(2)) {\n> 179 |     await page.getByRole(\"combobox\", { name: \"Sumber\" }).selectOption(link.from);\n      |                                                          ^\n  180 |     await page.getByRole(\"combobox\", { name: \"Tujuan\" }).selectOption(link.to);\n  181 |     await page.getByRole(\"button\", { name: \"Hubungkan\", exact: true }).click();\n  182 |   }\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-cross-era.e2e.spec.ts:179:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:31:00.178Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-cross-era.e2e-visual--91924-esktop-and-mobile-viewports\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "792571f8ec4c525968e3-706d40cdab364cef7743",
+          "file": "revo-cross-era.e2e.spec.ts",
+          "line": 140,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "revo-electric-experiment.e2e.spec.ts",
+      "file": "revo-electric-experiment.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "direct route rejects missing checks and forged progress; V2 assembly opens idle without invented evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:35:34.480Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18442fc2af07590fb47c-99beac6b1fcb5be282c7",
+          "file": "revo-electric-experiment.e2e.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "records four exact causal observations, restores them stopped, and resets without touching other learning",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49092,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:35:53.163Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18442fc2af07590fb47c-d37684d4365d4dfc9a53",
+          "file": "revo-electric-experiment.e2e.spec.ts",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "real 3D motion respects Start, interruption, reduced motion, dialog, hidden page and route changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49142,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:36:42.311Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18442fc2af07590fb47c-c2f8afa5127672e4f8d8",
+          "file": "revo-electric-experiment.e2e.spec.ts",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "captures all four conditions and completion at six full-screen viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 62087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:37:39.816Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18442fc2af07590fb47c-49f6c817aeee4aa2a14b",
+          "file": "revo-electric-experiment.e2e.spec.ts",
+          "line": 249,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "experiment touch fallback",
+          "file": "revo-electric-experiment.e2e.spec.ts",
+          "line": 200,
+          "column": 6,
+          "specs": [
+            {
+              "title": "records all observations on the SVG and status controls without WebGL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8121,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T07:37:31.579Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18442fc2af07590fb47c-401a4f3529387519b347",
+              "file": "revo-electric-experiment.e2e.spec.ts",
+              "line": 202,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "revo-industry-2.e2e.spec.ts",
+      "file": "revo-industry-2.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "opens briefing from the menu; 3D pick and keyboard unlock Explore only after seven distinct parts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:38:42.140Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-6fccf2e3f8574c144f77",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "reload, inter-era navigation, one canvas and reset preserve both independent saves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 87521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:39:13.563Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-986e2988258b5f8e6118",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 123,
+          "column": 1
+        },
+        {
+          "title": "rejects JSON rusak without granting access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:40:41.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-273d930be2c6a2c06007",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 174,
+          "column": 3
+        },
+        {
+          "title": "rejects versi tidak didukung without granting access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10600,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:40:51.880Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-77ee77f1f7875bbd0302",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 174,
+          "column": 3
+        },
+        {
+          "title": "rejects tahap palsu without granting access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8074,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:02.629Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-b721aa57056d0397a7d6",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 174,
+          "column": 3
+        },
+        {
+          "title": "repairs fabricated readiness, duplicate and foreign part IDs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:10.728Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-2f4f533ac24c1f0ebe24",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "persists repairs of current-schema evidence before another interaction or reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6805,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:18.624Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-e1ee5daf34b7f2cac15c",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "unwritable storage keeps actual exploration in the session and reports its reload limit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17284,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    22 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    22 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:231:97",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                      "column": 97,
+                      "line": 231
+                    },
+                    "snippet": "  229 |   }, electricKey);\n  230 |   await openExplore(page);\n> 231 |   await expect(page.getByText(\"Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.\")).toBeVisible();\n      |                                                                                                 ^\n  232 |   await partButton(page, \"Motor listrik\").click();\n  233 |   await expect(page.locator(\"#electric-detail h3\")).toHaveText(\"Motor listrik\");\n  234 |   await expect(page.getByText(\"1/7 dibuka\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                        "column": 97,
+                        "line": 231
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    22 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  229 |   }, electricKey);\n  230 |   await openExplore(page);\n> 231 |   await expect(page.getByText(\"Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.\")).toBeVisible();\n      |                                                                                                 ^\n  232 |   await partButton(page, \"Motor listrik\").click();\n  233 |   await expect(page.locator(\"#electric-detail h3\")).toHaveText(\"Motor listrik\");\n  234 |   await expect(page.getByText(\"1/7 dibuka\")).toBeVisible();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:231:97"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:25.456Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-unwrit-5fe9e-nd-reports-its-reload-limit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                    "column": 97,
+                    "line": 231
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "93afce0e159302061847-e20c56d80c27fb0eadd4",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 222,
+          "column": 1
+        },
+        {
+          "title": "a failed repair write still revokes invalid prerequisites and preserves the original save",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11992,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:253:97",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                      "column": 97,
+                      "line": 253
+                    },
+                    "snippet": "  251 |   await page.goto(explore);\n  252 |   await expect(page.getByText(\"1/7 dibuka\")).toBeVisible();\n> 253 |   await expect(page.getByText(\"Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.\")).toBeVisible();\n      |                                                                                                 ^\n  254 |   await expect(page.getByRole(\"button\", { name: \"Perakitan terkunci\" })).toBeDisabled();\n  255 |   await expect(page.locator(\"#electric-detail\")).toHaveCount(0);\n  256 |   expect(await saved(page, electricKey)).toBe(damaged);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                        "column": 97,
+                        "line": 253
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.')\u001b[22m\n\u001b[2m    19 × locator resolved to <p role=\"status\">Progres bertahan selama sesi ini. Penyimpanan tid…</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  251 |   await page.goto(explore);\n  252 |   await expect(page.getByText(\"1/7 dibuka\")).toBeVisible();\n> 253 |   await expect(page.getByText(\"Progres bertahan selama sesi ini. Penyimpanan tidak tersedia.\")).toBeVisible();\n      |                                                                                                 ^\n  254 |   await expect(page.getByRole(\"button\", { name: \"Perakitan terkunci\" })).toBeDisabled();\n  255 |   await expect(page.locator(\"#electric-detail\")).toHaveCount(0);\n  256 |   expect(await saved(page, electricKey)).toBe(damaged);\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:253:97"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:44.446Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-a-fail-004ef-preserves-the-original-save\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                    "column": 97,
+                    "line": 253
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "93afce0e159302061847-7d06cd07b2bdfbe65876",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 241,
+          "column": 1
+        },
+        {
+          "title": "losing a live WebGL context preserves inspected evidence and permits DOM completion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:41:59.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-02b01b377baeba2c7159",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 261,
+          "column": 1
+        },
+        {
+          "title": "DOM fallback with WebGL blocked still teaches and records all seven parts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:42:08.050Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-c4026cca1e4448a24dfa",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 278,
+          "column": 1
+        },
+        {
+          "title": "Industry 2.0 briefing and exploration fit 1440×900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:42:23.967Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-a6e21031c5cf57610712",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 313,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 briefing and exploration fit 1366×768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:42:38.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-b7e1f4c5e71bfb76daa3",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 313,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 briefing and exploration fit 1280×720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:42:53.560Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-4c07f9bb89ec92b81498",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 313,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 briefing and exploration fit 390×844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6797,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:43:04.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-44ed6df127169d6335cf",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 313,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 briefing and exploration fit 320×568",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:43:11.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-a870a69a573390fe1eab",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 313,
+          "column": 3
+        },
+        {
+          "title": "rejects wrong and duplicate pairs; retains links and accepted checks after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 45733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:43:16.200Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-10aab9a62f013744943d",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 366,
+          "column": 1
+        },
+        {
+          "title": "direct route denies forged V2 exploration; repairs malformed assembly evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17207,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:44:01.965Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-eed5728f27ae72758117",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 439,
+          "column": 1
+        },
+        {
+          "title": "migrates V1 with seven explored IDs and creates no Assembly evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20619,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#electric-detail')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#electric-detail') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#electric-detail')\u001b[22m\n\u001b[2m    21 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#electric-detail')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#electric-detail') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#electric-detail')\u001b[22m\n\u001b[2m    21 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:460:50",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                      "column": 50,
+                      "line": 460
+                    },
+                    "snippet": "  458 |   await expect(page.locator(\".revo-explore-count\")).toHaveCount(0);\n  459 |   await expect(page.getByRole(\"region\", { name: \"Eksplorasi selesai · 7/7 komponen\" })).toBeVisible();\n> 460 |   await expect(page.locator(\"#electric-detail\")).toHaveCount(0);\n      |                                                  ^\n  461 |   await expect(partButton(page, \"Sabuk transmisi\")).toHaveAttribute(\"aria-pressed\", \"true\");\n  462 |   await partButton(page, \"Sabuk transmisi\").click();\n  463 |   await expect(page.locator(\"#electric-detail h3\")).toHaveText(\"Sabuk transmisi\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                        "column": 50,
+                        "line": 460
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#electric-detail')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#electric-detail') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#electric-detail')\u001b[22m\n\u001b[2m    21 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  458 |   await expect(page.locator(\".revo-explore-count\")).toHaveCount(0);\n  459 |   await expect(page.getByRole(\"region\", { name: \"Eksplorasi selesai · 7/7 komponen\" })).toBeVisible();\n> 460 |   await expect(page.locator(\"#electric-detail\")).toHaveCount(0);\n      |                                                  ^\n  461 |   await expect(partButton(page, \"Sabuk transmisi\")).toHaveAttribute(\"aria-pressed\", \"true\");\n  462 |   await partButton(page, \"Sabuk transmisi\").click();\n  463 |   await expect(page.locator(\"#electric-detail h3\")).toHaveText(\"Sabuk transmisi\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:460:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:44:19.241Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-migrat-761ca-reates-no-Assembly-evidence\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                    "column": 50,
+                    "line": 460
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "93afce0e159302061847-9fc0c0666b063a7e90c0",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 455,
+          "column": 1
+        },
+        {
+          "title": "keyboard completes Assembly without WebGL and shows the connection diagram with reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27512,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:44:41.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-62f5f65295b6181787ad",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 473,
+          "column": 1
+        },
+        {
+          "title": "Industry 2.0 assembly fits 1440×900 with reachable controls and visible keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:45:29.074Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-bff9d39f3600aff99b13",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 536,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 assembly fits 1366×768 with reachable controls and visible keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:45:54.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-9bad1d9bae84708b534a",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 536,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 assembly fits 1280×720 with reachable controls and visible keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14446,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:46:12.529Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-c1783478ca7c3797be38",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 536,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 assembly fits 390×844 with reachable controls and visible keyboard focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:46:27.027Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "93afce0e159302061847-de8cdd52993560f6c14f",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 536,
+          "column": 3
+        },
+        {
+          "title": "Industry 2.0 assembly fits 320×568 with reachable controls and visible keyboard focus",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15000,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Hubungkan', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" getByRole('button', { name: 'Hubungkan', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Hubungkan', exact: true })\u001b[22m\n\u001b[2m    22 × locator resolved to <button disabled class=\"electric-primary electric-learning-action\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Hubungkan', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" getByRole('button', { name: 'Hubungkan', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Hubungkan', exact: true })\u001b[22m\n\u001b[2m    22 × locator resolved to <button disabled class=\"electric-primary electric-learning-action\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:540:33",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                      "column": 33,
+                      "line": 540
+                    },
+                    "snippet": "  538 |     await openAssembly(page);\n  539 |     await expect(page.locator(\".electric-canvas canvas\")).toBeInViewport({ ratio: 1 });\n> 540 |     await expect(connect(page)).toBeInViewport({ ratio: 1 });\n      |                                 ^\n  541 |     expect((await connect(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);\n  542 |     await source(page).press(\"Tab\");\n  543 |     await expect(destination(page)).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                        "column": 33,
+                        "line": 540
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Hubungkan', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" getByRole('button', { name: 'Hubungkan', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Hubungkan', exact: true })\u001b[22m\n\u001b[2m    22 × locator resolved to <button disabled class=\"electric-primary electric-learning-action\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  538 |     await openAssembly(page);\n  539 |     await expect(page.locator(\".electric-canvas canvas\")).toBeInViewport({ ratio: 1 });\n> 540 |     await expect(connect(page)).toBeInViewport({ ratio: 1 });\n      |                                 ^\n  541 |     expect((await connect(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);\n  542 |     await source(page).press(\"Tab\");\n  543 |     await expect(destination(page)).toBeFocused();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts:540:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:46:38.223Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-industry-2.e2e-Indust-114ce--and-visible-keyboard-focus\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-industry-2.e2e.spec.ts",
+                    "column": 33,
+                    "line": 540
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "93afce0e159302061847-c31e9dad731aacbc6438",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 536,
+          "column": 3
+        }
+      ],
+      "suites": [
+        {
+          "title": "touch controls",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 293,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tap the 3D model and DOM controls and toggle all three path views",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T07:42:17.708Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "93afce0e159302061847-937c76565770d553cd18",
+              "file": "revo-industry-2.e2e.spec.ts",
+              "line": 295,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "mobile assembly",
+          "file": "revo-industry-2.e2e.spec.ts",
+          "line": 510,
+          "column": 6,
+          "specs": [
+            {
+              "title": "touch finishes all five connections and checks using the structured list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18565,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T07:45:10.482Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "93afce0e159302061847-c72c90e1d74cc76fea43",
+              "file": "revo-industry-2.e2e.spec.ts",
+              "line": 512,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "revo-learning.e2e.spec.ts",
+      "file": "revo-learning.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "objectives use readable briefing cards and a keyboard accessible pausing dialog",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:46:56.891Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd94ab97e2da2cca0763-2c51cb6ad5d44cdad81d",
+          "file": "revo-learning.e2e.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "real output and T inspection unlock reflection below 100, then summary displays measured evidence and actual score",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 95252,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:47:30.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd94ab97e2da2cca0763-2cd5c7f67908bc629051",
+          "file": "revo-learning.e2e.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "unsafe history survives reload and machine reset; explicit experiment retry keeps exploration and assembly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:49:07.326Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd94ab97e2da2cca0763-992c0e2cfec5a590e2bd",
+          "file": "revo-learning.e2e.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "six lecturer viewports preserve readable objectives and fullscreen workspace with internal scrolling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 255665,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Nyalakan mesin', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"revo-start \">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Nyalakan mesin', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"revo-start \">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-learning.e2e.spec.ts:104:71",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-learning.e2e.spec.ts",
+                      "column": 71,
+                      "line": 104
+                    },
+                    "snippet": "  102 |     await page.screenshot({path:`${folder}/${width}-lab.png`});\n  103 |     await page.getByRole('button',{name:'Tujuan Pembelajaran',exact:true}).click();await noScroll(page);await page.screenshot({path:`${folder}/${width}-objectives.png`});await page.keyboard.press('Escape');\n> 104 |     await page.getByRole('button',{name:'Nyalakan mesin',exact:true}).click();await expect(page.getByRole('button',{name:'Hentikan mesin',exact:true})).toBeVisible();await noScroll(page);\n      |                                                                       ^\n  105 |   }\n  106 | });\n  107 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-learning.e2e.spec.ts",
+                        "column": 71,
+                        "line": 104
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Nyalakan mesin', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"revo-start \">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n\n  102 |     await page.screenshot({path:`${folder}/${width}-lab.png`});\n  103 |     await page.getByRole('button',{name:'Tujuan Pembelajaran',exact:true}).click();await noScroll(page);await page.screenshot({path:`${folder}/${width}-objectives.png`});await page.keyboard.press('Escape');\n> 104 |     await page.getByRole('button',{name:'Nyalakan mesin',exact:true}).click();await expect(page.getByRole('button',{name:'Hentikan mesin',exact:true})).toBeVisible();await noScroll(page);\n      |                                                                       ^\n  105 |   }\n  106 | });\n  107 |\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-learning.e2e.spec.ts:104:71"
+                    },
+                    {
+                      "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 180000ms.\u001b[39m"
+                    },
+                    {
+                      "message": "Error: browserContext.close: Target page, context or browser has been closed"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:49:44.150Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-learning.e2e-six-lect-4a471-ace-with-internal-scrolling\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-learning.e2e-six-lect-4a471-ace-with-internal-scrolling\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-learning.e2e.spec.ts",
+                    "column": 71,
+                    "line": 104
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fd94ab97e2da2cca0763-95017115fa1e188e371c",
+          "file": "revo-learning.e2e.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "transmission learning remains reachable when WebGL is lost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:54:36.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd94ab97e2da2cca0763-b7cd76184ccea6749933",
+          "file": "revo-learning.e2e.spec.ts",
+          "line": 109,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "revo-progress.e2e.spec.ts",
+      "file": "revo-progress.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "fresh menu hides Continue and real exploration progress survives menu navigation and reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 67252,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('1/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('1/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">1/5 komponen dijelajahi</span> aka getByText('1/5 komponen dijelajahi', { exact: true })\n    2) <p>1/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('1/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('1/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('1/5 komponen dijelajahi')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('1/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('1/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">1/5 komponen dijelajahi</span> aka getByText('1/5 komponen dijelajahi', { exact: true })\n    2) <p>1/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('1/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('1/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('1/5 komponen dijelajahi')\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts:59:59",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                      "column": 59,
+                      "line": 59
+                    },
+                    "snippet": "  57 |   await expect(page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true })).toBeVisible();\n  58 |   await page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true }).click();\n> 59 |   await expect(page.getByText(\"1/5 komponen dijelajahi\")).toBeVisible();\n     |                                                           ^\n  60 |   await page.reload();\n  61 |   await expect(page.getByText(\"1/5 komponen dijelajahi\")).toBeVisible();\n  62 |   await expect(page.getByTestId(\"production\")).toHaveText(\"0\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                        "column": 59,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('1/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('1/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">1/5 komponen dijelajahi</span> aka getByText('1/5 komponen dijelajahi', { exact: true })\n    2) <p>1/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('1/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('1/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('1/5 komponen dijelajahi')\u001b[22m\n\n\n  57 |   await expect(page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true })).toBeVisible();\n  58 |   await page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true }).click();\n> 59 |   await expect(page.getByText(\"1/5 komponen dijelajahi\")).toBeVisible();\n     |                                                           ^\n  60 |   await page.reload();\n  61 |   await expect(page.getByText(\"1/5 komponen dijelajahi\")).toBeVisible();\n  62 |   await expect(page.getByTestId(\"production\")).toHaveText(\"0\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts:59:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:55:04.789Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-progress.e2e-fresh-me-227f9--menu-navigation-and-reload\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-progress.e2e-fresh-me-227f9--menu-navigation-and-reload\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                    "column": 59,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-16e0c6e80ebaf5ea36a0",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "partial assembly and completed knowledge checks reconstruct their visual and stage state after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 72120,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:56:23.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-b68990bf667db55a71e5",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "incomplete experiment reload starts stopped with safe default resources and no unfinished filling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:57:38.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-641b93ba33bd34db00bf",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "completed experiment restores safely and reopens a saved checked reflection answer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19297,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:58:20.809Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-a074f5955524ea55bc43",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "completed result survives reload, permits imperfect scores, and confirms whole-level replay",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31362,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('0/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('0/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">0/5 komponen dijelajahi</span> aka getByText('0/5 komponen dijelajahi', { exact: true })\n    2) <p>0/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('0/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('0/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('0/5 komponen dijelajahi')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('0/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('0/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">0/5 komponen dijelajahi</span> aka getByText('0/5 komponen dijelajahi', { exact: true })\n    2) <p>0/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('0/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('0/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('0/5 komponen dijelajahi')\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts:140:59",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                      "column": 59,
+                      "line": 140
+                    },
+                    "snippet": "  138 |   await page.getByRole(\"button\", { name: \"Ulangi Level\", exact: true }).click();\n  139 |   await page.getByRole(\"dialog\", { name: \"Ulangi Industry 1.0\", exact: true }).getByRole(\"button\", { name: \"Ulangi Level\", exact: true }).click();\n> 140 |   await expect(page.getByText(\"0/5 komponen dijelajahi\")).toBeVisible();\n      |                                                           ^\n  141 |   await page.getByRole(\"link\", { name: \"Kembali ke Menu\", exact: true }).click();\n  142 |   await expect(page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true })).toHaveCount(0);\n  143 |   await expect(page.evaluate(key => localStorage.getItem(key), storageKey)).resolves.toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                        "column": 59,
+                        "line": 140
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('0/5 komponen dijelajahi')\nExpected: visible\nError: strict mode violation: getByText('0/5 komponen dijelajahi') resolved to 2 elements:\n    1) <span class=\"revo-location\">0/5 komponen dijelajahi</span> aka getByText('0/5 komponen dijelajahi', { exact: true })\n    2) <p>0/5 komponen dijelajahi · Perakitan belum lengkap</p> aka getByText('0/5 komponen dijelajahi ·')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('0/5 komponen dijelajahi') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('0/5 komponen dijelajahi')\u001b[22m\n\n\n  138 |   await page.getByRole(\"button\", { name: \"Ulangi Level\", exact: true }).click();\n  139 |   await page.getByRole(\"dialog\", { name: \"Ulangi Industry 1.0\", exact: true }).getByRole(\"button\", { name: \"Ulangi Level\", exact: true }).click();\n> 140 |   await expect(page.getByText(\"0/5 komponen dijelajahi\")).toBeVisible();\n      |                                                           ^\n  141 |   await page.getByRole(\"link\", { name: \"Kembali ke Menu\", exact: true }).click();\n  142 |   await expect(page.getByRole(\"link\", { name: \"Lanjutkan\", exact: true })).toHaveCount(0);\n  143 |   await expect(page.evaluate(key => localStorage.getItem(key), storageKey)).resolves.toBeNull();\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts:140:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:58:40.556Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-progress.e2e-complete-cb919-confirms-whole-level-replay\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\artifacts\\revo-progress.e2e-complete-cb919-confirms-whole-level-replay\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo-progress.e2e.spec.ts",
+                    "column": 59,
+                    "line": 140
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-60f3f8e9a86c0c5b975c",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "level-completion screen stays fullscreen without document scrolling at compact and wide sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7245,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T07:59:25.980Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5d21ef5efb31ce841432-a83613185dd581de515d",
+          "file": "revo-progress.e2e.spec.ts",
+          "line": 146,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-25T07:19:57.367Z",
+    "duration": 2380350.627,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

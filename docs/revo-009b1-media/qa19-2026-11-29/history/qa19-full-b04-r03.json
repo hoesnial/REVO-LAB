@@ -1,0 +1,384 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.revo.config.ts",
+      "revo.e2e.spec.ts",
+      "--max-failures",
+      "1",
+      "--output",
+      "test-results/revo/qa19-full-b04-r03-artifacts",
+      "--reporter",
+      "list,json,D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+    ],
+    "configFile": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\playwright.revo.config.ts",
+    "rootDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/.codex/2026-11-25/g/REVO-LAB/test-results/revo/qa19-full-b04-r03-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/.codex/2026-11-25/g/REVO-LAB/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "revo-exploration.e2e.spec.ts",
+          "revo-briefing.e2e.spec.ts",
+          "revo-menu-routing.e2e.spec.ts",
+          "revo.e2e.spec.ts",
+          "revo-menu.e2e.spec.ts",
+          "revo-journey.e2e.spec.ts",
+          "revo-assembly.e2e.spec.ts",
+          "revo-filling.e2e.spec.ts",
+          "revo-progress.e2e.spec.ts",
+          "revo-polish.e2e.spec.ts",
+          "revo-learning.e2e.spec.ts",
+          "revo-ui.e2e.spec.ts",
+          "revo-industry-2.e2e.spec.ts",
+          "revo-cross-era.e2e.spec.ts",
+          "revo-electric-experiment.e2e.spec.ts",
+          "revo-design.e2e.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ],
+      [
+        "D:\\.codex\\2026-11-25\\g\\work\\qa19-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revo.e2e.spec.ts",
+      "file": "revo.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the 3D transmission hotspot explains the real drive path and belts follow the paused engine",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 119901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T10:14:03.229Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-58a771cb25f70f83d1d3",
+          "file": "revo.e2e.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T10:16:04.209Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-45c3b509cf6400baf000",
+          "file": "revo.e2e.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "manual pause, guidance and stage changes freeze the machine until Experiment resumes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 68564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T10:16:29.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-e44ea56223872caaffd7",
+          "file": "revo.e2e.spec.ts",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 124029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "all five 3D hotspots open their learning content",
+                      "duration": 22164
+                    },
+                    {
+                      "title": "zoom and pointer orbit visibly change the rendered diorama",
+                      "duration": 12240
+                    },
+                    {
+                      "title": "audio can be enabled and muted by the learner",
+                      "duration": 2434
+                    },
+                    {
+                      "title": "a real running engine changes geometry and unlocks Reflection with observations",
+                      "duration": 45480
+                    },
+                    {
+                      "title": "submit all three conceptual answers and display the score",
+                      "duration": 34707
+                    }
+                  ],
+                  "startTime": "2026-11-28T10:17:37.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-9789201a29db494e16ee",
+          "file": "revo.e2e.spec.ts",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "title": "resource controls, depleted fuel, and excessive pressure produce honest safety feedback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 185626,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"Mesin berhenti darurat\"\u001b[39m\nReceived string:    \u001b[31m\"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    18 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Pengisian tidak aman saat tekanan tinggi atau pen…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"Mesin berhenti darurat\"\u001b[39m\nReceived string:    \u001b[31m\"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    18 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Pengisian tidak aman saat tekanan tinggi atau pen…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[22m\n\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:368:53",
+                    "location": {
+                      "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                      "column": 53,
+                      "line": 368
+                    },
+                    "snippet": "  366 |   await expect(page.locator(\".revo-engine-status\")).toContainText(\"Berhenti darurat\", { timeout: 45_000 });\n  367 |   expect(await pressure(page)).toBeGreaterThanOrEqual(90);\n> 368 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Mesin berhenti darurat\");\n      |                                                     ^\n  369 |   await expect(page.getByRole(\"tab\", { name: /Refleksi/ })).toBeDisabled();\n  370 |   await page.getByRole(\"button\", { name: \"Nyalakan mesin\", exact: true }).click();\n  371 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengaman aktif\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                        "column": 53,
+                        "line": 368
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.revo-live-feedback')\nExpected substring: \u001b[32m\"Mesin berhenti darurat\"\u001b[39m\nReceived string:    \u001b[31m\"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.revo-live-feedback') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.revo-live-feedback')\u001b[22m\n\u001b[2m    18 × locator resolved to <p role=\"status\" aria-live=\"polite\" class=\"revo-live-feedback\">Pengisian tidak aman saat tekanan tinggi atau pen…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Pengisian tidak aman saat tekanan tinggi atau pengaman aktif. Hentikan mesin, lepaskan tekanan, dan tunggu pengaman pulih.\"\u001b[22m\n\n\n  366 |   await expect(page.locator(\".revo-engine-status\")).toContainText(\"Berhenti darurat\", { timeout: 45_000 });\n  367 |   expect(await pressure(page)).toBeGreaterThanOrEqual(90);\n> 368 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Mesin berhenti darurat\");\n      |                                                     ^\n  369 |   await expect(page.getByRole(\"tab\", { name: /Refleksi/ })).toBeDisabled();\n  370 |   await page.getByRole(\"button\", { name: \"Nyalakan mesin\", exact: true }).click();\n  371 |   await expect(page.locator(\".revo-live-feedback\")).toContainText(\"Pengaman aktif\");\n    at D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts:368:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T10:19:42.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b04-r03-artifacts\\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b04-r03-artifacts\\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\test-results\\revo\\qa19-full-b04-r03-artifacts\\revo.e2e-resource-controls-c9518-duce-honest-safety-feedback\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\.codex\\2026-11-25\\g\\REVO-LAB\\tests\\revo.e2e.spec.ts",
+                    "column": 53,
+                    "line": 368
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-c543039d0b4dfcfbec3a",
+          "file": "revo.e2e.spec.ts",
+          "line": 336,
+          "column": 1
+        },
+        {
+          "title": "mobile: the 390px layout, component inspection, and machine controls remain usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-053050a2631c0b050063",
+          "file": "revo.e2e.spec.ts",
+          "line": 392,
+          "column": 1
+        },
+        {
+          "title": "fullscreen HUD keeps the scene and learning controls reachable at four viewport sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2608d6b79b5562fe62dd-6cfe0ba6e342612ea587",
+          "file": "revo.e2e.spec.ts",
+          "line": 420,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-28T10:13:59.060Z",
+    "duration": 566740.5719999999,
+    "expected": 4,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

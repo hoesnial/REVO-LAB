@@ -9,6 +9,7 @@ const steam = `${menu}/industry-1`;
 const electric = `${menu}/industry-2`;
 const steamKey = "revo:industry-1:progress";
 const electricKey = "revo:industry-2:progress";
+const activeElectricKey = "revo:industry-2:progress:v4";
 const steamParts = ["boiler", "pipe", "piston", "flywheel", "textile"];
 const electricParts = PARTS.map(part => part.id);
 const viewports = [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [390, 844], [320, 568]];
@@ -37,6 +38,7 @@ const electricSave = (stage: "explore" | "assembly", connections: string[] = [])
 async function seed(page: Page, data: Record<string, object>) {
   await page.goto(menu);
   await page.evaluate(saves => {
+    localStorage.removeItem("revo:industry-2:progress:v4");
     for (const [key, value] of Object.entries(saves)) localStorage.setItem(key, JSON.stringify(value));
   }, data);
 }
@@ -73,7 +75,7 @@ test("menu resumes each validated era and resets only the explicitly confirmed e
   await electricLink.press("Enter");
   await expect(page).toHaveURL(`${electric}/assembly`);
   await expect(page.getByText("1/5 sambungan · 0/3 cek konsep")).toBeVisible();
-  const beforeElectric = await saved(page, electricKey);
+  const beforeElectric = await saved(page, activeElectricKey);
   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
   await resume.getByRole("link", { name: "Lanjutkan", exact: true }).click();
   await expect(page.getByText("1/5 komponen dijelajahi", { exact: true })).toBeVisible();
@@ -83,16 +85,17 @@ test("menu resumes each validated era and resets only the explicitly confirmed e
   await page.getByRole("button", { name: "Ulangi seluruh level" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Ulangi Level", exact: true }).click();
   await expect.poll(() => saved(page, steamKey)).toBeNull();
-  expect(await saved(page, electricKey)).toBe(beforeElectric);
+  expect(await saved(page, activeElectricKey)).toBe(beforeElectric);
   await page.getByRole("link", { name: "Kembali ke Menu", exact: true }).click();
   await expect(resume.getByRole("link", { name: "Lanjutkan", exact: true })).toHaveCount(0);
   await electricLink.click();
   await page.getByRole("button", { name: "Reset progres 2.0" }).click();
   await page.getByRole("button", { name: "Batal", exact: true }).click();
-  expect(await saved(page, electricKey)).toBe(beforeElectric);
+  expect(await saved(page, activeElectricKey)).toBe(beforeElectric);
   await page.getByRole("button", { name: "Reset progres 2.0" }).click();
   await page.getByRole("button", { name: "Hapus progres 2.0" }).click();
   await expect(page).toHaveURL(`${electric}/briefing`);
+  expect(JSON.parse((await saved(page, activeElectricKey))!).stage).toBe("briefing");
   expect(await saved(page, electricKey)).toBeNull();
   expect(await saved(page, steamKey)).toBeNull();
 });
@@ -114,7 +117,7 @@ test("both HUDs expose keyboard objectives, truthful stage status, and safe retu
     await expect(experiment).toBeDisabled();
     if (route === electric) {
       await expect(experiment).toHaveAccessibleName("Eksperimen terkunci");
-      await expect(page.getByRole("button", { name: "Refleksi belum tersedia" })).toBeDisabled();
+      await expect(page.getByRole("button", { name: "Refleksi terkunci" })).toBeDisabled();
     }
     const reflection = page.getByRole(assemblyRole, { name: /Refleksi/ });
     await expect(reflection).toBeInViewport({ ratio: 1 });
@@ -137,8 +140,9 @@ async function capture(page: Page, state: string, era: string, before?: () => Pr
   }
 }
 
-test("visual comparison of both eras at six desktop and mobile viewports", async ({ page }) => {
-  test.setTimeout(240_000);
+// Each screen has its own browser context and timeout. Keep all six viewport
+// checks without making unrelated captures share one long software-rendered run.
+test("visual comparison of the shared menu at six desktop and mobile viewports", async ({ page }) => {
   await seed(page, { [steamKey]: steamSave(), [electricKey]: electricSave("explore") });
   await page.reload();
   await expect(page.getByRole("navigation", { name: "Lanjutkan progres per era" }).getByRole("link")).toHaveCount(2);
@@ -147,20 +151,34 @@ test("visual comparison of both eras at six desktop and mobile viewports", async
       await expect(link).toBeInViewport({ ratio: 1 });
     }
   });
+});
 
-  for (const [route, era, canvas] of [[steam, "steam", ".revo-scene canvas"], [electric, "electric", ".electric-canvas canvas"]] as const) {
+for (const [route, era, canvas] of [[steam, "steam", ".revo-scene canvas"], [electric, "electric", ".electric-canvas canvas"]] as const) {
+  test(`visual comparison of ${era} briefing, exploration and objectives at six viewports`, async ({ page }) => {
+    await seed(page, { [steamKey]: steamSave(), [electricKey]: electricSave("explore") });
     await page.goto(`${route}/briefing`);
     await expect(page.getByRole("region", { name: "Tujuan Pembelajaran", exact: true })).toBeVisible();
     await capture(page, "briefing", era);
     await page.goto(route);
     await expect(page.locator(canvas)).toBeVisible();
     await capture(page, "explore", era);
+    if (era === "electric") {
+      await page.getByRole("button", { name: "Perluas informasi komponen" }).click();
+      const description = page.getByRole("region", { name: "Informasi komponen" }).getByText(PARTS[2].function, { exact: true });
+      await description.scrollIntoViewIfNeeded();
+      await expect(description).toBeInViewport({ ratio: 1 });
+      await fits(page);
+      await page.screenshot({ path: `${output}/320-explore-expanded-electric.png`, animations: "disabled" });
+      await page.getByRole("button", { name: "Ringkas informasi komponen" }).click();
+    }
     await page.getByRole("button", { name: "Tujuan Pembelajaran", exact: true }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await capture(page, "objectives", era);
     await page.keyboard.press("Escape");
-  }
+  });
+}
 
+test("visual comparison of steam assembly and concept feedback at six viewports", async ({ page }) => {
   await seed(page, { [steamKey]: steamSave(1), [electricKey]: electricSave("assembly", ["E1", "E2"]) });
   await page.goto(steam);
   await expect(page.locator(".revo-scene canvas")).toBeVisible();
@@ -170,7 +188,10 @@ test("visual comparison of both eras at six desktop and mobile viewports", async
   await capture(page, "check", "steam", async () => {
     await page.locator(".revo-assembly-check .is-incorrect").first().evaluate(el => el.scrollIntoView({ block: "center" }));
   });
+});
 
+test("visual comparison of electric assembly and concept feedback at six viewports", async ({ page }) => {
+  await seed(page, { [steamKey]: steamSave(1), [electricKey]: electricSave("assembly", ["E1", "E2"]) });
   await page.goto(`${electric}/assembly`);
   await expect(page.locator(".electric-canvas canvas")).toBeVisible();
   await expect(page.getByText("2/5 sambungan · 0/3 cek konsep")).toBeVisible();

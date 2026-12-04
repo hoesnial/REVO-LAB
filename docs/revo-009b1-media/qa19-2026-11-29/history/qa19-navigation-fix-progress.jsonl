@@ -1,0 +1,3 @@
+{"event":"begin","tests":1,"time":"2026-11-26T00:37:15.508Z","inventory":[{"file":"revo-polish.e2e.spec.ts","title":"engine sound follows simulation pause and stops on menu navigation"}]}
+{"event":"test","id":"198874b8bed21df9c0d7-bdc058932f751b236af5","file":"revo-polish.e2e.spec.ts","line":110,"title":"engine sound follows simulation pause and stops on menu navigation","status":"passed","duration":23105,"errors":[],"errorDetails":[],"attachments":[]}
+{"event":"end","status":"passed","time":"2026-11-26T00:37:40.350Z"}

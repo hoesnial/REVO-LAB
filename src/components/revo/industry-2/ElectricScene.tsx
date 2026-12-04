@@ -1,12 +1,19 @@
 "use client";
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Line, OrbitControls } from "@react-three/drei";
-import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CanvasTexture, Group, Mesh, MeshStandardMaterial, OrthographicCamera, SRGBColorSpace } from "three";
+import { Line } from "@react-three/drei";
+import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Group, Mesh, MeshStandardMaterial } from "three";
 import ExplorationCamera from "../ExplorationCamera";
-import ElectricMachineDetails from "./ElectricMachineDetails";
-import { Block, Cylinder, Crate, Rod } from "../ScenePrimitives";
+import RevoModelHotspots, { RevoHotspotProjector, type HotspotElements } from "../RevoModelHotspots";
+import { createHotspotLayout } from "../revo-hotspot-layout";
+import { frameBox, type ExplorationView } from "../exploration-framing";
+import { ElectricConveyor, ElectricMotor, ElectricMotorFan, ElectricPanel, ElectricPulley, ElectricShaft,
+  ElectricSupply, ElectricTransmission, ElectricWorkpiece, ElectricWorkstations, pulleyPositions } from "./ElectricMachineDetails";
+import ElectricWorkshop, { ElectricLighting } from "./ElectricWorkshop";
+import { useElectricFinishes, type ElectricFinishes } from "./electric-finishes";
+import { ELECTRIC_EXPLORATION_VIEW } from "./electric-camera-frame";
+import { Block } from "../ScenePrimitives";
 import { PARTS, PATHS, type ElectricPartId, type PathKind } from "@/lib/revo/industry-2/content";
 import { CONNECTIONS, type ConnectionId } from "@/lib/revo/industry-2/assembly";
 import type { ElectricOutcome, ElectricRun } from "@/lib/revo/industry-2/experiment";
@@ -16,6 +23,7 @@ type ExperimentView = { run: ElectricRun; outcome: ElectricOutcome; motion: bool
 type SceneProps = {
   explorationCamera?: { kind: string; serial: number };
   selected: ElectricPartId | null;
+  learned?: readonly ElectricPartId[];
   focus?: ElectricPartId | null;
   target?: ElectricPartId | null;
   connections?: readonly ConnectionId[];
@@ -24,33 +32,20 @@ type SceneProps = {
   fallback: ReactNode;
   experiment?: ExperimentView;
 };
-const steel = "#536d66";
-const brass = "#b99354";
-const axisZ: Vec = [Math.PI / 2, 0, 0];
 const labels: Record<ElectricPartId, Vec> = {
   supply: [-4.15, 1.76, -1.35], panel: [-2.46, 1.78, -1.35], motor: [-4.05, 1.05, 2.65],
   shaft: [-3.93, 1.01, 1.34], belt: [-2.93, 1.12, 1.04], conveyor: [2.35, 1.22, .82], stations: [3.27, 1.68, -1.48],
 };
-
-function Marker({ id, selected }: { id: ElectricPartId; selected: boolean }) {
-  const texture = useMemo(() => {
-    const surface = document.createElement("canvas");
-    surface.width = surface.height = 96;
-    const ctx = surface.getContext("2d")!;
-    ctx.beginPath(); ctx.arc(48, 48, 41, 0, Math.PI * 2);
-    ctx.fillStyle = selected ? "#ffe234" : "#fbf6dd"; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = "#2a4942"; ctx.stroke();
-    ctx.fillStyle = "#213a33"; ctx.font = "bold 38px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(String(PARTS.findIndex(part => part.id === id) + 1), 48, 50);
-    const next = new CanvasTexture(surface);
-    next.colorSpace = SRGBColorSpace;
-    return next;
-  }, [id, selected]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return <sprite position={labels[id]} scale={[.49, .49, .49]} renderOrder={3}>
-    <spriteMaterial map={texture} depthTest={false} depthWrite={false} transparent toneMapped={false} />
-  </sprite>;
-}
+const markerPosition = createHotspotLayout(labels);
+const electricFocus: Record<ElectricPartId, ExplorationView> = {
+  supply: { points: frameBox([-4.15, .92, -1.55], [2, 2.1, 1.55]), offset: [1, 6, 15] },
+  panel: { points: frameBox([-2.48, .87, -1.47], [1.7, 2.15, 1.5]), offset: [1, 5, 16] },
+  motor: { points: frameBox([-3.93, .61, 2.18], [2.0, 1.65, 2.0]) },
+  shaft: { points: frameBox([-3.93, .67, 1.47], [1.55, 1.4, 2.8]), offset: [13, 8, 9] },
+  belt: { points: frameBox([-3.16, .64, 1.05], [2.6, 1.4, 1.4]) },
+  conveyor: { points: frameBox([.97, .68, .08], [7.1, 1.65, 2.0]), offset: [2, 7, 15] },
+  stations: { points: frameBox([1.46, .8, -1.25], [4.35, 1.95, 1.8]), offset: [1, 9, 16] },
+};
 
 function Part({ id, active, inspect, children }: { id: ElectricPartId; active: boolean; inspect: SceneProps["inspect"]; children: ReactNode }) {
   const group = useRef<Group>(null);
@@ -68,34 +63,7 @@ function Part({ id, active, inspect, children }: { id: ElectricPartId; active: b
   }
   return <group ref={group} onClick={pick}>
     {children}
-    <Marker id={id} selected={active} />
   </group>;
-}
-
-function Shop() {
-  return <>
-    <Block position={[0, -.22, 0]} size={[11.6, .42, 6.4]} color="#718076" />
-    <Block position={[0, .01, 0]} size={[11.7, .12, 6.5]} color="#a8aa96" />
-    <gridHelper args={[11, 22, "#a4ad9f", "#a4ad9f"]} position={[0, .076, 0]} scale={[1, 1, .57]} />
-    <Block position={[0, 1.48, -2.92]} size={[11.55, 2.95, .2]} color="#aea68d" />
-    <Block position={[0, .52, -2.78]} size={[11.55, 1.02, .17]} color="#8c7660" />
-    {[-4.55, -2.27, 0, 2.27, 4.55].map(x => <group key={x} position={[x, 1.97, -2.78]}>
-      <Block size={[1.78, 1.28, .07]} color="#c3d9cd" metalness={0} />
-      {[-.91, 0, .91].map(v => <Block key={v} position={[v, 0, .06]} size={[.065, 1.37, .05]} color="#263e39" />)}
-      {[-.66, 0, .66].map(v => <Block key={v} position={[0, v, .06]} size={[1.88, .065, .05]} color="#263e39" />)}
-    </group>)}
-    {[-5.49, 0, 5.49].map(x => <Block key={x} position={[x, 1.58, -2.61]} size={[.16, 3.14, .23]} color="#273e39" />)}
-    <Block position={[0, 3.12, -2.7]} size={[11.8, .2, .34]} color="#3c5148" />
-    {[.25,.49,.73,.97].map(y => <Block key={y} position={[0,y,-2.675]} size={[11.4,.016,.016]} color="#b3a58b" metalness={0} />)}
-    {[-5.49,0,5.49].map(x => <group key={x}>
-      <Block position={[x,.16,-2.59]} size={[.42,.2,.48]} color="#35483e" />
-      <Block position={[x,2.94,-2.5]} size={[.48,.13,.46]} color="#566254" />
-    </group>)}
-    <Block position={[0,-.04,3.24]} size={[11.7,.19,.08]} color="#d0b16d" />
-    <Block position={[0,-.04,-3.24]} size={[11.7,.19,.08]} color="#d0b16d" />
-    <Crate position={[4.85, .08, -1.62]} scale={.78} /><Crate position={[4.94, .08, -2.24]} scale={.73} />
-    <Crate position={[-.72, .08, -1.97]} scale={.68} />
-  </>;
 }
 
 const routes: Record<PathKind, { points: Vec[]; arrows: [Vec, Vec][] }> = {
@@ -142,29 +110,11 @@ function AssemblyLinks({ installed, experiment }: { installed: readonly Connecti
   })}</>;
 }
 
-function Camera({ reset, focus }: { reset: number; focus?: ElectricPartId | null }) {
-  const { camera, size, invalidate } = useThree();
-  const overview = Math.min(size.width / 14, size.height / 6.6);
-  const target: Vec = focus ? focus === "conveyor" ? [1.1,.7,.1] : focus === "shaft" ? [-3.15,.65,1.5] : labels[focus] : [0,1.02,0];
-  const zoom = focus ? overview * (focus === "conveyor" || focus === "stations" ? 1.35 : 2.05) : overview;
-  const [tx,ty,tz] = target;
-  useLayoutEffect(() => {
-    const view = camera as OrthographicCamera;
-    view.zoom = zoom;
-    view.position.set(tx+7.2, ty+6.5, tz+14);
-    view.lookAt(tx, ty, tz);
-    view.updateProjectionMatrix();
-    invalidate();
-  }, [camera, invalidate, reset, zoom, tx, ty, tz]);
-  return <OrbitControls key={`${reset}-${focus}`} target={target} enablePan={false} enableDamping={false}
-    minZoom={zoom * .78} maxZoom={zoom * 1.8} minPolarAngle={.44} maxPolarAngle={1.26} minAzimuthAngle={-.65} maxAzimuthAngle={1.22} />;
-}
-
 const experimentLinks = CONNECTIONS.map(link => link.id);
 const looseExperimentLinks = experimentLinks.filter(id => id !== "M1");
 const cargoStart = [-1.65, .22, 2.67, 4.01];
 
-function ExperimentMotion({ run, outcome, motion }: ExperimentView) {
+function ExperimentMotion({ run, outcome, motion, timber }: ExperimentView & { timber: ElectricFinishes["timber"] }) {
   const shaft = useRef<Group>(null);
   const pulleys = useRef<Group>(null);
   const cargo = useRef<Group>(null);
@@ -196,26 +146,21 @@ function ExperimentMotion({ run, outcome, motion }: ExperimentView) {
     invalidate();
   });
   return <>
-    <group ref={shaft} position={[-3.93, .62, 2.813]}>
-      <Cylinder rotation={axisZ} radius={.25} length={.038} color="#314b43" />
-      <Block position={[0,.11,.024]} size={[.067,.16,.03]} color="#f7d586" />
-      <Block position={[.1,-.1,.024]} size={[.085,.055,.03]} color="#c1d4aa" />
+    <group ref={shaft} position={[-3.93, .62, 2.814]}>
+      <ElectricMotorFan />
     </group>
     <group ref={pulleys}>
-      {[-3.93,-2.35].map(x => <group key={x} position={[x,.62,1.134]}>
-        <Block position={[0,.128,0]} size={[.05,.11,.026]} color="#ffe094" />
-      </group>)}
+      {pulleyPositions.map(x => <ElectricPulley key={x} x={x} />)}
     </group>
     <group ref={beltStripe}>
-      {[-3.69,-3.23,-2.77].map(x => <Block key={x} position={[x,.869,1.04]} size={[.075,.013,.14]} color="#e2b867" />)}
+      {[-3.69,-3.23,-2.77].map(x => <Block key={x} position={[x,.858,1.04]} size={[.027,.007,.137]} color="#cbb188" />)}
     </group>
     <group ref={conveyorTreads}>
-      {Array.from({length:24},(_,i) => <Block key={i} position={[-2.23+i*.28,.884,.08]} size={[.012,.008,1]} color="#a0ac91" />)}
+      {Array.from({length:24},(_,i) => <Block key={i} position={[-2.23+i*.28,.859,.08]} size={[.011,.008,1]} color="#6a7664" />)}
     </group>
     <group ref={cargo}>
       {cargoStart.map((x,i) => <group key={i} position={[x,0,0]}>
-        <Block position={[0,.95,.09]} size={[.47,.15,.45]} color="#d2a16a" metalness={0} />
-        {i > 0 && <Cylinder position={[0,1.06,.09]} radius={.143} length={.11} color="#d8c494" />}
+        <ElectricWorkpiece assembled={i > 0} timber={timber} />
       </group>)}
     </group>
     {run.obstruction && <group position={[2.38, 1, 0]}>
@@ -226,68 +171,27 @@ function ExperimentMotion({ run, outcome, motion }: ExperimentView) {
 }
 
 function Diorama({ selected, target, connections, path, inspect, experiment, preview }: Omit<SceneProps, "fallback"> & { preview?: boolean }) {
-  const part = (id: ElectricPartId, children: ReactNode) => experiment || preview ? children : <Part id={id} active={selected === id || target === id} inspect={inspect}>{children}</Part>;
+  const finish = useElectricFinishes();
+  const part = (id: ElectricPartId, children: ReactNode) => experiment || preview ? children
+    : <Part id={id} active={selected === id || target === id} inspect={inspect}>{children}</Part>;
   return <>
-    {!preview && <>
-      <ambientLight intensity={1.1} color="#fff7e4" />
-      <directionalLight position={[-3, 8, 6]} intensity={2.8} color="#fff0cf" castShadow shadow-mapSize={[1024,1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-normalBias={.04} />
-      <directionalLight position={[4, 4, -5]} intensity={.8} color="#c6e8ef" />
-    </>}
-    <Shop />
-    <ElectricMachineDetails inspect={experiment || preview ? undefined : inspect} />
-    {part("supply", <group position={[-4.15,.08,-1.55]}>
-      <Block position={[0,.11,0]} size={[1.52,.22,1.12]} color="#414d45" />
-      <Block position={[0,.74,0]} size={[1.34,1.2,.9]} color={steel} />
-      {[-.43,-.22,0,.22,.43].map(x => <Block key={x} position={[x,.72,.48]} size={[.075,.7,.11]} color="#2b4640" />)}
-      {[-.39,.39].map(x => <Cylinder key={x} position={[x,1.37,0]} radius={.105} length={.24} color="#dbc792" />)}
-    </group>)}
-    {part("panel", <group position={[-2.48,.07,-1.47]}>
-      <Block position={[0,.13,0]} size={[.92,.26,.7]} color="#4c5650" />
-      <Block position={[0,.81,0]} size={[.72,1.32,.49]} color="#697c6a" />
-      <Block position={[0,1,.27]} size={[.58,.68,.065]} color="#d5b772" />
-      <Block position={[0,1.04,.34]} size={[.1,.24,.065]} color="#354b41" />
-      <Block position={[0,.7,.32]} size={[.33,.06,.03]} color="#897349" />
-      {experiment && <Block position={[.15,1.18,.34]} size={[.13,.1,.05]} color={experiment.run.power ? "#4a8e65" : "#9f4634"} />}
-    </group>)}
-    {part("motor", <group position={[-3.93,.62,2.18]}>
-      <Block position={[0,-.42,0]} size={[1.35,.22,1.48]} color="#4d6156" />
-      <Cylinder rotation={axisZ} radius={.37} length={1} color="#3c695e" />
-      {[-.44,-.31,-.18,-.05,.08,.21,.34,.46].map(z => <Cylinder key={z} rotation={axisZ} radius={.4} length={.045} position={[0,0,z]} color="#6e8c79" />)}
-      <Cylinder rotation={axisZ} position={[0,0,.55]} radius={.29} length={.13} color={steel} />
-      <Block position={[-.3,.22,.1]} size={[.24,.25,.4]} color="#729180" />
-    </group>)}
-    {part("shaft", <>
-      <Rod start={[-3.93,.62,1.7]} end={[-3.93,.62,experiment?.run.transmission === false ? 1.55 : .97]} radius={.075} color="#756749" />
-      {experiment?.run.transmission === false && <Rod start={[-3.93,.62,1.23]} end={[-3.93,.62,.97]} radius={.075} color="#756749" />}
-      <Cylinder rotation={axisZ} position={[-3.93,.62,experiment?.run.transmission === false ? 1.17 : 1.37]} radius={.135} length={.2} color={brass} />
-    </>)}
-    {part("belt", <>
-      {[-3.93,-2.35].map(x => <Cylinder key={x} rotation={axisZ} position={[x,.62,1.04]} radius={.23} length={.16} color={brass} />)}
-      {[.4,.84].map(y => <Block key={y} position={[-3.14,y,1.04]} size={[1.57,.052,.16]} color="#775231" />)}
-      <Rod start={[-2.35,.62,1.12]} end={[-2.35,.62,.56]} radius={.072} color="#736b50" />
-    </>)}
+    {!preview && <ElectricLighting />}
+    <ElectricWorkshop finish={finish} />
+    {part("supply", <ElectricSupply />)}
+    {part("panel", <ElectricPanel power={experiment?.run.power} />)}
+    {part("motor", <ElectricMotor animated={Boolean(experiment)} />)}
+    {part("shaft", <ElectricShaft coupled={experiment?.run.transmission !== false} />)}
+    {part("belt", <ElectricTransmission animated={Boolean(experiment)} />)}
     {part("conveyor", <>
-      <Block position={[1.04,.61,.08]} size={[6.96,.44,1.15]} color="#394b46" />
-      {[.65,-.49].map(z => <Block key={z} position={[1.04,.79,z]} size={[7.09,.13,.1]} color={brass} />)}
-      {Array.from({length: 25}, (_,i) => <Block key={i} position={[-2.33+i*.28,.847,.08]} size={[.251,.065,1.04]} color={i%2 ? "#5e7770" : "#697f74"} />)}
-      {[-2.32,0,2.17,4.43].map(x => <group key={x}>
-        {[-.4,.57].map(z => <Block key={z} position={[x,.32,z]} size={[.13,.57,.13]} color={steel} />)}
-      </group>)}
-      {!experiment && cargoStart.map((x,i) => <group key={x}>
-        <Block position={[x,.93,.09]} size={[.47,.14,.45]} color="#d2a16a" metalness={0} />
-        {i > 0 && <Cylinder position={[x,1.04,.09]} radius={.143} length={.11} color="#d8c494" />}
+      <ElectricConveyor belt={finish.belt} />
+      {!experiment && cargoStart.map((x, index) => <group key={x} position={[x, 0, 0]}>
+        <ElectricWorkpiece assembled={index > 0} timber={finish.timber} />
       </group>)}
     </>)}
-    {part("stations", <>{[.22,2.67].map((x,i) => <group key={x} position={[x,.08,-1.25]}>
-      <Block position={[0,.89,0]} size={[1.34,.12,.74]} color="#a38259" metalness={0} />
-      {[-.56,.56].map(a => <Block key={a} position={[a,.44,0]} size={[.11,.87,.61]} color={steel} />)}
-      <Block position={[-.29,1.02,0]} size={[.45,.16,.34]} color={i ? "#586d63" : "#b38a55"} />
-      <Rod start={[.47,.92,-.22]} end={[.47,1.51,-.22]} radius={.037} />
-      <Block position={[.29,1.49,-.22]} size={[.42,.08,.25]} color="#d6bc7d" />
-    </group>)}</>)}
+    {part("stations", <ElectricWorkstations timber={finish.timber} />)}
     {experiment ? <>
       <AssemblyLinks installed={experiment.run.transmission ? experimentLinks : looseExperimentLinks} experiment={experiment} />
-      <ExperimentMotion {...experiment} />
+      <ExperimentMotion {...experiment} timber={finish.timber} />
     </> : connections ? <AssemblyLinks installed={connections} /> : preview ? null : <Flows path={path} />}
   </>;
 }
@@ -303,9 +207,11 @@ class ElectricSceneBoundary extends Component<{ children: ReactNode; fallback: R
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export default function ElectricScene({ fallback, reset, ...view }: SceneProps & { reset: number }) {
+export default function ElectricScene({ fallback, ...view }: SceneProps) {
   const [available, setAvailable] = useState<boolean | null>(null);
+  const [softwareRendering, setSoftwareRendering] = useState(false);
   const removeListener = useRef<(() => void) | null>(null);
+  const markers: HotspotElements<ElectricPartId> = useRef({});
   useEffect(() => {
     try {
       const context = document.createElement("canvas").getContext("webgl2");
@@ -316,10 +222,18 @@ export default function ElectricScene({ fallback, reset, ...view }: SceneProps &
   }, []);
   if (available === null) return <p className="electric-scene-status" role="status">Memuat diorama…</p>;
   if (!available) return fallback;
+  const showMarkers = !view.experiment && (Boolean(view.connections) || !view.focus);
   return <ElectricSceneBoundary fallback={fallback}>
-    <Canvas shadows orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={[1, 1.45]} frameloop="demand"
+    <RevoModelHotspots elements={markers} items={PARTS} selected={view.selected} learned={view.learned} target={view.target}
+      onSelect={showMarkers ? view.inspect : undefined}>
+    <Canvas shadows={!softwareRendering} orthographic camera={{ position: [9.4,8,13.5], near: .1, far: 70 }} dpr={softwareRendering ? 0.8 : [1, 1.45]} frameloop="demand"
       gl={{ antialias: true, alpha: true }} fallback={fallback} style={{ touchAction: "none" }}
       onCreated={({ gl }) => {
+        // Match the steam scene's lightweight profile on software rasterizers.
+        const context = gl.getContext();
+        const debug = context.getExtension("WEBGL_debug_renderer_info");
+        const renderer = debug ? String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
+        setSoftwareRendering(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer));
         const lost = (event: Event) => {
           event.preventDefault();
           removeListener.current?.();
@@ -329,8 +243,11 @@ export default function ElectricScene({ fallback, reset, ...view }: SceneProps &
         gl.domElement.addEventListener("webglcontextlost", lost);
         removeListener.current = () => gl.domElement.removeEventListener("webglcontextlost", lost);
       }}>
-      {view.explorationCamera ? <ExplorationCamera command={view.explorationCamera} compactZoom={1.25} /> : <Camera reset={reset} focus={view.focus} />}
+      {view.explorationCamera ? <ExplorationCamera command={view.explorationCamera} overview={ELECTRIC_EXPLORATION_VIEW}
+        focus={view.focus ? electricFocus[view.focus] : undefined} /> : null}
+      {showMarkers && <RevoHotspotProjector elements={markers} layout={markerPosition} />}
       <Diorama {...view} />
     </Canvas>
+    </RevoModelHotspots>
   </ElectricSceneBoundary>;
 }

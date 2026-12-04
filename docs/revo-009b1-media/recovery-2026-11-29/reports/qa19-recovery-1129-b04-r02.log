@@ -1,0 +1,37 @@
+
+Running 7 tests using 1 worker
+
+(node:860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\revo.e2e.spec.ts:96:1 › the 3D transmission hotspot explains the real drive path and belts follow the paused engine (2.9m)
+  ok 2 tests\revo.e2e.spec.ts:162:1 › exploration counts unique inspections and unlocks Assembly after all five and Experiment after assembly (43.2s)
+  ok 3 tests\revo.e2e.spec.ts:199:1 › manual pause, guidance and stage changes freeze the machine until Experiment resumes (1.8m)
+  x  4 tests\revo.e2e.spec.ts:232:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz (3.2m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\revo.e2e.spec.ts:232:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz 
+
+    Test timeout of 180000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revo\qa19-recovery-1129-b04-r02-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revo\qa19-recovery-1129-b04-r02-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revo\qa19-recovery-1129-b04-r02-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revo\qa19-recovery-1129-b04-r02-artifacts\revo.e2e-desktop-explore-f-7e294-periment-and-score-the-quiz\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests\revo.e2e.spec.ts (8.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\revo.e2e.spec.ts:232:1 › desktop: explore five components, control the camera, observe a real safe experiment, and score the quiz 
+  3 did not run
+  3 passed (9.9m)
+  1 error was not a part of any test, see above for details

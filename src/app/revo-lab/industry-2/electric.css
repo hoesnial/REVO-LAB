@@ -58,6 +58,7 @@
 .electric-stage { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; background: radial-gradient(ellipse at 58% 34%, #f4f2e0, #d4ded2 76%); }
 .electric-stage-title { padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 32px) 0; }
 .electric-stage-title h1 { font-size: clamp(23px, 3vw, 43px); line-height: 1.1; letter-spacing: -.045em; margin: 4px 0 6px; }
+.electric-explore.revo-exploration .electric-storage-warning { color: #7b341c; font-size: 14px; font-weight: 700; }
 .electric-flow-caption { min-height: 1.4em; font-size: 14px; line-height: 1.35; color: var(--electric-muted); }
 .electric-canvas { min-height: 0; min-width: 0; overflow: hidden; position: relative; }
 .electric-canvas canvas { display: block; }
