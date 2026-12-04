@@ -6,6 +6,7 @@ node_modules/
 test-results/
 playwright-report/
 coverage/
+.local/
 .DS_Store
 
 # Trace dan video audit disimpan lokal

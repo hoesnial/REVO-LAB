@@ -1,0 +1,25 @@
+.revo-classroom { height: 100dvh; overflow: auto; background: var(--revo-background); color: var(--revo-text-ink); font: inherit; }
+.revo-classroom header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--revo-space-3); padding: var(--revo-space-4); border-bottom: 1px solid var(--revo-border-default); }
+.revo-classroom header span { font-size: var(--revo-type-caption); letter-spacing: .08em; }
+.classroom-content { max-width: 1040px; margin: auto; padding: var(--revo-space-5, 24px); }
+.revo-classroom h1 { font-size: var(--revo-type-title); }
+.revo-classroom h2 { font-size: var(--revo-type-heading); margin: 0 0 12px; }
+.revo-classroom p { line-height: 1.6; }
+.revo-classroom section { margin: 24px 0; padding: 24px; border: 1px solid var(--revo-border-default); border-radius: var(--revo-radius-panel); background: var(--revo-surface-paper); }
+.revo-classroom form { display: grid; gap: 16px; max-width: 640px; }
+.revo-classroom label { display: grid; gap: 8px; }
+.revo-classroom :is(input,select,textarea,button,.classroom-primary) { font: inherit; min-height: 44px; padding: 10px 14px; border: 1px solid var(--revo-border-default); border-radius: var(--revo-control-radius); color: inherit; background: var(--revo-background); max-width: 100%; }
+.revo-classroom :is(input,select,textarea) { width: 100%; box-sizing: border-box; }
+.revo-classroom :is(button,.classroom-primary) { cursor: pointer; display: inline-flex; justify-content: center; align-items: center; text-decoration: none; }
+.revo-classroom .classroom-primary { background: var(--revo-action-primary); font-weight: 700; }
+.revo-classroom :focus-visible { outline: 3px solid var(--revo-action-learning); outline-offset: 3px; }
+.revo-classroom button:disabled { opacity: .6; cursor: wait; }
+.revo-classroom article { border-top: 1px solid var(--revo-border-default); padding: 16px 0; }
+.classroom-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.revo-classroom .classroom-check { display: inline-flex; align-items: center; margin-right: 12px; }
+.classroom-check input { width: 22px; min-height: 22px; }
+.classroom-status { overflow-wrap: anywhere; }
+.classroom-table { overflow: auto; max-height: 480px; margin-top: 16px; }
+.classroom-table table { border-collapse: collapse; font-size: 14px; }
+.classroom-table :is(th,td) { padding: 12px; border-bottom: 1px solid var(--revo-border-default); text-align: left; }
+@media(max-width:600px) { .classroom-content { padding: 16px; font-size: 16px; } .revo-classroom section { padding: 16px; } .revo-classroom h1 { font-size: 28px; } }

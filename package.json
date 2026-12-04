@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "security:setup": "node scripts/security/setup-lab.mjs",
+    "security:lab": "node scripts/security/run-lab.mjs",
+    "security:secrets": "node scripts/security/scan-secrets.mjs",
+    "security:passive": "node scripts/security/passive-check.mjs",
+    "security:sast": "semgrep scan --config p/typescript --config p/javascript --metrics=off --disable-version-check --error src scripts/security next.config.ts",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
@@ -19,9 +24,11 @@
     "@react-three/fiber": "^9.4.0",
     "lucide-react": "^0.468.0",
     "next": "^16.5.0",
+    "openid-client": "6.9.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
@@ -31,6 +38,8 @@
     "@types/three": "^0.180.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.0.0",
+    "jose": "6.2.19",
+    "oidc-provider": "9.16.0",
     "sharp": "0.35.5",
     "typescript": "^5.9.0",
     "vite": "8.3.5",
