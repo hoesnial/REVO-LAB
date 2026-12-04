@@ -77,7 +77,7 @@ export default function RevoMainMenu() {
     </header>
     <div className="revo-menu-era-deck">
       <section className="revo-menu-era-grid" id="revo-menu-era-cards" aria-label="Empat era revolusi industri" data-page={cardPage} tabIndex={0}>
-        {ERAS.map(era => <article key={era.id} className="revo-menu-era-card" data-era={era.id}
+        {ERAS.map((era, index) => <article key={era.id} className="revo-menu-era-card" data-era={era.id} data-card-page={Math.floor(index / 2)}
           aria-labelledby={`menu-${era.id}-title`} data-playable={Boolean(era.briefingHref)}>
           <div className="revo-menu-era-status">{era.briefingHref ? <CheckCircle2 size={15} aria-hidden="true" /> : <LockKeyhole size={15} aria-hidden="true" />}
             {era.briefingHref ? "Tersedia" : "Belum tersedia"}
